@@ -1,0 +1,4 @@
+{
+  "name": "splunk-cisco-skills",
+  "install": "[ ! -d '/agent/repos/splunk-cisco-skills' ] || cd '/agent/repos/splunk-cisco-skills' || exit $?\n[ ! -f scripts/cloud-agent-install.sh ] || bash scripts/cloud-agent-install.sh"
+}
