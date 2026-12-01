@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk Observability MTS Audit"
+  short_description: "Audit Observability MTS growth and unutilized metrics"
+  default_prompt: "Use $splunk-observability-mts-audit to run a read-only audit of Splunk Observability Cloud MTS growth, token attribution, and unutilized metrics, and generate Markdown and Word optimization reports."

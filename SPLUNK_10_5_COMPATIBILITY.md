@@ -1,6 +1,6 @@
 # Splunk 10.5 Skill Compatibility
 
-_Generated from `skills/catalog.yaml` (SHA-256 `ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27`), its SKILL.md paths, the validated `skills/shared/app_registry.json` extension, and `skills/shared/references/splunk_platform_versions.json`; do not edit manually._
+_Generated from `skills/catalog.yaml` (SHA-256 `e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b`), its SKILL.md paths, the validated `skills/shared/app_registry.json` extension, and `skills/shared/references/splunk_platform_versions.json`; do not edit manually._
 
 This matrix classifies every repository skill against Splunk Cloud Platform
 `10.5.2605`. Self-managed Enterprise 10.6 has a separate compatibility
@@ -14,7 +14,7 @@ contract and matrix; Cloud 10.5 or package evidence never implies Enterprise 10.
 | Conditional | 90 | Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract. |
 | Blocked | 0 | Splunk Cloud Platform 10.5.2605: blocked for the primary package because no repo-selected or otherwise approved release has 10.5 compatibility evidence; render or hand off only unless an explicit approved override is recorded. Enterprise 10.6 package evidence is tracked separately. |
 | Cloud not applicable | 9 | Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility. |
-| Not applicable | 61 | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
+| Not applicable | 62 | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | Delegated | 6 | Splunk Cloud Platform 10.5.2605: delegated. Compatibility is determined by the canonical replacement or selected child skill; this compatibility alias or router does not own a runtime or package. |
 
 `Blocked` means no repo-selected or otherwise approved primary package
@@ -157,6 +157,7 @@ topology, customer-managed runtime, or product-specific prerequisites.
 | `splunk-observability-k8s-frontend-rum-setup` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | `splunk-observability-metrics-pipeline-setup` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | `splunk-observability-mobile-rum-setup` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
+| `splunk-observability-mts-audit` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | `splunk-observability-native-ops` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | `splunk-observability-nvidia-gpu-integration` | Canonical | Not applicable | No direct Splunkbase package | No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs. |
 | `splunk-observability-otel-collector-setup` | Canonical | Conditional | customer-managed-runtime: 7125 `Splunk_TA_otel` (latest 0.164.0: supported; verified 0.158.0: supported), customer-managed-runtime: 8698 `Splunk_TA_otel_linux_x86_64` (latest 0.164.0: supported; verified 0.158.0: supported), customer-managed-runtime: 8699 `Splunk_TA_otel_windows_x86_64` (latest 0.164.0: supported; verified 0.158.0: supported) | Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract. |

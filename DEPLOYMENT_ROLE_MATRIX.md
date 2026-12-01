@@ -1,6 +1,6 @@
 # Deployment Role Matrix
 
-_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
+_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
 
 This document defines the repo's role-based placement model across all
 supported Splunk deployment topologies.
@@ -74,6 +74,7 @@ For Cloud-specific install and API behavior, see
 | `splunk-observability-synthetics-setup` | Canonical | None | None | None | None | None | None | Focused Splunk Synthetic Monitoring wrapper that renders native-ops specs for browser, API, HTTP, SSL, and port tests plus waterfall artifact handoffs. |
 | `splunk-observability-slo-setup` | Canonical | None | None | None | None | None | None | Focused Splunk Observability SLO wrapper that renders SLI source decisions, SLO payload intents, and deep-native workflow specs. |
 | `splunk-observability-metrics-pipeline-setup` | Canonical | None | None | None | None | None | None | Focused Metrics Pipeline Management wrapper for Observability Cloud metric usage, MTS/cardinality, aggregation, route/drop/archive intent, and deep-native workflow handoffs. |
+| `splunk-observability-mts-audit` | Canonical | None | None | None | None | None | None | Strictly read-only Splunk Observability Cloud MTS growth, ingest-token attribution, unutilized-metric, high-cardinality, and MPM gap auditor that generates Markdown and Word (.docx) optimization reports. |
 | `splunk-observability-cloud-integration-setup` | Canonical | Required | None | Supported | None | None | Search tier | Splunk Platform <-> Splunk Observability Cloud pairing + Discover app + Log Observer Connect + Related Content + Real Time Metrics + Splunk Infrastructure Monitoring Add-on (Splunkbase 5247). Search-tier required; heavy-forwarder optional for ITSI / SIM modular-input streaming. Hands off Splunkbase install to splunk-app-install, ACS allowlist/admin deltas to splunk-cloud-acs-admin-setup, and the Content Pack to splunk-itsi-config. |
 | `splunk-oncall-setup` | Canonical | Supported | None | Supported | None | None | Search tier or HF | Splunk On-Call (formerly VictorOps) lifecycle. Splunkbase 3546 (victorops_app) installs on a search head or SHC deployer; Splunkbase 4886 (TA-splunk-add-on-for-victorops) installs on a heavy forwarder and creates inputs for users, teams, on-call schedules, and incidents; Splunkbase 5863 (splunkoncall) is a SOAR connector. The dedicated `splunk-oncall-setup` skill is the canonical home for all Splunk On-Call work. |
 | `splunk-agent-management-setup` | Canonical | Supported | Supported | Supported | Supported | None | HF or UF | Agent Management control-plane workflow for server classes, deployment apps, and deployment clients; do not target indexer cluster peers or SHC members directly. |

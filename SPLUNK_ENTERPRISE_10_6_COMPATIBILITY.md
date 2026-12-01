@@ -5,7 +5,7 @@ _Generated from `skills/catalog.yaml`, skill frontmatter, `app_registry.json`, a
 This matrix is the self-managed Enterprise track. Splunk Cloud Platform `10.5.2605` and its Splunkbase `10.5` package evidence remain separate. Cloud compatibility does not qualify Enterprise 10.6 support.
 A skill or package without explicit Enterprise 10.6 evidence for its exact default-selected package release remains conditional or blocked. A newer public release does not qualify a different verified pin. Public package metadata is not binary or checksum verification.
 
-Baseline evidence date: `2026-10-05`. Canonical skills audited: `169`. Newly verified skills retain their own dates below.
+Baseline evidence date: `2026-10-05`. Canonical skills audited: `170`. Newly verified skills retain their own dates below.
 
 ## Summary
 
@@ -14,7 +14,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `169`. Newly ver
 | blocked | 1 |
 | conditional | 39 |
 | delegated | 6 |
-| not-applicable | 66 |
+| not-applicable | 67 |
 | supported | 57 |
 
 ## Complete matrix
@@ -175,6 +175,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `169`. Newly ver
 | `splunk-observability-synthetics-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-slo-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-metrics-pipeline-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `splunk-observability-mts-audit` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-oncall-setup` | conditional | 2026-10-05 | 3546 `victorops_app` selected `1.0.43` explicitly lists Enterprise 10.6; 4886 `TA-splunk-add-on-for-victorops` selected `2.1.0` explicitly lists Enterprise 10.6; 5863 `splunkoncall` selected `3.0.0` has no explicit Enterprise 10.6 evidence |
 | `splunk-stream-setup` | supported | 2026-10-05 | 1809 `splunk_app_stream` selected `8.1.6` explicitly lists Enterprise 10.6; 5238 `Splunk_TA_stream` selected `8.1.6` explicitly lists Enterprise 10.6; 5234 `Splunk_TA_stream_wire_data` selected `8.1.6` explicitly lists Enterprise 10.6 |
 | `splunk-stream-windows-setup` | conditional | 2026-10-05 | No direct package evidence recorded |

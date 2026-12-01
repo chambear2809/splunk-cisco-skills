@@ -1,5 +1,5 @@
 schema_version: 1
-skill_count: 169
+skill_count: 170
 alias_count: 0
 shared_sections:
   local_skill_mcp_server: |-
@@ -1393,6 +1393,14 @@ skills:
     target: "Splunk Metrics Pipeline Management"
     purpose: "Render focused MPM usage, cardinality, route/drop/archive/aggregate, exception-review, and deep-native workflow handoff assets"
     command_summary: "Render focused Splunk Observability Metrics Pipeline Management plans for usage, cardinality, route/drop/archive/aggregate intent, and deep-native workflow handoffs."
+    product: "splunk-observability-cloud"
+    capability: "dashboards-and-native-operations"
+    status: "canonical"
+  - name: "splunk-observability-mts-audit"
+    path: "skills/splunk-observability-mts-audit/SKILL.md"
+    target: "Splunk Observability MTS & Metric Utilization"
+    purpose: "Run read-only audits of Splunk Observability Cloud MTS growth, ingest-token attribution, unutilized metrics (excluding catch-all '*' wildcards), high-cardinality dimensions, and MPM ruleset gaps, generating Markdown and Word (.docx) optimization reports"
+    command_summary: "Run read-only Splunk Observability Cloud MTS growth and unutilized-metric audits and generate Markdown and Word (.docx) optimization reports."
     product: "splunk-observability-cloud"
     capability: "dashboards-and-native-operations"
     status: "canonical"

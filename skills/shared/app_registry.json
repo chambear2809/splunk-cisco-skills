@@ -1711,6 +1711,18 @@
       "notes": "Focused Metrics Pipeline Management wrapper for Observability Cloud metric usage, MTS/cardinality, aggregation, route/drop/archive intent, and deep-native workflow handoffs."
     },
     {
+      "skill": "splunk-observability-mts-audit",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Strictly read-only Splunk Observability Cloud MTS growth, ingest-token attribution, unutilized-metric, high-cardinality, and MPM gap auditor that generates Markdown and Word (.docx) optimization reports."
+    },
+    {
       "skill": "splunk-observability-cloud-integration-setup",
       "role_support": {
         "search-tier": "required",
