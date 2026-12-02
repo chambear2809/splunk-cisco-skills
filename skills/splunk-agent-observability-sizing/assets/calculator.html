@@ -326,19 +326,54 @@ function replicasOf(c, st) {
   return clampInt(rawVal, c.min, c.max, defaultRepOf(c));
 }
 
+function packPodsFFD(pods, uc, um, h) {
+  if (!pods.length) return 0;
+  var ordered = pods.slice().sort(function (a, b) {
+    var da = Math.max(a.cpu * h / uc, a.mem * h / um);
+    var db = Math.max(b.cpu * h / uc, b.mem * h / um);
+    if (db !== da) return db - da;
+    if (b.cpu !== a.cpu) return b.cpu - a.cpu;
+    return b.mem - a.mem;
+  });
+  var bins = [], i, j, reqCpu, reqMem, placed;
+  for (i = 0; i < ordered.length; i++) {
+    reqCpu = ordered[i].cpu * h;
+    reqMem = ordered[i].mem * h;
+    if (reqCpu > uc + 1e-9 || reqMem > um + 1e-9) {
+      bins.push([0, 0]);
+      continue;
+    }
+    placed = false;
+    for (j = 0; j < bins.length; j++) {
+      if (bins[j][0] >= reqCpu - 1e-9 && bins[j][1] >= reqMem - 1e-9) {
+        bins[j][0] -= reqCpu;
+        bins[j][1] -= reqMem;
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) bins.push([uc - reqCpu, um - reqMem]);
+  }
+  return bins.length;
+}
+
 function calc(rawState) {
   var st = normalizeState(rawState);
-  var raw = {};
+  var raw = {}, poolPods = {}, poolPeakPods = {};
   POOLS.forEach(function (p) {
     raw[p] = { pods:0, cpu:0, mem:0, lcpu:0, lmem:0, gpus:0, pPods:0, pCpu:0, pMem:0, pGpus:0, maxPodCpu:0, maxPodMem:0 };
+    poolPods[p] = [];
+    poolPeakPods[p] = [];
   });
   var pvcTotal = 0, pvcRows = [], perWorkload = {};
   COMPONENTS.forEach(function (c) {
     if (!isEnabled(c, st)) return;
-    var r = podReq(c, st), P = raw[c.pool], n = replicasOf(c, st), peak = c.fixed ? n : c.max;
+    var r = podReq(c, st), P = raw[c.pool], n = replicasOf(c, st), peak = c.fixed ? n : c.max, k;
     P.pods += n;  P.cpu += n * r.cpu;  P.mem += n * r.mem;  P.lcpu += n * r.lcpu;  P.lmem += n * r.lmem;
     P.pPods += peak; P.pCpu += peak * r.cpu; P.pMem += peak * r.mem;
     P.maxPodCpu = Math.max(P.maxPodCpu, r.cpu); P.maxPodMem = Math.max(P.maxPodMem, r.mem);
+    for (k = 0; k < n; k++) poolPods[c.pool].push({ cpu:r.cpu, mem:r.mem });
+    for (k = 0; k < peak; k++) poolPeakPods[c.pool].push({ cpu:r.cpu, mem:r.mem });
     if (c.gpu) { P.gpus += n; P.pGpus += peak; }
     perWorkload[c.id] = { cpu:n * r.cpu, mem:n * r.mem };
     if (c.pvc) {
@@ -362,7 +397,8 @@ function calc(rawState) {
       if (P.pods === 0) return 0;
       return Math.max(POOL_MIN_NODES[p], Math.ceil(cpu * h / uc - 1e-9), Math.ceil(mem * h / um - 1e-9));
     }
-    var n = need(P.cpu, P.mem), pk = need(P.pCpu, P.pMem);
+    var n = Math.max(need(P.cpu, P.mem), packPodsFFD(poolPods[p], uc, um, h));
+    var pk = Math.max(need(P.pCpu, P.pMem), packPodsFFD(poolPeakPods[p], uc, um, h));
     if (p === 'data' && P.pods > 0) {
       // Enforce 1 ClickHouse pod per failure-zone node (vendor floor 2 is already in need())
       n = Math.max(n, P.pods);

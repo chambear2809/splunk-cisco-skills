@@ -208,6 +208,43 @@ def replicas_of(comp: dict[str, Any], st: dict[str, Any]) -> int:
     return clamp_int(raw_val, comp["min"], comp["max"], default_rep_of(comp))
 
 
+def _pack_pods_ffd(
+    pods: list[tuple[float, float]],
+    uc: float,
+    um: float,
+    headroom_mult: float,
+) -> int:
+    """First-Fit Decreasing 2D bin packing for indivisible pods."""
+    if not pods:
+        return 0
+    ordered = sorted(
+        pods,
+        key=lambda pod: (
+            max(pod[0] * headroom_mult / uc, pod[1] * headroom_mult / um),
+            pod[0],
+            pod[1],
+        ),
+        reverse=True,
+    )
+    bins: list[list[float]] = []
+    for p_cpu, p_mem in ordered:
+        req_cpu = p_cpu * headroom_mult
+        req_mem = p_mem * headroom_mult
+        if req_cpu > uc + 1e-9 or req_mem > um + 1e-9:
+            bins.append([0.0, 0.0])
+            continue
+        placed = False
+        for b in bins:
+            if b[0] >= req_cpu - 1e-9 and b[1] >= req_mem - 1e-9:
+                b[0] -= req_cpu
+                b[1] -= req_mem
+                placed = True
+                break
+        if not placed:
+            bins.append([uc - req_cpu, um - req_mem])
+    return len(bins)
+
+
 def calc(raw_state: dict[str, Any]) -> dict[str, Any]:
     st = normalize_state(raw_state)
     raw: dict[str, dict[str, Any]] = {
@@ -227,6 +264,8 @@ def calc(raw_state: dict[str, Any]) -> dict[str, Any]:
         }
         for p in POOLS
     }
+    pool_pods: dict[str, list[tuple[float, float]]] = {p: [] for p in POOLS}
+    pool_peak_pods: dict[str, list[tuple[float, float]]] = {p: [] for p in POOLS}
 
     pvc_total = 0
     pvc_rows: list[dict[str, Any]] = []
@@ -250,6 +289,8 @@ def calc(raw_state: dict[str, Any]) -> dict[str, Any]:
         pool_entry["pMem"] += peak * r["mem"]
         pool_entry["maxPodCpu"] = max(pool_entry["maxPodCpu"], r["cpu"])
         pool_entry["maxPodMem"] = max(pool_entry["maxPodMem"], r["mem"])
+        pool_pods[c["pool"]].extend([(r["cpu"], r["mem"])] * n)
+        pool_peak_pods[c["pool"]].extend([(r["cpu"], r["mem"])] * peak)
 
         if c.get("gpu"):
             pool_entry["gpus"] += n
@@ -305,8 +346,14 @@ def calc(raw_state: dict[str, Any]) -> dict[str, Any]:
                 math.ceil(mem_val * h / um - 1e-9),
             )
 
-        n_nodes = need(pool_entry["cpu"], pool_entry["mem"])
-        pk_nodes = need(pool_entry["pCpu"], pool_entry["pMem"])
+        n_nodes = max(
+            need(pool_entry["cpu"], pool_entry["mem"]),
+            _pack_pods_ffd(pool_pods[p], uc, um, h),
+        )
+        pk_nodes = max(
+            need(pool_entry["pCpu"], pool_entry["pMem"]),
+            _pack_pods_ffd(pool_peak_pods[p], uc, um, h),
+        )
         if p == "data" and pool_entry["pods"] > 0:
             n_nodes = max(n_nodes, pool_entry["pods"])
             pk_nodes = max(pk_nodes, pool_entry["pPods"])

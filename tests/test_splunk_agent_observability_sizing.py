@@ -319,6 +319,11 @@ def test_js_html_calculator_parity_with_python_engine():
     clamped["rep"]["api"] = 4.6
     scenarios.append(("clamped_inputs", clamped))
 
+    indivisible_scorers = ENGINE.apply_preset("min")
+    indivisible_scorers["shapes"]["runner"] = "s4"
+    indivisible_scorers["rep"]["scorers"] = 30
+    scenarios.append(("indivisible_scorers_s4", indivisible_scorers))
+
     harness = (
         "const vm = require('vm');\n"
         "const mod = { exports: {} };\n"
@@ -350,3 +355,14 @@ def test_js_html_calculator_parity_with_python_engine():
         js_res = js_results["__presets__"][preset_name]
         for k in compare_keys:
             _assert_close_dict(js_res[k], py_res[k], path=f"preset.{preset_name}.{k}")
+
+
+def test_indivisible_pod_bin_packing_prevents_underestimation():
+    st = ENGINE.apply_preset("min")
+    st["shapes"]["runner"] = "s4"
+    st["rep"]["scorers"] = 30
+    res = ENGINE.calc(st)
+    # s4 at 85% usable has 3.4 vCPU; each scorer requests 2 vCPU, so at most 1 scorer fits per node.
+    assert res["nodes"]["runner"]["fits"] is True
+    assert res["nodes"]["runner"]["nodes"] >= 30
+    assert res["nodes"]["runner"]["nodes"] == 30
