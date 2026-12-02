@@ -40,6 +40,8 @@ VALID_REALMS: tuple[str, ...] = (
     "us1",
     "us2",
     "eu0",
+    "eu1",
+    "eu2",
     "jp0",
     "au0",
     "ch0",
@@ -271,10 +273,18 @@ class ReadOnlyO11yClient:
         page_size: int = 1000,
         max_pages: int = 25,
     ) -> tuple[list[dict[str, Any]], int, bool]:
-        """Paginate standard SignalFx {count, results} endpoints."""
+        """Paginate standard SignalFx {count, results} endpoints.
+
+        Note: Some metadata endpoints (such as /v2/metrictimeseries) report
+        partial or per-page counts (or cap count at 200,000), so a full page
+        (len(batch) == page_size) must continue paginating until a short page
+        is returned or max_pages is exhausted.
+        """
         results: list[dict[str, Any]] = []
         total_count = 0
         truncated = False
+        last_batch_len = 0
+        partial_count = False
         base_params = dict(params or {})
         for page in range(max_pages):
             req_params = {**base_params, "limit": page_size, "offset": page * page_size}
@@ -282,18 +292,33 @@ class ReadOnlyO11yClient:
             if isinstance(payload, list):
                 results.extend(item for item in payload if isinstance(item, dict))
                 total_count = len(results)
+                last_batch_len = len(payload)
                 break
             if not isinstance(payload, dict):
                 break
             batch = payload.get("results") or []
             if not isinstance(batch, list):
                 break
+            last_batch_len = len(batch)
             results.extend(item for item in batch if isinstance(item, dict))
-            total_count = int(payload.get("count", len(results)) or len(results))
-            if len(batch) < page_size or len(results) >= total_count:
+            raw_count = payload.get("count")
+            if isinstance(raw_count, int):
+                total_count = max(total_count, raw_count, len(results))
+            else:
+                total_count = max(total_count, len(results))
+            partial_count = bool(payload.get("partialCount")) or partial_count
+            if last_batch_len < page_size:
+                break
+            if (
+                not partial_count
+                and isinstance(raw_count, int)
+                and raw_count > page_size
+                and len(results) >= raw_count
+                and path != "/v2/metrictimeseries"
+            ):
                 break
         else:
-            if len(results) < total_count:
+            if last_batch_len >= page_size or len(results) < total_count or partial_count:
                 truncated = True
         return results, total_count, truncated
 
@@ -361,6 +386,15 @@ def _process_signalflow_event(
     except json.JSONDecodeError:
         return
     if not isinstance(payload, dict):
+        return
+    if event_type == "error":
+        message = payload.get("message") or payload.get("error") or str(payload)
+        raise AuditError(f"SignalFlow returned error event: {message}")
+    if event_type == "control-message":
+        ctrl_event = str(payload.get("event") or "").upper()
+        if ctrl_event in {"CHANNEL_ABORT", "JOB_ABORT", "ABORT"}:
+            reason = payload.get("abortInfo") or payload.get("message") or ctrl_event
+            raise AuditError(f"SignalFlow computation aborted ({ctrl_event}): {reason}")
         return
     if event_type == "metadata":
         tsid = str(payload.get("tsId", ""))
@@ -574,7 +608,11 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
     token_mts_counts: dict[str, int] = defaultdict(int)
     system_mts_count = 0
 
+    token_id_to_name = snapshot.get("token_id_to_name") if isinstance(snapshot.get("token_id_to_name"), dict) else {}
     token_filter_lower = {t.lower() for t in token_filter}
+    for tid, tname in token_id_to_name.items():
+        if str(tid).lower() in token_filter_lower:
+            token_filter_lower.add(str(tname).lower())
 
     has_explicit_tokens_on_mts = any(
         isinstance(r, dict)
@@ -620,7 +658,8 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
             global_dim_metrics[dkey].add(metric_name)
 
     # 3. Existing MPM rulesets
-    mpm_covered = _extract_mpm_covered_metrics(rulesets)
+    mpm_rulesets_available = bool(snapshot.get("mpm_rulesets_available", True))
+    mpm_covered = _extract_mpm_covered_metrics(rulesets) if mpm_rulesets_available else {}
 
     # 4. Evaluate utilization and cardinality per metric
     utilized_metrics: list[dict[str, Any]] = []
@@ -647,8 +686,8 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
             ):
                 high_card_dims.append(f"{dkey} ({len(dvals)} vals)")
 
-        mpm_actions = mpm_covered.get(metric_name, [])
-        has_mpm = bool(mpm_actions)
+        mpm_actions = mpm_covered.get(metric_name, []) if mpm_rulesets_available else []
+        has_mpm = bool(mpm_actions) if mpm_rulesets_available else False
 
         entry: dict[str, Any] = {
             "metric": metric_name,
@@ -661,7 +700,7 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
             "tokens": sorted(metric_tokens[metric_name]),
             "high_cardinality_dimensions": sorted(high_card_dims),
             "mpm_rules": mpm_actions,
-            "mpm_gap": not has_mpm,
+            "mpm_gap": (not has_mpm) if mpm_rulesets_available else None,
         }
 
         if chart_hits or detector_hits:
@@ -698,11 +737,17 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
     )
 
     # 6. Token attribution (merge SignalFlow token stats + sampled active MTS)
+    token_id_to_name = snapshot.get("token_id_to_name") if isinstance(snapshot.get("token_id_to_name"), dict) else {}
+    resolved_token_filter_lower = set(token_filter_lower)
+    for tid, tname in token_id_to_name.items():
+        if str(tid).lower() in token_filter_lower:
+            resolved_token_filter_lower.add(str(tname).lower())
+
     sf_tokens = signalflow_summary.get("active_mts_by_token") or {}
     token_rows: list[dict[str, Any]] = []
     all_token_names = sorted(set(token_mts_counts.keys()) | set(sf_tokens.keys()))
     for tname in all_token_names:
-        if token_filter_lower and tname.lower() not in token_filter_lower:
+        if resolved_token_filter_lower and tname.lower() not in resolved_token_filter_lower:
             continue
         sf_stat = sf_tokens.get(tname) or {}
         token_rows.append(
@@ -723,7 +768,9 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
 
     unutilized_mts_total = sum(m["active_mts"] for m in unutilized_metrics)
     reclaimable_mts_total = sum(m.get("estimated_mts_savings", 0) for m in unutilized_metrics)
-    mpm_gap_count = sum(1 for m in unutilized_metrics if m["mpm_gap"])
+    mpm_gap_count: int | None = (
+        sum(1 for m in unutilized_metrics if m["mpm_gap"]) if mpm_rulesets_available else None
+    )
 
     disposition_summary: dict[str, dict[str, int]] = defaultdict(lambda: {"metrics": 0, "mts": 0, "savings": 0})
     for m in unutilized_metrics:
@@ -746,7 +793,8 @@ def analyze_audit_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
         "summary": {
             "charts_scanned": len(charts),
             "detectors_scanned": len(detectors),
-            "mpm_rulesets_found": len(rulesets),
+            "mpm_rulesets_available": mpm_rulesets_available,
+            "mpm_rulesets_found": len(rulesets) if mpm_rulesets_available else None,
             "mts_total_reported": mts_total_count,
             "mts_sampled": len(mts_records),
             "mts_sample_truncated": mts_truncated,
@@ -810,11 +858,13 @@ def collect_live_snapshot(
         warnings.append("Detector inventory exceeded pagination cap (25,000 detectors); utilization map may be partial.")
 
     # Existing MPM rulesets
+    mpm_rulesets_available = True
     try:
         rulesets, _, _ = client.paginate_results("/v2/metricruleset", max_pages=10)
     except AuditError as exc:
         rulesets = []
-        warnings.append(f"Could not read /v2/metricruleset (MPM gap analysis skipped): {exc}")
+        mpm_rulesets_available = False
+        warnings.append(f"Could not read /v2/metricruleset (MPM coverage marked unknown): {exc}")
 
     # Active MTS sample (Splunk /v2/metrictimeseries does not expose ingest tokenId on customer MTS)
     mts_query = "sf_metric:* AND sf_isActive:true"
@@ -914,6 +964,8 @@ def collect_live_snapshot(
         "charts": charts,
         "detectors": detectors,
         "metric_rulesets": rulesets,
+        "mpm_rulesets_available": mpm_rulesets_available,
+        "token_id_to_name": token_id_to_name,
         "mts_sample": mts_sample,
         "mts_total_count": mts_total_count,
         "mts_truncated": mts_truncated,
@@ -1024,7 +1076,12 @@ def render_markdown_report(report: dict[str, Any]) -> str:
     )
     if report["top_unutilized_metrics"]:
         for m in report["top_unutilized_metrics"][:25]:
-            mpm_str = ", ".join(m["mpm_rules"]) if m["mpm_rules"] else "Gap (None)"
+            if m["mpm_gap"] is None:
+                mpm_str = "Unknown (API unavailable)"
+            elif m["mpm_rules"]:
+                mpm_str = ", ".join(m["mpm_rules"])
+            else:
+                mpm_str = "Gap (None)"
             lines.append(
                 f"| `{m['metric']}` | {_fmt_num(m['active_mts'])} | {m['share_pct']:.1f}% | "
                 f"{mpm_str} | **{m['recommended_disposition']}** | "
@@ -1243,7 +1300,7 @@ def write_docx_report(report: dict[str, Any], output_path: Path) -> tuple[bool, 
             m["metric"],
             _fmt_num(m["active_mts"]),
             f"{m['share_pct']:.1f}%",
-            ", ".join(m["mpm_rules"]) if m["mpm_rules"] else "Gap",
+            "Unknown" if m["mpm_gap"] is None else (", ".join(m["mpm_rules"]) if m["mpm_rules"] else "Gap"),
             m["recommended_disposition"],
             _fmt_num(m["estimated_mts_savings"]),
         ]

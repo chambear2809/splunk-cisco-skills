@@ -360,3 +360,50 @@ def test_detect_realm_auto():
         realm, org = mod.detect_realm("dummy-token", candidates=("us0", "us1", "eu0"))
     assert realm == "eu0"
     assert org["id"] == "org-eu"
+    assert "eu1" in mod.VALID_REALMS
+    assert "eu2" in mod.VALID_REALMS
+
+
+def test_paginate_results_continues_when_mts_count_matches_page_size():
+    mod = _load_audit_module()
+    client = mod.ReadOnlyO11yClient(realm="us0", token="dummy")
+    calls = []
+
+    def fake_get_json(path, params=None):
+        calls.append(params["offset"])
+        if params["offset"] == 0:
+            return {"count": 2, "results": [{"id": "1"}, {"id": "2"}]}
+        return {"count": 2, "results": [{"id": "3"}, {"id": "4"}]}
+
+    with mock.patch.object(client, "get_json", side_effect=fake_get_json):
+        items, total, truncated = client.paginate_results("/v2/metrictimeseries", page_size=2, max_pages=2)
+    assert calls == [0, 2]
+    assert len(items) == 4
+    assert total == 4
+    assert truncated is True
+
+
+def test_signalflow_rejects_error_and_channel_abort_events():
+    mod = _load_audit_module()
+    with pytest.raises(mod.AuditError, match="error event"):
+        mod._process_signalflow_event("error", json.dumps({"message": "bad query"}), {}, {})
+    with pytest.raises(mod.AuditError, match="CHANNEL_ABORT"):
+        mod._process_signalflow_event("control-message", json.dumps({"event": "CHANNEL_ABORT"}), {}, {})
+
+
+def test_token_id_filter_and_unavailable_mpm_rulesets():
+    mod = _load_audit_module()
+    snap = _sample_snapshot()
+    snap["token_filter"] = ["TOK_ID_1"]
+    snap["token_id_to_name"] = {"TOK_ID_1": "prod-k8s-ingest"}
+    snap["mpm_rulesets_available"] = False
+    snap["metric_rulesets"] = []
+
+    report = mod.analyze_audit_snapshot(snap)
+    assert [r["token"] for r in report["token_attribution"]] == ["prod-k8s-ingest"]
+    assert report["summary"]["mpm_rulesets_available"] is False
+    assert report["summary"]["mpm_rulesets_found"] is None
+    assert report["summary"]["mpm_gap_metrics_count"] is None
+    assert all(m["mpm_gap"] is None for m in report["top_unutilized_metrics"])
+    md = mod.render_markdown_report(report)
+    assert "Unknown (API unavailable)" in md
