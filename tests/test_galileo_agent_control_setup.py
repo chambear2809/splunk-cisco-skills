@@ -1,4 +1,4 @@
-"""Regression coverage for galileo-agent-control-setup."""
+"""Regression coverage for splunk-agent-observability-agent-control-setup."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skills/galileo-agent-control-setup"
+SKILL_DIR = REPO_ROOT / "skills/splunk-agent-observability-agent-control-setup"
 SETUP = SKILL_DIR / "scripts/setup.sh"
 VALIDATE = SKILL_DIR / "scripts/validate.sh"
 RENDER = SKILL_DIR / "scripts/render_assets.py"

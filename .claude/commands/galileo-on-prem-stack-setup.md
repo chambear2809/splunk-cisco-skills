@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: b791c0ffbc1d01158bb62b810a6df266dd6bc53febcd14f1274fe67ae6577d13. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 3d7f363c73414a64e32faa417326cf97c13fe6dc963f09147f7d9d56d40cde5e. -->
 
-Prepare and validate the Galileo Stack and its separately pinned galileoctl release, then hand every mutation to a reviewed Galileo/CSE joint session.
+> [!WARNING]
+> `galileo-on-prem-stack-setup` is deprecated and replaced by `splunk-agent-observability-on-prem-stack-setup`. Use `/splunk-agent-observability-on-prem-stack-setup` for new work.
+> Read `skills/galileo-on-prem-stack-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-on-prem-stack-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-on-prem-stack-setup/reference.md.
+Deprecated alias for splunk-agent-observability-on-prem-stack-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-on-prem-stack-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-on-prem-stack-setup/reference.md.

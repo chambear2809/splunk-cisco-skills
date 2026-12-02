@@ -14,7 +14,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills/galileo-lemonade-instrumentation-setup"
+SKILL = ROOT / "skills/splunk-agent-observability-lemonade-instrumentation-setup"
 
 
 def load_module(name: str, path: Path):

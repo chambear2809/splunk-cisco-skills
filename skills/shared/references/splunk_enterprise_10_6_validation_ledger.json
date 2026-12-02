@@ -3,7 +3,7 @@
   "compatibility_counts": {
     "blocked": 1,
     "conditional": 39,
-    "delegated": 6,
+    "delegated": 15,
     "not-applicable": 68,
     "supported": 57
   },
@@ -13,11 +13,11 @@
     "not-applicable": 68,
     "partial": 11,
     "pass": 21,
-    "pending": 63
+    "pending": 72
   },
   "schema_version": 1,
   "scope": "Default documented Enterprise workflow per skill; optional variants remain explicitly qualified. Historical evidence is not transferred to a new version.",
-  "skill_count": 171,
+  "skill_count": 180,
   "workflows": [
     {
       "child_results": [
@@ -5371,8 +5371,8 @@
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
         "cisco-security-cloud-setup",
-        "galileo-agent-control-setup",
-        "galileo-platform-setup",
+        "splunk-agent-observability-agent-control-setup",
+        "splunk-agent-observability-platform-setup",
         "splunk-agent-observability-sizing",
         "splunk-observability-ai-agent-monitoring-setup",
         "splunk-observability-dashboard-builder",
@@ -5418,11 +5418,11 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-on-prem-agent-control-setup",
-        "galileo-on-prem-air-gap-setup",
-        "galileo-on-prem-kubernetes-setup",
-        "galileo-on-prem-luna-studio-setup",
-        "galileo-on-prem-stack-setup",
+        "splunk-agent-observability-on-prem-agent-control-setup",
+        "splunk-agent-observability-on-prem-air-gap-setup",
+        "splunk-agent-observability-on-prem-kubernetes-setup",
+        "splunk-agent-observability-on-prem-luna-studio-setup",
+        "splunk-agent-observability-on-prem-stack-setup",
         "splunk-agent-observability-setup",
         "splunk-platform-sizing"
       ],
@@ -5481,7 +5481,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-platform-setup"
+        "splunk-agent-observability-platform-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -5503,7 +5503,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-platform-setup"
+        "splunk-agent-observability-platform-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -5751,14 +5751,14 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-agent-control-setup",
-        "galileo-lemonade-instrumentation-setup",
-        "galileo-mcp-server-setup",
-        "galileo-on-prem-agent-control-setup",
-        "galileo-on-prem-air-gap-setup",
-        "galileo-on-prem-luna-studio-setup",
-        "galileo-on-prem-stack-setup",
-        "galileo-platform-setup",
+        "splunk-agent-observability-agent-control-setup",
+        "splunk-agent-observability-lemonade-instrumentation-setup",
+        "splunk-agent-observability-mcp-server-setup",
+        "splunk-agent-observability-on-prem-agent-control-setup",
+        "splunk-agent-observability-on-prem-air-gap-setup",
+        "splunk-agent-observability-on-prem-luna-studio-setup",
+        "splunk-agent-observability-on-prem-stack-setup",
+        "splunk-agent-observability-platform-setup",
         "splunk-agent-observability-sizing"
       ],
       "enterprise_compatibility": "not-applicable",
@@ -5796,10 +5796,39 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-on-prem-kubernetes-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-on-prem-kubernetes-setup/scripts/validate.sh",
+      "workflow": "Resolve version-pinned Galileo On-Prem deployment topology and ownership, render a non-mutating deployment contract, audit complete chart and documentation coverage, and delegate stack, packaged Agent Control, Luna Studio, and air-gap lifecycles to their exact canonical skills"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-on-prem-kubernetes-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-on-prem-kubernetes-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-on-prem-kubernetes-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-on-prem-kubernetes-setup/scripts/validate.sh",
-      "workflow": "Resolve version-pinned Galileo On-Prem deployment topology and ownership, render a non-mutating deployment contract, audit complete chart and documentation coverage, and delegate stack, packaged Agent Control, Luna Studio, and air-gap lifecycles to their exact canonical skills"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-on-prem-kubernetes-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
@@ -5841,16 +5870,45 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-on-prem-stack-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-on-prem-stack-setup/scripts/validate.sh",
+      "workflow": "Inspect, render, connected-preflight, and read-only observe a version-pinned Galileo Stack, galileoctl, CRD and storage ownership, routing, monitoring, and CPU or GPU Wizard profile; emit exact Galileo/CSE joint-session handoffs for every install, upgrade, rollback, uninstall, lab-bootstrap, registry, and Kubernetes change without performing mutation"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-on-prem-stack-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-on-prem-stack-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-on-prem-stack-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-on-prem-stack-setup/scripts/validate.sh",
-      "workflow": "Inspect, render, connected-preflight, and read-only observe a version-pinned Galileo Stack, galileoctl, CRD and storage ownership, routing, monitoring, and CPU or GPU Wizard profile; emit exact Galileo/CSE joint-session handoffs for every install, upgrade, rollback, uninstall, lab-bootstrap, registry, and Kubernetes change without performing mutation"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-on-prem-stack-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-agent-control-setup",
-        "galileo-on-prem-kubernetes-setup"
+        "splunk-agent-observability-agent-control-setup",
+        "splunk-agent-observability-on-prem-kubernetes-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -5876,10 +5934,39 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-on-prem-agent-control-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-on-prem-agent-control-setup/scripts/validate.sh",
+      "workflow": "Render, preflight, and read-only validate the packaged Agent Control database, migrations, service, routing, feature flag, and UI integration while rejecting duplicate umbrella and standalone ownership; emit Galileo/CSE joint-session handoffs and perform no Helm or Kubernetes mutation"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-on-prem-agent-control-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-on-prem-agent-control-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-on-prem-agent-control-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-on-prem-agent-control-setup/scripts/validate.sh",
-      "workflow": "Render, preflight, and read-only validate the packaged Agent Control database, migrations, service, routing, feature flag, and UI integration while rejecting duplicate umbrella and standalone ownership; emit Galileo/CSE joint-session handoffs and perform no Helm or Kubernetes mutation"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-on-prem-agent-control-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
@@ -5908,10 +5995,39 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-on-prem-luna-studio-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-on-prem-luna-studio-setup/scripts/validate.sh",
+      "workflow": "Render, preflight, and read-only validate Luna Studio with its dedicated database, out-of-band Secret references, object storage, backend, UI, routing, and in-cluster, Vertex AI, remote, or hybrid training mode; emit Galileo/CSE joint-session handoffs and perform no Helm, Kubernetes, cloud, or storage mutation"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-on-prem-luna-studio-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-on-prem-luna-studio-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-on-prem-luna-studio-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-on-prem-luna-studio-setup/scripts/validate.sh",
-      "workflow": "Render, preflight, and read-only validate Luna Studio with its dedicated database, out-of-band Secret references, object storage, backend, UI, routing, and in-cluster, Vertex AI, remote, or hybrid training mode; emit Galileo/CSE joint-session handoffs and perform no Helm, Kubernetes, cloud, or storage mutation"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-on-prem-luna-studio-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
@@ -5940,16 +6056,45 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-on-prem-air-gap-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-on-prem-air-gap-setup/scripts/validate.sh",
+      "workflow": "Inventory and read-only verify every pinned Galileo chart, CLI, workload, init, hook, test, model, architecture, scan attestation, and endpoint rewrite; render a digest-bound no-egress contract and a Galileo/CSE registry-copy handoff without performing registry, artifact, Helm, or Kubernetes mutation"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-on-prem-air-gap-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-on-prem-air-gap-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-on-prem-air-gap-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-on-prem-air-gap-setup/scripts/validate.sh",
-      "workflow": "Inventory and read-only verify every pinned Galileo chart, CLI, workload, init, hook, test, model, architecture, scan attestation, and endpoint rewrite; render a digest-bound no-egress contract and a Galileo/CSE registry-copy handoff without performing registry, artifact, Helm, or Kubernetes mutation"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-on-prem-air-gap-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-agent-control-setup",
-        "galileo-platform-setup",
+        "splunk-agent-observability-agent-control-setup",
+        "splunk-agent-observability-platform-setup",
         "splunk-agent-observability-setup"
       ],
       "enterprise_compatibility": "not-applicable",
@@ -5976,15 +6121,44 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-mcp-server-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-mcp-server-setup/scripts/validate.sh",
+      "workflow": "Render, validate, probe, deep-audit, and document safe Model Context Protocol client setup for Cursor, VS Code, Codex, Claude Code, and AWS Kiro with secret-file guardrails; inventory the live MCP tool catalog, fingerprint schemas, audit Galileo documentation and product coverage, gate dataset/prompt write-generation tools behind explicit review, emit MCP tool-span logging handoffs, and route full Galileo platform, Agent Control, Splunk HEC/OTLP, dashboard, and detector work to the dedicated skills"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-mcp-server-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-mcp-server-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-mcp-server-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-mcp-server-setup/scripts/validate.sh",
-      "workflow": "Render, validate, probe, deep-audit, and document safe Model Context Protocol client setup for Cursor, VS Code, Codex, Claude Code, and AWS Kiro with secret-file guardrails; inventory the live MCP tool catalog, fingerprint schemas, audit Galileo documentation and product coverage, gate dataset/prompt write-generation tools behind explicit review, emit MCP tool-span logging handoffs, and route full Galileo platform, Agent Control, Splunk HEC/OTLP, dashboard, and detector work to the dedicated skills"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-mcp-server-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-on-prem-kubernetes-setup",
+        "splunk-agent-observability-on-prem-kubernetes-setup",
         "splunk-agent-observability-setup",
         "splunk-connect-for-otlp-setup",
         "splunk-hec-service-setup",
@@ -6046,16 +6220,45 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-platform-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-platform-setup/scripts/validate.sh",
+      "workflow": "Render, validate, and optionally apply post-deployment Galileo readiness and object lifecycle for an already-running instance; covers AI Assistant, dashboards, alerts, experiment groups, datasets, Observe, Evaluate, Protect, Luna application workflows, Agent Observability Controls, multimodal telemetry, Splunk HEC/OTLP/Collector, dashboards, and detectors while delegating Kubernetes and packaged-service deployment to the Galileo On-Prem suite"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "conditional",
+          "functional_status": "partial",
+          "skill": "splunk-agent-observability-platform-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-platform-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-platform-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-platform-setup/scripts/validate.sh",
-      "workflow": "Render, validate, and optionally apply post-deployment Galileo readiness and object lifecycle for an already-running instance; covers AI Assistant, dashboards, alerts, experiment groups, datasets, Observe, Evaluate, Protect, Luna application workflows, Agent Observability Controls, multimodal telemetry, Splunk HEC/OTLP/Collector, dashboards, and detectors while delegating Kubernetes and packaged-service deployment to the Galileo On-Prem suite"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-platform-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-platform-setup",
-        "lemonade-splunk-otel"
+        "lemonade-splunk-otel",
+        "splunk-agent-observability-platform-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -6103,16 +6306,45 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-lemonade-instrumentation-setup/scripts/validate.sh",
+      "workflow": "Choose native metadata-only or caller-side agent instrumentation, render an exact privacy-safe collector fan-out, prevent duplicate Galileo LLM records, and prove Galileo/Splunk delivery with canaries and backend readback"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-lemonade-instrumentation-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-lemonade-instrumentation-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-lemonade-instrumentation-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-lemonade-instrumentation-setup/scripts/validate.sh",
-      "workflow": "Choose native metadata-only or caller-side agent instrumentation, render an exact privacy-safe collector fan-out, prevent duplicate Galileo LLM records, and prove Galileo/Splunk delivery with canaries and backend readback"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-lemonade-instrumentation-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-lemonade-instrumentation-setup",
-        "galileo-platform-setup",
+        "splunk-agent-observability-lemonade-instrumentation-setup",
+        "splunk-agent-observability-platform-setup",
         "splunk-observability-otel-collector-setup"
       ],
       "enterprise_compatibility": "not-applicable",
@@ -6158,8 +6390,8 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-on-prem-agent-control-setup",
-        "galileo-platform-setup",
+        "splunk-agent-observability-on-prem-agent-control-setup",
+        "splunk-agent-observability-platform-setup",
         "splunk-agent-observability-setup",
         "splunk-hec-service-setup",
         "splunk-observability-dashboard-builder",
@@ -6190,10 +6422,39 @@
       ],
       "required_skills": [],
       "selected_packages": [],
+      "skill": "splunk-agent-observability-agent-control-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-agent-control-setup/scripts/validate.sh",
+      "workflow": "Render, validate, and optionally apply runtime Agent Control readiness, auth templates, controls, Python/TypeScript snippets, OTel sink config, custom Splunk HEC event sink, and dashboard/detector handoffs; packaged Kubernetes deployment belongs to splunk-agent-observability-on-prem-agent-control-setup"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-agent-control-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-agent-control-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "pending",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
       "skill": "galileo-agent-control-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/galileo-agent-control-setup/scripts/validate.sh",
-      "workflow": "Render, validate, and optionally apply runtime Agent Control readiness, auth templates, controls, Python/TypeScript snippets, OTel sink config, custom Splunk HEC event sink, and dashboard/detector handoffs; packaged Kubernetes deployment belongs to galileo-on-prem-agent-control-setup"
+      "workflow": "Help-only deprecated compatibility alias; use `splunk-agent-observability-agent-control-setup` for all new work"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",

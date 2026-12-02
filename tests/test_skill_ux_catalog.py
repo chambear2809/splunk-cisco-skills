@@ -88,9 +88,9 @@ class SkillUXCatalogTests(unittest.TestCase):
             "cisco-talos-intelligence-setup": (
                 "Splunk Enterprise Security and Security Portfolio"
             ),
-            "galileo-agent-control-setup": "Splunk Observability Cloud",
-            "galileo-mcp-server-setup": "Splunk Observability Cloud",
-            "galileo-platform-setup": "Splunk Observability Cloud",
+            "splunk-agent-observability-agent-control-setup": "Splunk Observability Cloud",
+            "splunk-agent-observability-mcp-server-setup": "Splunk Observability Cloud",
+            "splunk-agent-observability-platform-setup": "Splunk Observability Cloud",
             "splunk-cloud-acs-admin-setup": "Splunk Cloud Platform",
             "splunk-enterprise-host-setup": "Splunk Enterprise",
             "splunk-itsi-config": "Splunk IT Service Intelligence",

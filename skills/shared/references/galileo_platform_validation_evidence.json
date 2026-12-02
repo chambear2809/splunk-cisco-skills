@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill": "galileo-platform-setup",
+  "skill": "splunk-agent-observability-platform-setup",
   "sanitization": "No AWS account or resource identifiers, cluster or context names, namespaces, tenant, project, log-stream, trace, dataset, prompt, or experiment identifiers, service endpoints or hosts, credentials, tokens, local credential or repository paths, personal data, raw tenant content, telemetry payloads, or mutable resource names are recorded.",
   "runs": [
     {

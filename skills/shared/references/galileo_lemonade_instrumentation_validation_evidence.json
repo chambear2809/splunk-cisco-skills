@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill": "galileo-lemonade-instrumentation-setup",
+  "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
   "sanitization": "No host or network identifiers, Galileo tenant, project, log-stream, trace, service endpoint, credentials, tokens, telemetry payload content, personal data, local credential paths, or repository paths are recorded.",
   "runs": [
     {

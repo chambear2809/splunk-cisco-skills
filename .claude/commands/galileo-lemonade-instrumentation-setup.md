@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: dcaa8b87b9779ea366be4b23b3e77ce06c5b4c8781c4067b0bba2716cf6c0383. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: e1e5225044085a623f2b4ab128031377c6e1432e725ec59ea6101f08df82b934. -->
 
-Instrument Lemonade Server and its OpenAI-compatible callers for Galileo while preserving Splunk delivery, privacy, and rollback.
+> [!WARNING]
+> `galileo-lemonade-instrumentation-setup` is deprecated and replaced by `splunk-agent-observability-lemonade-instrumentation-setup`. Use `/splunk-agent-observability-lemonade-instrumentation-setup` for new work.
+> Read `skills/galileo-lemonade-instrumentation-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-lemonade-instrumentation-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-lemonade-instrumentation-setup/reference.md.
+Deprecated alias for splunk-agent-observability-lemonade-instrumentation-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-lemonade-instrumentation-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-lemonade-instrumentation-setup/reference.md.

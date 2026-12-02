@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 7e7548ae999e799eff3a2b6a47bea6da9c90073ba7a66019684a37b4c6c0544c. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 5e2ea3df7695dfcb8dfa6fc1693629b278896040c6634970a947e9450332fa02. -->
 
-Render, validate, and optionally apply Agent Control server/auth/control/runtime/sink assets plus Splunk Platform and Splunk Observability handoffs.
+> [!WARNING]
+> `galileo-agent-control-setup` is deprecated and replaced by `splunk-agent-observability-agent-control-setup`. Use `/splunk-agent-observability-agent-control-setup` for new work.
+> Read `skills/galileo-agent-control-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-agent-control-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-agent-control-setup/reference.md.
+Deprecated alias for splunk-agent-observability-agent-control-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-agent-control-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-agent-control-setup/reference.md.

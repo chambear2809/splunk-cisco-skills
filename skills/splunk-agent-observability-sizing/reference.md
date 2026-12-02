@@ -113,7 +113,7 @@ When running with external managed/self-run services (recommended for production
 - **Redis 6+**: minimum `1 GB` RAM, HA with 1 replica (**non-cluster mode**), RDB or AOF persistence. In-cluster Redis is unsupported for production.
 - **S3-compatible object storage**: **4 buckets** (`500 GB` to `5 TB` depending on usage) for core `galileo-stack`, or **5 buckets** when Luna Studio is enabled.
 - **ClickHouse Cloud**: when `--clickhouse-cloud` is enabled, in-cluster ClickHouse and ClickHouse Keeper are omitted.
-- **Luna Studio**: enabling Luna Studio adds only its `core` UI and backend pods to the cluster estimate; Luna Studio also requires a **separate dedicated PostgreSQL database**, a **dedicated object storage bucket** (bringing total buckets to 5), and **GPU or remote training capacity** (see `galileo-on-prem-luna-studio-setup`).
+- **Luna Studio**: enabling Luna Studio adds only its `core` UI and backend pods to the cluster estimate; Luna Studio also requires a **separate dedicated PostgreSQL database**, a **dedicated object storage bucket** (bringing total buckets to 5), and **GPU or remote training capacity** (see `splunk-agent-observability-on-prem-luna-studio-setup`).
 
 ## Source Links
 

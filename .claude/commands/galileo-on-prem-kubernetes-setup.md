@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: e68895f95ca73eb5a1a4f1885b5b9d7b7e136dbc92d532a87adc4b9b2a4efa44. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 583fe7ed0703ab99a6ca0249e03babcb87955294c717dd7f57070c2fd59ef443. -->
 
-Render, doctor, audit coverage, and route a Galileo On-Prem Kubernetes deployment without mutating the cluster.
+> [!WARNING]
+> `galileo-on-prem-kubernetes-setup` is deprecated and replaced by `splunk-agent-observability-on-prem-kubernetes-setup`. Use `/splunk-agent-observability-on-prem-kubernetes-setup` for new work.
+> Read `skills/galileo-on-prem-kubernetes-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-on-prem-kubernetes-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-on-prem-kubernetes-setup/reference.md.
+Deprecated alias for splunk-agent-observability-on-prem-kubernetes-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-on-prem-kubernetes-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-on-prem-kubernetes-setup/reference.md.

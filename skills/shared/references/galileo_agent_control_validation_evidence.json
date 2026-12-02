@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill": "galileo-agent-control-setup",
+  "skill": "splunk-agent-observability-agent-control-setup",
   "sanitization": "No AWS account or resource identifiers, cluster or context names, namespaces, service endpoints, credentials, tokens, control schemas, agent names, control data, local credential paths, or repository paths are recorded.",
   "runs": [
     {

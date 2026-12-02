@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill": "galileo-mcp-server-setup",
+  "skill": "splunk-agent-observability-mcp-server-setup",
   "sanitization": "No AWS account or resource identifiers, cluster or context names, namespaces, tenant, project, log-stream, trace, or experiment identifiers, MCP or service endpoints, credentials, tokens, local credential or repository paths, personal data, raw tool results, tenant telemetry, or mutable resource names are recorded.",
   "runs": [
     {

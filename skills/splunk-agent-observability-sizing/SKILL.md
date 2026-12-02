@@ -140,15 +140,15 @@ After reviewing the sizing report with stakeholders and your CSE, hand off to th
 - Overall Splunk Agent Observability onboarding & governance ->
   [`splunk-agent-observability-setup`](../splunk-agent-observability-setup/SKILL.md)
 - Full Galileo On-Prem Kubernetes orchestration packet ->
-  [`galileo-on-prem-kubernetes-setup`](../galileo-on-prem-kubernetes-setup/SKILL.md)
+  [`splunk-agent-observability-on-prem-kubernetes-setup`](../splunk-agent-observability-on-prem-kubernetes-setup/SKILL.md)
 - Pinned `galileo-stack` Helm deployment & preflight ->
-  [`galileo-on-prem-stack-setup`](../galileo-on-prem-stack-setup/SKILL.md)
+  [`splunk-agent-observability-on-prem-stack-setup`](../splunk-agent-observability-on-prem-stack-setup/SKILL.md)
 - Packaged Agent Control Kubernetes lifecycle ->
-  [`galileo-on-prem-agent-control-setup`](../galileo-on-prem-agent-control-setup/SKILL.md)
+  [`splunk-agent-observability-on-prem-agent-control-setup`](../splunk-agent-observability-on-prem-agent-control-setup/SKILL.md)
 - Luna Studio dedicated PostgreSQL, storage, and GPU/training setup ->
-  [`galileo-on-prem-luna-studio-setup`](../galileo-on-prem-luna-studio-setup/SKILL.md)
+  [`splunk-agent-observability-on-prem-luna-studio-setup`](../splunk-agent-observability-on-prem-luna-studio-setup/SKILL.md)
 - Air-gapped image/chart/model bundle preparation ->
-  [`galileo-on-prem-air-gap-setup`](../galileo-on-prem-air-gap-setup/SKILL.md)
+  [`splunk-agent-observability-on-prem-air-gap-setup`](../splunk-agent-observability-on-prem-air-gap-setup/SKILL.md)
 
 ## Out of Scope
 

@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 59c2897d36d1bf2f64bac6c3de32acaa9c0ae2aac001a2716b9b292a9e9e7db6. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 9ab976cdd12428d5b396e395f005d0cd5472cd5bc0894462c3c19fcacad0ebae. -->
 
-Prepare pinned standalone Luna Studio or an exact-evidence Stack overlay, and hand every mutation to a reviewed Galileo/CSE joint session.
+> [!WARNING]
+> `galileo-on-prem-luna-studio-setup` is deprecated and replaced by `splunk-agent-observability-on-prem-luna-studio-setup`. Use `/splunk-agent-observability-on-prem-luna-studio-setup` for new work.
+> Read `skills/galileo-on-prem-luna-studio-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-on-prem-luna-studio-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-on-prem-luna-studio-setup/reference.md.
+Deprecated alias for splunk-agent-observability-on-prem-luna-studio-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-on-prem-luna-studio-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-on-prem-luna-studio-setup/reference.md.

@@ -1,4 +1,4 @@
-"""Regression coverage for galileo-platform-setup."""
+"""Regression coverage for splunk-agent-observability-platform-setup."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skills/galileo-platform-setup"
+SKILL_DIR = REPO_ROOT / "skills/splunk-agent-observability-platform-setup"
 SETUP = SKILL_DIR / "scripts/setup.sh"
 VALIDATE = SKILL_DIR / "scripts/validate.sh"
 RENDER = SKILL_DIR / "scripts/render_assets.py"
@@ -428,7 +428,7 @@ def test_cli_onboarding_date_overrides_spec_epoch(tmp_path: Path) -> None:
     spec.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/v1",
+                "api_version": "splunk-agent-observability-platform-setup/v1",
                 "galileo": {
                     "console_url": "https://console.demo-v2.galileocloud.io/",
                     "onboarding_date": "2026-08-08",
@@ -2210,7 +2210,7 @@ def test_cleanup_ledger_deletes_datasets_before_exact_project_and_marks_children
     ledger_path.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/object-lifecycle-ownership/v1",
+                "api_version": "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
                 "created_by": "galileo_object_lifecycle.py",
                 "operation_id": "44444444-4444-4444-8444-444444444444",
                 "secret_values_rendered": False,
@@ -2335,7 +2335,7 @@ def test_cleanup_ledger_recovers_when_dataset_and_prompt_are_already_absent(
     ledger_path.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/object-lifecycle-ownership/v1",
+                "api_version": "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
                 "created_by": "galileo_object_lifecycle.py",
                 "operation_id": "44444444-4444-4444-8444-444444444444",
                 "created_objects": [
@@ -2388,7 +2388,7 @@ def test_cleanup_ledger_keeps_dataset_pending_when_delete_is_not_observed(
     ledger_path.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/object-lifecycle-ownership/v1",
+                "api_version": "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
                 "created_by": "galileo_object_lifecycle.py",
                 "operation_id": "44444444-4444-4444-8444-444444444444",
                 "created_objects": [
@@ -2442,7 +2442,7 @@ def test_cleanup_ledger_keeps_prompt_pending_when_delete_is_not_observed(
     ledger_path.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/object-lifecycle-ownership/v1",
+                "api_version": "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
                 "created_by": "galileo_object_lifecycle.py",
                 "operation_id": "44444444-4444-4444-8444-444444444444",
                 "created_objects": [
@@ -2492,7 +2492,7 @@ def test_cleanup_ledger_fails_closed_before_mutation_for_unowned_child_project(t
     ledger_path.write_text(
         json.dumps(
             {
-                "api_version": "galileo-platform-setup/object-lifecycle-ownership/v1",
+                "api_version": "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
                 "created_by": "galileo_object_lifecycle.py",
                 "operation_id": "44444444-4444-4444-8444-444444444444",
                 "created_objects": [

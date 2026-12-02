@@ -1,5 +1,9 @@
-<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 7f54a7db160d21dbe9d1f38e03070f07abb0480981446afbaa025157250013bf. -->
+<!-- Generated from skills/catalog.yaml; schema: 1; entry-sha256: 7346d1ecd2a00d24d4469890cba8bcc3a9375c481da144c1b735855f40175cf4. -->
 
-Verify Galileo air-gap artifacts and prepare a digest-bound, no-tag-overwrite private-registry handoff without writing to a registry.
+> [!WARNING]
+> `galileo-on-prem-air-gap-setup` is deprecated and replaced by `splunk-agent-observability-on-prem-air-gap-setup`. Use `/splunk-agent-observability-on-prem-air-gap-setup` for new work.
+> Read `skills/galileo-on-prem-air-gap-setup/SKILL.md` for the compatibility warning only; follow the canonical documents below for all work.
 
-Read and follow the instructions in skills/galileo-on-prem-air-gap-setup/SKILL.md to help the user. If more detail is needed, also read skills/galileo-on-prem-air-gap-setup/reference.md.
+Deprecated alias for splunk-agent-observability-on-prem-air-gap-setup; fail-closed compatibility stub.
+
+Read and follow the instructions in skills/splunk-agent-observability-on-prem-air-gap-setup/SKILL.md to help the user. If more detail is needed, also read skills/splunk-agent-observability-on-prem-air-gap-setup/reference.md.

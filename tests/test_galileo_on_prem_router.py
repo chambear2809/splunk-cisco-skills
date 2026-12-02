@@ -13,7 +13,7 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL = REPO_ROOT / "skills/galileo-on-prem-kubernetes-setup"
+SKILL = REPO_ROOT / "skills/splunk-agent-observability-on-prem-kubernetes-setup"
 SETUP = SKILL / "scripts/setup.sh"
 VALIDATE = SKILL / "scripts/validate.sh"
 MATRIX = SKILL / "references/deployment-feature-matrix.json"
@@ -92,7 +92,7 @@ def build_fixture(
     runtime_payload = {
         "schema_version": 1,
         "chart_sha256": sha256(stack),
-        "generated_by": "galileo-on-prem-stack-setup",
+        "generated_by": "splunk-agent-observability-on-prem-stack-setup",
         "observed_categories": sorted(RUNTIME_CATEGORIES),
         "observed_empty_categories": {},
         "items": [
@@ -773,7 +773,7 @@ def test_matrix_has_stable_complete_contract_rows() -> None:
     ledger = (
         REPO_ROOT
         / "skills"
-        / "galileo-on-prem-kubernetes-setup"
+        / "splunk-agent-observability-on-prem-kubernetes-setup"
         / "references"
         / "source-ledger.md"
     ).read_text(encoding="utf-8")

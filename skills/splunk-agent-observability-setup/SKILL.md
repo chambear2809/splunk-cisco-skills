@@ -25,7 +25,7 @@ contracts. It is a distinct product workflow from:
   `splunk-observability-ai-agent-monitoring-setup` only when the user explicitly
   needs that legacy experience or its migration path.
 - **Legacy Galileo tenants**. Route an existing Galileo application lifecycle
-  or explicitly identified pre-rebrand API contract to `galileo-platform-setup`.
+  or explicitly identified pre-rebrand API contract to `splunk-agent-observability-platform-setup`.
   Confirm the actual tenant/product contract with the customer or Splunk; do not
   treat the August 7, 2026 on-premises announcement date as a tenant migration
   or contract cutoff.
@@ -274,8 +274,8 @@ and final validation. Delegate only a clearly bounded component when needed:
 | Splunk Observability dashboards | `splunk-observability-dashboard-builder` |
 | Observability Cloud detectors, native alerts, or operations | `splunk-observability-native-ops` |
 | Cisco AI Defense integration | `cisco-security-cloud-setup` or the specific current Cisco AI Defense skill in the catalog |
-| Legacy Galileo tenant lifecycle | `galileo-platform-setup` |
-| Legacy Galileo Agent Control only | `galileo-agent-control-setup` |
+| Legacy Galileo tenant lifecycle | `splunk-agent-observability-platform-setup` |
+| Legacy Galileo Agent Control only | `splunk-agent-observability-agent-control-setup` |
 
 Do not delegate new Splunk Agent Observability objects to a legacy Galileo
 script or use a legacy Galileo token/API endpoint against the new product.

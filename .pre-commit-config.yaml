@@ -52,7 +52,7 @@ repos:
         exclude: |
           (?x)^(
             agent/splunk_cisco_skills_mcp/core\.py|
-            skills/galileo-on-prem-stack-setup/scripts/self_test\.py|
+            skills/splunk-agent-observability-on-prem-stack-setup/scripts/self_test\.py|
             skills/splunk-admin-doctor/scripts/(doctor|live_validate_all)\.py|
             skills/splunk-ingest-processor-setup/scripts/(render_assets\.py|smoke_offline\.sh)|
             skills/splunk-observability-cisco-intersight-integration/(references/intersight-secrets\.md|scripts/render_assets\.py)|

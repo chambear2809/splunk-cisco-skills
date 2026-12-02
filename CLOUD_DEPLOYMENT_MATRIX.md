@@ -1,6 +1,6 @@
 # Cloud Deployment Matrix
 
-_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
+_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
 
 This document defines the normal Splunk Cloud deployment model for the
 repo's cloud-supported apps and workflows.

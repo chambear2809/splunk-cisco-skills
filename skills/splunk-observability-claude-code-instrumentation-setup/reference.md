@@ -610,10 +610,10 @@ Required headers on every OTLP request:
 - `logstream: <log stream name>`
 
 Project and log stream must exist before the collector forwards traces. The
-skill delegates provisioning to `galileo-platform-setup` and emits a
+skill delegates provisioning to `splunk-agent-observability-platform-setup` and emits a
 `runtime/galileo-handoff.md` companion with the exact provisioning steps.
 
-Direct REST fallback (used only when `galileo-platform-setup` is not
+Direct REST fallback (used only when `splunk-agent-observability-platform-setup` is not
 available). These paths are informational; confirm them against current Galileo
 API docs before relying on them, as none are exercised against a live API by
 this skill:

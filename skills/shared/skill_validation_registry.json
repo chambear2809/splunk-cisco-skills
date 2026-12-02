@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8"
+    "sha256": "f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448"
   },
   "description": "Catalog parity and sanitized environment-specific validation evidence for the generated skill validation matrix.",
   "skills": [
@@ -43,6 +43,15 @@
     "lemonade-splunk-otel",
     "splunk-admin-doctor",
     "splunk-agent-management-setup",
+    "splunk-agent-observability-agent-control-setup",
+    "splunk-agent-observability-lemonade-instrumentation-setup",
+    "splunk-agent-observability-mcp-server-setup",
+    "splunk-agent-observability-on-prem-agent-control-setup",
+    "splunk-agent-observability-on-prem-air-gap-setup",
+    "splunk-agent-observability-on-prem-kubernetes-setup",
+    "splunk-agent-observability-on-prem-luna-studio-setup",
+    "splunk-agent-observability-on-prem-stack-setup",
+    "splunk-agent-observability-platform-setup",
     "splunk-agent-observability-setup",
     "splunk-agent-observability-sizing",
     "splunk-ai-assistant-setup",
@@ -216,7 +225,31 @@
         "notes": "ASA6.1.2 install and controlled SC4S3.47.0 TCP/UDP ingest, canonical parsed fields, enabled shipped dashboard with populated main panels and successful optional CIM pivots, four-record restart persistence and owned asset/token cleanup passed. Existing internal diagnostics follow normal retention; real hardware variant unqualified. Reusable lab current/cohosted KV ready after reserving custom listener ports."
       }
     },
-    "galileo-agent-control-setup": {
+    "lemonade-splunk-otel": {
+      "integration_mock": {
+        "status": "pass",
+        "targets": [
+          "Hardened Lemonade-to-Splunk collector rendering and validation workflow using Splunk OpenTelemetry Collector 0.156.0"
+        ],
+        "last_verified": "2026-07-12",
+        "evidence": [
+          "skills/shared/references/lemonade_splunk_otel_validation_evidence.json"
+        ],
+        "notes": "Renderer ownership/idempotency, exact legacy migration, literal exporter-credential rejection, private Splunk token cutover, fail-closed validation, privacy, loopback, official Collector 0.156 validation, organization-bound all-segment backend readback, and schema-v2 apply/restore recovery regressions passed."
+      },
+      "live_apply_e2e": {
+        "status": "partial",
+        "targets": [
+          "AMD Ryzen AI Debian development system with Lemonade Server 10.10.0 and Splunk OpenTelemetry Collector 0.156.0"
+        ],
+        "last_verified": "2026-07-12",
+        "evidence": [
+          "skills/shared/references/lemonade_splunk_otel_validation_evidence.json"
+        ],
+        "notes": "Official-latest Lemonade 10.10.0 and Collector health, exact-binary validation, durable organization-bound Splunk APM readback, content-sentinel privacy scan, coordinated rollback, restored-baseline backend readback, and reapply passed. Post-wake synthetic and native Lemonade telemetry again reached Splunk with empty queues. Status remains partial because the exposed combined ingest/API organization token requires authenticated org-admin replacement and AI Agent Monitoring histogram/UI evidence was not proven."
+      }
+    },
+    "splunk-agent-observability-agent-control-setup": {
       "live_read_only": {
         "status": "pass",
         "targets": [
@@ -229,7 +262,7 @@
         "notes": "Deployment readiness and health passed; an unauthenticated protected read was rejected and the same read succeeded with a file-sourced API key without retaining the response. Credential-bearing Agent Control and Splunk HEC URL/redirect regressions also passed. Mutating control and sink workflows were not invoked."
       }
     },
-    "galileo-lemonade-instrumentation-setup": {
+    "splunk-agent-observability-lemonade-instrumentation-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -264,7 +297,7 @@
         "notes": "Queue, exact-origin proxy, five-file runtime, and Collector YAML transactions passed apply, reverse-order rollback, Splunk-only baseline readback, and reapply. A real privacy-safe caller trace produced Agent/LLM/Tool hierarchy with Galileo and same-trace Splunk backend readback, zero plaintext content fields, empty queues, and no exporter failures. A post-wake three-span canary again reached both backends with empty queues. The exposed bootstrap key reached 401 on both current-user and token issuance; the scoped runtime key was revalidated and the credential journal finalized."
       }
     },
-    "galileo-mcp-server-setup": {
+    "splunk-agent-observability-mcp-server-setup": {
       "live_read_only": {
         "status": "pass",
         "targets": [
@@ -277,7 +310,7 @@
         "notes": "Direct authenticated HTTP and the rendered dependency-free stdio bridge both initialized successfully. Nine-tool discovery and schema checks plus two read-only calls passed without retaining tenant results or secrets. Write-capable tools were intentionally not invoked in this read-only dimension. An unauthenticated contract recheck on 2026-08-20 observed server version 1.29.0 with the same nine tools and byte-identical required arguments, property keys, and input-schema SHA-256 fingerprints, so the checked-in pins were refreshed to 1.29.0; last_verified stays 2026-07-08 because the authorized two-profile read-only dimension was not re-run."
       }
     },
-    "galileo-on-prem-agent-control-setup": {
+    "splunk-agent-observability-on-prem-agent-control-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -290,7 +323,7 @@
         "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation."
       }
     },
-    "galileo-on-prem-air-gap-setup": {
+    "splunk-agent-observability-on-prem-air-gap-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -303,7 +336,7 @@
         "notes": "Immutable offline assembly and verification, safe extraction, exact chart and digest inventory, Stack seed/final and optional-child evidence binding, endpoint allowlisting, architecture checks, and adversarial tamper, symlink, extra-file, missing-image, and tag-only cases passed without registry writes or a live cluster mutation."
       }
     },
-    "galileo-on-prem-kubernetes-setup": {
+    "splunk-agent-observability-on-prem-kubernetes-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -327,7 +360,7 @@
         "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. Production readiness remains false because required node pools, storage, routing, TLS, RBAC enforcement, GPUs, Galileo artifacts, backups, vendor approval, application validation, and soak evidence were absent."
       }
     },
-    "galileo-on-prem-luna-studio-setup": {
+    "splunk-agent-observability-on-prem-luna-studio-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -340,7 +373,7 @@
         "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation."
       }
     },
-    "galileo-on-prem-stack-setup": {
+    "splunk-agent-observability-on-prem-stack-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -364,7 +397,7 @@
         "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. No Galileo chart or workload was present, so connected Stack rendering/preflight, CRD and release observation, production storage/routing/TLS, backup/restore, GPU inference, application smoke tests, and soak remain unverified. Install, upgrade, rollback, uninstall, bootstrap, registry, cloud, storage, Helm, and Kubernetes mutation were neither attempted nor authorized and are Galileo/CSE joint-session handoffs."
       }
     },
-    "galileo-platform-setup": {
+    "splunk-agent-observability-platform-setup": {
       "integration_mock": {
         "status": "pass",
         "targets": [
@@ -397,30 +430,6 @@
           "skills/shared/references/galileo_platform_validation_evidence.json"
         ],
         "notes": "Disposable project, log-stream, dataset, prompt, experiment, experiment-group assignment and filtered readback, and exact ownership-ledger cleanup passed with zero residue, alongside synthetic trace lifecycle and protobuf ingest through both supported OTLP paths. AI Assistant and global-dashboard UI observation, large-dataset batched execution, Protect/Control mutation, and retained live Splunk event delivery remain unverified."
-      }
-    },
-    "lemonade-splunk-otel": {
-      "integration_mock": {
-        "status": "pass",
-        "targets": [
-          "Hardened Lemonade-to-Splunk collector rendering and validation workflow using Splunk OpenTelemetry Collector 0.156.0"
-        ],
-        "last_verified": "2026-07-12",
-        "evidence": [
-          "skills/shared/references/lemonade_splunk_otel_validation_evidence.json"
-        ],
-        "notes": "Renderer ownership/idempotency, exact legacy migration, literal exporter-credential rejection, private Splunk token cutover, fail-closed validation, privacy, loopback, official Collector 0.156 validation, organization-bound all-segment backend readback, and schema-v2 apply/restore recovery regressions passed."
-      },
-      "live_apply_e2e": {
-        "status": "partial",
-        "targets": [
-          "AMD Ryzen AI Debian development system with Lemonade Server 10.10.0 and Splunk OpenTelemetry Collector 0.156.0"
-        ],
-        "last_verified": "2026-07-12",
-        "evidence": [
-          "skills/shared/references/lemonade_splunk_otel_validation_evidence.json"
-        ],
-        "notes": "Official-latest Lemonade 10.10.0 and Collector health, exact-binary validation, durable organization-bound Splunk APM readback, content-sentinel privacy scan, coordinated rollback, restored-baseline backend readback, and reapply passed. Post-wake synthetic and native Lemonade telemetry again reached Splunk with empty queues. Status remains partial because the exposed combined ingest/API organization token requires authenticated org-admin replacement and AI Agent Monitoring histogram/UI evidence was not proven."
       }
     },
     "splunk-agent-observability-setup": {

@@ -1,5 +1,18 @@
 # Deprecated Skill Alias Migration Guide
 
-_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8`) by `skills/shared/scripts/generate_skill_catalog.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448`) by `skills/shared/scripts/generate_skill_catalog.py`; do not edit manually._
 
-No deprecated aliases are currently declared.
+Deprecated names are help-only compatibility aliases. Their setup, validation,
+and renderer entrypoints fail closed and name the canonical replacement.
+
+| Deprecated name | Canonical replacement | Migration / omission boundary |
+| --- | --- | --- |
+| `galileo-on-prem-kubernetes-setup` | `splunk-agent-observability-on-prem-kubernetes-setup` | Renamed to `splunk-agent-observability-on-prem-kubernetes-setup` under Splunk Agent Observability branding; underlying `galileo-stack` and `galileoctl` chart identifiers are unchanged. |
+| `galileo-on-prem-stack-setup` | `splunk-agent-observability-on-prem-stack-setup` | Renamed to `splunk-agent-observability-on-prem-stack-setup` under Splunk Agent Observability branding; umbrella chart `galileo-stack` and `galileoctl` identifiers remain unchanged. |
+| `galileo-on-prem-agent-control-setup` | `splunk-agent-observability-on-prem-agent-control-setup` | Renamed to `splunk-agent-observability-on-prem-agent-control-setup` under Splunk Agent Observability branding. |
+| `galileo-on-prem-luna-studio-setup` | `splunk-agent-observability-on-prem-luna-studio-setup` | Renamed to `splunk-agent-observability-on-prem-luna-studio-setup` under Splunk Agent Observability branding. |
+| `galileo-on-prem-air-gap-setup` | `splunk-agent-observability-on-prem-air-gap-setup` | Renamed to `splunk-agent-observability-on-prem-air-gap-setup` under Splunk Agent Observability branding. |
+| `galileo-mcp-server-setup` | `splunk-agent-observability-mcp-server-setup` | Renamed to `splunk-agent-observability-mcp-server-setup` under Splunk Agent Observability branding; legacy Galileo MCP endpoints remain supported inside the canonical skill. |
+| `galileo-platform-setup` | `splunk-agent-observability-platform-setup` | Renamed to `splunk-agent-observability-platform-setup` under Splunk Agent Observability branding; existing Galileo tenants remain supported inside the canonical skill. |
+| `galileo-lemonade-instrumentation-setup` | `splunk-agent-observability-lemonade-instrumentation-setup` | Renamed to `splunk-agent-observability-lemonade-instrumentation-setup` under Splunk Agent Observability branding. |
+| `galileo-agent-control-setup` | `splunk-agent-observability-agent-control-setup` | Renamed to `splunk-agent-observability-agent-control-setup` under Splunk Agent Observability branding. |

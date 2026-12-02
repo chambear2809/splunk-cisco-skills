@@ -19,7 +19,7 @@ import pytest
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL_DIR = REPO_ROOT / "skills/galileo-mcp-server-setup"
+SKILL_DIR = REPO_ROOT / "skills/splunk-agent-observability-mcp-server-setup"
 RENDER = SKILL_DIR / "scripts/render_assets.py"
 PROBE = SKILL_DIR / "scripts/probe_mcp.py"
 AUDIT = SKILL_DIR / "scripts/audit_product_coverage.py"

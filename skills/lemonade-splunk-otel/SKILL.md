@@ -79,7 +79,7 @@ Use this skill as the host and collector foundation for a Lemonade Server on
 Debian or an AMD Ryzen AI developer box. It owns discovery, upgrade safety,
 native telemetry, a single rendered collector configuration, validation, and
 rollback. For Galileo routing and application-side agent traces, compose it
-with `$galileo-lemonade-instrumentation-setup`.
+with `$splunk-agent-observability-lemonade-instrumentation-setup`.
 
 The tested baseline is Lemonade v10.10 with Splunk OTel Collector v0.156 on
 Linux; preserve the exact installed distro's component IDs.
@@ -302,9 +302,9 @@ caller's agent trace without source changes.
 - Fresh or fleet collector installation: use
   `$splunk-observability-otel-collector-setup`.
 - Galileo project/Log stream lifecycle and tenant readiness: use
-  `$galileo-platform-setup`.
+  `$splunk-agent-observability-platform-setup`.
 - Galileo fan-out, source-selection, agent instrumentation, and readback: use
-  `$galileo-lemonade-instrumentation-setup`.
+  `$splunk-agent-observability-lemonade-instrumentation-setup`.
 
 ## Completion Gate
 

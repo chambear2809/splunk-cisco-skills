@@ -369,7 +369,7 @@ bash skills/splunk-observability-claude-code-instrumentation-setup/scripts/setup
   It reads the direct token file or named runtime environment variables and
   writes JSON on stdout. Literal credentials never appear in `settings.json`.
 - `runtime/galileo-handoff.md`: companion handoff for provisioning the
-  Galileo project and log stream through `galileo-platform-setup`, including
+  Galileo project and log stream through `splunk-agent-observability-platform-setup`, including
   the direct REST API fallback for operators who cannot invoke that skill.
 - `runtime/shared-collector-routing.md`: routing pattern for gateways that
   multiplex Codex, Claude Code, and other agents through one OTLP receiver.
@@ -380,7 +380,7 @@ bash skills/splunk-observability-claude-code-instrumentation-setup/scripts/setup
 
 Galileo Observe requires a project and at least one log stream to receive
 traces. This skill does not create Galileo resources directly. It hands off
-to `galileo-platform-setup` for project and log-stream provisioning, then
+to `splunk-agent-observability-platform-setup` for project and log-stream provisioning, then
 renders the collector overlay with the operator-supplied names.
 
 The renderer does not assume a Galileo endpoint. It derives one from the
@@ -401,7 +401,7 @@ is unsafe.
 
 These exported traces can ground Galileo AI Assistant beta investigations, but
 this skill does not enable or query the Assistant. Use
-`galileo-platform-setup` for the enterprise enablement, LLM-integration
+`splunk-agent-observability-platform-setup` for the enterprise enablement, LLM-integration
 readiness, evidence-link verification, and reviewed-remediation handoff added
 for the July 7, 2026 Galileo release.
 
@@ -471,7 +471,7 @@ in large fleets. Review every default and the resource-attribute opt-out in
 - `collector-overlay`: copy the local collector overlay to an operator-owned
   path (defaults to reporting the render path; the operator applies it
   through their collector deployment workflow).
-- `galileo-handoff`: emit a doctor entry pointing at `galileo-platform-setup`
+- `galileo-handoff`: emit a doctor entry pointing at `splunk-agent-observability-platform-setup`
   for project and log-stream provisioning.
 - `all`: run every section.
 

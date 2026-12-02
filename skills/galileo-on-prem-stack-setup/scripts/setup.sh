@@ -1,11 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
-if [[ -x "${REPO_ROOT}/.venv/bin/python" ]]; then
-  PYTHON_BIN="${REPO_ROOT}/.venv/bin/python"
-else
-  PYTHON_BIN="python3"
-fi
-exec "${PYTHON_BIN}" "${SCRIPT_DIR}/stack_lifecycle.py" "$@"
+LEGACY_SKILL="galileo-on-prem-stack-setup"
+CANONICAL_SKILL="splunk-agent-observability-on-prem-stack-setup"
+CANONICAL_SCRIPT="skills/${CANONICAL_SKILL}/scripts/setup.sh"
+
+usage() {
+    cat <<EOF
+DEPRECATED ALIAS: ${LEGACY_SKILL} (help-only compatibility alias; replaced_by ${CANONICAL_SKILL})
+
+This skill is deprecated and replaced by ${CANONICAL_SKILL}.
+Use the canonical script instead:
+  bash ${CANONICAL_SCRIPT} --help
+EOF
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    *)
+        printf "ERROR: %s is a deprecated help-only compatibility alias (replaced_by '%s'). Use %s instead.\n" \
+            "${LEGACY_SKILL}" "${CANONICAL_SKILL}" "${CANONICAL_SCRIPT}" >&2
+        exit 2
+        ;;
+esac

@@ -1732,7 +1732,7 @@ def render_galileo_handoff(config: dict[str, Any]) -> str:
         else "<galileo-api-base>"
     )
     platform_cmd = [
-        "bash skills/galileo-platform-setup/scripts/setup.sh --render \\",
+        "bash skills/splunk-agent-observability-platform-setup/scripts/setup.sh --render \\",
         f"  --project-name {shell_quote(galileo_project)} \\",
         f"  --log-stream {shell_quote(galileo_log_stream)} \\",
         f"  --metrics {shell_quote(','.join(GALILEO_CODING_AGENT_METRICS))} \\",
@@ -1767,7 +1767,7 @@ def render_galileo_handoff(config: dict[str, Any]) -> str:
         "",
         "## Provisioning a Galileo Project + Log Stream",
         "",
-        "Hand off to `galileo-platform-setup` to create the target project and log",
+        "Hand off to `splunk-agent-observability-platform-setup` to create the target project and log",
         "stream and to configure retention, RBAC, scorers, and metrics:",
         "",
         "```bash",
@@ -1881,7 +1881,7 @@ def apply_plan(config: dict[str, Any], output_dir: Path) -> dict[str, Any]:
     steps.append(
         {
             "section": "galileo-handoff",
-            "action": "review Galileo handoff and provision project via galileo-platform-setup",
+            "action": "review Galileo handoff and provision project via splunk-agent-observability-platform-setup",
             "commands": [["source", str(output_dir / "runtime" / "galileo-handoff.md")]],
         }
     )
@@ -2040,7 +2040,7 @@ def doctor_report(config: dict[str, Any], errors: list[str], warnings: list[str]
             "- Copy or merge the rendered settings JSON into the target `.claude/settings.json`.",
             "- For splunk-direct, install the otelHeadersHelper script and set `SPLUNK_O11Y_TOKEN_FILE`.",
             "- For local-collector, use a collector build with signal_to_metrics (validated: otel/opentelemetry-collector-contrib:0.158.0) and merge the overlay.",
-            "- For Galileo fan-out, use the user-confirmed instance URL, provision the project/log stream via `galileo-platform-setup`, and export `GALILEO_API_KEY`.",
+            "- For Galileo fan-out, use the user-confirmed instance URL, provision the project/log stream via `splunk-agent-observability-platform-setup`, and export `GALILEO_API_KEY`.",
         ]
     )
     return "\n".join(lines) + "\n"

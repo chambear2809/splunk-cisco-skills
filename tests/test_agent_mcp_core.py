@@ -235,13 +235,13 @@ class AgentMCPCoreTests(unittest.TestCase):
                 "splunk-observability-k8s-frontend-rum-setup",
                 ["--rum-token", "secret-value"],
             ),
-            ("galileo-platform-setup", ["--galileo-api-key", "secret-value"]),
-            ("galileo-platform-setup", ["--splunk-hec-token=secret-value"]),
+            ("splunk-agent-observability-platform-setup", ["--galileo-api-key", "secret-value"]),
+            ("splunk-agent-observability-platform-setup", ["--splunk-hec-token=secret-value"]),
             (
-                "galileo-agent-control-setup",
+                "splunk-agent-observability-agent-control-setup",
                 ["--agent-control-api-key", "secret-value"],
             ),
-            ("galileo-agent-control-setup", ["--agent-control-admin-key=secret-value"]),
+            ("splunk-agent-observability-agent-control-setup", ["--agent-control-admin-key=secret-value"]),
             (
                 "splunk-appdynamics-controller-admin-setup",
                 ["--controller-password", "secret-value"],

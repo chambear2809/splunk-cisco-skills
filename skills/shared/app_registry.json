@@ -798,7 +798,7 @@
         "label": "`splunk-observability-aws-lambda-apm-setup`",
         "splunkbase_id": "N/A",
         "cloud_install_path": "No Splunk Cloud app install; the Splunk OTel Lambda layer (signalfx/splunk-otel-lambda, beta, publisher 254067382080) is attached directly to AWS Lambda functions via AWS CLI, CloudFormation, or Terraform",
-        "cloud_config_path": "Rendered per-function layer ARN attachments, AWS_LAMBDA_EXEC_WRAPPER wiring, SPLUNK_REALM / SPLUNK_ACCESS_TOKEN (resolve references only \u2014 Secrets Manager or SSM SecureString), optional OTLP env vars, IAM egress stub (local collector disabled path), Terraform and CloudFormation snippets, and handoff scripts to splunk-observability-dashboard-builder and splunk-observability-native-ops",
+        "cloud_config_path": "Rendered per-function layer ARN attachments, AWS_LAMBDA_EXEC_WRAPPER wiring, SPLUNK_REALM / SPLUNK_ACCESS_TOKEN (resolve references only — Secrets Manager or SSM SecureString), optional OTLP env vars, IAM egress stub (local collector disabled path), Terraform and CloudFormation snippets, and handoff scripts to splunk-observability-dashboard-builder and splunk-observability-native-ops",
         "notes": "Render-first APM instrumentation skill for AWS Lambda via the Splunk OpenTelemetry Lambda layer. Covers Node.js 18/20/22, Python 3.9-3.13, Java 8/11/17/21 on x86_64 and arm64. Per-runtime AWS_LAMBDA_EXEC_WRAPPER wiring; secret-safe SPLUNK_ACCESS_TOKEN delivery via AWS Secrets Manager or SSM SecureString resolve references; layer ARN baked snapshot with opt-in live refresh; vendor/ADOT conflict detection; X-Ray coexistence; GovCloud/China refusal; beta gate. Fulfills the handoffs.lambda_apm stub in splunk-observability-aws-integration."
       },
       {
@@ -2387,7 +2387,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Search-head-only catalog and management app. No data ingestion \u2014 provides product catalog UI, ecosystem intelligence, and Splunkbase analytics."
+      "notes": "Search-head-only catalog and management app. No data ingestion — provides product catalog UI, ecosystem intelligence, and Splunkbase analytics."
     },
     {
       "skill": "cisco-thousandeyes-mcp-setup",
@@ -2414,7 +2414,7 @@
       "notes": "Splunk Observability Cloud <-> ThousandEyes integration via Streams API v7 (OTLP metrics) + Integrations 2.0 APM connector + full TE asset lifecycle (tests, alert rules, labels, tags, dashboards, templates). No Splunk Platform runtime placement."
     },
     {
-      "skill": "galileo-on-prem-kubernetes-setup",
+      "skill": "splunk-agent-observability-on-prem-kubernetes-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2426,7 +2426,19 @@
       "notes": "Non-mutating Galileo On-Prem Kubernetes deployment router and coverage doctor. It renders target-bound child handoffs and never runs Helm or Kubernetes mutation."
     },
     {
-      "skill": "galileo-on-prem-stack-setup",
+      "skill": "galileo-on-prem-kubernetes-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-kubernetes-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-on-prem-stack-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2438,6 +2450,30 @@
       "notes": "Galileo Stack, galileoctl, Wizard, data services, routing, and monitoring render, connected read-only validation, and Galileo/CSE joint-session lifecycle handoffs. The skill performs no Kubernetes mutation; the runtime is Kubernetes infrastructure, not a Splunk deployment role."
     },
     {
+      "skill": "galileo-on-prem-stack-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-stack-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-on-prem-agent-control-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Packaged Galileo Agent Control Kubernetes service lifecycle. Runtime control and Splunk sink configuration remain in splunk-agent-observability-agent-control-setup."
+    },
+    {
       "skill": "galileo-on-prem-agent-control-setup",
       "role_support": {
         "search-tier": "none",
@@ -2447,10 +2483,10 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Packaged Galileo Agent Control Kubernetes service lifecycle. Runtime control and Splunk sink configuration remain in galileo-agent-control-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-agent-control-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
-      "skill": "galileo-on-prem-luna-studio-setup",
+      "skill": "splunk-agent-observability-on-prem-luna-studio-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2462,7 +2498,19 @@
       "notes": "Luna Studio database, storage, application, routing, and training-job Kubernetes lifecycle; no Splunk Platform runtime placement."
     },
     {
-      "skill": "galileo-on-prem-air-gap-setup",
+      "skill": "galileo-on-prem-luna-studio-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-luna-studio-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-on-prem-air-gap-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2474,7 +2522,19 @@
       "notes": "Operator-side Galileo chart, image, CLI, model, registry, digest, architecture, scan, and no-egress supply-chain workflow."
     },
     {
-      "skill": "galileo-mcp-server-setup",
+      "skill": "galileo-on-prem-air-gap-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-air-gap-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-mcp-server-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2486,7 +2546,19 @@
       "notes": "Official Galileo MCP Server client setup for Cursor, VS Code, Codex, Claude Code, and AWS Kiro. No Splunk Platform runtime placement; operator-side MCP wiring, live tool-schema drift checks, product-coverage audits, and handoffs to Galileo platform, Agent Control, Splunk HEC/OTLP, dashboard, and detector workflows."
     },
     {
-      "skill": "galileo-platform-setup",
+      "skill": "galileo-mcp-server-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-mcp-server-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-platform-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2500,7 +2572,19 @@
       "notes": "Galileo SaaS/Enterprise readiness and object lifecycle, including SDK experiment-group assignment, large-dataset batching readiness/handoffs, AI Assistant beta readiness, cross-project global-dashboard handoffs, and a generic-alert Bearer-to-Splunk-HEC relay; also covers REST/custom deployments, SSO/RBAC, Luna-2, scorers, metadata/privacy, Agent Graph, MCP, async jobs, export_records, OpenTelemetry/OpenInference, legacy Protect, Evaluate, Splunk Connect for OTLP, Splunk OTel Collector, dashboards, and detectors. Use --o11y-only for Splunk Observability Cloud-only mode."
     },
     {
-      "skill": "galileo-lemonade-instrumentation-setup",
+      "skill": "galileo-platform-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-platform-setup; retained here only to classify historical placement, not as an operational peer."
+    },
+    {
+      "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2512,6 +2596,18 @@
         "external-collector"
       ],
       "notes": "Lemonade-to-Galileo inference and caller-side agent instrumentation workflow. Renders privacy-safe native or dedicated-client trace fan-out through an existing external Splunk OTel Collector, prevents duplicate Galileo observations, and validates backend readback without Splunk Platform tier placement."
+    },
+    {
+      "skill": "galileo-lemonade-instrumentation-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-lemonade-instrumentation-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "lemonade-splunk-otel",
@@ -2528,7 +2624,7 @@
       "notes": "Lemonade Server host and native OpenTelemetry foundation for Debian and AMD Ryzen AI systems. Owns upgrade safety, privacy controls, loopback OTLP, full-config rendering, validation, and rollback through an external Splunk OTel Collector."
     },
     {
-      "skill": "galileo-agent-control-setup",
+      "skill": "splunk-agent-observability-agent-control-setup",
       "role_support": {
         "search-tier": "none",
         "indexer": "none",
@@ -2540,6 +2636,18 @@
         "external-collector"
       ],
       "notes": "Agent Control runtime governance workflow: server/auth/control templates, Python/TypeScript runtime snippets, OTel sink config, custom Splunk HEC event sink, Splunk HEC service handoff, Splunk OTel Collector handoff, and dashboard/detector handoffs."
+    },
+    {
+      "skill": "galileo-agent-control-setup",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-agent-control-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "cisco-isovalent-platform-setup",

@@ -1,32 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LEGACY_SKILL="galileo-on-prem-agent-control-setup"
+CANONICAL_SKILL="splunk-agent-observability-on-prem-agent-control-setup"
+CANONICAL_SCRIPT="skills/${CANONICAL_SKILL}/scripts/validate.sh"
 
 usage() {
-    cat <<'EOF'
-Galileo On-Prem Agent Control bundle validation
+    cat <<EOF
+DEPRECATED ALIAS: ${LEGACY_SKILL} (help-only compatibility alias; replaced_by ${CANONICAL_SKILL})
 
-Usage:
-  bash skills/galileo-on-prem-agent-control-setup/scripts/validate.sh --output-dir DIR
-
-Options:
-  --output-dir DIR          Rendered immutable bundle
-  --galileo-console-url URL Accepted for shared Galileo intake compatibility;
-                           the bundle's recorded URL remains authoritative
-  --help                    Show help
+This skill is deprecated and replaced by ${CANONICAL_SKILL}.
+Use the canonical script instead:
+  bash ${CANONICAL_SCRIPT} --help
 EOF
 }
 
-OUTPUT_DIR=""
-if [[ $# -eq 0 ]]; then usage; exit 0; fi
-while [[ $# -gt 0 ]]; do
-    case "$1" in
-        --output-dir) [[ $# -ge 2 ]] || { echo "ERROR: --output-dir requires a value" >&2; exit 2; }; OUTPUT_DIR="$2"; shift 2 ;;
-        --galileo-console-url) [[ $# -ge 2 ]] || { echo "ERROR: --galileo-console-url requires a value" >&2; exit 2; }; shift 2 ;;
-        --help|-h) usage; exit 0 ;;
-        *) echo "ERROR: unknown option: $1" >&2; usage >&2; exit 2 ;;
-    esac
-done
-[[ -n "${OUTPUT_DIR}" ]] || { echo "ERROR: --output-dir is required" >&2; exit 2; }
-exec python3 "${SCRIPT_DIR}/render_bundle.py" --validate-output "${OUTPUT_DIR}"
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    *)
+        printf "ERROR: %s is a deprecated help-only compatibility alias (replaced_by '%s'). Use %s instead.\n" \
+            "${LEGACY_SKILL}" "${CANONICAL_SKILL}" "${CANONICAL_SCRIPT}" >&2
+        exit 2
+        ;;
+esac

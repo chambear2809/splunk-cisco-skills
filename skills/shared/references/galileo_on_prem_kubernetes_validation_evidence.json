@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "skill": "galileo-on-prem-kubernetes-setup",
+  "skill": "splunk-agent-observability-on-prem-kubernetes-setup",
   "sanitization": "No target address, SSH username, credential, kube context, API endpoint, CA material, cluster or node name, UID, namespace, release, StorageClass name, local path, raw command output, or secret value is recorded.",
   "runs": [
     {
