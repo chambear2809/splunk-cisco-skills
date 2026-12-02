@@ -1147,7 +1147,10 @@ def render(spec_path: Path, output: Path, console_override: str) -> None:
         },
         "root",
     )
-    if spec.get("api_version") != "splunk-agent-observability-on-prem-agent-control-setup/v1":
+    if spec.get("api_version") not in {
+        "splunk-agent-observability-on-prem-agent-control-setup/v1",
+        "galileo-on-prem-agent-control-setup/v1",
+    }:
         fail("unsupported api_version")
     console = validate_url(console_override)
     galileo = spec.get("galileo")

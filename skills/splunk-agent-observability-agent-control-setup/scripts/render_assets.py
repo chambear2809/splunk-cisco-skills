@@ -242,9 +242,9 @@ def load_spec(path: str) -> dict[str, Any]:
         return {}
     if not isinstance(data, dict):
         raise SystemExit(f"ERROR: Spec must be a mapping: {path}")
-    if data.get("api_version") not in {None, f"{SKILL_NAME}/v1"}:
+    if data.get("api_version") not in {None, f"{SKILL_NAME}/v1", "galileo-agent-control-setup/v1"}:
         raise SystemExit(
-            f"ERROR: Spec api_version must be {SKILL_NAME}/v1; got {data.get('api_version')!r}"
+            f"ERROR: Spec api_version must be {SKILL_NAME}/v1 (or legacy galileo-agent-control-setup/v1); got {data.get('api_version')!r}"
         )
     reject_inline_secrets(data)
     return data
