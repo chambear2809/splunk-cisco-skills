@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
+from html.parser import HTMLParser
 import importlib.util
 import json
 import math
-import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -274,12 +274,35 @@ def test_cli_rejects_unknown_component_replica(capsys):
     assert "Unknown component ID" in capsys.readouterr().err
 
 
+class _ScriptExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._in_script = False
+        self.scripts: list[str] = []
+        self._buf: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "script":
+            self._in_script = True
+            self._buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "script" and self._in_script:
+            self.scripts.append("".join(self._buf))
+            self._in_script = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_script:
+            self._buf.append(data)
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 def test_js_html_calculator_parity_with_python_engine():
     html = CALC_HTML_PATH.read_text(encoding="utf-8")
-    m = re.search(r"<script>([\s\S]*?)</script>", html)
-    assert m, "Could not locate <script> block in assets/calculator.html"
-    js_code = m.group(1)
+    parser = _ScriptExtractor()
+    parser.feed(html)
+    assert parser.scripts, "Could not locate <script> block in assets/calculator.html"
+    js_code = parser.scripts[0]
 
     scenarios: list[tuple[str, dict[str, Any]]] = [
         ("min", ENGINE.apply_preset("min")),
