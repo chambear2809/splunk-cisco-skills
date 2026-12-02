@@ -95,10 +95,14 @@ Agent Observability `Controls` console tab, Log stream control attachment, or
 exported control-span evidence. This skill is for external/open-source Agent
 Control runtime and server assets.
 
-The July 7, 2026 AI Assistant beta, global dashboards, generic alert webhooks,
-experiment groups, and large-dataset batching are Galileo Platform features;
-route those requests to `galileo-platform-setup`. They do not change this
-standalone Agent Control server contract.
+Platform features released through November 2026 — including AI Assistant,
+global dashboards, generic alert webhooks, experiment groups, large-dataset
+batching, Decision Model Metrics, Evaluate Selected Spans, and project-scoped
+metric access — are Galileo Platform / Splunk Agent Observability features;
+route legacy Galileo platform requests to `galileo-platform-setup` and
+post-rebrand Splunk Agent Observability (including SAO Agent Control) requests
+to `splunk-agent-observability-setup`. They do not change this standalone
+open-source Agent Control server contract.
 
 ## Supported Paths
 

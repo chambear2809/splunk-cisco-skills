@@ -1,9 +1,14 @@
 # Galileo On-Prem deployment source ledger
 
-Verified 2026-08-13. Only current official Galileo deployment documentation is
-used for product and support claims. Exact entitled chart archives, their
-schemas/templates/locks, questionnaire output, release notes, and written CSE
-decisions supersede generic examples for a specific deployment.
+Verified 2026-12-02 (initial inventory 2026-08-13). Only current official
+Splunk Agent Observability On-Premises (`galileo-stack`) / Galileo deployment
+documentation is used for product and support claims. Both
+`https://helm.sao.splunkcloud.com` and `https://helm.galileo.ai` serve the
+equivalent Splunk Agent Observability On-prem Deployment Portal; `/docs/...`
+paths require authenticated portal sign-in (HTTP 401 when unauthenticated).
+Exact entitled chart archives, their schemas/templates/locks, questionnaire
+output, release notes, and written CSE decisions supersede generic examples
+for a specific deployment.
 
 | Source | Coverage used by this skill | Review boundary |
 | --- | --- | --- |
@@ -42,9 +47,15 @@ decisions supersede generic examples for a specific deployment.
 
 ## Conflicts that must remain visible
 
-- Kubernetes minimums appear as 1.24, 1.25, and 1.27. Default to
-  `max(1.27, Chart.yaml kubeVersion)` unless Galileo approves a version-specific
-  exception.
+- Portal host equivalence and auth gate: `https://helm.sao.splunkcloud.com` and
+  `https://helm.galileo.ai` serve the equivalent Splunk Agent Observability
+  On-prem Deployment Portal, and `/docs/...` pages require sign-in (HTTP 401
+  without portal credentials).
+- Kubernetes minimums appear as 1.24, 1.25, 1.27, and (in current SAO On-Prem
+  Deployment Docs) **1.32 or higher**. Preserve the
+  `max(floor, Chart.yaml kubeVersion)` rule (defaulting to the 1.27 policy
+  floor for compatibility with existing clusters unless the pinned chart
+  `kubeVersion` or CSE guidance requires 1.32+).
 - Examples use both `galileo` and `galileo-stack` release names. Require an
   explicit name and reuse existing identity.
 - The installation guide has four platform methods. Method A is the recommended
@@ -72,9 +83,23 @@ decisions supersede generic examples for a specific deployment.
 - Secret-manager configuration does not by itself prove application mounts.
   Require an external sync design that creates exact native Secrets.
 - Public resource totals and topology tables differ. Bind production sizing to
-  the customer questionnaire and CSE approval. The current on-prem table calls
-  for 4–10 core and 1–5 runner nodes and labels the pools `galileo-core`,
-  `galileo-runner`, and `galileo-ml`; version-specific chart/CSE evidence must
-  approve any different label or count.
+  the customer questionnaire and CSE approval (use
+  `splunk-agent-observability-sizing` for early offline advisory sizing).
+  Legacy on-prem tables call for 3 pools (4–10 `galileo-core`, 1–5
+  `galileo-runner`, optional `galileo-ml`), while the current SAO On-Prem
+  Deployment Portal adds an optional 4th pool `galileo-node-type=galileo-data`
+  for dedicated ClickHouse (1 shard / 2 replicas across separate failure zones,
+  min 2 nodes, x86 AVX2 requirement, backup sidecar `+0.5 CPU / +1 GiB` req and
+  `+2 CPU / +4 GiB` limit; optional ClickHouse Cloud mode). Core fixed
+  workloads include ClickHouse Keeper (3 pods), RabbitMQ (3 pods), and
+  monitoring/operator overhead; `galileo-runner` now includes the `Forecast`
+  runner (Tokenomics); Wizard GPU requires NVIDIA driver R580+, 324 GiB pod
+  memory limit, and `>= 2` replicas HA guidance; persistent storage requires
+  SSD dynamic provisioning at 200 MiB/s sustained write (HDD unsupported);
+  PostgreSQL 16 (2 vCPU / 4 GB) and Redis 6+ HA non-cluster (1 GB) are the
+  external baselines.
+- Object storage bucket counts conflict across pages: the current SAO sizing
+  guide specifies 4 buckets while legacy Galileo documentation lists 5 buckets.
+  The exact pinned chart values and schema win.
 - Public DR material does not define a generic on-premises workflow. Preserve
   an unsupported automation boundary and require a customer/Galileo runbook.

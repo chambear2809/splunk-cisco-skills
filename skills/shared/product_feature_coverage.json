@@ -495,9 +495,9 @@
           "automation_boundary": "Perform read-only validation and retain sanitized evidence without changing Galileo or Splunk state."
         }
       },
-      "feature_count": 57,
-      "feature_ids_sha256": "50b3ae7c73b3787f7a867a9c4a2bd27dd65b0f4dc353f3e62730ed86616a4951",
-      "feature_contracts_sha256": "2027c28474786b3867acf68ae6917926e07f5446abcd1bdb64e30dc4d1035ff2"
+      "feature_count": 59,
+      "feature_ids_sha256": "ec82fd623d0f282ddf532b58b8ec8ed47f8a2d460031ab65370d71e37ca600ff",
+      "feature_contracts_sha256": "50aed4e1956d176253c749c769341a99587db7caf412c9d81afee132cb298f52"
     },
     {
       "id": "splunk-agent-observability",
@@ -548,9 +548,9 @@
           "automation_boundary": "Perform read-only validation and retain sanitized evidence without changing target state."
         }
       },
-      "feature_count": 49,
-      "feature_ids_sha256": "a4c5f1b711ea611f051c24af84be71c49f4b6e46911348ccd138049706eda23e",
-      "feature_contracts_sha256": "ef45f20029fb1903b8c1ed93371dab723f7011ccb55959db8a960ed5aadbd2eb"
+      "feature_count": 51,
+      "feature_ids_sha256": "2354a23dfda20ed3f21ba3cf054151efd0f93e5f05282ed6f2d8ffa3ef8f0bfe",
+      "feature_contracts_sha256": "6c6f36469a8b0306aed624f5917a70ebfe7a90dd1b171f46ef539479bf5c2c7b"
     },
     {
       "id": "galileo-on-prem",
@@ -562,7 +562,8 @@
       "reference_path": "skills/galileo-on-prem-kubernetes-setup/reference.md",
       "validation_path": "skills/galileo-on-prem-kubernetes-setup/scripts/validate.sh",
       "allowed_source_hosts": [
-        "helm.galileo.ai"
+        "helm.galileo.ai",
+        "helm.sao.splunkcloud.com"
       ],
       "provenance": [
         {
@@ -604,7 +605,7 @@
       },
       "feature_count": 110,
       "feature_ids_sha256": "48600479ce66b0b0ad3df3db968f446038f4748dac816aeca3b8f997e994319c",
-      "feature_contracts_sha256": "cd19e65aa639cb966d4ef4604bf6d95c43929d42f29ac409139303ed047e05c8"
+      "feature_contracts_sha256": "512f0117ccc8a0a5ef7a6709e141f2cda40c3057e2ee8066508af8b8483bbe60"
     }
   ]
 }

@@ -5,7 +5,7 @@ _Generated from `skills/catalog.yaml`, skill frontmatter, `app_registry.json`, a
 This matrix is the self-managed Enterprise track. Splunk Cloud Platform `10.5.2605` and its Splunkbase `10.5` package evidence remain separate. Cloud compatibility does not qualify Enterprise 10.6 support.
 A skill or package without explicit Enterprise 10.6 evidence for its exact default-selected package release remains conditional or blocked. A newer public release does not qualify a different verified pin. Public package metadata is not binary or checksum verification.
 
-Baseline evidence date: `2026-10-05`. Canonical skills audited: `170`. Newly verified skills retain their own dates below.
+Baseline evidence date: `2026-10-05`. Canonical skills audited: `171`. Newly verified skills retain their own dates below.
 
 ## Summary
 
@@ -14,7 +14,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `170`. Newly ver
 | blocked | 1 |
 | conditional | 39 |
 | delegated | 6 |
-| not-applicable | 67 |
+| not-applicable | 68 |
 | supported | 57 |
 
 ## Complete matrix
@@ -140,6 +140,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `170`. Newly ver
 | `splunk-observability-otel-collector-setup` | supported | 2026-10-05 | 7125 `Splunk_TA_otel` selected `0.158.0` explicitly lists Enterprise 10.6; 8698 `Splunk_TA_otel_linux_x86_64` selected `0.158.0` explicitly lists Enterprise 10.6; 8699 `Splunk_TA_otel_windows_x86_64` selected `0.158.0` explicitly lists Enterprise 10.6 |
 | `splunk-observability-ai-agent-monitoring-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-agent-observability-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-sizing` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-coding-agent-instrumentation-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-codex-instrumentation-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-claude-code-instrumentation-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |

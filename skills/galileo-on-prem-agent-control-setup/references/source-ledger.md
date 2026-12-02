@@ -1,6 +1,9 @@
 # Source ledger
 
-Reviewed 2026-08-13:
+Reviewed 2026-12-02 (initial inventory 2026-08-13). Both
+`https://helm.sao.splunkcloud.com` and `https://helm.galileo.ai` serve the
+equivalent Splunk Agent Observability On-Premises Deployment Portal;
+`/docs/...` paths require portal sign-in (HTTP 401 when unauthenticated):
 
 | Claim family | Primary source |
 |---|---|

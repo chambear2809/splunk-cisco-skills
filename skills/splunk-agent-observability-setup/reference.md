@@ -1,7 +1,7 @@
 # Splunk Agent Observability Product Reference
 
 Verified against the official Splunk Agent Observability and Splunk Observability
-Cloud documentation on **2026-09-28**. This is a fast-moving product. Confirm
+Cloud documentation on **2026-12-02**. This is a fast-moving product. Confirm
 the current docs, release notes, and feature comparison before operational
 changes. The feature inventory and row-level automation boundary live in
 [`references/product-feature-matrix.json`](references/product-feature-matrix.json).
@@ -60,18 +60,25 @@ exceptions that materially affect recommendations:
 
 | Feature | On-premises | SaaS |
 |---|---:|---:|
-| Preset Luna evaluators | Yes | Limited: Prompt Injection, Toxicity, Sexism, PII |
+| Preset Luna evaluators (Luna-3 GA 2026-10-09) | Yes | Limited (5 presets): Prompt Injection, Toxicity, Sexism, PII, Context Adherence (realms `us0`, `us1`, `eu0`, `au0`) |
 | Fine-tune Luna models | Yes | No |
 | Custom code evaluators | Yes | No |
-| AI Assistant | Yes | No |
+| AI Assistant | Yes | Yes (Splunk Observability Cloud AI Assistant, 2026-10-13) |
+| Organization-level Annotator role | Yes (2026-11-10, scoped to shared annotation queues) | No |
+| Trace retention visibility | Deployment-configured | 30-day default visible on Agent Stream Tracing tab (2026-10-27) |
 | Agent Observability inputs/outputs in APM pages | Verify current release | No |
 | Results in Observability Cloud global search | Verify current release | No |
 
-Public on-premises announcement/release notes are not a full install guide. Do
-not invent package names, cluster topologies, ports, resource sizing, upgrade
-steps, or appliance operations. For installation, upgrade, backup, disaster
-recovery, or air-gapped design, obtain the applicable entitled product
-documentation and support/customer procedure first.
+Public on-premises announcement/release notes are not a full install guide;
+entitled installation and upgrade documentation lives in the authenticated
+Splunk Agent Observability On-Premises Deployment Portal
+(`https://helm.sao.splunkcloud.com/` / `https://helm.galileo.ai/`, sign-in
+required for `/docs/...`). Delegate `galileo-stack` pod, node, GPU, and PVC
+footprint sizing to `splunk-agent-observability-sizing`. Do not invent package
+names, cluster topologies, ports, resource sizing, upgrade steps, or appliance
+operations. For installation, upgrade, backup, disaster recovery, or air-gapped
+design, obtain the applicable entitled product documentation and
+support/customer procedure first.
 
 ## Product areas and practical workflow
 
@@ -89,13 +96,17 @@ never echo them in logs or reports.
 
 The `splunk-ao` Python SDK documents direct logging APIs, provider wrappers,
 sessions, Agent Streams, trace/span logging, context, tags/metadata,
-multimodal logging, and distributed tracing. Current integrations documentation
-lists supported framework/provider paths; follow the page for that exact SDK
-and release. Current examples cover OpenAI, Anthropic, Gemini Enterprise, Azure
-OpenAI, AWS Bedrock, and NVIDIA NIM. Current framework pages include A2A, CrewAI, Google ADK,
-LangChain/LangGraph, Microsoft Agent Framework, OpenAI SDK, OpenAI Agents SDK,
-Pydantic AI, and Strands Agents. The exact integrations and auto-instrumentation
-mode differ; do not generalize support from one wrapper to another.
+multimodal logging, and distributed tracing (now **GA** as of 2026-11-24).
+Current integrations documentation lists supported framework/provider paths;
+follow the page for that exact SDK and release. Current examples cover OpenAI,
+Anthropic (including Claude Managed Agents, Messages API, and Claude SDK via
+OpenTelemetry, added 2026-10-27), Gemini Enterprise, Azure OpenAI, AWS Bedrock,
+and NVIDIA NIM. Check the 2026-10-27 release notes for OpenAI and Anthropic
+model updates and deprecations before pinning judge or application model IDs.
+Current framework pages include A2A, CrewAI, Google ADK, LangChain/LangGraph,
+Microsoft Agent Framework, OpenAI SDK, OpenAI Agents SDK, Pydantic AI, and
+Strands Agents. The exact integrations and auto-instrumentation mode differ; do
+not generalize support from one wrapper to another.
 
 Keep application code changes scoped to the user's repository and runtime.
 Start with a development/staging app, ensure test inputs contain no real
@@ -149,17 +160,23 @@ SDK treats as a conflicting standalone deployment. Agent Control's separate
 
 ### Evaluation and improvement
 
-The evaluator system covers out-of-the-box evaluators, custom LLM-as-a-judge,
-and custom code evaluators where supported. The official evaluator documentation
-groups built-ins into categories including agentic performance, expression and
-readability, multimodal quality, response quality, RAG, safety/compliance, and
-text-to-SQL. Use the
-current comparison page for the exact evaluator names, node types, deployment
-availability, and required model integration. LLM-backed evaluators need a
-configured provider integration or Luna where available; their use can incur
-usage charges. Review sampling and the quality objective before enabling them.
-Autotune can use human feedback to refine evaluator behavior; treat that as a
-configuration/data lifecycle operation and preserve a before/after record.
+The evaluator system covers out-of-the-box evaluators, Luna-3 evaluators
+(launched **GA** on 2026-10-09 for enterprise customers across SaaS realms
+`us0`, `us1`, `eu0`, `au0` and on-premises: 30–40% faster, 8–10% higher
+accuracy, multimodal image evaluation, vLLM serving, and quantized models),
+custom LLM-as-a-judge evaluators, custom **decision model evaluators**
+(2026-10-27 TypeSafe Jev integration for fast, low-cost classification), and
+custom code evaluators where supported. As of 2026-10-13, organization admins
+can control evaluator access by project and role. The official evaluator
+documentation groups built-ins into categories including agentic performance,
+expression and readability, multimodal quality, response quality, RAG,
+safety/compliance, and text-to-SQL. Use the current comparison page for the
+exact evaluator names, node types, deployment availability, and required model
+integration. LLM-backed evaluators need a configured provider integration or
+Luna where available; their use can incur usage charges. Review sampling and
+the quality objective before enabling them. Autotune can use human feedback to
+refine evaluator behavior; treat that as a configuration/data lifecycle
+operation and preserve a before/after record.
 
 Luna Studio is a separate Enterprise-tier UI/SDK environment for generating
 training data, fine-tuning custom Luna evaluators, evaluating outputs, and
@@ -169,7 +186,9 @@ first; once an instance is available, execute a bounded training/evaluation
 run through the documented UI or SDK when requested. The current UI quickstart
 calls for a labeled CSV test set of at least 300 rows and 100 per class; verify
 the selected release and data shape before launch. Preset Luna evaluators in
-SaaS have limited support, and SaaS fine-tuning is unavailable.
+SaaS cover 5 presets (Prompt Injection, Toxicity, Sexism, PII, and Context
+Adherence, expanded from 4 with Luna-3 GA), while SaaS fine-tuning remains
+unavailable.
 
 Experiments provide systematic prompt/model/application comparison using
 datasets, prompt templates, evaluators, and experiment runs. Docs cover code,
@@ -182,14 +201,21 @@ configured providers and incur cost. Keep data retention and access in scope.
 ### Runtime operations
 
 - **Agent Streams and traces:** check ingestion, latency/errors, sessions,
-  messages, nested tool/model spans, tags, and project/stream boundaries.
-- **Signals:** investigate grouped failure patterns and inspect the linked
-  trace context. A suggested fix from an assistant is a recommendation; do not
-  apply source or production changes without the requested scope and review.
-- **AI Assistant:** only on-premises, standalone, and custom deployments. It
-  reads and cites traces/sessions but is currently read-only, has no memory
-  between conversations, and does not execute recommended fixes. Verify its
-  cited evidence before using a separate workflow to apply a fix.
+  messages, nested tool/model spans, tags, and project/stream boundaries. In
+  SaaS, the 30-day default trace retention period is visible directly on the
+  Agent Stream **Tracing** tab (added 2026-10-27).
+- **Signals:** investigate grouped failure patterns (45 agent failure patterns
+  as of 2026-11-05), **Signals Labels**, scheduled runs, and reasoning model
+  configuration, and inspect linked trace context. **Fix in your codebase**
+  bridges Signals to Codex or Cursor through the Splunk Agent Observability MCP
+  server; treat suggested fixes as unapproved recommendations until reviewed
+  and explicitly applied.
+- **AI Assistant:** available in both **SaaS** (through Splunk Observability
+  Cloud AI Assistant, released 2026-10-13) and **on-premises**, standalone, and
+  custom deployments. It reads and cites traces/sessions but is currently
+  read-only, has no memory between conversations, and does not execute
+  recommended fixes. Verify its cited evidence before using a separate workflow
+  to apply a fix.
 - **Tokenomics:** administer integrations for Claude Code, Codex, Cursor,
   GitHub Copilot, and Windsurf; configure the fiscal calendar; and upload the
   Workday organization hierarchy when requested. This reports AI coding-tool
@@ -197,10 +223,17 @@ configured providers and incur cost. Keep data retention and access in scope.
   daily and is not backfilled; costs/activity are vendor-reported or estimated,
   not independently audited by Splunk. Review data visibility and work-email
   joins before uploading a hierarchy or presenting costs as finance-grade.
-- **Alerts and rankings:** inspect the current capability matrix and tenant
-  permissions for supported alert/ranking operations, then use the product UI
-  or documented API path and verify saved state. Do not infer alert CRUD from
-  capability names alone.
+- **Alerts, alert history, dashboards, and rankings:** inspect the current
+  capability matrix and tenant permissions for supported alert/ranking
+  operations, then use the product UI or documented API path and verify saved
+  state. As of 2026-11-24, **Alert history** is available under Agent Stream
+  **Alerts** → **View all history** with trace drilldown and alert overlays on
+  Trends, and **dashboard access control** supports org-level role permissions
+  plus shared editing with Users, Managers, Admins, and groups. Do not infer
+  alert CRUD from capability names alone.
+- **Annotations and Annotator role:** on-premises deployments support the
+  organization-level **Annotator** role (added 2026-11-10) for SMEs scoped
+  strictly to shared annotation queues.
 - **Agent Control:** its overview describes centralized input/output guardrails
   for harmful content, prompt injection, PII leakage, and related risk. Current
   setup requires the `splunk-ao` OpenAI extra plus Agent Control SDK/evaluator
@@ -236,8 +269,6 @@ configured providers and incur cost. Keep data retention and access in scope.
   the validation SDK wrapped a string argument, so selector `input` with
   `contains` matched where selector `*` with `exact` did not. A control inventory, SDK install,
   or UI view by itself does not prove enforcement in the application path.
-- **AI Assistant:** documented for on-premises investigation. The SaaS feature
-  comparison excludes it; check its cited traces before acting on suggestions.
 - **Model pricing and integration costs:** an organization admin can edit model
   prices used for app/evaluator cost calculations; edits affect new logs and
   experiments, not history. Integration Costs is a read-only view of provider
@@ -346,34 +377,35 @@ result to count as enforced.
 | Topic | Official documentation |
 |---|---|
 | Product overview, deployment options | [What Is Splunk Agent Observability?](https://agent-observability-docs.splunk.com/what-is-splunk-agent-observability) |
-| SaaS, access, feature comparison | [Splunk Agent Observability (SaaS)](https://agent-observability-docs.splunk.com/saas/overview) |
+| SaaS, access, feature comparison, and retention | [Splunk Agent Observability (SaaS)](https://agent-observability-docs.splunk.com/saas/overview), [SaaS Data Retention](https://agent-observability-docs.splunk.com/saas/overview.md#saas-data-retention) |
 | SaaS Free Edition and onboarding | [Splunk Observability Cloud Free Edition](https://help.splunk.com/en/splunk-observability-cloud/get-started/free-edition/splunk-observability-cloud-free-edition) |
 | SaaS usage and limits | [Billing and Usage](https://agent-observability-docs.splunk.com/saas/billing-and-usage) |
 | First trace and SDK configuration | [Log Your First Trace](https://agent-observability-docs.splunk.com/getting-started/quickstart) |
 | SDK/API logging | [Instrumentation](https://agent-observability-docs.splunk.com/sdk-api/logging/logging-basics), [Logger](https://agent-observability-docs.splunk.com/sdk-api/logging/splunk-ao-logger) |
-| Sessions, multimodal, context | [Sessions](https://agent-observability-docs.splunk.com/concepts/logging/sessions/sessions-overview), [Multimodal](https://agent-observability-docs.splunk.com/concepts/logging/multimodal-observability), [Distributed Tracing with OTel](https://agent-observability-docs.splunk.com/sdk-api/logging/distributed-tracing-otel) |
-| Framework/provider integrations | [Integrations Overview](https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/overview) |
-| Evaluators and comparison | [Evaluator Overview](https://agent-observability-docs.splunk.com/concepts/evaluators/overview), [Evaluator Comparison](https://agent-observability-docs.splunk.com/concepts/evaluators/evaluator-comparison) |
+| Sessions, multimodal, context, distributed tracing GA | [Sessions](https://agent-observability-docs.splunk.com/concepts/logging/sessions/sessions-overview), [Multimodal](https://agent-observability-docs.splunk.com/concepts/logging/multimodal-observability), [Distributed Tracing with OTel](https://agent-observability-docs.splunk.com/sdk-api/logging/distributed-tracing-otel), [Distributed Tracing Behavior](https://agent-observability-docs.splunk.com/concepts/logging/distributed-tracing-behavior.md) |
+| Framework/provider integrations | [Integrations Overview](https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/overview), [Claude Managed Agents / Messages API / SDK](https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/claude.md) |
+| Evaluators, Luna-3, and decision models | [Evaluator Overview](https://agent-observability-docs.splunk.com/concepts/evaluators/overview), [Evaluator Comparison](https://agent-observability-docs.splunk.com/concepts/evaluators/evaluator-comparison), [Custom Decision Model Evaluators](https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/custom-decision-model-evaluators.md), [Decision Models Integration (TypeSafe Jev)](https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/decision-models/decision-models.md) |
 | Experiments, datasets | [Experiments](https://agent-observability-docs.splunk.com/sdk-api/experiments/experiments), [Datasets](https://agent-observability-docs.splunk.com/sdk-api/experiments/datasets) |
 | Agent Control | [Agent Control Overview](https://agent-observability-docs.splunk.com/concepts/agent-control/overview), [Create a control](https://agent-observability-docs.splunk.com/how-to-guides/agent-control/create-a-control), [Initialize and configure Agent Control](https://agent-observability-docs.splunk.com/how-to-guides/agent-control/initialize-and-configure-agent-control), [Built-in evaluators](https://docs.agentcontrol.dev/concepts/evaluators/built-in-evaluators), [Decorate LLM and tool calls](https://docs.agentcontrol.dev/how-to/decorate-llm-tool-calls) |
 | Annotations and Annotation Queues | [Annotations Overview](https://agent-observability-docs.splunk.com/concepts/annotations/overview) |
 | Luna Studio | [Luna Studio](https://agent-observability-docs.splunk.com/luna-studio) |
 | Luna Studio execution | [SDK overview](https://agent-observability-docs.splunk.com/luna-studio/sdk/overview), [UI quickstart](https://agent-observability-docs.splunk.com/luna-studio/ui/quickstart) |
-| Signals and Tokenomics | [Signals](https://agent-observability-docs.splunk.com/concepts/signals), [Tokenomics](https://agent-observability-docs.splunk.com/concepts/tokenomics/tokenomics) |
+| Signals, Signals Labels, and Tokenomics | [Signals](https://agent-observability-docs.splunk.com/concepts/signals/signals.md), [Signals Labels](https://agent-observability-docs.splunk.com/concepts/signals/signals-labels.md), [Tokenomics](https://agent-observability-docs.splunk.com/concepts/tokenomics/tokenomics) |
 | Tokenomics scope, metrics, refresh and cost provenance | [Tokenomics concepts and metrics](https://agent-observability-docs.splunk.com/concepts/tokenomics/tokenomics-concepts) |
-| Access control and projects | [Capabilities](https://agent-observability-docs.splunk.com/saas/capabilities), [Access Control](https://agent-observability-docs.splunk.com/concepts/access-control), [Projects](https://agent-observability-docs.splunk.com/concepts/projects), [SSO](https://agent-observability-docs.splunk.com/security/sso) |
+| Access control, dashboard/evaluator permissions, Annotator role, and projects | [Capabilities](https://agent-observability-docs.splunk.com/saas/capabilities), [Access Control](https://agent-observability-docs.splunk.com/concepts/access-control.md), [Organization-Level Roles (On-Premises)](https://agent-observability-docs.splunk.com/concepts/access-control.md#organization-level-roles-on-premises), [Evaluator Access](https://agent-observability-docs.splunk.com/concepts/access-control.md#evaluator-access), [Projects](https://agent-observability-docs.splunk.com/concepts/projects), [SSO](https://agent-observability-docs.splunk.com/security/sso) |
 | SaaS credentials and token variables | [Find Your Organization Keys](https://agent-observability-docs.splunk.com/references/faqs/find-keys), [Capabilities](https://agent-observability-docs.splunk.com/saas/capabilities) |
 | MCP maturity and supported use | [Splunk Agent Observability MCP Server](https://agent-observability-docs.splunk.com/getting-started/mcp/setup-splunk-ao-mcp) |
 | REST API URL and authentication | [API Overview](https://agent-observability-docs.splunk.com/api/getting-started) |
 | Cisco Cloud Control integration | [Agent Observability in Cisco Cloud Control](https://agent-observability-docs.splunk.com/concepts/cisco-cloud-control) |
 | Release notes | [On-premises](https://agent-observability-docs.splunk.com/release-notes), [SaaS](https://agent-observability-docs.splunk.com/release-notes-saas) |
+| On-premises Deployment Portal (authenticated) | `https://helm.sao.splunkcloud.com/` / `https://helm.galileo.ai/` (sign-in required for `/docs/...`) |
 | Troubleshooting and errors | [Troubleshooting](https://agent-observability-docs.splunk.com/references/faqs/troubleshooting), [Common Errors](https://agent-observability-docs.splunk.com/references/faqs/errors), [FAQ](https://agent-observability-docs.splunk.com/references/faqs/faqs) |
 | Legacy product boundary | [Splunk AI Agent Monitoring](https://help.splunk.com/en/splunk-observability-cloud/observability-for-ai/splunk-ai-agent-monitoring) |
 | Adjacent AI infrastructure telemetry | [Splunk AI Infrastructure Monitoring](https://help.splunk.com/en/splunk-observability-cloud/observability-for-ai/splunk-ai-infrastructure-monitoring) |
 | First-run sample projects | [Sample Projects](https://agent-observability-docs.splunk.com/getting-started/sample-projects/sample-projects) |
 | Agent Stream evaluators and custom validation | [Configure Evaluators](https://agent-observability-docs.splunk.com/concepts/logging/configure-evaluators/configure-evaluators), [Composite Evaluators](https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/composite-evaluators), [Test Custom Evaluators](https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/test-evaluators), [Local Evaluator](https://agent-observability-docs.splunk.com/how-to-guides/evaluators/create-local-evaluator/create-local-evaluator) |
 | First experiment and application MCP calls | [Run an Experiment](https://agent-observability-docs.splunk.com/getting-started/experiments), [Log MCP Server Tool Calls](https://agent-observability-docs.splunk.com/how-to-guides/basics/log-mcp-server-calls/log-mcp-server-calls) |
-| Alerts, saved views, and Trends dashboards | [Set Up Alerts on Logs](https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs), [Create and Manage Views](https://agent-observability-docs.splunk.com/how-to-guides/basics/create-views), [List Dashboards](https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards), [Create Widget](https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/create-widget) |
+| Alerts, alert history, saved views, and Trends dashboards | [Set Up Alerts on Logs](https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs.md), [Create and Manage Views](https://agent-observability-docs.splunk.com/how-to-guides/basics/create-views), [List Dashboards](https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards), [Create Widget](https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/create-widget) |
 | Trace records and maintenance | [Query Traces](https://agent-observability-docs.splunk.com/api-reference/trace/query-traces), [Export Records](https://agent-observability-docs.splunk.com/api-reference/trace/export-records), [Recompute Metrics](https://agent-observability-docs.splunk.com/api-reference/trace/recompute-metrics), [Delete Traces](https://agent-observability-docs.splunk.com/api-reference/trace/delete-traces), [Delete by Metadata](https://agent-observability-docs.splunk.com/api-reference/organization-jobs/delete-by-metadata) |
 | Agent Stream lifecycle and Insights | [Create Agent Stream](https://agent-observability-docs.splunk.com/api-reference/log_stream/create-log-stream), [Update Metric Settings](https://agent-observability-docs.splunk.com/api-reference/log_stream/update-metric-settings), [Delete Agent Stream](https://agent-observability-docs.splunk.com/api-reference/log_stream/delete-log-stream), [Get Insights Token Usage](https://agent-observability-docs.splunk.com/api-reference/logstream-insights/get-logstream-insights-token-usages) |
 | Dataset versions, extension, and bulk maintenance | [Query Dataset Versions](https://agent-observability-docs.splunk.com/api-reference/datasets/query-dataset-versions), [Get Synthetic Extend Status](https://agent-observability-docs.splunk.com/api-reference/datasets/get-dataset-synthetic-extend-status), [Bulk Delete Datasets](https://agent-observability-docs.splunk.com/api-reference/datasets/bulk-delete-datasets) |
@@ -381,5 +413,5 @@ result to count as enforced.
 | Users, groups, and API keys | [Add Users and Assign Roles](https://agent-observability-docs.splunk.com/getting-started/add-users-and-assign-roles), [Add User to Group](https://agent-observability-docs.splunk.com/api-reference/groups/add-user-to-group), [Create API Key](https://agent-observability-docs.splunk.com/api-reference/api_keys/create-api-key), [Delete API Key](https://agent-observability-docs.splunk.com/api-reference/api_keys/delete-api-key) |
 | Run Insights settings | [Get Settings](https://agent-observability-docs.splunk.com/api-reference/run_insights_settings/get-settings), [Upsert Insights Config](https://agent-observability-docs.splunk.com/api-reference/run_insights_settings/upsert-insights-config) |
 | Agent Control and Protect compatibility | [Protect Invoke API](https://agent-observability-docs.splunk.com/api-reference/protect/invoke) |
-| On-premises AI Assistant | [AI Assistant](https://agent-observability-docs.splunk.com/concepts/ai-assistant) |
+| AI Assistant (SaaS and on-premises) | [AI Assistant](https://agent-observability-docs.splunk.com/concepts/ai-assistant.md) |
 | NVIDIA NIM application model integration | [Integrate NVIDIA NIM](https://agent-observability-docs.splunk.com/how-to-guides/third-party-integrations/nvidia-nim-models) |

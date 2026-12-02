@@ -1,13 +1,16 @@
 {
   "schema_version": 1,
   "product_area": "Splunk Agent Observability SaaS and on-premises product workflows",
-  "last_verified": "2026-09-28",
+  "last_verified": "2026-12-02",
   "source_urls": [
     "https://agent-observability-docs.splunk.com/what-is-splunk-agent-observability",
     "https://agent-observability-docs.splunk.com/saas/overview",
+    "https://agent-observability-docs.splunk.com/saas/overview.md#saas-data-retention",
     "https://agent-observability-docs.splunk.com/saas/billing-and-usage",
     "https://agent-observability-docs.splunk.com/getting-started/quickstart",
     "https://agent-observability-docs.splunk.com/concepts/evaluators/overview",
+    "https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/custom-decision-model-evaluators.md",
+    "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/decision-models/decision-models.md",
     "https://agent-observability-docs.splunk.com/sdk-api/experiments/experiments",
     "https://agent-observability-docs.splunk.com/concepts/agent-control/overview",
     "https://agent-observability-docs.splunk.com/getting-started/mcp/setup-splunk-ao-mcp",
@@ -19,7 +22,9 @@
     "https://help.splunk.com/en/splunk-observability-cloud/observability-for-ai/splunk-ai-agent-monitoring",
     "https://agent-observability-docs.splunk.com/concepts/tokenomics/tokenomics-concepts",
     "https://agent-observability-docs.splunk.com/saas/capabilities",
-    "https://agent-observability-docs.splunk.com/concepts/access-control",
+    "https://agent-observability-docs.splunk.com/concepts/access-control.md",
+    "https://agent-observability-docs.splunk.com/concepts/access-control.md#organization-level-roles-on-premises",
+    "https://agent-observability-docs.splunk.com/concepts/access-control.md#evaluator-access",
     "https://agent-observability-docs.splunk.com/references/faqs/find-keys",
     "https://agent-observability-docs.splunk.com/how-to-guides/agent-control/create-a-control",
     "https://agent-observability-docs.splunk.com/how-to-guides/agent-control/initialize-and-configure-agent-control",
@@ -29,6 +34,7 @@
     "https://agent-observability-docs.splunk.com/getting-started/sample-projects/sample-projects",
     "https://agent-observability-docs.splunk.com/release-notes",
     "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/overview",
+    "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/claude.md",
     "https://agent-observability-docs.splunk.com/concepts/logging/sessions/sessions-overview",
     "https://agent-observability-docs.splunk.com/api-reference/trace/query-traces",
     "https://agent-observability-docs.splunk.com/api-reference/trace/delete-traces",
@@ -36,6 +42,7 @@
     "https://agent-observability-docs.splunk.com/sdk-api/logging/splunk-ao-logger",
     "https://agent-observability-docs.splunk.com/concepts/logging/multimodal-observability",
     "https://agent-observability-docs.splunk.com/sdk-api/logging/distributed-tracing-otel",
+    "https://agent-observability-docs.splunk.com/concepts/logging/distributed-tracing-behavior.md",
     "https://agent-observability-docs.splunk.com/how-to-guides/basics/log-mcp-server-calls/log-mcp-server-calls",
     "https://agent-observability-docs.splunk.com/concepts/logging/configure-evaluators/configure-evaluators",
     "https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/composite-evaluators",
@@ -43,8 +50,9 @@
     "https://agent-observability-docs.splunk.com/getting-started/experiments",
     "https://agent-observability-docs.splunk.com/concepts/projects",
     "https://agent-observability-docs.splunk.com/api-reference/protect/invoke",
-    "https://agent-observability-docs.splunk.com/concepts/signals",
-    "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs",
+    "https://agent-observability-docs.splunk.com/concepts/signals/signals.md",
+    "https://agent-observability-docs.splunk.com/concepts/signals/signals-labels.md",
+    "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs.md",
     "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards",
     "https://agent-observability-docs.splunk.com/api-reference/run_insights_settings/get-settings",
     "https://agent-observability-docs.splunk.com/concepts/tokenomics/tokenomics",
@@ -64,7 +72,7 @@
     "https://agent-observability-docs.splunk.com/concepts/costs/integration-costs",
     "https://agent-observability-docs.splunk.com/api-reference/groups/add-user-to-group",
     "https://agent-observability-docs.splunk.com/api-reference/api_keys/delete-api-key",
-    "https://agent-observability-docs.splunk.com/concepts/ai-assistant",
+    "https://agent-observability-docs.splunk.com/concepts/ai-assistant.md",
     "https://agent-observability-docs.splunk.com/api-reference/log_stream/create-log-stream",
     "https://agent-observability-docs.splunk.com/api-reference/log_stream/update-metric-settings",
     "https://agent-observability-docs.splunk.com/api-reference/logstream-insights/get-logstream-insights-token-usages",
@@ -81,7 +89,7 @@
     "render_runbook",
     "validate_only"
   ],
-  "feature_count": 49,
+  "feature_count": 51,
   "features": [
     {
       "id": "product-deployments-and-entitlement",
@@ -123,8 +131,8 @@
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "The public product announcement is not an installation procedure; require current entitled release-specific documentation and customer/support deployment procedure before making infrastructure changes.",
-      "validation_evidence": "Handoff records exact product release, deployment prerequisites, support-owned steps, and installation/upgrade evidence still required.",
+      "automation_boundary": "The public product announcement is not an installation procedure; entitled deployment docs live in the authenticated On-Premises Deployment Portal (helm.sao.splunkcloud.com / helm.galileo.ai). Delegate galileo-stack pod/node/GPU/PVC sizing to splunk-agent-observability-sizing and require current entitled release-specific documentation and customer/support deployment procedure before making infrastructure changes.",
+      "validation_evidence": "Handoff records exact product release, deployment prerequisites, sizing handoff, support-owned steps, and installation/upgrade evidence still required.",
       "source_url": "https://agent-observability-docs.splunk.com/release-notes",
       "deployments": [
         "on-premises"
@@ -169,10 +177,11 @@
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Apply only an exact documented provider/framework integration supported by the target SDK/version, including NVIDIA NIM when requested; preserve app behavior and stage dependency/code changes. NIM application model traces are distinct from infrastructure metrics.",
-      "validation_evidence": "Selected framework/provider docs, package versions, staged code diff, and a verified staging trace.",
+      "automation_boundary": "Apply only an exact documented provider/framework integration supported by the target SDK/version, including Claude Managed Agents, Messages API, and Claude SDK via OpenTelemetry (2026-10-27) and NVIDIA NIM when requested; verify 2026-10-27 OpenAI and Anthropic model updates/deprecations before pinning model IDs; preserve app behavior and stage dependency/code changes. NIM application model traces are distinct from infrastructure metrics.",
+      "validation_evidence": "Selected framework/provider docs, package versions, current non-deprecated model IDs, staged code diff, and a verified staging trace.",
       "source_url": "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/overview",
       "source_urls": [
+        "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/claude.md",
         "https://agent-observability-docs.splunk.com/how-to-guides/third-party-integrations/nvidia-nim-models"
       ],
       "object_ids": [
@@ -182,14 +191,17 @@
     },
     {
       "id": "agent-streams-sessions-traces-and-spans",
-      "name": "Agent Streams, sessions, traces, and spans",
+      "name": "Agent Streams, sessions, traces, spans, and SaaS retention visibility",
       "status": "validate_only",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Inspect telemetry through an approved interface; do not expose prompt, response, or tool payload content in reports by default.",
-      "validation_evidence": "Sanitized project/stream identifiers and expected trace/session/span relationships confirmed.",
-      "source_url": "https://agent-observability-docs.splunk.com/concepts/logging/sessions/sessions-overview"
+      "automation_boundary": "Inspect telemetry through an approved interface; do not expose prompt, response, or tool payload content in reports by default. In SaaS, verify the 30-day default trace retention period shown on the Agent Stream Tracing tab (added 2026-10-27).",
+      "validation_evidence": "Sanitized project/stream identifiers, visible SaaS retention window where applicable, and expected trace/session/span relationships confirmed.",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/logging/sessions/sessions-overview",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/saas/overview.md#saas-data-retention"
+      ]
     },
     {
       "id": "trace-search-export-and-metric-recompute",
@@ -283,14 +295,17 @@
     },
     {
       "id": "opentelemetry-distributed-tracing",
-      "name": "Distributed tracing and OpenTelemetry context propagation",
+      "name": "Distributed tracing (GA) and OpenTelemetry context propagation",
       "status": "direct_apply",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Implement only the documented OpenTelemetry integration for the selected deployment and application; do not reroute unrelated telemetry destinations.",
+      "automation_boundary": "Distributed tracing is GA as of 2026-11-24. Implement only the documented OpenTelemetry integration and distributed-tracing behavior for the selected deployment and application; do not reroute unrelated telemetry destinations.",
       "validation_evidence": "Staged collector/application configuration and trace correlation verified across the intended boundary.",
       "source_url": "https://agent-observability-docs.splunk.com/sdk-api/logging/distributed-tracing-otel",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/concepts/logging/distributed-tracing-behavior.md"
+      ],
       "object_ids": [
         "trace-span-session"
       ]
@@ -311,17 +326,48 @@
     },
     {
       "id": "evaluators-and-provider-integration",
-      "name": "Built-in evaluators and LLM provider integration",
+      "name": "Built-in evaluators, Luna-3 GA presets, and LLM provider integration",
       "status": "direct_apply",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Inspect existing evaluator/provider settings, then configure only the requested supported evaluator and provider through the target UI/API with secure provider-key entry, reviewed sampling and usage cost.",
-      "validation_evidence": "Evaluator plan records evaluation target, node type, provider, deployment availability, sampling, and projected usage.",
+      "automation_boundary": "Inspect existing evaluator/provider settings, then configure only the requested supported evaluator and provider through the target UI/API with secure provider-key entry, reviewed sampling and usage cost. Luna-3 launched GA on 2026-10-09 for enterprise customers (SaaS realms us0, us1, eu0, au0 + on-premises: 30-40% faster, 8-10% higher accuracy, multimodal image evaluation, vLLM serving and quantized models); SaaS preset Luna evaluators cover 5 presets (Prompt Injection, Toxicity, Sexism, PII, and Context Adherence).",
+      "validation_evidence": "Evaluator plan records evaluation target, node type, provider or Luna-3 tier, deployment availability, sampling, and projected usage.",
       "source_url": "https://agent-observability-docs.splunk.com/concepts/evaluators/overview",
       "object_ids": [
         "evaluator-assignment-sampling",
         "llm-provider-integration"
+      ]
+    },
+    {
+      "id": "decision-model-evaluators",
+      "name": "Decision model evaluators (TypeSafe Jev integration)",
+      "status": "direct_apply",
+      "owners": [
+        "splunk-agent-observability-setup"
+      ],
+      "automation_boundary": "Released 2026-10-27. Configure TypeSafe Jev decision model integrations and custom decision model evaluators only with protected credentials and reviewed classification thresholds/latency targets.",
+      "validation_evidence": "Decision model integration ID, custom decision model evaluator ID/version, and sanitized classification result on an approved staging trace.",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/custom-decision-model-evaluators.md",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/decision-models/decision-models.md"
+      ],
+      "object_ids": [
+        "decision-model-evaluator"
+      ]
+    },
+    {
+      "id": "evaluator-access-control",
+      "name": "Project-scoped and role-based evaluator access control",
+      "status": "direct_apply",
+      "owners": [
+        "splunk-agent-observability-setup"
+      ],
+      "automation_boundary": "Released 2026-10-13. Configure evaluator visibility and access by project and role through the documented UI or scorer-scope API; verify least-privilege scope before exposing custom evaluators organization-wide.",
+      "validation_evidence": "Evaluator ID, configured project/role scope, and verified access check for permitted and restricted roles.",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/access-control.md#evaluator-access",
+      "object_ids": [
+        "evaluator-scorer-version"
       ]
     },
     {
@@ -544,55 +590,56 @@
     },
     {
       "id": "signals-and-agent-stream-investigation",
-      "name": "Signals and Agent Stream failure investigation",
+      "name": "Signals, Signals Labels, scheduled runs, and MCP Fix in your codebase",
       "status": "validate_only",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Read and summarize authorized signal/trace metadata; assistant suggestions remain unapproved recommendations until the user requests a fix.",
-      "validation_evidence": "Signal identifiers, affected stream/time window, evidence references, and sanitized findings.",
-      "source_url": "https://agent-observability-docs.splunk.com/concepts/signals"
-    },
-    {
-      "id": "onprem-ai-assistant-investigation",
-      "name": "On-premises AI Assistant investigation",
-      "status": "validate_only",
-      "owners": [
-        "splunk-agent-observability-setup"
-      ],
-      "automation_boundary": "Available only on on-premises, standalone, and custom deployments. The assistant is read-only and has no cross-conversation memory; verify its cited traces and apply requested fixes through a separate supported workflow.",
-      "validation_evidence": "Deployment, LLM integration, assistant question, cited trace/session evidence, and independently checked recommendation recorded.",
-      "source_url": "https://agent-observability-docs.splunk.com/concepts/ai-assistant",
-      "deployments": [
-        "on-premises"
+      "automation_boundary": "Expanded 2026-11-05 to 45 agent failure patterns, Signals Labels, scheduled runs, reasoning model configuration, and Fix in your codebase via Splunk Agent Observability MCP integration with Codex/Cursor. Read and summarize authorized signal/trace metadata; assistant or MCP codebase suggestions remain unapproved recommendations until the user requests a fix.",
+      "validation_evidence": "Signal identifiers, Signals Labels, schedule/reasoning-model settings, affected stream/time window, evidence references, and sanitized findings.",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/signals/signals.md",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/concepts/signals/signals-labels.md"
       ]
     },
     {
+      "id": "onprem-ai-assistant-investigation",
+      "name": "AI Assistant investigation (SaaS and on-premises)",
+      "status": "validate_only",
+      "owners": [
+        "splunk-agent-observability-setup"
+      ],
+      "automation_boundary": "Available in SaaS via Splunk Observability Cloud AI Assistant (released 2026-10-13) as well as on-premises, standalone, and custom deployments. The assistant is read-only and has no cross-conversation memory; verify its cited traces and apply requested fixes through a separate supported workflow.",
+      "validation_evidence": "Deployment, LLM/assistant readiness, assistant question, cited trace/session evidence, and independently checked recommendation recorded.",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/ai-assistant.md"
+    },
+    {
       "id": "agent-stream-alerts",
-      "name": "Agent Stream alerts and notification validation",
+      "name": "Agent Stream alerts, alert history, and notification validation",
       "status": "direct_apply",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Configure evaluator, aggregation, threshold, and time window in the requested Agent Stream. Review email recipients and Slack/generic webhook destination; keep webhook tokens/passwords in secure entry (the product stores them write-only). Send only a safe staging test event.",
-      "validation_evidence": "Alert identity/settings, evaluator readiness, destination owner, notification Active/Failed state, and one safe email or webhook test event.",
-      "source_url": "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs",
+      "automation_boundary": "Configure evaluator, aggregation, threshold, and time window in the requested Agent Stream. Review email recipients and Slack/generic webhook destination; keep webhook tokens/passwords in secure entry (the product stores them write-only). Send only a safe staging test event. Use Alert history (2026-11-24: Agent Stream Alerts tab > View all history) for trace drilldown and Trends alert overlays.",
+      "validation_evidence": "Alert identity/settings, evaluator readiness, destination owner, notification Active/Failed state, alert history/Trends overlay check, and one safe email or webhook test event.",
+      "source_url": "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs.md",
       "object_ids": [
         "agent-stream-alert"
       ]
     },
     {
       "id": "trends-dashboards-and-widgets",
-      "name": "Trends dashboards, sections, widgets, and favorites",
+      "name": "Trends dashboards, widgets, sections, favorites, and dashboard access control",
       "status": "render_runbook",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Inspect the target release and actual dashboard API/UI support before editing; scope changes to the requested Agent Stream/dashboard and review visibility and deletion effects.",
-      "validation_evidence": "Dashboard and widget IDs, owner/access, saved configuration, and populated result in the intended stream.",
+      "automation_boundary": "Inspect the target release and actual dashboard API/UI support before editing; scope changes to the requested Agent Stream/dashboard and review visibility, org-level role permissions, shared editing with Users/Managers/Admins/groups (added 2026-11-24), and deletion effects.",
+      "validation_evidence": "Dashboard and widget IDs, owner/access and shared-editing roles, saved configuration, and populated result in the intended stream.",
       "source_url": "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards",
       "source_urls": [
-        "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/create-widget"
+        "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/create-widget",
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md"
       ]
     },
     {
@@ -645,31 +692,34 @@
     },
     {
       "id": "access-control-api-keys-and-roles",
-      "name": "API keys, capabilities, project collaborators, and user roles",
+      "name": "API keys, capabilities, project collaborators, dashboard/evaluator access, and user roles",
       "status": "render_runbook",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Apply least privilege; resource role and API token capability must both allow an operation. For SaaS, check whether Unified Identity with centralized RBAC disables product role assignment. Never collect or disclose key values.",
-      "validation_evidence": "Requested action mapped to current capability plus collaborator role and identity model; key scope verified without exposing the secret.",
+      "automation_boundary": "Apply least privilege; resource role and API token capability must both allow an operation. Cover project/role evaluator access (2026-10-13), on-premises organization-level Annotator role scoped to shared annotation queues (2026-11-10), and dashboard role/shared-editing permissions (2026-11-24). For SaaS, check whether Unified Identity with centralized RBAC disables product role assignment. Never collect or disclose key values.",
+      "validation_evidence": "Requested action mapped to current capability plus collaborator role, dashboard/evaluator access policy, and identity model; key scope verified without exposing the secret.",
       "source_url": "https://agent-observability-docs.splunk.com/saas/capabilities",
       "source_urls": [
-        "https://agent-observability-docs.splunk.com/concepts/access-control",
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md",
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md#organization-level-roles-on-premises",
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md#evaluator-access",
         "https://agent-observability-docs.splunk.com/references/faqs/find-keys"
       ]
     },
     {
       "id": "organization-users-groups-and-invitations",
-      "name": "Organization user invites, group membership, and roles",
+      "name": "Organization user invites, group membership, and roles (including On-Prem Annotator)",
       "status": "direct_apply",
       "owners": [
         "splunk-agent-observability-setup"
       ],
-      "automation_boundary": "Use the deployment-specific identity workflow and documented UI/API for the exact organization; verify Unified Identity restrictions before changing product roles and review recipient/role scope.",
+      "automation_boundary": "Use the deployment-specific identity workflow and documented UI/API for the exact organization; verify Unified Identity restrictions before changing product roles, scope On-Prem SMEs with the organization-level Annotator role (2026-11-10) when they only need shared annotation queues, and review recipient/role scope.",
       "validation_evidence": "Invited user or group ID, effective role/membership, propagation state, and access check without exposing personal data unnecessarily.",
       "source_url": "https://agent-observability-docs.splunk.com/getting-started/add-users-and-assign-roles",
       "source_urls": [
-        "https://agent-observability-docs.splunk.com/api-reference/groups/add-user-to-group"
+        "https://agent-observability-docs.splunk.com/api-reference/groups/add-user-to-group",
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md#organization-level-roles-on-premises"
       ],
       "object_ids": [
         "user-invitation-role",

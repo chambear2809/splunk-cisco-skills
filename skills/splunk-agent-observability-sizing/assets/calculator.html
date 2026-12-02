@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splunk Agent Observability Sizing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: reference tiers on top, then inputs on the left and pod totals on the right. */
+:root {
+  --bg: #0B172B;
+  --panel: #13243F;
+  --line: #22385A;
+  --blue: #2F5D9E;
+  --sky: #8CB8F0;
+  --text: #E8EEF7;
+  --muted: #93A4BF;
+  --coral: #FF6F61;
+  --ok: #5FC9A0;
+  --warn: #F2B84B;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+body { padding: 0 16px 64px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { padding: 32px 0 20px; border-bottom: 1px solid var(--line); }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 600; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--sky); text-transform: uppercase; letter-spacing: .06em; }
+p { margin: 0 0 8px; max-width: 72ch; }
+.muted { color: var(--muted); }
+.mono, td.num, input[type=number] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.notice { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--coral); border-left-width: 4px; border-radius: 6px; background: rgba(255,111,97,.07); max-width: none; }
+section { margin-top: 28px; }
+.grid { display: grid; gap: 16px; }
+.tiers { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.main { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 880px) { .main { grid-template-columns: minmax(0, 1fr); } .sticky { position: static !important; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; min-width: 0; }
+.card.active { border-color: var(--sky); }
+.card button.pick { margin-top: 10px; }
+button { font: inherit; color: var(--text); background: var(--blue); border: 1px solid var(--blue); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:hover { background: #3a6cb5; }
+button.ghost { background: transparent; border-color: var(--line); }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.tbl-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { font-weight: 500; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--sky); }
+input[type=number], select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 14px; }
+input[type=number] { width: 84px; text-align: right; }
+select { max-width: 100%; }
+.ctrl { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 16px; margin-bottom: 8px; }
+.ctrl label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 18px; }
+.checks label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+.tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); color: var(--sky); font-family: var(--font-mono); }
+.flag { padding: 8px 12px; border-radius: 6px; margin: 6px 0; font-size: 14px; border: 1px solid var(--line); }
+.flag.warn { border-color: var(--warn); background: rgba(242,184,75,.08); }
+.flag.ok { border-color: var(--ok); background: rgba(95,201,160,.08); }
+.arch { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.arch .card h3 { margin-bottom: 4px; }
+.arch ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.arch .spec { font-family: var(--font-mono); font-size: 13px; color: var(--sky); }
+.edge { border-color: var(--coral); }
+.srcs { font-size: 13px; color: var(--muted); }
+.srcs a { color: var(--sky); }
+details { margin-top: 4px; }
+summary { cursor: pointer; color: var(--sky); padding: 4px 0; }
+pre.copy { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-family: var(--font-mono); font-size: 12.5px; overflow-x: auto; white-space: pre; margin: 8px 0 0; }
+.sticky { position: sticky; top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Splunk Agent Observability sizing</h1>
+  <p class="muted">Pod-level sizing for the Splunk Agent Observability on-premises Helm deployment (umbrella chart <span class="mono">galileo-stack</span>). The result is the CPU, memory, GPU and storage that the pods request on your Kubernetes cluster.</p>
+  <p class="notice"><strong>Read this first.</strong> The vendor documentation gives chart default requests and limits per pod, replica defaults and HPA ranges. It does not give a formula that turns traces per second into pods. This tool adds up the documented defaults for the replica counts that you choose. It is a footprint estimate, not a capacity model. Send your expected traffic to your Customer Success Engineer for production sizing.</p>
+</header>
+
+<section aria-labelledby="ref">
+  <h2 id="ref">Reference architecture: what runs on your cluster</h2>
+  <div class="grid arch">
+    <div class="card">
+      <h3>Core group</h3>
+      <div class="spec">label galileo-node-type=galileo-core</div>
+      <ul><li>API, data-service, ingest-service</li><li>UI, authz, comet</li><li>ClickHouse Keeper (3 pods)</li><li>RabbitMQ (3 pods)</li><li>Monitoring, operators, ingress</li></ul>
+    </div>
+    <div class="card">
+      <h3>Data group</h3>
+      <div class="spec">label galileo-node-type=galileo-data</div>
+      <ul><li>ClickHouse: 2 pods by default (1 shard, 2 replicas)</li><li>Each pod on a separate failure zone</li><li>50 GiB SSD volume per pod by default</li></ul>
+    </div>
+    <div class="card">
+      <h3>Runner group</h3>
+      <div class="spec">label galileo-node-type=galileo-runner</div>
+      <ul><li>Runners, large runners, scorers</li><li>Metrics controller, audit log runner</li><li>Runners API</li><li>HPA scales each from 1 up to 20 or 30 pods</li></ul>
+    </div>
+    <div class="card edge">
+      <h3>ML group (optional)</h3>
+      <div class="spec">label galileo-node-type=galileo-ml</div>
+      <ul><li>Wizard: 1 GPU per pod</li><li>Needed for Luna models</li><li>NVIDIA driver R580 or newer</li></ul>
+    </div>
+    <div class="card">
+      <h3>Outside the cluster</h3>
+      <div class="spec">managed or self-run services</div>
+      <ul><li>PostgreSQL 16: 2 vCPU, 4 GB</li><li>Redis 6+: 1 GB, HA with 1 replica (non-cluster)</li><li>Object storage: 4 buckets (5 with Luna Studio), 500 GB to 5 TB</li></ul>
+    </div>
+  </div>
+  <p class="muted" style="margin-top:10px">The charts select pods by the <span class="mono">galileo-node-type</span> label, so the label is required on the nodes that you use. Storage class: SSD, dynamic provisioning, 200 MiB/s sustained write per volume. HDD is not supported. Kubernetes 1.32 or higher. x86 ClickHouse nodes need AVX2.</p>
+</section>
+
+<section aria-labelledby="tiers">
+  <h2 id="tiers">Starting points</h2>
+  <p class="muted">Pick a preset, then change any value in the calculator.</p>
+  <div class="grid tiers" id="tierCards"></div>
+</section>
+
+<section aria-labelledby="calc">
+  <h2 id="calc">Calculator</h2>
+  <div class="grid main">
+    <div>
+      <div class="card">
+        <h3>Components</h3>
+        <div class="checks" id="toggles"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Workloads and replicas</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Workload</th><th>Group</th><th class="num">CPU / GiB<br>request per pod</th><th class="num">Replicas</th><th class="num">HPA range</th><th class="num">Total CPU / GiB</th></tr></thead>
+          <tbody id="wl"></tbody>
+        </table></div>
+        <p class="muted" style="font-size:13px;margin-top:10px">Requests are the chart defaults. Set replicas between the minimum and the HPA maximum. ClickHouse requests are editable because the guide says to size them for your workload.</p>
+      </div>
+    </div>
+
+    <div class="sticky" style="position:sticky;top:12px">
+      <div class="card">
+        <h3>Pods and requests at your replica counts</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Group</th><th class="num">Pods</th><th class="num">CPU req</th><th class="num">Mem req (GiB)</th><th class="num">CPU limit</th><th class="num">Mem limit (GiB)</th></tr></thead>
+          <tbody id="podRows"></tbody>
+        </table></div>
+        <p class="muted" style="font-size:13px;margin-top:8px">GPUs: <span id="gpuNow" class="mono"></span>. Pod counts cover the listed workloads. <span id="monitorNote">The core request line includes an overhead for monitoring, operators and cert-manager (1.53 vCPU, 6.75 GiB). Their pod counts and limits are not in the guide.</span></p>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>If every HPA scales to its maximum</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Group</th><th class="num">Pods</th><th class="num">CPU req</th><th class="num">Mem req (GiB)</th></tr></thead>
+          <tbody id="peakRows"></tbody>
+        </table></div>
+        <p class="muted" style="font-size:13px;margin-top:8px">GPUs: <span id="gpuPeak" class="mono"></span>. This is an upper bound. Use it to set a namespace ResourceQuota or to check cluster headroom.</p>
+        <div id="flags" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Persistent volumes in the cluster</h3>
+        <div class="tbl-wrap"><table><tbody id="storage"></tbody></table></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Outside the cluster</h3>
+        <div id="managed"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Summary to copy</h3>
+        <button id="copyBtn" type="button">Copy summary</button> <span id="copyMsg" class="muted" style="font-size:13px"></span>
+        <pre class="copy" id="summary"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="nodes">
+  <h2 id="nodes">Optional: map the pods to nodes</h2>
+  <details>
+    <summary>Show the node estimate</summary>
+    <p class="muted" style="margin-top:8px">For a new cluster only. Choose a node shape per group. The tool packs the total requests onto nodes at the usable share that you set. It applies the node minimums from the guide: core 4, data 2, runner 1, and enforces 1 ClickHouse pod per failure-zone data node. The guide does not say why core needs 4 nodes, so treat that as a vendor floor. Usable share and headroom are assumptions of this tool, not vendor values.</p>
+    <div class="ctrl">
+      <label>Core node shape<select id="shape_core"></select></label>
+      <label>Data node shape<select id="shape_data"></select></label>
+      <label>Runner node shape<select id="shape_runner"></select></label>
+      <label>Usable share of each node (%)<input type="number" id="usable" min="50" max="100" step="1"></label>
+      <label>Extra headroom on requests (%)<input type="number" id="headroom" min="0" max="200" step="5"></label>
+      <label>GPUs per GPU node<input type="number" id="gpn" min="1" max="8" step="1"></label>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Group</th><th class="num">Nodes needed</th><th class="num">Nodes at HPA maximum</th><th>Shape</th><th class="num">Capacity vCPU / GiB</th></tr></thead>
+      <tbody id="nodeRows"></tbody>
+    </table></div>
+  </details>
+</section>
+
+<section aria-labelledby="method">
+  <h2 id="method">How the numbers are built</h2>
+  <ul class="muted">
+    <li>Requests, limits, replica defaults and HPA ranges come from the Resource Requirements Summary in the Deployment Guide.</li>
+    <li>With every default at its minimum, the group requests match the guide: core about 6.3 vCPU and 23 GiB, data 5 vCPU and 18 GiB, runner 5.8 vCPU and 15 GiB, ML 5 vCPU and 26 GiB.</li>
+    <li>The ClickHouse limit follows the guide: 4 CPU and 16 GiB by default, and 8 CPU and 32 GiB when requests are 6 CPU and 24 GiB. Between these points this tool scales the limit to 4/3 of the request, with the default as a floor. A backup sidecar adds 0.5 CPU and 1 GiB to the request and 2 CPU and 4 GiB to the limit.</li>
+    <li>Fixed workloads (comet, Keeper, RabbitMQ, ClickHouse) have no HPA, so their maximum equals their replica count.</li>
+    <li>The Wizard pod limit is 324 GiB memory in the chart. Check that your GPU server memory fits it.</li>
+  </ul>
+  <p class="srcs">Source: Splunk Agent Observability On-prem Deployment Docs (sign-in required for <span class="mono">/docs/...</span>): <a href="https://helm.sao.splunkcloud.com/">helm.sao.splunkcloud.com</a> and <a href="https://helm.galileo.ai/">helm.galileo.ai</a>.</p>
+</section>
+
+</div>
+
+<!-- INITIAL_STATE_INJECTION_POINT -->
+<script>
+/* ===== MODEL (pure logic, no DOM) ===== */
+// cpu, mem = request per pod (vCPU, GiB). lcpu, lmem = limit per pod. pvc = GiB per pod.
+var COMPONENTS = [
+  { id:'api',      name:'API',                            pool:'core',   cpu:0.5,   mem:4,     lcpu:1,   lmem:6,     min:2, max:40 },
+  { id:'authz',    name:'Authz',                          pool:'core',   cpu:0.2,   mem:0.25,  lcpu:1,   lmem:0.5,   min:2, max:10 },
+  { id:'comet',    name:'Comet scheduler',                pool:'core',   cpu:0.25,  mem:1,     lcpu:2,   lmem:8,     min:1, max:1,  fixed:true },
+  { id:'dataSvc',  name:'Data service',                   pool:'core',   cpu:0.25,  mem:1,     lcpu:1,   lmem:4,     min:2, max:40 },
+  { id:'ingest',   name:'Ingest service',                 pool:'core',   cpu:0.25,  mem:0.25,  lcpu:1,   lmem:6,     min:2, max:40 },
+  { id:'ui',       name:'UI (with NGINX sidecar)',        pool:'core',   cpu:0.3,   mem:0.625, lcpu:0.7, lmem:1.25,  min:2, max:10 },
+  { id:'keeper',   name:'ClickHouse Keeper',              pool:'core',   cpu:0.25,  mem:0.5,   lcpu:2,   lmem:4,     min:3, max:3,  fixed:true, pvc:5,  when:'chLocal' },
+  { id:'rabbit',   name:'RabbitMQ',                       pool:'core',   cpu:0.256, mem:0.5,   lcpu:1,   lmem:2,     min:3, max:3,  fixed:true, pvc:50 },
+  { id:'agentCtl', name:'Agent Control',                  pool:'core',   cpu:0.5,   mem:1,     lcpu:1,   lmem:2,     min:2, max:30, when:'agentControl' },
+  { id:'lunaUi',   name:'Luna Studio UI',                 pool:'core',   cpu:0.5,   mem:0.5,   lcpu:1,   lmem:1,     min:1, max:1,  fixed:true, when:'luna' },
+  { id:'lunaBe',   name:'Luna Studio backend',            pool:'core',   cpu:1,     mem:2,     lcpu:4,   lmem:6,     min:1, max:1,  fixed:true, when:'luna' },
+  { id:'pgLocal',  name:'PostgreSQL (in cluster)',        pool:'core',   cpu:0.25,  mem:1,     lcpu:1,   lmem:5,     min:3, max:3,  fixed:true, pvc:10, extraPvc:50, when:'pgLocal' },
+  { id:'redisLoc', name:'Redis (in cluster, unsupported)',pool:'core',   cpu:0.1,   mem:0.25,  lcpu:1,   lmem:0.5,   min:6, max:6,  fixed:true, pvc:1,  when:'redisLocal' },
+  { id:'minio',    name:'MinIO (in cluster)',             pool:'core',   cpu:0.5,   mem:1,     lcpu:2,   lmem:6,     min:4, max:4,  fixed:true, pvc:200, when:'minio' },
+  { id:'runners',  name:'Runners',                        pool:'runner', cpu:1,     mem:3,     lcpu:4,   lmem:8,     min:1, max:30 },
+  { id:'runnersL', name:'Runners large',                  pool:'runner', cpu:1,     mem:3,     lcpu:7,   lmem:16,    min:1, max:30 },
+  { id:'scorers',  name:'Registered scorers',             pool:'runner', cpu:2,     mem:3,     lcpu:7,   lmem:16,    min:1, max:30 },
+  { id:'metrics',  name:'Metrics controller',             pool:'runner', cpu:1,     mem:1,     lcpu:8,   lmem:12,    min:1, max:20 },
+  { id:'audit',    name:'Audit log runner',               pool:'runner', cpu:0.25,  mem:1,     lcpu:0.5, lmem:4,     min:1, max:20 },
+  { id:'runApi',   name:'Runners API',                    pool:'runner', cpu:0.5,   mem:4,     lcpu:2,   lmem:4,     min:1, max:30 },
+  { id:'forecast', name:'Forecast runner',                pool:'runner', cpu:1,     mem:2,     lcpu:4,   lmem:6,     min:1, max:30, when:'forecast' },
+  { id:'ch',       name:'ClickHouse (server + backup sidecar)', pool:'data', cpu:2, mem:8,     lcpu:4,   lmem:16,    min:1, max:6,  defaultRep:2, fixed:true, pvc:50, when:'chLocal', ch:true },
+  { id:'wizard',   name:'Wizard (1 GPU per pod)',         pool:'ml',     cpu:5,     mem:26,    lcpu:26,  lmem:324,   min:1, max:30, when:'wizard', gpu:true }
+];
+var CH_SIDECAR = { cpu:0.5, mem:1, lcpu:2, lmem:4 };
+var MONITOR_OVERHEAD = { cpu:1.53, mem:6.75 };  // derived: documented core totals minus the listed core rows
+var POOL_MIN_NODES = { core:4, data:2, runner:1, ml:0 };
+var POOLS = ['core','data','runner','ml'];
+var POOL_LABEL = { core:'Core', data:'Data', runner:'Runner', ml:'ML / GPU' };
+var SHAPES = { s4:{ cpu:4, mem:16 }, s8:{ cpu:8, mem:32 }, s16:{ cpu:16, mem:64 } };
+var BOUNDS = {
+  chCpu: { min:1, max:16, def:2 },
+  chMem: { min:2, max:64, def:8 },
+  usable: { min:50, max:100, def:85 },
+  headroom: { min:0, max:200, def:0 },
+  gpn: { min:1, max:8, def:1 }
+};
+
+function clampNum(v, min, max, fallback) {
+  var n = Number(v);
+  if (!isFinite(n)) n = fallback;
+  return Math.max(min, Math.min(max, n));
+}
+function clampInt(v, min, max, fallback) {
+  var n = Number(v);
+  if (!isFinite(n)) n = fallback;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+function defaultRepOf(c) { return c.defaultRep !== undefined ? c.defaultRep : c.min; }
+
+function defaultState() {
+  var rep = {};
+  COMPONENTS.forEach(function (c) { rep[c.id] = defaultRepOf(c); });
+  return {
+    shapes:{ core:'s4', data:'s8', runner:'s8' }, usable:85, headroom:0, gpn:1,
+    chCpu:2, chMem:8,
+    on:{ monitoring:true, chLocal:true, wizard:false, agentControl:false, luna:false, forecast:false,
+         pgLocal:false, redisLocal:false, minio:false },
+    rep:rep
+  };
+}
+function normalizeState(input) {
+  var base = defaultState();
+  if (!input || typeof input !== 'object') return base;
+  if (input.shapes && typeof input.shapes === 'object') {
+    ['core','data','runner'].forEach(function (p) {
+      if (SHAPES[input.shapes[p]]) base.shapes[p] = input.shapes[p];
+    });
+  }
+  base.usable = clampNum(input.usable, BOUNDS.usable.min, BOUNDS.usable.max, BOUNDS.usable.def);
+  base.headroom = clampNum(input.headroom, BOUNDS.headroom.min, BOUNDS.headroom.max, BOUNDS.headroom.def);
+  base.gpn = clampInt(input.gpn, BOUNDS.gpn.min, BOUNDS.gpn.max, BOUNDS.gpn.def);
+  base.chCpu = clampNum(input.chCpu, BOUNDS.chCpu.min, BOUNDS.chCpu.max, BOUNDS.chCpu.def);
+  base.chMem = clampNum(input.chMem, BOUNDS.chMem.min, BOUNDS.chMem.max, BOUNDS.chMem.def);
+  if (input.on && typeof input.on === 'object') {
+    Object.keys(base.on).forEach(function (k) {
+      if (input.on[k] !== undefined) base.on[k] = !!input.on[k];
+    });
+  }
+  if (input.rep && typeof input.rep === 'object') {
+    COMPONENTS.forEach(function (c) {
+      if (input.rep[c.id] !== undefined) {
+        base.rep[c.id] = clampInt(input.rep[c.id], c.min, c.max, defaultRepOf(c));
+      }
+    });
+  }
+  return base;
+}
+
+function isEnabled(c, st) { return !c.when || !!(st.on && st.on[c.when]); }
+function podReq(c, st) {
+  if (c.ch) {
+    var chCpu = clampNum(st.chCpu, BOUNDS.chCpu.min, BOUNDS.chCpu.max, BOUNDS.chCpu.def);
+    var chMem = clampNum(st.chMem, BOUNDS.chMem.min, BOUNDS.chMem.max, BOUNDS.chMem.def);
+    return { cpu: chCpu + CH_SIDECAR.cpu, mem: chMem + CH_SIDECAR.mem,
+             lcpu: Math.max(4, chCpu * 4 / 3) + CH_SIDECAR.lcpu, lmem: Math.max(16, chMem * 4 / 3) + CH_SIDECAR.lmem };
+  }
+  return { cpu:c.cpu, mem:c.mem, lcpu:c.lcpu, lmem:c.lmem };
+}
+function replicasOf(c, st) {
+  var rawVal = st.rep ? st.rep[c.id] : defaultRepOf(c);
+  return clampInt(rawVal, c.min, c.max, defaultRepOf(c));
+}
+
+function calc(rawState) {
+  var st = normalizeState(rawState);
+  var raw = {};
+  POOLS.forEach(function (p) {
+    raw[p] = { pods:0, cpu:0, mem:0, lcpu:0, lmem:0, gpus:0, pPods:0, pCpu:0, pMem:0, pGpus:0, maxPodCpu:0, maxPodMem:0 };
+  });
+  var pvcTotal = 0, pvcRows = [], perWorkload = {};
+  COMPONENTS.forEach(function (c) {
+    if (!isEnabled(c, st)) return;
+    var r = podReq(c, st), P = raw[c.pool], n = replicasOf(c, st), peak = c.fixed ? n : c.max;
+    P.pods += n;  P.cpu += n * r.cpu;  P.mem += n * r.mem;  P.lcpu += n * r.lcpu;  P.lmem += n * r.lmem;
+    P.pPods += peak; P.pCpu += peak * r.cpu; P.pMem += peak * r.mem;
+    P.maxPodCpu = Math.max(P.maxPodCpu, r.cpu); P.maxPodMem = Math.max(P.maxPodMem, r.mem);
+    if (c.gpu) { P.gpus += n; P.pGpus += peak; }
+    perWorkload[c.id] = { cpu:n * r.cpu, mem:n * r.mem };
+    if (c.pvc) {
+      var g = n * c.pvc + (c.extraPvc || 0);
+      pvcTotal += g;
+      pvcRows.push({ name:c.name, gib:g, note:n + ' pods x ' + c.pvc + ' GiB' + (c.extraPvc ? ' + ' + c.extraPvc + ' GiB backup' : '') });
+    }
+  });
+  if (st.on.monitoring) {
+    raw.core.cpu += MONITOR_OVERHEAD.cpu; raw.core.mem += MONITOR_OVERHEAD.mem;
+    raw.core.pCpu += MONITOR_OVERHEAD.cpu; raw.core.pMem += MONITOR_OVERHEAD.mem;
+  }
+  var tot = { pods:0, cpu:0, mem:0, lcpu:0, lmem:0, gpus:0, pPods:0, pCpu:0, pMem:0, pGpus:0 };
+  POOLS.forEach(function (p) { Object.keys(tot).forEach(function (k) { tot[k] += raw[p][k]; }); });
+
+  // Optional node estimate (new clusters only)
+  var h = 1 + st.headroom / 100, u = st.usable / 100, nodes = {};
+  ['core','data','runner'].forEach(function (p) {
+    var P = raw[p], s = SHAPES[st.shapes[p]], uc = s.cpu * u, um = s.mem * u;
+    function need(cpu, mem) {
+      if (P.pods === 0) return 0;
+      return Math.max(POOL_MIN_NODES[p], Math.ceil(cpu * h / uc - 1e-9), Math.ceil(mem * h / um - 1e-9));
+    }
+    var n = need(P.cpu, P.mem), pk = need(P.pCpu, P.pMem);
+    if (p === 'data' && P.pods > 0) {
+      // Enforce 1 ClickHouse pod per failure-zone node (vendor floor 2 is already in need())
+      n = Math.max(n, P.pods);
+      pk = Math.max(pk, P.pPods);
+    }
+    nodes[p] = { nodes:n, peak:pk, shape:s, fits: P.pods === 0 ? true : (P.maxPodCpu * h <= uc + 1e-9 && P.maxPodMem * h <= um + 1e-9) };
+  });
+  var gpn = st.gpn;
+  nodes.ml = { nodes:Math.ceil(raw.ml.gpus / gpn), peak:Math.ceil(raw.ml.pGpus / gpn) };
+
+  var warnings = [];
+  if (st.on.wizard && raw.ml.pods < 2) {
+    warnings.push('Wizard has 1 pod. The guide advises at least 2 replicas to tolerate a pod failure.');
+  }
+  if (st.on.chLocal && raw.data.pods < 2) {
+    warnings.push('ClickHouse has 1 replica. ClickHouse needs at least 2 replicas across separate failure zones for high availability.');
+  }
+  if (st.on.luna) {
+    warnings.push('Luna Studio requires a separate dedicated PostgreSQL instance, a dedicated object storage bucket, and GPU or remote training capacity beyond the core UI and backend pods shown here.');
+  }
+  if (st.on.redisLocal) {
+    warnings.push('In-cluster Redis is unsupported for production deployments; use an external HA Redis 6+ service (non-cluster mode).');
+  }
+  ['core','data','runner'].forEach(function (p) {
+    if (raw[p].pods > 0 && !nodes[p].fits) {
+      warnings.push(POOL_LABEL[p] + ' node shape (' + nodes[p].shape.cpu + ' vCPU / ' + nodes[p].shape.mem + ' GiB) is too small for the largest pod in that group at the selected usable share and headroom.');
+    }
+  });
+
+  return { state:st, raw:raw, total:tot, pvcTotal:pvcTotal, pvcRows:pvcRows, perWorkload:perWorkload, nodes:nodes, warnings:warnings };
+}
+
+/* ===== PRESETS ===== */
+function applyPreset(name) {
+  var st = defaultState();
+  if (name === 'prod') {
+    st.chCpu = 6; st.chMem = 24; st.on.wizard = true; st.rep.wizard = 2;
+  } else if (name === 'scaled') {
+    st.chCpu = 6; st.chMem = 24; st.on.wizard = true;
+    var r = { api:6, dataSvc:6, ingest:6, ui:3, runners:6, runnersL:4, scorers:6, metrics:3, audit:2, runApi:4, wizard:6 };
+    Object.keys(r).forEach(function (k) { st.rep[k] = r[k]; });
+  }
+  return st;
+}
+var TIERS = [
+  { id:'min',    title:'Documented minimum', text:'Chart defaults at minimum replicas. PostgreSQL and Redis outside the cluster, no GPU, ClickHouse 2 pods. The lowest footprint that the guide supports.' },
+  { id:'prod',   title:'Production start',   text:'Minimum replicas, ClickHouse at 6 vCPU and 24 GiB per pod as the guide advises for production, and 2 Wizard GPU pods so one pod can fail.' },
+  { id:'scaled', title:'Scaled (illustrative)', text:'Several services at multiples of their default replicas, with 6 Wizard pods. This tool chose these multiples as an example. They are not a vendor sizing.' }
+];
+
+/* ===== UI ===== */
+var state = defaultState(), activeTier = 'min';
+if (typeof window !== 'undefined' && window.__SAO_INITIAL_STATE__) {
+  var init = window.__SAO_INITIAL_STATE__;
+  state = normalizeState(init.state || init);
+  activeTier = typeof init.preset === 'string' ? init.preset : '';
+}
+function $(id) { return document.getElementById(id); }
+function fmt(n, d) { return Number(n).toLocaleString('en-US', { minimumFractionDigits:d || 0, maximumFractionDigits:d === undefined ? 1 : d }); }
+
+var TOGGLES = [
+  ['monitoring','Include monitoring stack, operators and cert-manager'],
+  ['chLocal','Run ClickHouse in the cluster (off = ClickHouse Cloud)'],
+  ['wizard','Wizard GPU inference (Luna models)'],
+  ['agentControl','Agent Control'],
+  ['luna','Luna Studio'],
+  ['forecast','Forecast runner (tokenomics forecast)'],
+  ['pgLocal','Run PostgreSQL in the cluster (off = external)'],
+  ['redisLocal','Run Redis in the cluster (off = external)'],
+  ['minio','Run MinIO in the cluster (off = external object store)']
+];
+
+function findComp(id) {
+  for (var i = 0; i < COMPONENTS.length; i++) {
+    if (COMPONENTS[i].id === id) return COMPONENTS[i];
+  }
+  return null;
+}
+
+function buildStatic() {
+  $('tierCards').innerHTML = TIERS.map(function (t) {
+    return '<div class="card" id="tier_' + t.id + '"><h3>' + t.title + '</h3><p style="font-size:14px">' + t.text + '</p><div class="mono muted" style="font-size:13px" id="tsum_' + t.id + '"></div><button class="pick" type="button" data-tier="' + t.id + '">Load this preset</button></div>';
+  }).join('');
+  $('tierCards').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tier]'); if (!b) return;
+    activeTier = b.getAttribute('data-tier'); state = applyPreset(activeTier); syncInputs(); renderResults();
+  });
+  ['core','data','runner'].forEach(function (p) {
+    var sel = $('shape_' + p);
+    sel.innerHTML = Object.keys(SHAPES).map(function (k) { return '<option value="' + k + '">' + SHAPES[k].cpu + ' vCPU / ' + SHAPES[k].mem + ' GiB</option>'; }).join('');
+    sel.addEventListener('change', function () { state.shapes[p] = sel.value; renderResults(); });
+  });
+  [['usable','usable',false],['headroom','headroom',false],['gpn','gpn',true]].forEach(function (spec) {
+    var id = spec[0], key = spec[1], isInt = spec[2], b = BOUNDS[key];
+    function handle(clampDom) {
+      var v = parseFloat($(id).value);
+      if (isNaN(v)) { if (clampDom) $(id).value = state[key]; return; }
+      var clamped = isInt ? clampInt(v, b.min, b.max, b.def) : clampNum(v, b.min, b.max, b.def);
+      state[key] = clamped;
+      if (clampDom) $(id).value = clamped;
+      renderResults();
+    }
+    $(id).addEventListener('input', function () { handle(false); });
+    $(id).addEventListener('change', function () { handle(true); });
+  });
+  $('toggles').innerHTML = TOGGLES.map(function (t) { return '<label><input type="checkbox" data-on="' + t[0] + '"> ' + t[1] + '</label>'; }).join('');
+  $('toggles').addEventListener('change', function (e) {
+    var k = e.target.getAttribute('data-on'); if (!k) return;
+    state.on[k] = e.target.checked; activeTier = ''; renderWorkloads(); renderResults();
+  });
+  function handleWlInput(e, clampDom) {
+    var t = e.target, v = parseFloat(t.value);
+    if (isNaN(v)) {
+      if (clampDom) {
+        if (t.getAttribute('data-rep')) t.value = state.rep[t.getAttribute('data-rep')];
+        if (t.getAttribute('data-chcpu')) t.value = state.chCpu;
+        if (t.getAttribute('data-chmem')) t.value = state.chMem;
+      }
+      return;
+    }
+    if (t.getAttribute('data-rep')) {
+      var cid = t.getAttribute('data-rep'), c = findComp(cid);
+      if (c) {
+        var r = clampInt(v, c.min, c.max, defaultRepOf(c));
+        state.rep[cid] = r;
+        if (clampDom) t.value = r;
+      }
+    }
+    if (t.getAttribute('data-chcpu')) {
+      var cc = clampNum(v, BOUNDS.chCpu.min, BOUNDS.chCpu.max, BOUNDS.chCpu.def);
+      state.chCpu = cc;
+      if (clampDom) t.value = cc;
+    }
+    if (t.getAttribute('data-chmem')) {
+      var cm = clampNum(v, BOUNDS.chMem.min, BOUNDS.chMem.max, BOUNDS.chMem.def);
+      state.chMem = cm;
+      if (clampDom) t.value = cm;
+    }
+    activeTier = ''; renderResults();
+  }
+  $('wl').addEventListener('input', function (e) { handleWlInput(e, false); });
+  $('wl').addEventListener('change', function (e) { handleWlInput(e, true); });
+  $('copyBtn').addEventListener('click', function () {
+    var txt = $('summary').textContent;
+    try { navigator.clipboard.writeText(txt).then(function () { $('copyMsg').textContent = 'Copied.'; }, function () { $('copyMsg').textContent = 'Copy was blocked. Select the text and copy it.'; }); }
+    catch (err) { $('copyMsg').textContent = 'Copy was blocked. Select the text and copy it.'; }
+  });
+}
+function syncInputs() {
+  $('usable').value = state.usable; $('headroom').value = state.headroom; $('gpn').value = state.gpn;
+  ['core','data','runner'].forEach(function (p) { $('shape_' + p).value = state.shapes[p]; });
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-on]'), function (cb) { cb.checked = !!state.on[cb.getAttribute('data-on')]; });
+  renderWorkloads();
+}
+function renderWorkloads() {
+  var rows = '';
+  COMPONENTS.forEach(function (c) {
+    if (!isEnabled(c, state)) return;
+    var r = podReq(c, state);
+    var range = c.ch ? ('fixed ' + c.min + ' to ' + c.max + ' (default ' + defaultRepOf(c) + ')') : (c.fixed ? 'fixed ' + c.min : c.min + ' to ' + c.max);
+    var req = fmt(r.cpu, 2) + ' / ' + fmt(r.mem, 2);
+    if (c.ch) {
+      req = '<input type="number" aria-label="ClickHouse CPU request" data-chcpu="1" min="1" max="16" step="0.5" value="' + state.chCpu + '" style="width:64px"> / <input type="number" aria-label="ClickHouse memory request in GiB" data-chmem="1" min="2" max="64" step="1" value="' + state.chMem + '" style="width:64px"><div class="muted" style="font-size:12px">plus 0.5 / 1 backup sidecar</div>';
+    }
+    var cell = (c.fixed && !c.ch)
+      ? '<td class="num">' + c.min + '</td>'
+      : '<td class="num"><input type="number" aria-label="Replicas for ' + c.name + '" data-rep="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="1" value="' + state.rep[c.id] + '"></td>';
+    rows += '<tr><td>' + c.name + '</td><td><span class="tag">' + c.pool + '</span></td><td class="num">' + req + '</td>' + cell + '<td class="num muted">' + range + '</td><td class="num" id="wt_' + c.id + '"></td></tr>';
+  });
+  $('wl').innerHTML = rows;
+}
+function renderResults() {
+  var res = calc(state), rows = '', prow = '', i;
+  POOLS.forEach(function (p) {
+    var P = res.raw[p];
+    if (P.pods === 0) return;
+    rows += '<tr><td>' + POOL_LABEL[p] + '</td><td class="num">' + P.pods + '</td><td class="num">' + fmt(P.cpu) + '</td><td class="num">' + fmt(P.mem) + '</td><td class="num">' + fmt(P.lcpu) + '</td><td class="num">' + fmt(P.lmem) + '</td></tr>';
+    prow += '<tr><td>' + POOL_LABEL[p] + '</td><td class="num">' + P.pPods + '</td><td class="num">' + fmt(P.pCpu) + '</td><td class="num">' + fmt(P.pMem) + '</td></tr>';
+  });
+  var T = res.total;
+  rows += '<tr class="total"><td>Total</td><td class="num">' + T.pods + '</td><td class="num">' + fmt(T.cpu) + '</td><td class="num">' + fmt(T.mem) + '</td><td class="num">' + fmt(T.lcpu) + '</td><td class="num">' + fmt(T.lmem) + '</td></tr>';
+  prow += '<tr class="total"><td>Total</td><td class="num">' + T.pPods + '</td><td class="num">' + fmt(T.pCpu) + '</td><td class="num">' + fmt(T.pMem) + '</td></tr>';
+  $('podRows').innerHTML = rows; $('peakRows').innerHTML = prow;
+  $('gpuNow').textContent = T.gpus; $('gpuPeak').textContent = T.pGpus;
+  $('monitorNote').textContent = state.on.monitoring
+    ? 'The core request line includes an overhead for monitoring, operators and cert-manager (1.53 vCPU, 6.75 GiB). Their pod counts and limits are not in the guide.'
+    : 'Monitoring, operators and cert-manager overhead (1.53 vCPU, 6.75 GiB) is excluded because the monitoring toggle is off.';
+
+  COMPONENTS.forEach(function (c) {
+    var el = $('wt_' + c.id), w = res.perWorkload[c.id];
+    if (el && w) el.textContent = fmt(w.cpu, 2) + ' / ' + fmt(w.mem, 1);
+  });
+
+  var flags = res.warnings.map(function (w) { return '<div class="flag warn">' + w + '</div>'; }).join('');
+  if (!flags) flags = '<div class="flag ok">No warnings for these inputs.</div>';
+  $('flags').innerHTML = flags;
+
+  var s = '';
+  for (i = 0; i < res.pvcRows.length; i++) s += '<tr><td>' + res.pvcRows[i].name + '</td><td class="muted">' + res.pvcRows[i].note + '</td><td class="num">' + fmt(res.pvcRows[i].gib, 0) + ' GiB</td></tr>';
+  s += '<tr class="total"><td>Total</td><td></td><td class="num">' + fmt(res.pvcTotal, 0) + ' GiB</td></tr>';
+  s += '<tr><td colspan="3" class="muted" style="font-size:13px">Chart default volume sizes. Override the ClickHouse size for your retention. Volumes must be SSD with 200 MiB/s sustained write.</td></tr>';
+  $('storage').innerHTML = s;
+
+  var list = '';
+  if (!state.on.pgLocal) list += '<p><strong>PostgreSQL 16</strong><br><span class="muted">2 vCPU, 4 GB RAM minimum, 50 to 100 GB SSD, HA recommended, daily backups.' + (state.on.luna ? ' Luna Studio requires a separate dedicated PostgreSQL instance.' : '') + '</span></p>';
+  if (!state.on.redisLocal) list += '<p><strong>Redis 6+</strong><br><span class="muted">1 GB RAM minimum, HA with 1 replica (not cluster mode), RDB or AOF persistence.</span></p>';
+  if (!state.on.minio) list += '<p><strong>Object storage (S3-compatible)</strong><br><span class="muted">' + (state.on.luna ? '5 buckets (4 core + 1 dedicated Luna Studio)' : '4 buckets') + ', 500 GB to 5 TB depending on use.</span></p>';
+  if (!state.on.chLocal) list += '<p><strong>ClickHouse Cloud</strong><br><span class="muted">The ClickHouse and Keeper charts are not installed.</span></p>';
+  $('managed').innerHTML = list || '<p class="muted">Everything runs in the cluster.</p>';
+
+  var nr = '';
+  ['core','data','runner'].forEach(function (p) {
+    var n = res.nodes[p]; if (res.raw[p].pods === 0) return;
+    nr += '<tr><td>' + POOL_LABEL[p] + '</td><td class="num">' + n.nodes + '</td><td class="num">' + n.peak + '</td><td>' + n.shape.cpu + ' vCPU / ' + n.shape.mem + ' GiB' + (n.fits ? '' : ' <strong style="color:var(--coral)">(one pod does not fit)</strong>') + '</td><td class="num">' + n.nodes * n.shape.cpu + ' / ' + n.nodes * n.shape.mem + '</td></tr>';
+  });
+  if (res.raw.ml.pods) nr += '<tr><td>ML / GPU</td><td class="num">' + res.nodes.ml.nodes + '</td><td class="num">' + res.nodes.ml.peak + '</td><td>GPU server, 5 vCPU, 26 GiB and 1 GPU per pod</td><td class="num">n/a</td></tr>';
+  $('nodeRows').innerHTML = nr;
+
+  var lines = ['Splunk Agent Observability on-premises pod sizing (chart defaults, replicas as chosen)', ''];
+  POOLS.forEach(function (p) { var P = res.raw[p]; if (P.pods) lines.push(POOL_LABEL[p] + ': ' + P.pods + ' pods, ' + fmt(P.cpu) + ' vCPU and ' + fmt(P.mem) + ' GiB requested' + (P.gpus ? ', ' + P.gpus + ' GPU' : '')); });
+  lines.push('Total: ' + T.pods + ' pods, ' + fmt(T.cpu) + ' vCPU and ' + fmt(T.mem) + ' GiB requested, limits ' + fmt(T.lcpu) + ' vCPU and ' + fmt(T.lmem) + ' GiB' + (T.gpus ? ', ' + T.gpus + ' GPU' : ''));
+  lines.push('All HPAs at maximum: ' + T.pPods + ' pods, ' + fmt(T.pCpu) + ' vCPU and ' + fmt(T.pMem) + ' GiB requested' + (T.pGpus ? ', ' + T.pGpus + ' GPU' : ''));
+  lines.push('Persistent volumes in cluster: ' + fmt(res.pvcTotal, 0) + ' GiB (SSD, 200 MiB/s sustained write)');
+  lines.push('Not included: pod counts and limits of monitoring, operators and ingress; external PostgreSQL, Redis and object storage.');
+  $('summary').textContent = lines.join('\n');
+
+  TIERS.forEach(function (t) {
+    var r = calc(applyPreset(t.id)).total;
+    $('tsum_' + t.id).textContent = r.pods + ' pods, ' + fmt(r.cpu) + ' vCPU, ' + fmt(r.mem) + ' GiB requested' + (r.gpus ? ', ' + r.gpus + ' GPU' : '');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#tierCards .card'), function (c) { c.classList.toggle('active', c.id === 'tier_' + activeTier); });
+}
+
+/* ===== START ===== */
+if (typeof document !== 'undefined' && document.getElementById('tierCards')) {
+  buildStatic(); syncInputs(); renderResults();
+}
+if (typeof module !== 'undefined') {
+  module.exports = { calc:calc, defaultState:defaultState, applyPreset:applyPreset, normalizeState:normalizeState, COMPONENTS:COMPONENTS };
+}
+</script>
+</body>
+</html>

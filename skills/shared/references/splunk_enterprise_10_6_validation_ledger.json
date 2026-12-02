@@ -2,22 +2,22 @@
   "assessment_date": "2026-10-07",
   "compatibility_counts": {
     "blocked": 1,
-    "conditional": 37,
+    "conditional": 39,
     "delegated": 6,
-    "not-applicable": 66,
-    "supported": 59
+    "not-applicable": 68,
+    "supported": 57
   },
   "enterprise_version": "10.6.0.5",
   "functional_counts": {
     "blocked": 8,
-    "not-applicable": 66,
+    "not-applicable": 68,
     "partial": 11,
     "pass": 21,
     "pending": 63
   },
   "schema_version": 1,
   "scope": "Default documented Enterprise workflow per skill; optional variants remain explicitly qualified. Historical evidence is not transferred to a new version.",
-  "skill_count": 169,
+  "skill_count": 171,
   "workflows": [
     {
       "child_results": [
@@ -77,7 +77,7 @@
           "skill": "cisco-meraki-ta-setup"
         },
         {
-          "enterprise_compatibility": "conditional",
+          "enterprise_compatibility": "supported",
           "functional_status": "blocked",
           "skill": "cisco-secure-access-setup"
         },
@@ -443,7 +443,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.2.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.3.0` explicitly lists Enterprise 10.6",
           "id": "3471",
           "install_requires": [],
           "name": "Splunk_TA_AppDynamics",
@@ -455,7 +455,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.2.1"
+          "version": "3.3.0"
         }
       ],
       "skill": "cisco-appdynamics-setup",
@@ -1069,7 +1069,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "blocked",
@@ -1095,7 +1095,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.0.57` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.0.60` explicitly lists Enterprise 10.6",
           "id": "5558",
           "install_requires": [],
           "name": "cisco-cloud-security",
@@ -1107,10 +1107,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.0.57"
+          "version": "1.0.60"
         },
         {
-          "evidence": "selected `1.0.53` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `1.0.57` explicitly lists Enterprise 10.6",
           "id": "7569",
           "install_requires": [],
           "name": "TA-cisco-cloud-security-addon",
@@ -1121,8 +1121,8 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "1.0.53"
+          "supports": true,
+          "version": "1.0.57"
         }
       ],
       "skill": "cisco-secure-access-setup",
@@ -1205,7 +1205,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.3.3` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.0.0` explicitly lists Enterprise 10.6",
           "id": "2731",
           "install_requires": [],
           "name": "Splunk_TA_cisco-ucs",
@@ -1217,7 +1217,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.3"
+          "version": "5.0.0"
         }
       ],
       "skill": "cisco-ucs-ta-setup",
@@ -1245,7 +1245,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.7.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.8.0` explicitly lists Enterprise 10.6",
           "id": "1761",
           "install_requires": [],
           "name": "Splunk_TA_cisco-esa",
@@ -1257,7 +1257,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.7.1"
+          "version": "1.8.0"
         },
         {
           "evidence": "selected `5.0.0` explicitly lists Enterprise 10.6",
@@ -1422,7 +1422,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `2.0.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `2.0.20` explicitly lists Enterprise 10.6",
           "id": "8485",
           "install_requires": [],
           "name": "ta_cisco_spaces",
@@ -1434,7 +1434,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "2.0.1"
+          "version": "2.0.20"
         }
       ],
       "skill": "cisco-spaces-setup",
@@ -1542,7 +1542,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.4.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.5.0` explicitly lists Enterprise 10.6",
           "id": "5580",
           "install_requires": [],
           "name": "Splunk_TA_cisco_meraki",
@@ -1554,7 +1554,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.4.0"
+          "version": "3.5.0"
         }
       ],
       "skill": "cisco-meraki-ta-setup",
@@ -1654,7 +1654,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `0.8.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `0.9.0` explicitly lists Enterprise 10.6",
           "id": "7719",
           "install_requires": [],
           "name": "ta_cisco_thousandeyes",
@@ -1666,7 +1666,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "0.8.0"
+          "version": "0.9.0"
         }
       ],
       "skill": "cisco-thousandeyes-setup",
@@ -2078,7 +2078,7 @@
           "skill": "splunk-app-install"
         },
         {
-          "enterprise_compatibility": "supported",
+          "enterprise_compatibility": "conditional",
           "functional_status": "blocked",
           "skill": "splunk-asset-risk-intelligence-setup"
         },
@@ -2128,7 +2128,7 @@
           "skill": "splunk-pci-compliance-setup"
         },
         {
-          "enterprise_compatibility": "supported",
+          "enterprise_compatibility": "conditional",
           "functional_status": "pending",
           "skill": "splunk-security-content-update-setup"
         },
@@ -2239,7 +2239,7 @@
       "documented_skill_handoffs": [
         "splunk-enterprise-security-config"
       ],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "pending",
@@ -2256,7 +2256,7 @@
       ],
       "selected_packages": [
         {
-          "evidence": "selected `6.4.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.10.0` lists 10.6 but is not the selected verified pin",
           "id": "3449",
           "install_requires": [
             "263"
@@ -2269,7 +2269,7 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "6.4.0"
         }
       ],
@@ -2464,7 +2464,7 @@
         "splunk-app-install",
         "splunk-enterprise-security-config"
       ],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "blocked",
@@ -2489,7 +2489,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.2.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.2.2` has no explicit Enterprise 10.6 evidence; newer public `1.2.3` lists 10.6 but is not the selected verified pin",
           "id": "7180",
           "install_requires": [],
           "name": "SplunkAssetRiskIntelligence",
@@ -2500,7 +2500,7 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "1.2.2"
         },
         {
@@ -2639,7 +2639,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.4.6` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `1.4.6` has no explicit Enterprise 10.6 evidence; newer public `1.4.7` lists 10.6 but is not the selected verified pin",
           "id": "4147",
           "install_requires": [],
           "name": "Splunk-UBA-SA-Kafka",
@@ -3541,7 +3541,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.0.0` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `4.0.0` has no explicit Enterprise 10.6 evidence; newer public `4.0.1` lists 10.6 but is not the selected verified pin",
           "id": "6254",
           "install_requires": [],
           "name": "Splunk_TA_github",
@@ -3670,7 +3670,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.0.0` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `5.0.0` has no explicit Enterprise 10.6 evidence; newer public `5.0.1` lists 10.6 but is not the selected verified pin",
           "id": "5160",
           "install_requires": [],
           "name": "Splunk_TA_cyberark_epm",
@@ -3814,7 +3814,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "pending",
@@ -3994,7 +3994,7 @@
           "version": "8.2.5"
         },
         {
-          "evidence": "selected `2.2.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `2.2.0` has no explicit Enterprise 10.6 evidence; newer public `2.2.1` lists 10.6 but is not the selected verified pin",
           "id": "2934",
           "install_requires": [],
           "name": "Splunk_TA_infoblox",
@@ -4005,7 +4005,7 @@
             "search-tier": "required",
             "universal-forwarder": "supported"
           },
-          "supports": true,
+          "supports": false,
           "version": "2.2.0"
         }
       ],
@@ -4790,7 +4790,7 @@
       "skill": "splunk-index-lifecycle-smartstore-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/splunk-index-lifecycle-smartstore-setup/scripts/validate.sh",
-      "workflow": "Render and validate SmartStore `indexes.conf`, `server.conf`, and `limits.conf` assets for indexers or cluster managers"
+      "workflow": "Inventory index usage, apply and verify Cloud retention or guarded deletion through ACS, hand off archive/restore workflows, and configure self-managed Enterprise SmartStore"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
@@ -5373,6 +5373,7 @@
         "cisco-security-cloud-setup",
         "galileo-agent-control-setup",
         "galileo-platform-setup",
+        "splunk-agent-observability-sizing",
         "splunk-observability-ai-agent-monitoring-setup",
         "splunk-observability-dashboard-builder",
         "splunk-observability-native-ops",
@@ -5412,7 +5413,35 @@
       "skill": "splunk-agent-observability-setup",
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/splunk-agent-observability-setup/scripts/validate.sh",
-      "workflow": "Operate the post-rebrand Splunk Agent Observability product across SaaS and on-premises: discover access, instrument agent applications, configure evaluations and experiments, validate Agent Control, review Signals and Tokenomics, manage product MCP/API/SDK paths, and route legacy Galileo and APM AI Monitoring separately"
+      "workflow": "Operate the post-rebrand Splunk Agent Observability product across SaaS and on-premises: discover access, instrument agent applications, configure Luna-3 and Decision Model evaluators, AI Assistant, experiments, Agent Control, Signals, Tokenomics, Alert History, dashboard RBAC, and MCP/API/SDK paths; route on-premises footprint sizing to splunk-agent-observability-sizing and legacy Galileo or APM AI Monitoring separately"
+    },
+    {
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "galileo-on-prem-agent-control-setup",
+        "galileo-on-prem-air-gap-setup",
+        "galileo-on-prem-kubernetes-setup",
+        "galileo-on-prem-luna-studio-setup",
+        "galileo-on-prem-stack-setup",
+        "splunk-agent-observability-setup",
+        "splunk-platform-sizing"
+      ],
+      "enterprise_compatibility": "not-applicable",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "not-applicable",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
+      "skill": "splunk-agent-observability-sizing",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-sizing/scripts/validate.sh",
+      "workflow": "Offline advisory sizing calculator for Splunk Agent Observability on-premises (`galileo-stack`) Helm deployments across Core, Data (`galileo-data`), Runner, and ML/GPU node pools; renders `sizing-report.md`, `sizing.json`, and an interactive `sizing-calculator.html` from chart defaults and hands production capacity sign-off to your CSE and pinned deployment skills"
     },
     {
       "child_results": [
@@ -5729,7 +5758,8 @@
         "galileo-on-prem-air-gap-setup",
         "galileo-on-prem-luna-studio-setup",
         "galileo-on-prem-stack-setup",
-        "galileo-platform-setup"
+        "galileo-platform-setup",
+        "splunk-agent-observability-sizing"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -5773,7 +5803,9 @@
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
-      "documented_skill_handoffs": [],
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-sizing"
+      ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {
@@ -5917,7 +5949,8 @@
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
         "galileo-agent-control-setup",
-        "galileo-platform-setup"
+        "galileo-platform-setup",
+        "splunk-agent-observability-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -6127,6 +6160,7 @@
       "documented_skill_handoffs": [
         "galileo-on-prem-agent-control-setup",
         "galileo-platform-setup",
+        "splunk-agent-observability-setup",
         "splunk-hec-service-setup",
         "splunk-observability-dashboard-builder",
         "splunk-observability-native-ops",
@@ -6404,7 +6438,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.1.1` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `5.1.1` has no explicit Enterprise 10.6 evidence; newer public `5.2.0` lists 10.6 but is not the selected verified pin",
           "id": "3088",
           "install_requires": [],
           "name": "Splunk_TA_google-cloudplatform",
@@ -6590,6 +6624,29 @@
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/splunk-observability-metrics-pipeline-setup/scripts/validate.sh",
       "workflow": "Render focused MPM usage, cardinality, route/drop/archive/aggregate, exception-review, and deep-native workflow handoff assets"
+    },
+    {
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-observability-metrics-pipeline-setup",
+        "splunk-observability-otel-collector-setup"
+      ],
+      "enterprise_compatibility": "not-applicable",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "not-applicable",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
+      "skill": "splunk-observability-mts-audit",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-observability-mts-audit/scripts/validate.sh",
+      "workflow": "Run read-only audits of Splunk Observability Cloud MTS growth, ingest-token attribution, unutilized metrics (excluding catch-all '*' wildcards), high-cardinality dimensions, and MPM ruleset gaps, generating Markdown and Word (.docx) optimization reports"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",

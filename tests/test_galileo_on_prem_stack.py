@@ -1071,3 +1071,58 @@ def test_monitoring_requires_exact_component_resource_identities() -> None:
     undeclared["expected_components"] = undeclared["expected_components"][:1]
     with pytest.raises(MODULE.ContractError, match="component set"):
         MODULE.validate_monitoring_rendering(documents, undeclared)
+
+
+def test_galileo_data_node_pool_accepted_and_unknown_pool_rejected() -> None:
+    data_pool = {
+        "role": "data",
+        "label_value": "galileo-data",
+        "architecture": "amd64",
+        "min_nodes": 2,
+        "max_nodes": 4,
+        "min_cpu": "8",
+        "min_memory": "32Gi",
+        "min_ephemeral_storage": "200Gi",
+        "taints": [],
+        "failure_domains": ["zone-a", "zone-b"],
+    }
+    nodes = [
+        {
+            "metadata": {
+                "name": f"data-{idx}",
+                "labels": {
+                    "galileo-node-type": "galileo-data",
+                    "kubernetes.io/arch": "amd64",
+                    "kubernetes.io/hostname": f"data-{idx}",
+                    "topology.kubernetes.io/zone": zone,
+                },
+            },
+            "spec": {"taints": []},
+            "status": {
+                "conditions": [{"type": "Ready", "status": "True"}],
+                "allocatable": {
+                    "cpu": "8",
+                    "memory": "32Gi",
+                    "ephemeral-storage": "200Gi",
+                },
+            },
+        }
+        for idx, zone in enumerate(("zone-a", "zone-b"))
+    ]
+    pool_spec = {
+        "environment": "lab",
+        "node_pools": {"pools": [data_pool]},
+    }
+    assert MODULE.validate_node_pools(pool_spec, {"items": nodes}) == {"data": 2}
+
+    # Verify spec validation accepts 'data' with 'galileo-data' and rejects unknown role/label.
+    source = inspect.getsource(MODULE.load_spec)
+    assert '{"core", "runner", "ml", "data"}' in source
+    lab_source = inspect.getsource(MODULE.lab_action)
+    assert '{"galileo-core", "galileo-runner", "galileo-ml", "galileo-data"}' in lab_source
+
+    # A node with an unknown galileo-node-type label is never counted toward a declared pool.
+    unknown_node = json.loads(json.dumps(nodes[0]))
+    unknown_node["metadata"]["labels"]["galileo-node-type"] = "galileo-bogus"
+    with pytest.raises(MODULE.ContractError, match="outside the reviewed range"):
+        MODULE.validate_node_pools(pool_spec, {"items": [unknown_node, nodes[1]]})

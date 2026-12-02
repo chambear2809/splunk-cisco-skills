@@ -2,6 +2,12 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
+if [[ -x "${REPO_ROOT}/.venv/bin/python" ]]; then
+  PYTHON_BIN="${REPO_ROOT}/.venv/bin/python"
+else
+  PYTHON_BIN="python3"
+fi
 
 usage() {
   cat <<'EOF'
@@ -35,9 +41,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ "${SELF_TEST}" == true ]]; then
-  python3 -c 'from pathlib import Path; import sys; compile(Path(sys.argv[1]).read_bytes(), sys.argv[1], "exec")' "${SCRIPT_DIR}/stack_lifecycle.py"
-  python3 "${SCRIPT_DIR}/stack_lifecycle.py" --help >/dev/null
-  PYTHONDONTWRITEBYTECODE=1 python3 "${SCRIPT_DIR}/self_test.py"
+  "${PYTHON_BIN}" -c 'from pathlib import Path; import sys; compile(Path(sys.argv[1]).read_bytes(), sys.argv[1], "exec")' "${SCRIPT_DIR}/stack_lifecycle.py"
+  "${PYTHON_BIN}" "${SCRIPT_DIR}/stack_lifecycle.py" --help >/dev/null
+  PYTHONDONTWRITEBYTECODE=1 "${PYTHON_BIN}" "${SCRIPT_DIR}/self_test.py"
   bash -n "${SCRIPT_DIR}/setup.sh" "${SCRIPT_DIR}/validate.sh"
   if [[ "${JSON}" == true ]]; then
     printf '{"status":"ok","checks":["python-compile","help","secure-file-regressions","namespace-binding","synthetic-render","unknown-dependency","bash-syntax"]}\n'
@@ -48,7 +54,7 @@ if [[ "${SELF_TEST}" == true ]]; then
 fi
 
 [[ -n "${BUNDLE}" ]] || { echo "ERROR: --bundle or --self-test is required" >&2; exit 2; }
-PYTHONDONTWRITEBYTECODE=1 python3 - "${SCRIPT_DIR}/stack_lifecycle.py" "${BUNDLE}" "${JSON}" <<'PY'
+PYTHONDONTWRITEBYTECODE=1 "${PYTHON_BIN}" - "${SCRIPT_DIR}/stack_lifecycle.py" "${BUNDLE}" "${JSON}" <<'PY'
 import importlib.util
 import json
 import sys

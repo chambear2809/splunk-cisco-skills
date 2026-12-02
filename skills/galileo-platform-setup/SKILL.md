@@ -2,14 +2,13 @@
 name: galileo-platform-setup
 description: "Use when configuring an already-running Galileo instance for Splunk Platform or Splunk
   Observability Cloud, including multimodal traces and multi-model experiment comparison evidence. Render,
-  validate, and optionally apply Galileo application readiness, object lifecycle, Observe export/runtime, Evaluate, Luna, Controls,
-  multimodal, and Splunk wiring for Galileo SaaS or Enterprise deployments. Covers projects, log streams,
-  datasets, prompts, experiments, metrics, annotations, feedback, RBAC, provider handoffs, trace
-  maintenance/metrics APIs, Luna Studio training, metadata-only media export, AI Assistant beta readiness,
-  global dashboards, generic alert webhook relay, SDK experiment groups, large-dataset batching,
-  Annotation Queues GA, AI-assisted custom metrics, cost/billing review, Trace Count alerts,
-  multimodal out-of-the-box metric variants, and the Splunk Agent Observability documentation epoch,
-  HEC/OTLP/OTel handoffs, dashboards, and detectors; delegate On-Prem Kubernetes deployment and packaged services."
+  validate, and optionally apply Galileo readiness, object lifecycle, Observe, Evaluate, Luna, Controls,
+  and Splunk wiring for SaaS or Enterprise deployments. Covers projects, log streams, datasets, prompts,
+  experiments, metrics, annotations, feedback, RBAC, trace maintenance/metrics APIs, Luna Studio,
+  metadata-only media export, AI Assistant, dashboards, alert webhooks, SDK experiment groups,
+  Annotation Queues, AI-assisted/Decision Model metrics (TypeSafe Jev), Evaluate Selected Spans,
+  project/role metric access, Unsafe Output, multimodal metrics, cost/billing review, Trace Count alerts,
+  and Splunk HEC/OTLP/OTel/dashboard/detector handoffs; delegate On-Prem Kubernetes deployment."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
   splunk_enterprise_10_6: "conditional"
@@ -169,9 +168,12 @@ by both the renderer and repository coverage audit.
 6. **Protect runtime**: render a file-secret-backed legacy Python helper for
    `/v2/protect/invoke` where an existing deployment still uses Protect.
 7. **Evaluate assets**: render handoffs for experiments, datasets, metrics
-   testing, Annotation Queues GA, feedback, Signals, Trends, AI Assistant
-   investigations, reviewed AI-generated custom code metrics, experiment-group
-   ranking, and large-dataset progress-validation handoff.
+   testing (including `Full Trace (selected spans)` Evaluate Selected Spans,
+   Decision Model Metrics via TypeSafe Jev, project/role metric access control,
+   and the `Unsafe Output` safety metric), Annotation Queues GA, feedback,
+   Signals, Trends, AI Assistant investigations, reviewed AI-generated custom
+   code metrics, experiment-group ranking, and large-dataset progress-validation
+   handoff.
 8. **Multimodal observability**: render GalileoLogger, file/upload,
    LangChain/LangGraph, multimodal quality metric, Splunk metadata-only export,
    and validation-search handoffs for image, audio, and PDF/document traces,

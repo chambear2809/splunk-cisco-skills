@@ -33,10 +33,10 @@ verify shipped dashboards are visible, macro-aligned, and returning data, or
 record explicit evidence that the package ships no pre-built dashboards.
 
 <!-- BEGIN GENERATED SKILL CATALOG -->
-<!-- source: skills/catalog.yaml; schema: 1; sha256: e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b -->
+<!-- source: skills/catalog.yaml; schema: 1; sha256: 81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8 -->
 ## Skill Index
 
-The complete 170-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
+The complete 171-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
 
 | Skill | Instructions | Lifecycle |
 | --- | --- | --- |
@@ -159,6 +159,7 @@ The complete 170-entry catalog is maintained in `skills/catalog.yaml`. If a prod
 | `splunk-observability-otel-collector-setup` | `skills/splunk-observability-otel-collector-setup/SKILL.md` | Canonical |
 | `splunk-observability-ai-agent-monitoring-setup` | `skills/splunk-observability-ai-agent-monitoring-setup/SKILL.md` | Canonical |
 | `splunk-agent-observability-setup` | `skills/splunk-agent-observability-setup/SKILL.md` | Canonical |
+| `splunk-agent-observability-sizing` | `skills/splunk-agent-observability-sizing/SKILL.md` | Canonical |
 | `splunk-observability-coding-agent-instrumentation-setup` | `skills/splunk-observability-coding-agent-instrumentation-setup/SKILL.md` | Canonical |
 | `splunk-observability-codex-instrumentation-setup` | `skills/splunk-observability-codex-instrumentation-setup/SKILL.md` | Canonical |
 | `splunk-observability-claude-code-instrumentation-setup` | `skills/splunk-observability-claude-code-instrumentation-setup/SKILL.md` | Canonical |
@@ -221,7 +222,7 @@ after running the `splunk-mcp-server-setup` skill. Use MCP search tools for live
 Splunk queries when available.
 
 <!-- BEGIN GENERATED LOCAL SKILL MCP SAFETY -->
-<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b -->
+<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: 81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8 -->
 ## Local Skill MCP Server
 
 The project also exposes a local `splunk-cisco-skills` MCP server through

@@ -1,12 +1,21 @@
 {
   "schema_version": 1,
   "product_area": "Galileo application and integration surfaces for an already-running instance",
-  "last_verified": "2026-08-20",
+  "last_verified": "2026-12-02",
   "source_urls": [
     "https://docs.galileo.ai/what-is-galileo",
     "https://docs.galileo.ai/api/getting-started",
     "https://docs.galileo.ai/sdk-api/python/sdk-reference",
     "https://docs.galileo.ai/release-notes",
+    "https://docs.galileo.ai/concepts/metrics/custom-metrics/trace-selected-spans.md",
+    "https://docs.galileo.ai/concepts/metrics/custom-metrics/custom-decision-model-metrics.md",
+    "https://docs.galileo.ai/sdk-api/third-party-integrations/decision-models/decision-models.md",
+    "https://docs.galileo.ai/concepts/access-control.md#metric-access",
+    "https://docs.galileo.ai/concepts/metrics/safety-and-compliance/unsafe-output.md",
+    "https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/mastra.md",
+    "https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/vercel-ai.md",
+    "https://docs.galileo.ai/sdk-api/third-party-integrations/model-integrations/gemini-enterprise/gemini-enterprise-credentials.md",
+    "https://docs.galileo.ai/concepts/logging/how-data-reaches-ao.md",
     "https://help.splunk.com/en/data-management/collect-http-event-data/use-hec-in-splunk-enterprise/format-events-for-http-event-collector"
   ],
   "supported_statuses": [
@@ -15,7 +24,7 @@
     "render_runbook",
     "validate_only"
   ],
-  "feature_count": 57,
+  "feature_count": 59,
   "features": [
     {
       "id": "projects",
@@ -436,11 +445,16 @@
       "automation_boundary": "Render the named review and handoff assets without claiming undocumented or UI-only API mutation.",
       "validation_evidence": "evaluate/evaluate-assets.yaml, lifecycle/product-coverage-matrix.json; scripts/apply-evaluate-assets.sh",
       "source_url": "https://docs.galileo.ai/concepts/metrics/metric-comparison",
+      "source_urls": [
+        "https://docs.galileo.ai/concepts/metrics/metric-comparison",
+        "https://docs.galileo.ai/concepts/metrics/safety-and-compliance/unsafe-output.md"
+      ],
       "lifecycle": [
         "agentic_metrics_handoff",
         "rag_metrics_handoff",
         "response_quality_handoff",
         "safety_compliance_handoff",
+        "unsafe_output_safety_metric_handoff",
         "expression_readability_handoff",
         "model_confidence_handoff",
         "multimodal_quality_handoff",
@@ -448,6 +462,54 @@
         "autotune_handoff"
       ],
       "legacy_coverage": "rendered_handoff_for_metric_selection_and_improvement",
+      "rendered_assets": [
+        "evaluate/evaluate-assets.yaml",
+        "lifecycle/product-coverage-matrix.json"
+      ],
+      "apply_script": "scripts/apply-evaluate-assets.sh"
+    },
+    {
+      "id": "evaluate-selected-spans",
+      "name": "Evaluate Selected Spans (Full Trace selected spans input type)",
+      "status": "render_runbook",
+      "owners": [
+        "galileo-platform-setup"
+      ],
+      "automation_boundary": "Released 2026-11-11. Render review and handoff assets for Full Trace (selected spans) input type on LLM-as-a-judge and decision model metrics without claiming undocumented API mutation.",
+      "validation_evidence": "evaluate/evaluate-assets.yaml, lifecycle/product-coverage-matrix.json; scripts/apply-evaluate-assets.sh",
+      "source_url": "https://docs.galileo.ai/concepts/metrics/custom-metrics/trace-selected-spans.md",
+      "lifecycle": [
+        "full_trace_selected_spans_input_type_handoff",
+        "llm_as_a_judge_selected_spans_handoff",
+        "decision_model_selected_spans_handoff"
+      ],
+      "legacy_coverage": "rendered_handoff_for_trace_selected_spans_custom_metrics",
+      "rendered_assets": [
+        "evaluate/evaluate-assets.yaml",
+        "lifecycle/product-coverage-matrix.json"
+      ],
+      "apply_script": "scripts/apply-evaluate-assets.sh"
+    },
+    {
+      "id": "decision-model-metrics-typesafe-jev",
+      "name": "Decision Model Metrics (TypeSafe Jev integration)",
+      "status": "render_runbook",
+      "owners": [
+        "galileo-platform-setup"
+      ],
+      "automation_boundary": "Released 2026-10-27. Render review and handoff assets for TypeSafe Jev decision model integrations and custom decision model metrics using protected credentials only.",
+      "validation_evidence": "evaluate/evaluate-assets.yaml, lifecycle/product-coverage-matrix.json; scripts/apply-evaluate-assets.sh",
+      "source_url": "https://docs.galileo.ai/concepts/metrics/custom-metrics/custom-decision-model-metrics.md",
+      "source_urls": [
+        "https://docs.galileo.ai/concepts/metrics/custom-metrics/custom-decision-model-metrics.md",
+        "https://docs.galileo.ai/sdk-api/third-party-integrations/decision-models/decision-models.md"
+      ],
+      "lifecycle": [
+        "typesafe_jev_integration_handoff",
+        "custom_decision_model_metric_handoff",
+        "decision_model_threshold_and_latency_review"
+      ],
+      "legacy_coverage": "rendered_handoff_for_decision_model_metrics_and_typesafe_jev",
       "rendered_assets": [
         "evaluate/evaluate-assets.yaml",
         "lifecycle/product-coverage-matrix.json"
@@ -495,10 +557,15 @@
       "automation_boundary": "Render the named review and handoff assets without claiming undocumented or UI-only API mutation.",
       "validation_evidence": "evaluate/evaluate-assets.yaml, lifecycle/product-coverage-matrix.json; scripts/apply-evaluate-assets.sh",
       "source_url": "https://docs.galileo.ai/api-reference/data/set-scorer-scope",
+      "source_urls": [
+        "https://docs.galileo.ai/api-reference/data/set-scorer-scope",
+        "https://docs.galileo.ai/concepts/access-control.md#metric-access"
+      ],
       "lifecycle": [
         "autogen_llm_scorer_handoff",
         "manual_llm_validate_multipart_handoff",
         "scorer_scope_rbac_handoff",
+        "control_metric_access_by_project_and_role_handoff",
         "restore_scorer_version_handoff",
         "write_and_read_scorer_health_scores_handoff",
         "project_association_review"
@@ -654,8 +721,13 @@
       "automation_boundary": "Only the exact existing file-secret-backed apply script named by this row may mutate, behind its documented acceptance and ownership checks.",
       "validation_evidence": "runtime/, splunk-platform/export-records-request.json; scripts/apply-observe-export.sh",
       "source_url": "https://docs.galileo.ai/sdk-api/logging/logging-basics",
+      "source_urls": [
+        "https://docs.galileo.ai/sdk-api/logging/logging-basics",
+        "https://docs.galileo.ai/concepts/logging/how-data-reaches-ao.md"
+      ],
       "lifecycle": [
         "runtime_instrument",
+        "how_data_reaches_ao_architecture_review",
         "export_records",
         "splunk_hec_ingest"
       ],
@@ -901,10 +973,16 @@
       "automation_boundary": "Render the named review and handoff assets without claiming undocumented or UI-only API mutation.",
       "validation_evidence": "runtime/, lifecycle/product-coverage-matrix.json; scripts/apply-observe-runtime.sh",
       "source_url": "https://docs.galileo.ai/sdk-api/third-party-integrations/overview",
+      "source_urls": [
+        "https://docs.galileo.ai/sdk-api/third-party-integrations/overview",
+        "https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/mastra.md",
+        "https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/vercel-ai.md",
+        "https://docs.galileo.ai/sdk-api/third-party-integrations/model-integrations/gemini-enterprise/gemini-enterprise-credentials.md"
+      ],
       "lifecycle": [
         "a2a_protocol_handoff",
         "crewai_handoff",
-        "google_adk_handoff",
+        "google_adk_native_galileo_adk_handoff",
         "google_adk_opentelemetry_handoff",
         "langchain_langgraph_handoff",
         "langgraph_command_and_send_handoff",

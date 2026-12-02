@@ -26,6 +26,7 @@ SKILL_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = SKILL_DIR.parent.parent
 MATRIX_PATH = SKILL_DIR / "references" / "deployment-feature-matrix.json"
 SOURCE_LEDGER_PATH = SKILL_DIR / "references" / "source-ledger.md"
+OFFICIAL_DOC_HOSTS = {"helm.galileo.ai", "helm.sao.splunkcloud.com"}
 
 REQUIRED_RUNTIME_CATEGORIES = {
     "dependency",
@@ -106,10 +107,11 @@ ALLOWED_KEYS: dict[tuple[str, ...], set[str]] = {
         "load_balancer_address", "public_hosts",
     },
     ("routing", "public_hosts"): {"console", "api", "galileoctl", "agent_control", "luna_studio"},
-    ("node_pools",): {"core", "runner", "ml"},
+    ("node_pools",): {"core", "runner", "ml", "data"},
     ("node_pools", "core"): {"minimum_nodes", "labels", "taints"},
     ("node_pools", "runner"): {"minimum_nodes", "labels", "taints"},
     ("node_pools", "ml"): {"minimum_nodes", "labels", "taints"},
+    ("node_pools", "data"): {"minimum_nodes", "labels", "taints"},
     ("storage",): {
         "default_class", "require_explicit_class", "data_class", "object_store_class",
         "snapshot_class", "reclaim_policy",
@@ -492,12 +494,24 @@ def validate_spec(spec: dict[str, Any]) -> None:
         "core": "galileo-node-type=galileo-core",
         "runner": "galileo-node-type=galileo-runner",
         "ml": "galileo-node-type=galileo-ml",
+        "data": "galileo-node-type=galileo-data",
     }
-    for pool_name in ("core", "runner", "ml"):
+    for pool_name in ("core", "runner", "ml", "data"):
+        if pool_name == "data" and pool_name not in node_pools:
+            continue
         pool = require_dict(node_pools, pool_name)
         minimum_nodes = require_int(pool, "minimum_nodes", f"node_pools.{pool_name}")
         labels = require_string_list(pool, "labels", f"node_pools.{pool_name}")
         require_string_list(pool, "taints", f"node_pools.{pool_name}")
+        unexpected_type_labels = [
+            label for label in labels
+            if label.startswith("galileo-node-type=") and label != required_node_labels[pool_name]
+        ]
+        if unexpected_type_labels:
+            raise ContractError(
+                f"node_pools.{pool_name}.labels contains unsupported galileo-node-type label(s): "
+                f"{', '.join(unexpected_type_labels)}; expected {required_node_labels[pool_name]!r}"
+            )
         if minimum_nodes > 0 and required_node_labels[pool_name] not in labels:
             raise ContractError(
                 f"node_pools.{pool_name}.labels must include the current documented "
@@ -649,8 +663,10 @@ def load_matrix() -> tuple[dict[str, Any], dict[str, dict[str, Any]], str, str, 
                 raise ContractError(f"official source {index} has empty {key}")
         url = source["url"]
         validate_https_url(url, f"official source {index}", allow_path=True)
-        if urlsplit(url).hostname != "helm.galileo.ai":
-            raise ContractError("official source inventory must use helm.galileo.ai")
+        if urlsplit(url).hostname not in OFFICIAL_DOC_HOSTS:
+            raise ContractError(
+                "official source inventory must use helm.galileo.ai or helm.sao.splunkcloud.com"
+            )
         if url in official_by_url:
             raise ContractError(f"duplicate official source URL: {url}")
         official_by_url[url] = source
@@ -682,8 +698,10 @@ def load_matrix() -> tuple[dict[str, Any], dict[str, dict[str, Any]], str, str, 
             if not isinstance(url, str):
                 raise ContractError(f"feature {feature_id} has a non-string source URL")
             validate_https_url(url, f"feature {feature_id} source URL", allow_path=True)
-            if urlsplit(url).hostname != "helm.galileo.ai":
-                raise ContractError(f"feature {feature_id} source URL must use helm.galileo.ai")
+            if urlsplit(url).hostname not in OFFICIAL_DOC_HOSTS:
+                raise ContractError(
+                    f"feature {feature_id} source URL must use helm.galileo.ai or helm.sao.splunkcloud.com"
+                )
             if url not in official_by_url:
                 raise ContractError(
                     f"feature {feature_id} source URL is absent from official_source_inventory"
@@ -1141,6 +1159,8 @@ def build_gaps(spec: dict[str, Any], spec_dir: Path, coverage: dict[str, Any]) -
             gaps.append({"key": "production.core-nodes", "severity": "error", "message": "Default production planning requires at least four CSE-sized core workers."})
         if spec["node_pools"]["runner"]["minimum_nodes"] < 1:
             gaps.append({"key": "production.runner-nodes", "severity": "error", "message": "Documented production planning requires at least one CSE-sized runner worker; CSE may require more for availability and workload."})
+        if "data" in spec["node_pools"] and 0 < spec["node_pools"]["data"]["minimum_nodes"] < 2:
+            gaps.append({"key": "production.data-nodes", "severity": "error", "message": "Dedicated ClickHouse data pool requires at least two nodes across separate failure zones."})
         for service in ("postgres", "redis"):
             if not services[service]["ha"]:
                 gaps.append({"key": f"production.{service}-ha", "severity": "error", "message": f"Production {service} is not configured for HA."})

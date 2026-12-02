@@ -1,6 +1,6 @@
 # Skill UX Catalog
 
-_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b`), repo-local skill files, and the manifest-generated `skills/shared/skill_product_registry.json` by `skills/shared/scripts/generate_skill_ux_catalog.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8`), repo-local skill files, and the manifest-generated `skills/shared/skill_product_registry.json` by `skills/shared/scripts/generate_skill_ux_catalog.py`; do not edit manually._
 
 This product-first catalog is the user-facing entry point for choosing and
 consuming a skill. Canonical skill directories remain flat at
@@ -25,7 +25,7 @@ skill summary to identify cross-product handoffs.
 | [Splunk Enterprise](#splunk-enterprise) | Self-managed Splunk Enterprise runtime, topology, storage, security, and operational administration. | 12 |
 | [Splunk Enterprise Security and Security Portfolio](#splunk-enterprise-security-and-security-portfolio) | Splunk Enterprise Security lifecycle, security content, adjacent security products, and security-specific integrations. | 13 |
 | [Splunk IT Service Intelligence](#splunk-it-service-intelligence) | Installation, configuration, service modeling, KPIs, and content-pack operations for Splunk IT Service Intelligence. | 2 |
-| [Splunk Observability Cloud](#splunk-observability-cloud) | Instrumentation, integrations, AI evaluation telemetry, monitoring, dashboards, and native operations for Splunk Observability Cloud. | 39 |
+| [Splunk Observability Cloud](#splunk-observability-cloud) | Instrumentation, integrations, AI evaluation telemetry, monitoring, dashboards, and native operations for Splunk Observability Cloud. | 40 |
 | [Splunk SOAR](#splunk-soar) | Deployment and lifecycle management for Splunk SOAR on-premises, cloud, clustering, and Automation Broker workflows. | 1 |
 | [Splunk On-Call](#splunk-on-call) | Teams, routing, escalation, integrations, and incident-response lifecycle management for Splunk On-Call. | 1 |
 | [AppDynamics](#appdynamics) | Direct AppDynamics platform administration, agents, application monitoring, content, security, and integrations. | 20 |
@@ -239,6 +239,7 @@ Instrumentation, integrations, AI evaluation telemetry, monitoring, dashboards, 
 | Skill | Lifecycle | Plain-language purpose | Splunk 10.5 compatibility | Start here | Safe first command | Validation | Deeper docs |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `splunk-agent-observability-setup` | Canonical | Operate the post-rebrand Splunk Agent Observability product across SaaS and on-premises: discover access, instrument agent applications, configure... | No direct Splunk Platform runtime dependency. | Start with `SKILL.md` and the safe command | `bash skills/splunk-agent-observability-setup/scripts/setup.sh --help` | `bash skills/splunk-agent-observability-setup/scripts/validate.sh --help` | `reference.md`, `references/live-validation-runbook.md` |
+| `splunk-agent-observability-sizing` | Canonical | Offline advisory sizing calculator for Splunk Agent Observability on-premises (`galileo-stack`) Helm deployments across Core, Data... | No direct Splunk Platform runtime dependency. | Start with `template.example` | `bash skills/splunk-agent-observability-sizing/scripts/setup.sh --help` | `bash skills/splunk-agent-observability-sizing/scripts/validate.sh --help` | `reference.md` |
 
 ### Galileo AI Observability
 
