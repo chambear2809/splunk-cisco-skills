@@ -112,6 +112,7 @@ projects/tmp-*
 /splunk-observability-k8s-frontend-rum-rendered/
 /splunk-observability-metrics-pipeline-rendered/
 /splunk-observability-mobile-rum-rendered/
+/splunk-observability-mts-audit-rendered/
 /splunk-observability-native-rendered/
 /splunk-observability-nvidia-gpu-rendered/
 /splunk-observability-otel-rendered/

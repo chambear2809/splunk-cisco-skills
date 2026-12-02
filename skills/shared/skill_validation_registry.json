@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27"
+    "sha256": "e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b"
   },
   "description": "Catalog parity and sanitized environment-specific validation evidence for the generated skill validation matrix.",
   "skills": [
@@ -137,6 +137,7 @@
     "splunk-observability-k8s-frontend-rum-setup",
     "splunk-observability-metrics-pipeline-setup",
     "splunk-observability-mobile-rum-setup",
+    "splunk-observability-mts-audit",
     "splunk-observability-native-ops",
     "splunk-observability-nvidia-gpu-integration",
     "splunk-observability-otel-collector-setup",

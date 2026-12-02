@@ -1,6 +1,6 @@
 # Skill Validation Matrix
 
-_Generated from `skills/catalog.yaml` (SHA-256 `ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27`), checked-in skill/test surfaces, and the manifest-generated identity plus maintained evidence in `skills/shared/skill_validation_registry.json` by `skills/shared/scripts/generate_skill_validation_matrix.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (SHA-256 `e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b`), checked-in skill/test surfaces, and the manifest-generated identity plus maintained evidence in `skills/shared/skill_validation_registry.json` by `skills/shared/scripts/generate_skill_validation_matrix.py`; do not edit manually._
 
 This matrix separates checked-in validation capability from observed target
 results. A working `--help` interface is an interface contract; it is never
@@ -17,16 +17,16 @@ target results below. Missing source inputs remain explicit blockers.
 
 | Dimension | Skills | What the count means |
 | --- | ---: | --- |
-| Interface contract | 169 / 169 | CI can invoke the checked-in validator help surface. |
-| Direct automated test reference | 167 / 169 | At least one test file names the exact skill or is its dedicated module; this does not imply full behavioral coverage. |
-| Dedicated test module | 65 / 169 | A `test_<skill_name>` Python or Bats module exists. |
-| Standalone offline smoke | 20 / 169 | The skill ships `scripts/smoke_offline.sh`. |
-| Advertised live mode | 70 / 169 | Validator help explicitly exposes `--live`; availability is not a pass result. |
-| Strict/completion mode | 57 / 169 | Validator help exposes `--strict` or `--completion`. |
-| TA/app completion gate | 71 / 169 | The skill requires ingest plus dashboard/macro evidence, or no-dashboard proof. |
-| Recorded integration/mock result | 10 / 169 | A sanitized result is checked into the evidence registry. |
-| Recorded live read-only result | 7 / 169 | A sanitized target-backed read-only result is checked in. |
-| Recorded live apply/E2E result | 19 / 169 | A sanitized apply/readback/rollback or E2E result is checked in. |
+| Interface contract | 170 / 170 | CI can invoke the checked-in validator help surface. |
+| Direct automated test reference | 168 / 170 | At least one test file names the exact skill or is its dedicated module; this does not imply full behavioral coverage. |
+| Dedicated test module | 66 / 170 | A `test_<skill_name>` Python or Bats module exists. |
+| Standalone offline smoke | 20 / 170 | The skill ships `scripts/smoke_offline.sh`. |
+| Advertised live mode | 71 / 170 | Validator help explicitly exposes `--live`; availability is not a pass result. |
+| Strict/completion mode | 57 / 170 | Validator help exposes `--strict` or `--completion`. |
+| TA/app completion gate | 71 / 170 | The skill requires ingest plus dashboard/macro evidence, or no-dashboard proof. |
+| Recorded integration/mock result | 10 / 170 | A sanitized result is checked into the evidence registry. |
+| Recorded live read-only result | 7 / 170 | A sanitized target-backed read-only result is checked in. |
+| Recorded live apply/E2E result | 19 / 170 | A sanitized apply/readback/rollback or E2E result is checked in. |
 
 ## Interpretation
 
@@ -200,8 +200,9 @@ record secrets, local credential paths, or unsanitized live-run output.
 | [`splunk-observability-isovalent-integration`](skills/splunk-observability-isovalent-integration/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-isovalent-integration/scripts/validate.sh)<br>`--live` | 3 refs: [test_k8s_apply_helpers.bats](tests/test_k8s_apply_helpers.bats), [test_splunk_observability_isovalent_integration.py](tests/test_splunk_observability_isovalent_integration.py) +1 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-k8s-auto-instrumentation-setup`](skills/splunk-observability-k8s-auto-instrumentation-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-k8s-auto-instrumentation-setup/scripts/validate.sh)<br>`--live`; 6 explicit check/probe modes | 2 refs: [test_aws_eks_o11y_staging.py](tests/test_aws_eks_o11y_staging.py), [test_splunk_observability_k8s_auto_instrumentation_setup.py](tests/test_splunk_observability_k8s_auto_instrumentation_setup.py) | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-k8s-frontend-rum-setup`](skills/splunk-observability-k8s-frontend-rum-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-k8s-frontend-rum-setup/scripts/validate.sh)<br>`--live`; 6 explicit check/probe modes | 3 refs: [test_agent_mcp_core.py](tests/test_agent_mcp_core.py), [test_product_branding_routes.py](tests/test_product_branding_routes.py) +1 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
-| [`splunk-observability-metrics-pipeline-setup`](skills/splunk-observability-metrics-pipeline-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-metrics-pipeline-setup/scripts/validate.sh)<br>default path only | 1 ref: [test_splunk_vmware_and_o11y_wrappers.py](tests/test_splunk_vmware_and_o11y_wrappers.py) | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
+| [`splunk-observability-metrics-pipeline-setup`](skills/splunk-observability-metrics-pipeline-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-metrics-pipeline-setup/scripts/validate.sh)<br>default path only | 2 refs: [test_splunk_observability_mts_audit.py](tests/test_splunk_observability_mts_audit.py), [test_splunk_vmware_and_o11y_wrappers.py](tests/test_splunk_vmware_and_o11y_wrappers.py) | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-mobile-rum-setup`](skills/splunk-observability-mobile-rum-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-mobile-rum-setup/scripts/validate.sh)<br>`--live`; 2 explicit check/probe modes | 3 refs: [test_agent_mcp_core.py](tests/test_agent_mcp_core.py), [test_product_branding_routes.py](tests/test_product_branding_routes.py) +1 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
+| [`splunk-observability-mts-audit`](skills/splunk-observability-mts-audit/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-mts-audit/scripts/validate.sh)<br>`--live` | 1 ref: [test_splunk_observability_mts_audit.py](tests/test_splunk_observability_mts_audit.py) | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-native-ops`](skills/splunk-observability-native-ops/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-native-ops/scripts/validate.sh)<br>default path only | 5 refs: [test_deployment_docs.py](tests/test_deployment_docs.py), [test_registry_regressions.py](tests/test_registry_regressions.py) +3 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-nvidia-gpu-integration`](skills/splunk-observability-nvidia-gpu-integration/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-nvidia-gpu-integration/scripts/validate.sh)<br>`--live` | 3 refs: [test_k8s_apply_helpers.bats](tests/test_k8s_apply_helpers.bats), [test_splunk_observability_cisco_ai_pod_integration.py](tests/test_splunk_observability_cisco_ai_pod_integration.py) +1 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-observability-otel-collector-setup`](skills/splunk-observability-otel-collector-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-observability-otel-collector-setup/scripts/validate.sh)<br>`--live`; 5 explicit check/probe modes | 13 refs: [test_aws_eks_o11y_staging.py](tests/test_aws_eks_o11y_staging.py), [test_deployment_docs.py](tests/test_deployment_docs.py) +11 more | Not provided | [Required](skills/shared/ta_completion_gate.md) | Not recorded | Not recorded | Pass<br>targets: External Linux collector0.158.0 on Ubuntu24.04 x86_64; Enterprise10.6.0.5 on same isolated host; Observability Cloud us1<br>verified: 2026-10-08<br>evidence: [enterprise-10.6-otel-collector-evidence.json](skills/shared/references/enterprise-10.6-otel-collector-evidence.json)<br>Pinned official Linux installer and owning validator passed. Exact-host recent CPU/memory SignalFlow data, one correlated APM span, restart metric recovery, owning uninstall and runtime/secret-copy cleanup verified. Enterprise TA and Platform pairing variants unqualified. Persistent user token preserved. |

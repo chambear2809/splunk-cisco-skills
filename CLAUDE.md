@@ -33,10 +33,10 @@ verify shipped dashboards are visible, macro-aligned, and returning data, or
 record explicit evidence that the package ships no pre-built dashboards.
 
 <!-- BEGIN GENERATED SKILL CATALOG -->
-<!-- source: skills/catalog.yaml; schema: 1; sha256: ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27 -->
+<!-- source: skills/catalog.yaml; schema: 1; sha256: e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b -->
 ## Skill Index
 
-The complete 169-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
+The complete 170-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
 
 | Skill | Instructions | Lifecycle |
 | --- | --- | --- |
@@ -194,6 +194,7 @@ The complete 169-entry catalog is maintained in `skills/catalog.yaml`. If a prod
 | `splunk-observability-synthetics-setup` | `skills/splunk-observability-synthetics-setup/SKILL.md` | Canonical |
 | `splunk-observability-slo-setup` | `skills/splunk-observability-slo-setup/SKILL.md` | Canonical |
 | `splunk-observability-metrics-pipeline-setup` | `skills/splunk-observability-metrics-pipeline-setup/SKILL.md` | Canonical |
+| `splunk-observability-mts-audit` | `skills/splunk-observability-mts-audit/SKILL.md` | Canonical |
 | `splunk-oncall-setup` | `skills/splunk-oncall-setup/SKILL.md` | Canonical |
 | `splunk-stream-setup` | `skills/splunk-stream-setup/SKILL.md` | Canonical |
 | `splunk-stream-windows-setup` | `skills/splunk-stream-windows-setup/SKILL.md` | Canonical |
@@ -220,7 +221,7 @@ after running the `splunk-mcp-server-setup` skill. Use MCP search tools for live
 Splunk queries when available.
 
 <!-- BEGIN GENERATED LOCAL SKILL MCP SAFETY -->
-<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: ce0f7df652266915a6bf5394b1cf11ed9f99bf9c1d9e5bb85990b4965253bb27 -->
+<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b -->
 ## Local Skill MCP Server
 
 The project also exposes a local `splunk-cisco-skills` MCP server through
