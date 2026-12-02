@@ -52,7 +52,7 @@
       "category": "documentation-placeholder"
     },
     {
-      "path": "skills/galileo-mcp-server-setup/scripts/deep_audit.sh",
+      "path": "skills/splunk-agent-observability-mcp-server-setup/scripts/deep_audit.sh",
       "line": 18,
       "rule_id": "generic-api-key",
       "line_sha256": "f2bb7ad96ca9d614855ddce3a34e5f72433137ee7e457264eb635ef53a3e07c7",

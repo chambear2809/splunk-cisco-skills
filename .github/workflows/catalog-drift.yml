@@ -70,10 +70,10 @@ jobs:
 
       - name: Compare the Galileo MCP server with the pinned tool catalog
         run: >-
-          python3 skills/galileo-mcp-server-setup/scripts/probe_mcp.py
+          python3 skills/splunk-agent-observability-mcp-server-setup/scripts/probe_mcp.py
           --fail-on-drift --json
 
       - name: Detect new Galileo releases and product coverage gaps
         run: >-
-          python3 skills/galileo-mcp-server-setup/scripts/audit_product_coverage.py
+          python3 skills/splunk-agent-observability-mcp-server-setup/scripts/audit_product_coverage.py
           --json
