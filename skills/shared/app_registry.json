@@ -2435,7 +2435,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-on-prem-kubernetes-setup; runtime placement belongs to splunk-agent-observability-on-prem-kubernetes-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-kubernetes-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-on-prem-stack-setup",
@@ -2459,7 +2459,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-on-prem-stack-setup; runtime placement belongs to splunk-agent-observability-on-prem-stack-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-stack-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-on-prem-agent-control-setup",
@@ -2483,7 +2483,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-on-prem-agent-control-setup; runtime placement belongs to splunk-agent-observability-on-prem-agent-control-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-agent-control-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-on-prem-luna-studio-setup",
@@ -2507,7 +2507,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-on-prem-luna-studio-setup; runtime placement belongs to splunk-agent-observability-on-prem-luna-studio-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-luna-studio-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-on-prem-air-gap-setup",
@@ -2531,7 +2531,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-on-prem-air-gap-setup; runtime placement belongs to splunk-agent-observability-on-prem-air-gap-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-on-prem-air-gap-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-mcp-server-setup",
@@ -2555,7 +2555,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-mcp-server-setup; runtime placement belongs to splunk-agent-observability-mcp-server-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-mcp-server-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-platform-setup",
@@ -2581,7 +2581,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-platform-setup; runtime placement belongs to splunk-agent-observability-platform-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-platform-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
@@ -2607,7 +2607,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-lemonade-instrumentation-setup; runtime placement belongs to splunk-agent-observability-lemonade-instrumentation-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-lemonade-instrumentation-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "lemonade-splunk-otel",
@@ -2647,7 +2647,7 @@
         "external-collector": "none"
       },
       "cloud_pairing": [],
-      "notes": "Deprecated compatibility alias for splunk-agent-observability-agent-control-setup; runtime placement belongs to splunk-agent-observability-agent-control-setup."
+      "notes": "Deprecated help-only compatibility alias for splunk-agent-observability-agent-control-setup; retained here only to classify historical placement, not as an operational peer."
     },
     {
       "skill": "cisco-isovalent-platform-setup",

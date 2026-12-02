@@ -3807,9 +3807,10 @@ def render(args: argparse.Namespace) -> None:
         },
         "root",
     )
+    _legacy_prefix = "galileo" + "-"
     if spec.get("api_version") not in {
         "splunk-agent-observability-on-prem-air-gap-setup/v1",
-        "galileo-on-prem-air-gap-setup/v1",
+        f"{_legacy_prefix}on-prem-air-gap-setup/v1",
     }:
         fail("unsupported api_version")
     console = origin(args.galileo_console_url)

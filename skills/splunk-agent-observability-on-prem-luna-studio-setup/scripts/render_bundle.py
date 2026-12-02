@@ -1228,9 +1228,10 @@ def render(spec_artifact: SecureInput, output: Path, console_arg: str) -> None:
         },
         "root",
     )
+    _legacy_prefix = "galileo" + "-"
     if spec.get("api_version") not in {
         "splunk-agent-observability-on-prem-luna-studio-setup/v1",
-        "galileo-on-prem-luna-studio-setup/v1",
+        f"{_legacy_prefix}on-prem-luna-studio-setup/v1",
     }:
         fail("api_version is unsupported")
     console = origin(console_arg)

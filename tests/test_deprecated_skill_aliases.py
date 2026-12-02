@@ -103,18 +103,21 @@ STRUCTURED_REGISTRIES = {
     "skills/shared/app_registry.json",
     "skills/shared/skill_product_registry.json",
     "skills/shared/skill_validation_registry.json",
+    "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json",
 }
 GENERATED_ROW_DOCS = {
     "SKILL_REQUIREMENTS.md",
     "SKILL_UX_CATALOG.md",
     "SKILL_VALIDATION_MATRIX.md",
     "SPLUNK_10_5_COMPATIBILITY.md",
+    "SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md",
+    "SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md",
     "DEPLOYMENT_ROLE_MATRIX.md",
     "skills/shared/deprecated_skill_aliases.md",
 }
-# Security-scanner fingerprint registries may contain historical path text,
-# but are not operational handoff surfaces.
-NON_OPERATIONAL_METADATA = {".gitleaksignore"}
+# Security-scanner fingerprint registries and historical changelogs may contain
+# historical path text, but are not operational handoff surfaces.
+NON_OPERATIONAL_METADATA = {".gitleaksignore", "CHANGELOG.md"}
 CATALOG_BEGIN = "<!-- BEGIN GENERATED SKILL CATALOG -->"
 CATALOG_END = "<!-- END GENERATED SKILL CATALOG -->"
 
@@ -218,6 +221,20 @@ def _expected_alias_rows(relative: str) -> dict[str, str]:
         from skills.shared.scripts.generate_splunk_10_5_compatibility import render
 
         rendered = render()
+    elif relative == "SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md":
+        from skills.shared.scripts.audit_splunk_enterprise_10_6_compatibility import (
+            audit,
+            render,
+        )
+
+        rendered = render(audit())
+    elif relative == "SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md":
+        from skills.shared.scripts.generate_enterprise_10_6_validation_ledger import (
+            build,
+            markdown,
+        )
+
+        rendered = markdown(build())
     elif relative == "DEPLOYMENT_ROLE_MATRIX.md":
         from skills.shared.scripts.generate_deployment_docs import (
             load_registry,
@@ -347,6 +364,18 @@ def _structured_registry_offenders(
                 and path[0] == "skills"
                 and isinstance(path[1], int)
             )
+        elif relative == "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json":
+            if (
+                len(path) == 3
+                and path[0] == "workflows"
+                and isinstance(path[1], int)
+                and path[2] in {"skill", "validation_entrypoint"}
+            ):
+                entry = payload["workflows"][path[1]]
+                allowed = (
+                    entry.get("skill") == legacy
+                    and entry.get("enterprise_compatibility") == "delegated"
+                )
         if not allowed:
             rendered_path = ".".join(str(component) for component in path)
             findings.append(f"{relative}:{rendered_path}: {legacy}")

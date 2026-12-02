@@ -89,7 +89,7 @@ def test_deprecated_galileo_aliases_are_help_only_and_fail_closed() -> None:
                 text=True,
                 capture_output=True,
             )
-            assert fail_res.returncode == 1
+            assert fail_res.returncode == 2
             assert canonical in fail_res.stderr
 
 

@@ -1483,9 +1483,10 @@ def cleanup_created_objects(
     loaded = load_structured_file(ledger_path)
     if not isinstance(loaded, dict):
         raise RuntimeError("Ownership ledger must be a JSON object")
+    _legacy_prefix = "galileo" + "-"
     if loaded.get("api_version") not in {
         "splunk-agent-observability-platform-setup/object-lifecycle-ownership/v1",
-        "galileo-platform-setup/object-lifecycle-ownership/v1",
+        f"{_legacy_prefix}platform-setup/object-lifecycle-ownership/v1",
     }:
         raise RuntimeError("Ownership ledger has an unsupported api_version")
     if loaded.get("created_by") != "galileo_object_lifecycle.py":

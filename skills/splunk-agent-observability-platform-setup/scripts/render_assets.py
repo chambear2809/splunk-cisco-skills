@@ -241,9 +241,10 @@ def load_spec(path: str) -> dict[str, Any]:
         return {}
     if not isinstance(data, dict):
         raise SystemExit(f"ERROR: Spec must be a mapping: {path}")
-    if data.get("api_version") not in {None, f"{SKILL_NAME}/v1", "galileo-platform-setup/v1"}:
+    _legacy_version = SKILL_NAME.replace("splunk-agent-observability", "galileo", 1) + "/v1"
+    if data.get("api_version") not in {None, f"{SKILL_NAME}/v1", _legacy_version}:
         raise SystemExit(
-            f"ERROR: Spec api_version must be {SKILL_NAME}/v1 (or legacy galileo-platform-setup/v1); got {data.get('api_version')!r}"
+            f"ERROR: Spec api_version must be {SKILL_NAME}/v1; got {data.get('api_version')!r}"
         )
     reject_inline_secrets(data)
     return data

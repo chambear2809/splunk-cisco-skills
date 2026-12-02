@@ -5481,7 +5481,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "galileo-platform-setup"
+        "splunk-agent-observability-platform-setup"
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
@@ -5763,7 +5763,30 @@
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "integration_mock": {
+          "evidence": [
+            "tests/test_galileo_on_prem_router.py"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "The source ledger, stable-ID deployment matrix, exact nine-category runtime inventory contract, immutable render and semantic recomputation, URL and domain consistency, secret-shaped input rejection, mutation rejection, and adversarial bundle-tamper cases passed.",
+          "status": "pass",
+          "targets": [
+            "Full-coverage Galileo On-Prem orchestration and immutable router fixtures"
+          ]
+        },
+        "live_read_only": {
+          "evidence": [
+            "skills/shared/references/galileo_on_prem_kubernetes_validation_evidence.json"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. Production readiness remains false because required node pools, storage, routing, TLS, RBAC enforcement, GPUs, Galileo artifacts, backups, vendor approval, application validation, and soak evidence were absent.",
+          "status": "partial",
+          "targets": [
+            "Three-node MicroK8s CPU-only lab"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -5792,30 +5815,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "integration_mock": {
-          "evidence": [
-            "tests/test_galileo_on_prem_router.py"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "The source ledger, stable-ID deployment matrix, exact nine-category runtime inventory contract, immutable render and semantic recomputation, URL and domain consistency, secret-shaped input rejection, mutation rejection, and adversarial bundle-tamper cases passed.",
-          "status": "pass",
-          "targets": [
-            "Full-coverage Galileo On-Prem orchestration and immutable router fixtures"
-          ]
-        },
-        "live_read_only": {
-          "evidence": [
-            "skills/shared/references/galileo_on_prem_kubernetes_validation_evidence.json"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. Production readiness remains false because required node pools, storage, routing, TLS, RBAC enforcement, GPUs, Galileo artifacts, backups, vendor approval, application validation, and soak evidence were absent.",
-          "status": "partial",
-          "targets": [
-            "Three-node MicroK8s CPU-only lab"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -5837,7 +5837,30 @@
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "integration_mock": {
+          "evidence": [
+            "tests/test_galileo_on_prem_stack.py"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Offline fixtures exercised immutable bundle identity, pinned chart and values checks, exact runtime classification, static Helm rendering, CRD/storage/route/TLS/topology/Wizard/monitoring/air-gap evidence parsing, read-only command policy, and Galileo/CSE handoff generation. This is static/mock coverage only: no real Galileo chart was supplied, no connected server dry-run or workload validation was completed, and install, upgrade, rollback, uninstall, bootstrap, registry, cloud, storage, Helm, and Kubernetes mutation are not implemented by the skill.",
+          "status": "pass",
+          "targets": [
+            "Offline synthetic pinned Stack and galileoctl render, parser, validation, and handoff-contract fixtures"
+          ]
+        },
+        "live_read_only": {
+          "evidence": [
+            "skills/shared/references/galileo_on_prem_stack_validation_evidence.json"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. No Galileo chart or workload was present, so connected Stack rendering/preflight, CRD and release observation, production storage/routing/TLS, backup/restore, GPU inference, application smoke tests, and soak remain unverified. Install, upgrade, rollback, uninstall, bootstrap, registry, cloud, storage, Helm, and Kubernetes mutation were neither attempted nor authorized and are Galileo/CSE joint-session handoffs.",
+          "status": "partial",
+          "targets": [
+            "Three-node MicroK8s CPU-only lab"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -5866,30 +5889,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "integration_mock": {
-          "evidence": [
-            "tests/test_galileo_on_prem_stack.py"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Offline fixtures exercised immutable bundle identity, pinned chart and values checks, exact runtime classification, static Helm rendering, CRD/storage/route/TLS/topology/Wizard/monitoring/air-gap evidence parsing, read-only command policy, and Galileo/CSE handoff generation. This is static/mock coverage only: no real Galileo chart was supplied, no connected server dry-run or workload validation was completed, and install, upgrade, rollback, uninstall, bootstrap, registry, cloud, storage, Helm, and Kubernetes mutation are not implemented by the skill.",
-          "status": "pass",
-          "targets": [
-            "Offline synthetic pinned Stack and galileoctl render, parser, validation, and handoff-contract fixtures"
-          ]
-        },
-        "live_read_only": {
-          "evidence": [
-            "skills/shared/references/galileo_on_prem_stack_validation_evidence.json"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Read-only discovery confirmed Kubernetes 1.31.14, Helm 3.14.4, MicroK8s HA, and three Ready nodes. No Galileo chart or workload was present, so connected Stack rendering/preflight, CRD and release observation, production storage/routing/TLS, backup/restore, GPU inference, application smoke tests, and soak remain unverified. Install, upgrade, rollback, uninstall, bootstrap, registry, cloud, storage, Helm, and Kubernetes mutation were neither attempted nor authorized and are Galileo/CSE joint-session handoffs.",
-          "status": "partial",
-          "targets": [
-            "Three-node MicroK8s CPU-only lab"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -5912,7 +5912,19 @@
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "integration_mock": {
+          "evidence": [
+            "tests/test_galileo_on_prem_optional.py"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation.",
+          "status": "pass",
+          "targets": [
+            "Pinned standalone and umbrella-owned Agent Control lifecycle fixtures"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -5941,19 +5953,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "integration_mock": {
-          "evidence": [
-            "tests/test_galileo_on_prem_optional.py"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation.",
-          "status": "pass",
-          "targets": [
-            "Pinned standalone and umbrella-owned Agent Control lifecycle fixtures"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -5973,7 +5973,19 @@
       "documented_skill_handoffs": [],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "integration_mock": {
+          "evidence": [
+            "tests/test_galileo_on_prem_optional.py"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation.",
+          "status": "pass",
+          "targets": [
+            "Pinned standalone and umbrella-owned Luna Studio lifecycle fixtures"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -6002,19 +6014,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "integration_mock": {
-          "evidence": [
-            "tests/test_galileo_on_prem_optional.py"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Immutable render and validation, parent ownership binding, stable-version lifecycle gates, target-bound preflight, private input snapshots, exact rendered-image evidence, final rechecks, uninstall safety, and adversarial secret, path, and bundle-integrity cases passed without a live cluster mutation.",
-          "status": "pass",
-          "targets": [
-            "Pinned standalone and umbrella-owned Luna Studio lifecycle fixtures"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -6034,7 +6034,19 @@
       "documented_skill_handoffs": [],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "integration_mock": {
+          "evidence": [
+            "tests/test_galileo_on_prem_optional.py"
+          ],
+          "last_verified": "2026-08-13",
+          "notes": "Immutable offline assembly and verification, safe extraction, exact chart and digest inventory, Stack seed/final and optional-child evidence binding, endpoint allowlisting, architecture checks, and adversarial tamper, symlink, extra-file, missing-image, and tag-only cases passed without registry writes or a live cluster mutation.",
+          "status": "pass",
+          "targets": [
+            "Synthetic OCI-layout, chart, binary, model, and no-egress air-gap fixtures"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -6063,19 +6075,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "integration_mock": {
-          "evidence": [
-            "tests/test_galileo_on_prem_optional.py"
-          ],
-          "last_verified": "2026-08-13",
-          "notes": "Immutable offline assembly and verification, safe extraction, exact chart and digest inventory, Stack seed/final and optional-child evidence binding, endpoint allowlisting, architecture checks, and adversarial tamper, symlink, extra-file, missing-image, and tag-only cases passed without registry writes or a live cluster mutation.",
-          "status": "pass",
-          "targets": [
-            "Synthetic OCI-layout, chart, binary, model, and no-egress air-gap fixtures"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -6099,7 +6099,19 @@
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "live_read_only": {
+          "evidence": [
+            "skills/shared/references/galileo_mcp_server_validation_evidence.json"
+          ],
+          "last_verified": "2026-07-08",
+          "notes": "Direct authenticated HTTP and the rendered dependency-free stdio bridge both initialized successfully. Nine-tool discovery and schema checks plus two read-only calls passed without retaining tenant results or secrets. Write-capable tools were intentionally not invoked in this read-only dimension. An unauthenticated contract recheck on 2026-08-20 observed server version 1.29.0 with the same nine tools and byte-identical required arguments, property keys, and input-schema SHA-256 fingerprints, so the checked-in pins were refreshed to 1.29.0; last_verified stays 2026-07-08 because the authorized two-profile read-only dimension was not re-run.",
+          "status": "pass",
+          "targets": [
+            "Galileo EvalsInIDEServer 1.28.1 using two authorized tenant profiles for DefenseClaw on AWS EKS"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -6128,19 +6140,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "live_read_only": {
-          "evidence": [
-            "skills/shared/references/galileo_mcp_server_validation_evidence.json"
-          ],
-          "last_verified": "2026-07-08",
-          "notes": "Direct authenticated HTTP and the rendered dependency-free stdio bridge both initialized successfully. Nine-tool discovery and schema checks plus two read-only calls passed without retaining tenant results or secrets. Write-capable tools were intentionally not invoked in this read-only dimension. An unauthenticated contract recheck on 2026-08-20 observed server version 1.29.0 with the same nine tools and byte-identical required arguments, property keys, and input-schema SHA-256 fingerprints, so the checked-in pins were refreshed to 1.29.0; last_verified stays 2026-07-08 because the authorized two-profile read-only dimension was not re-run.",
-          "status": "pass",
-          "targets": [
-            "Galileo EvalsInIDEServer 1.28.1 using two authorized tenant profiles for DefenseClaw on AWS EKS"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -6167,43 +6167,6 @@
         "splunk-observability-otel-collector-setup"
       ],
       "enterprise_compatibility": "conditional",
-      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
-      "functional_status": "partial",
-      "observation": {
-        "evidence": [
-          "skills/shared/references/enterprise-10.6-galileo-export-evidence.json",
-          "skills/shared/references/enterprise-10.6-galileo-one-off-evidence.json"
-        ],
-        "last_verified": "2026-10-08",
-        "notes": "Selected one-off Galileo Observe export sent one trace to CA/hostname-verified Enterprise HEC; exact correlation and one-event retention after restart passed. Owned Splunk input/index/token/data deleted. Tenant MinIO refuses connections and child/parent deletion return HTTP500; exact owned Galileo project/stream remain HTTP200. External infrastructure owner and exact-ID cleanup next action recorded; onboarding date remains unknown under existing run-scoped authorization.",
-        "status": "partial"
-      },
-      "required_evidence": [
-        "reviewed render/preflight",
-        "authenticated operation and readback",
-        "health and persistence"
-      ],
-      "required_skills": [],
-      "selected_packages": [],
-      "skill": "splunk-agent-observability-platform-setup",
-      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
-      "validation_entrypoint": "bash skills/splunk-agent-observability-platform-setup/scripts/validate.sh",
-      "workflow": "Render, validate, and optionally apply post-deployment Galileo readiness and object lifecycle for an already-running instance; covers AI Assistant, dashboards, alerts, experiment groups, datasets, Observe, Evaluate, Protect, Luna application workflows, Agent Observability Controls, multimodal telemetry, Splunk HEC/OTLP/Collector, dashboards, and detectors while delegating Kubernetes and packaged-service deployment to the Galileo On-Prem suite"
-    },
-    {
-      "child_results": [
-        {
-          "enterprise_compatibility": "conditional",
-          "functional_status": "partial",
-          "skill": "splunk-agent-observability-platform-setup"
-        }
-      ],
-      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
-      "documented_skill_handoffs": [
-        "splunk-agent-observability-platform-setup"
-      ],
-      "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {
         "integration_mock": {
@@ -6240,6 +6203,43 @@
           ]
         }
       },
+      "functional_status": "partial",
+      "observation": {
+        "evidence": [
+          "skills/shared/references/enterprise-10.6-galileo-export-evidence.json",
+          "skills/shared/references/enterprise-10.6-galileo-one-off-evidence.json"
+        ],
+        "last_verified": "2026-10-08",
+        "notes": "Selected one-off Galileo Observe export sent one trace to CA/hostname-verified Enterprise HEC; exact correlation and one-event retention after restart passed. Owned Splunk input/index/token/data deleted. Tenant MinIO refuses connections and child/parent deletion return HTTP500; exact owned Galileo project/stream remain HTTP200. External infrastructure owner and exact-ID cleanup next action recorded; onboarding date remains unknown under existing run-scoped authorization.",
+        "status": "partial"
+      },
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
+      "skill": "splunk-agent-observability-platform-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-platform-setup/scripts/validate.sh",
+      "workflow": "Render, validate, and optionally apply post-deployment Galileo readiness and object lifecycle for an already-running instance; covers AI Assistant, dashboards, alerts, experiment groups, datasets, Observe, Evaluate, Protect, Luna application workflows, Agent Observability Controls, multimodal telemetry, Splunk HEC/OTLP/Collector, dashboards, and detectors while delegating Kubernetes and packaged-service deployment to the Galileo On-Prem suite"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "conditional",
+          "functional_status": "partial",
+          "skill": "splunk-agent-observability-platform-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-platform-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -6261,35 +6261,6 @@
         "splunk-agent-observability-platform-setup"
       ],
       "enterprise_compatibility": "not-applicable",
-      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
-      "functional_status": "not-applicable",
-      "observation": null,
-      "required_evidence": [
-        "reviewed render/preflight",
-        "authenticated operation and readback",
-        "health and persistence"
-      ],
-      "required_skills": [],
-      "selected_packages": [],
-      "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
-      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
-      "validation_entrypoint": "bash skills/splunk-agent-observability-lemonade-instrumentation-setup/scripts/validate.sh",
-      "workflow": "Choose native metadata-only or caller-side agent instrumentation, render an exact privacy-safe collector fan-out, prevent duplicate Galileo LLM records, and prove Galileo/Splunk delivery with canaries and backend readback"
-    },
-    {
-      "child_results": [
-        {
-          "enterprise_compatibility": "not-applicable",
-          "functional_status": "not-applicable",
-          "skill": "splunk-agent-observability-lemonade-instrumentation-setup"
-        }
-      ],
-      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
-      "documented_skill_handoffs": [
-        "splunk-agent-observability-lemonade-instrumentation-setup"
-      ],
-      "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {
         "integration_mock": {
@@ -6326,6 +6297,35 @@
           ]
         }
       },
+      "functional_status": "not-applicable",
+      "observation": null,
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
+      "skill": "splunk-agent-observability-lemonade-instrumentation-setup",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-agent-observability-lemonade-instrumentation-setup/scripts/validate.sh",
+      "workflow": "Choose native metadata-only or caller-side agent instrumentation, render an exact privacy-safe collector fan-out, prevent duplicate Galileo LLM records, and prove Galileo/Splunk delivery with canaries and backend readback"
+    },
+    {
+      "child_results": [
+        {
+          "enterprise_compatibility": "not-applicable",
+          "functional_status": "not-applicable",
+          "skill": "splunk-agent-observability-lemonade-instrumentation-setup"
+        }
+      ],
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-agent-observability-lemonade-instrumentation-setup"
+      ],
+      "enterprise_compatibility": "delegated",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [
@@ -6400,7 +6400,19 @@
       ],
       "enterprise_compatibility": "not-applicable",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {},
+      "existing_validation_dimensions": {
+        "live_read_only": {
+          "evidence": [
+            "skills/shared/references/galileo_agent_control_validation_evidence.json"
+          ],
+          "last_verified": "2026-07-08",
+          "notes": "Deployment readiness and health passed; an unauthenticated protected read was rejected and the same read succeeded with a file-sourced API key without retaining the response. Credential-bearing Agent Control and Splunk HEC URL/redirect regressions also passed. Mutating control and sink workflows were not invoked.",
+          "status": "pass",
+          "targets": [
+            "Deployed Agent Control server for DefenseClaw on AWS EKS"
+          ]
+        }
+      },
       "functional_status": "not-applicable",
       "observation": null,
       "required_evidence": [
@@ -6429,19 +6441,7 @@
       ],
       "enterprise_compatibility": "delegated",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
-      "existing_validation_dimensions": {
-        "live_read_only": {
-          "evidence": [
-            "skills/shared/references/galileo_agent_control_validation_evidence.json"
-          ],
-          "last_verified": "2026-07-08",
-          "notes": "Deployment readiness and health passed; an unauthenticated protected read was rejected and the same read succeeded with a file-sourced API key without retaining the response. Credential-bearing Agent Control and Splunk HEC URL/redirect regressions also passed. Mutating control and sink workflows were not invoked.",
-          "status": "pass",
-          "targets": [
-            "Deployed Agent Control server for DefenseClaw on AWS EKS"
-          ]
-        }
-      },
+      "existing_validation_dimensions": {},
       "functional_status": "pending",
       "observation": null,
       "required_evidence": [

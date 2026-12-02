@@ -7,7 +7,7 @@ CANONICAL_SCRIPT="skills/${CANONICAL_SKILL}/scripts/setup.sh"
 
 usage() {
     cat <<EOF
-DEPRECATED ALIAS: ${LEGACY_SKILL}
+DEPRECATED ALIAS: ${LEGACY_SKILL} (help-only compatibility alias; replaced_by ${CANONICAL_SKILL})
 
 This skill is deprecated and replaced by ${CANONICAL_SKILL}.
 Use the canonical script instead:
@@ -21,8 +21,8 @@ case "${1:-}" in
         exit 0
         ;;
     *)
-        printf 'ERROR: %s is a deprecated compatibility alias. Use %s (%s) instead.\n' \
+        printf "ERROR: %s is a deprecated help-only compatibility alias (replaced_by '%s'). Use %s instead.\n" \
             "${LEGACY_SKILL}" "${CANONICAL_SKILL}" "${CANONICAL_SCRIPT}" >&2
-        exit 1
+        exit 2
         ;;
 esac
