@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_verified": "2026-09-28",
+  "last_verified": "2026-12-02",
   "basis": "Public Splunk Agent Observability documentation index, SaaS capabilities, product guides, and Python SDK reference. A documented route is a candidate action, not proof of tenant entitlement or live success.",
   "api_reference_groups": [
     "annotation",
@@ -342,6 +342,22 @@
       "source_url": "https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/custom-evaluators-ui-llm"
     },
     {
+      "id": "decision-model-evaluator",
+      "deployment": "both",
+      "api_groups": [
+        "data",
+        "integrations"
+      ],
+      "create": "documented: configure TypeSafe Jev decision model integration and create custom decision model evaluator in UI/SDK (released 2026-10-27)",
+      "update": "documented: create/update decision model evaluator version or integration settings with protected credentials",
+      "delete": "documented: delete owned evaluator or decision model integration by exact ID where supported",
+      "verify": "Test decision model evaluator against safe staging input and inspect classification output and latency",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/evaluators/custom-evaluators/custom-decision-model-evaluators.md",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/sdk-api/third-party-integrations/decision-models/decision-models.md"
+      ]
+    },
+    {
       "id": "custom-code-evaluator",
       "deployment": "on-premises",
       "api_groups": [
@@ -548,8 +564,8 @@
       "create": "documented: Agent Stream > Alerts > Create alert with evaluator, aggregation, threshold, window, and destination",
       "update": "not-documented: inspect target Alerts UI for exact edit or disable action",
       "delete": "not-documented: inspect target Alerts UI for exact delete action before removing an alert",
-      "verify": "Read saved alert and Active/Failed destination status; send safe test event",
-      "source_url": "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs"
+      "verify": "Read saved alert, Active/Failed destination status, Alert history (Alerts tab > View all history with trace drilldown and Trends overlay, 2026-11-24), and send safe test event",
+      "source_url": "https://agent-observability-docs.splunk.com/how-to-guides/basics/set-up-alerts-on-logs.md"
     },
     {
       "id": "custom-dashboard",
@@ -558,10 +574,13 @@
         "trends_dashboard"
       ],
       "create": "not-documented: SaaS capability names dashboard creation; inspect target UI or supported create-dashboard endpoint before creating",
-      "update": "documented in REST reference: Update Trends and widget/section updates",
+      "update": "documented in REST reference: Update Trends, widget/section updates, and dashboard access control / shared editing with Users, Managers, Admins, and groups (2026-11-24)",
       "delete": "documented in REST reference: Delete Dashboard by exact ID",
-      "verify": "List dashboards and confirm owner, visibility, and populated widgets",
-      "source_url": "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards"
+      "verify": "List dashboards and confirm owner, org-level role permissions, shared-editing access, visibility, and populated widgets",
+      "source_url": "https://agent-observability-docs.splunk.com/api-reference/trends_dashboard/list-dashboards",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md"
+      ]
     },
     {
       "id": "dashboard-section-widget",
@@ -699,11 +718,14 @@
       "id": "signals",
       "deployment": "both",
       "api_groups": [],
-      "create": "not-applicable: Signals are discovered by product processing, not user-created policy objects",
-      "update": "not-documented: inspect current UI for triage/status action",
+      "create": "not-applicable: Signals are discovered by product processing (45 agent failure patterns as of 2026-11-05), not user-created policy objects",
+      "update": "documented: configure Signals scheduled runs, reasoning model, and Signals Labels in UI; Fix in your codebase uses SAO MCP with Codex/Cursor as unapproved recommendations",
       "delete": "not-documented: inspect current UI for supported dismissal/removal action",
-      "verify": "Read signal ID, stream, time window, and linked evidence",
-      "source_url": "https://agent-observability-docs.splunk.com/concepts/signals"
+      "verify": "Read signal ID, Signals Labels, schedule/reasoning-model settings, stream, time window, and linked evidence",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/signals/signals.md",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/concepts/signals/signals-labels.md"
+      ]
     },
     {
       "id": "integration-cost-report",
@@ -762,11 +784,14 @@
       "api_groups": [
         "data"
       ],
-      "create": "documented in REST reference: Create LLM, Code, Preset, Luna, or Luna3 Scorer Version subject to deployment availability",
-      "update": "documented: validate and restore scorer versions or update scorer scope where metrics_rbac is enabled",
+      "create": "documented in REST reference: Create LLM, Code, Preset, Luna, or Luna3 (GA 2026-10-09) Scorer Version subject to deployment availability",
+      "update": "documented: validate and restore scorer versions or update project/role evaluator access scope (2026-10-13) where metrics_rbac is enabled",
       "delete": "not-documented: no general scorer-version delete route in public REST reference",
-      "verify": "Read exact scorer/version ID, type, scope, and safe evaluation result",
-      "source_url": "https://agent-observability-docs.splunk.com/api-reference/data/create-llm-scorer-version"
+      "verify": "Read exact scorer/version ID, type, project/role access scope, and safe evaluation result",
+      "source_url": "https://agent-observability-docs.splunk.com/api-reference/data/create-llm-scorer-version",
+      "source_urls": [
+        "https://agent-observability-docs.splunk.com/concepts/access-control.md#evaluator-access"
+      ]
     },
     {
       "id": "luna-studio-project",
@@ -824,11 +849,11 @@
       "api_groups": [
         "users"
       ],
-      "create": "not-applicable: Admin, Manager, User, and Read-only are built-in roles; no documented custom-role creation",
-      "update": "documented: admin/manager uses Users UI to assign a built-in role to an existing user; Manager is Enterprise-only",
+      "create": "not-applicable: Admin, Manager, User, Read-only, and Annotator (2026-11-10, scoped to shared annotation queues) are built-in roles; no documented custom-role creation",
+      "update": "documented: admin/manager uses Users UI to assign a built-in role (including Annotator for SMEs) to an existing user; Manager is Enterprise-only",
       "delete": "not-documented: inspect Users UI for role unassignment or set an approved replacement role before removing access",
-      "verify": "Read effective user role and project/group collaborator access after change",
-      "source_url": "https://agent-observability-docs.splunk.com/concepts/access-control"
+      "verify": "Read effective user role and project/group/annotation-queue collaborator access after change",
+      "source_url": "https://agent-observability-docs.splunk.com/concepts/access-control.md#organization-level-roles-on-premises"
     },
     {
       "id": "saas-observability-access-token",

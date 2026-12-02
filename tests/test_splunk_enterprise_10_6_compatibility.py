@@ -32,7 +32,7 @@ def test_four_segment_enterprise_version_and_cloud_train_are_separate() -> None:
 def test_all_canonical_skills_have_explicit_enterprise_10_6_status() -> None:
     payload = load_audit().audit()
     assert payload["ok"] is True
-    assert payload["skill_count"] == 170
+    assert payload["skill_count"] == 171
     assert payload["counts"]["blocked"] == 1
     assert payload["counts"]["conditional"] > 0
     assert payload["counts"]["delegated"] > 0
@@ -136,7 +136,7 @@ def test_audit_json_from_relocated_library_without_git_or_credentials(tmp_path) 
     assert result.returncode == 0, result.stderr
     payload = json.loads(result.stdout)
     assert payload["ok"] is True
-    assert payload["skill_count"] == 170
+    assert payload["skill_count"] == 171
 
 
 def test_enterprise_matrix_escapes_package_table_separators() -> None:

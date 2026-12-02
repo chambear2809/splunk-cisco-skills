@@ -166,6 +166,7 @@ LOCAL_ARTIFACT_ROOTS = [
     "splunk-platform-pki-rendered",
     "splunk-platform-restart-rendered",
     "splunk-platform-sizing-rendered",
+    "splunk-agent-observability-sizing-rendered",
     "splunk-public-exposure-rendered",
     "splunk-search-head-cluster-rendered",
     "splunk-secure-gateway-rendered",

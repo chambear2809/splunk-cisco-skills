@@ -123,17 +123,19 @@ only for `localhost`, `*.localhost`, or loopback IP validation fixtures.
      other Galileo capability outside the live MCP tool catalog: explicit
      handoff, not silent omission
 
-### July 7-August 7, 2026 product boundaries
+### July 7-November 11, 2026 product boundaries
 
-The reviewed July 7, July 21, August 4, and August 7 releases add platform and
-documentation boundaries, not new tools in the observed 9-tool MCP catalog.
-Keep these explicit when planning MCP client setup:
+The reviewed July 7 through November 11, 2026 releases add platform and
+documentation boundaries, not new tools in the observed 9-tool Galileo MCP
+catalog. Keep these explicit when planning MCP client setup:
 
-- AI Assistant is an enterprise beta console feature that requires a configured
-  LLM integration and support enablement. It is currently read-only and has no
-  documented public Assistant API or MCP tool. It now works throughout Galileo
-  debugging and prioritizes signals by criticality. Hand off readiness,
-  enablement, and console evidence to `galileo-platform-setup`.
+- AI Assistant is a console feature (enterprise beta in legacy Galileo; GA on
+  Splunk Agent Observability SaaS via Splunk Observability Cloud AI Assistant
+  as of 2026-10-13) that requires a configured LLM integration / entitlement.
+  It is currently read-only and has no documented public Assistant API or
+  Galileo MCP tool. Hand off readiness, enablement, and console evidence to
+  `galileo-platform-setup` (or `splunk-agent-observability-setup` for SAO
+  tenants).
 - Global dashboards span projects and log streams in the console. The documented
   public Trends API remains project/log-stream scoped, so do not claim global
   dashboard CRUD automation; hand off UI readiness and evidence.
@@ -149,15 +151,24 @@ Keep these explicit when planning MCP client setup:
 - Annotation Queues are generally available, but the observed MCP catalog has no
   queue lifecycle tool. Hand off queue access, assignment, annotation, export,
   and validation to `galileo-platform-setup`.
-- AI-assisted custom-code metrics, organization billing usage, Model Pricing,
-  Integration Costs, Trace Count alerts, and multimodal evaluation metrics are
-  platform or console workflows outside this MCP setup skill.
+- AI-assisted custom-code metrics, Decision Model Metrics (TypeSafe Jev,
+  2026-10-27), Evaluate Selected Spans (`Full Trace (selected spans)`,
+  2026-11-11), project-scoped and role-based metric access control (2026-10-13),
+  organization billing usage, Model Pricing, Integration Costs, Trace Count
+  alerts, and multimodal evaluation metrics are platform or console workflows
+  outside this MCP setup skill.
 - GPT 5.6 Sol, Terra, and Luna availability and console theme selection are
   platform state or operator preference, not MCP configuration capabilities.
 - As of August 7, Galileo is named Splunk Agent Observability. The legacy docs
   apply to customers onboarded before that date; customers onboarded later use
   `agent-observability-docs.splunk.com`. For an August 7 onboarding, verify the
   tenant's linked documentation rather than inferring the documentation epoch.
+- **Splunk Agent Observability MCP Signals "Fix in your codebase" boundary
+  (2026-11-05)**: Signals "Fix in your codebase" integration with Codex and
+  Cursor belongs to the post-rebrand Splunk Agent Observability MCP server
+  (`splunk-agent-observability-setup`), not the legacy 9-tool Galileo MCP
+  catalog. Treat generated codebase suggestions as unapproved recommendations
+  until reviewed and explicitly applied.
 
 ## Safe First Command
 

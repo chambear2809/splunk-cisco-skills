@@ -246,6 +246,7 @@ plan by itself is not successful completion of a requested live change.
 | `splunk-enterprise-host-setup` | `ssh`, `sudo`; package checksum tools from the host OS. | Target Linux hosts; Splunk Enterprise package access; role/topology settings for search/indexer/HF/cluster membership. |
 | `splunk-enterprise-kubernetes-setup` | `kubectl`, `helm`; `aws` for optional EKS kubeconfig helper. | Kubernetes cluster access; Splunk Operator for Kubernetes or Splunk POD installer/bastion access. |
 | `splunk-platform-sizing` | `python3`. | None; offline sizing calculator (no Splunk connection or credentials required). |
+| `splunk-agent-observability-sizing` | `python3`. | None; offline Splunk Agent Observability on-premises (`galileo-stack`) sizing calculator (no cluster or credentials required). |
 | `splunk-enterprise-public-exposure-hardening` | `openssl`, `nc`, `curl`; optional `aws`/ACS/firewall/WAF handoff tools. | On-prem Splunk Enterprise admin access; reverse proxy/firewall/WAF ownership; explicit public-exposure acceptance. |
 | `splunk-federated-search-setup` | `PyYAML`; `curl`. | Splunk Enterprise REST access for federated provider/index configuration; remote provider details and credentials files. |
 | `splunk-hec-service-setup` | Shared baseline. | Splunk Enterprise REST or Splunk Cloud ACS access; HEC index/token naming plan; HEC receiver URL decisions. |

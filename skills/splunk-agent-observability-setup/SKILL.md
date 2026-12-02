@@ -97,9 +97,13 @@ SDK, API, local file, or child-skill action is available.
    separately entitled subscription. Free Edition is documented as available
    without a fixed trial and supports up to 15 hosts; paid access/entitlement
    steps can require the Splunk account team. Do not assume every SaaS feature is
-   enabled for every organization. The on-premises release is announced, but
-   the public docs do not provide a complete install/upgrade runbook; use a
-   support-assisted deployment handoff unless current official release-specific
+   enabled for every organization. The on-premises release is announced, and
+   official on-premises deployment docs are hosted in the authenticated Splunk
+   Agent Observability On-Premises Deployment Portal
+   (`https://helm.sao.splunkcloud.com/` / `https://helm.galileo.ai/`, sign-in
+   required for `/docs/...`); delegate `galileo-stack` pod/node/GPU/PVC
+   footprint sizing to `splunk-agent-observability-sizing` and use a
+   support-assisted deployment handoff unless current entitled release-specific
    instructions and an approved customer procedure are available.
 3. **Inspect available tools and permissions.** Prefer an already connected,
    organization-approved Splunk Agent Observability MCP server for supported
@@ -179,28 +183,41 @@ actions and documented gaps. It includes, at minimum:
   NVIDIA NIM), custom logging, MCP tool-call spans, Agent Streams, sessions,
   traces/spans, metadata/tags, multimodal content, distributed tracing,
   saved views, search/export, and data maintenance;
-- built-in, LLM-as-a-judge, Luna, custom code, composite, and local experiment
-  evaluators; assignment, sampling/feedback/autotune behavior, test cases,
-  Luna Studio training/deployment, and evaluation-cost review;
+- built-in, LLM-as-a-judge, Luna (including Luna-3 GA), decision model
+  (TypeSafe Jev), custom code, composite, and local experiment evaluators;
+  assignment, project/role evaluator access control, sampling/feedback/autotune
+  behavior, test cases, Luna Studio training/deployment, and evaluation-cost
+  review;
 - projects, datasets, prompts, runs, experiment groups/comparison, and code,
   playground, or unit-test experiment paths;
-- Agent Control policy/runtime setup and monitoring, annotations and queues,
-  Signals, on-premises AI Assistant, Tokenomics, model pricing, integration
-  costs, alerts, rankings, Trends dashboards, and Run Insights where documented;
+- Agent Control policy/runtime setup and monitoring, annotations and queues
+  (including the on-premises organization-level Annotator role), Signals (45
+  agent failure patterns, Signals Labels, scheduled runs, reasoning model
+  configuration, and MCP "Fix in your codebase"), AI Assistant (SaaS via Splunk
+  Observability Cloud AI Assistant and on-premises), Tokenomics, model pricing,
+  integration costs, alerts and alert history, rankings, Trends dashboards with
+  role-based access control, and Run Insights where documented;
 - MCP server setup and current maturity, supported API/SDK surfaces, SaaS
-  billing and limits, Cisco Cloud Control entry points, release notes, and
-  troubleshooting/error catalog.
+  billing, 30-day default SaaS trace retention visibility, and limits, Cisco
+  Cloud Control entry points, release notes, and troubleshooting/error catalog.
 
 Deployment-specific boundaries include the current SaaS feature differences:
-SaaS has limited preset Luna evaluator support (Prompt Injection, Toxicity,
-Sexism, and PII only), does not offer Luna fine-tuning, custom code evaluators,
-or AI Assistant, and does not surface Agent Observability inputs/outputs in APM
-pages or Observability Cloud global search. Recheck the official comparison
-before each plan because this product is changing quickly.
+SaaS has limited preset Luna evaluator support (5 presets: Prompt Injection,
+Toxicity, Sexism, PII, and Context Adherence, with Luna-3 GA across `us0`,
+`us1`, `eu0`, and `au0`), does not offer Luna fine-tuning or custom code
+evaluators, and does not surface Agent Observability inputs/outputs in APM
+pages or Observability Cloud global search. SaaS now supports AI Assistant
+through Splunk Observability Cloud AI Assistant (released 2026-10-13). For
+on-premises deployments, official installation and upgrade docs live in the
+authenticated Splunk Agent Observability On-Premises Deployment Portal
+(`https://helm.sao.splunkcloud.com/` / `https://helm.galileo.ai/`, sign-in
+required for `/docs/...`). Recheck the official comparison before each plan
+because this product is changing quickly.
 
 Use the first-party Splunk Agent Observability MCP server for its documented
 capabilities when present: dataset creation/status, prompt templates, experiment
-guidance/actions, Signals, integrations, and documentation lookup. This server
+guidance/actions, Signals (including the 2026-11-05 "Fix in your codebase"
+workflow with Codex and Cursor), integrations, and documentation lookup. This server
 is currently documented as under construction. Check its live tools and current
 documentation before invoking it; use feature-specific SDK/API or UI paths for
 unsupported operations. Its presence does not mean it can administer every
@@ -250,6 +267,7 @@ and final validation. Delegate only a clearly bounded component when needed:
 
 | Work | Canonical skill |
 |---|---|
+| On-premises `galileo-stack` pod, node, GPU, and PVC footprint sizing | `splunk-agent-observability-sizing` |
 | Legacy Splunk AI Agent Monitoring or OTel AI telemetry | `splunk-observability-ai-agent-monitoring-setup` |
 | Splunk Observability Cloud AI Infrastructure Monitoring | `splunk-observability-ai-agent-monitoring-setup` and `splunk-observability-otel-collector-setup` |
 | Splunk OTel Collector installation/configuration | `splunk-observability-otel-collector-setup` |

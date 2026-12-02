@@ -18,9 +18,9 @@ def module():
 
 def test_complete_catalog_and_separate_results():
     result = module().build()
-    assert result["skill_count"] == 170
-    assert sum(result["compatibility_counts"].values()) == 170
-    assert sum(result["functional_counts"].values()) == 170
+    assert result["skill_count"] == 171
+    assert sum(result["compatibility_counts"].values()) == 171
+    assert sum(result["functional_counts"].values()) == 171
     for row in result["workflows"]:
         assert row["required_evidence"]
         assert row["cleanup"]

@@ -73,7 +73,16 @@ methods. Do not call the raw Helm path vendor-recommended.
 
 Do not use this skill for Galileo projects, datasets, scorers, model-provider
 configuration, Agent Control ownership, or standalone Luna Studio; route those
-through their dedicated Galileo skills.
+through their dedicated Galileo skills. For early offline pod/node/GPU/PVC
+footprint sizing before chart pinning, use `splunk-agent-observability-sizing`.
+
+The official Splunk Agent Observability On-Premises Deployment Portal is served
+equivalently at `https://helm.sao.splunkcloud.com` and `https://helm.galileo.ai`
+(`/docs/...` requires portal sign-in / HTTP 401). Node-pool topology supports
+both the 3-pool layout (`galileo-core`, `galileo-runner`, optional `galileo-ml`)
+and the 4-pool SAO On-Prem layout adding `galileo-node-type=galileo-data`
+(dedicated ClickHouse 1 shard / 2 replicas across separate failure zones, x86
+AVX2, backup sidecar overhead, or optional ClickHouse Cloud mode).
 
 ## Workflow Overview
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk Agent Observability Sizing"
+  short_description: "Size Splunk Agent Observability on-prem pods, GPUs, and nodes"
+  default_prompt: "Use $splunk-agent-observability-sizing to estimate Kubernetes pods, vCPU, memory, GPUs, PVCs, external services, and node pools for an on-premises Splunk Agent Observability (galileo-stack) deployment, and render a sizing report, sizing.json, and interactive calculator."

@@ -79,12 +79,41 @@ target identity, load-balancing/TLS/storage inputs, backups, approval evidence,
 runtime chart inventory, GPU capacity evidence, production HA, restore drills,
 and the three-day incident-free production soak.
 
-The current deployment guide labels the pools
-`galileo-node-type=galileo-core`,
-`galileo-node-type=galileo-runner`, and
-`galileo-node-type=galileo-ml`. The renderer fails closed on different values;
-a future chart-specific change requires reviewed package/CSE evidence and an
-explicit contract revision.
+The current deployment guide (Splunk Agent Observability On-Premises Deployment
+Portal, served at both `https://helm.sao.splunkcloud.com` and
+`https://helm.galileo.ai`, with `/docs/...` gated behind HTTP 401 sign-in)
+labels the pools:
+
+- `galileo-node-type=galileo-core` (core services plus fixed workloads:
+  ClickHouse Keeper 3 pods, RabbitMQ 3 pods, and monitoring/operator overhead),
+- `galileo-node-type=galileo-runner` (runner workloads including the `Forecast`
+  Tokenomics runner),
+- `galileo-node-type=galileo-ml` (optional Wizard GPU pool: NVIDIA driver R580
+  or newer, 324 GiB pod memory limit, `>= 2` replicas HA guidance), and
+- optional `galileo-node-type=galileo-data` (dedicated ClickHouse data pool:
+  1 shard / 2 replicas across separate failure zones, min 2 nodes, x86 AVX2
+  requirement, backup sidecar `+0.5 CPU / +1 GiB` request and `+2 CPU / +4 GiB`
+  limit; optional ClickHouse Cloud mode removes the in-cluster ClickHouse data
+  pool).
+
+The renderer accepts both 3-pool (`core`, `runner`, `ml`) and 4-pool (`core`,
+`runner`, `ml`, `data`) topologies and fails closed on unknown
+`galileo-node-type` values; a future chart-specific change requires reviewed
+package/CSE evidence and an explicit contract revision.
+
+Storage and external data-service baselines from the current SAO On-Prem
+Deployment Portal:
+
+- **Kubernetes version**: Current SAO On-Prem docs specify Kubernetes 1.32 or
+  higher, conflicting with earlier 1.24 / 1.25 / 1.27 pages. Keep
+  `max(floor, Chart.yaml kubeVersion)` and treat the pinned chart and written
+  CSE guidance as authoritative.
+- **Persistent storage**: SSD-backed dynamic provisioning with at least
+  200 MiB/s sustained write throughput (HDD is unsupported).
+- **PostgreSQL**: PostgreSQL 16 (minimum 2 vCPU / 4 GB baseline).
+- **Redis**: Redis 6+ HA non-cluster topology (1 GB baseline).
+- **Object storage**: Current SAO sizing guidance references 4 buckets while
+  legacy Galileo docs reference 5 buckets; the exact pinned chart wins.
 
 ## Immutable bundle
 

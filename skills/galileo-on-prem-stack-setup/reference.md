@@ -67,14 +67,36 @@ pre-existing live CRDs. No CRD is created or changed.
 
 ## Official Installation Methods
 
-The current Installation Guide defines galileoctl, umbrella Helm CLI,
-deployment script, and step-by-step. galileoctl's UI is identified for first
-install and its CLI is the workstation/CI alternative. The UI/CLI can install
-the umbrella chart; it is not validation-only. Method A/B pinned chart artifact
-inspection is supported. Method C has an explicit script/config artifact gap,
-and Method D has an explicit ordered chart/release/dependency gap. All four are
-non-executing handoffs in this skill. One method owns a release for its full
-lifecycle.
+The current Installation Guide (Splunk Agent Observability On-Premises
+Deployment Portal at both `https://helm.sao.splunkcloud.com` and
+`https://helm.galileo.ai`; `/docs/...` requires sign-in / HTTP 401) defines
+galileoctl, umbrella Helm CLI, deployment script, and step-by-step. galileoctl's
+UI is identified for first install and its CLI is the workstation/CI
+alternative. The UI/CLI can install the umbrella chart; it is not
+validation-only. Method A/B pinned chart artifact inspection is supported.
+Method C has an explicit script/config artifact gap, and Method D has an
+explicit ordered chart/release/dependency gap. All four are non-executing
+handoffs in this skill. One method owns a release for its full lifecycle.
+
+## Current SAO On-Prem Topology and Baseline Notes (2026-12-02)
+
+- **Kubernetes version**: Current SAO On-Prem docs specify Kubernetes 1.32 or
+  higher (conflicting with legacy 1.24 / 1.25 / 1.27 references). Preflight
+  enforces `max(floor, Chart.yaml kubeVersion)` with a 1.27 policy floor for
+  compatibility unless the pinned chart `kubeVersion` or CSE requires 1.32+.
+- **Node pools**: Accepts `galileo-core` (core services plus fixed workloads:
+  ClickHouse Keeper 3 pods, RabbitMQ 3 pods, monitoring/operator overhead),
+  `galileo-runner` (including the `Forecast` Tokenomics runner), optional
+  `galileo-ml` (Wizard GPU), and optional `galileo-data` (dedicated ClickHouse
+  1 shard / 2 replicas across separate failure zones, min 2 nodes, x86 AVX2,
+  backup sidecar `+0.5 CPU / +1 GiB` req and `+2 CPU / +4 GiB` limit; optional
+  ClickHouse Cloud mode).
+- **Wizard GPU**: NVIDIA driver R580 or newer, 324 GiB pod memory limit, and
+  `>= 2` replicas HA guidance.
+- **Storage and external services**: SSD dynamic provisioning with 200 MiB/s
+  sustained write (HDD unsupported), PostgreSQL 16 (2 vCPU / 4 GB), Redis 6+ HA
+  non-cluster (1 GB), and object storage bucket count conflict (4 buckets in
+  SAO sizing guide vs 5 in legacy Galileo docs — exact pinned chart wins).
 
 ## Runtime Secret Contract
 

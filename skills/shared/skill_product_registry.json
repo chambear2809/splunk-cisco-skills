@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b"
+    "sha256": "81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8"
   },
   "skill_records": [
     {
@@ -602,6 +602,11 @@
       "replaced_by": null
     },
     {
+      "name": "splunk-agent-observability-sizing",
+      "status": "canonical",
+      "replaced_by": null
+    },
+    {
       "name": "splunk-observability-coding-agent-instrumentation-setup",
       "status": "canonical",
       "replaced_by": null
@@ -1094,7 +1099,8 @@
           "id": "agentic-application-observability",
           "name": "Agentic Application Observability",
           "skills": [
-            "splunk-agent-observability-setup"
+            "splunk-agent-observability-setup",
+            "splunk-agent-observability-sizing"
           ]
         },
         {

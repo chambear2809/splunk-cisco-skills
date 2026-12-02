@@ -781,3 +781,122 @@ def test_matrix_has_stable_complete_contract_rows() -> None:
     by_id = {row["id"]: row for row in payload["features"]}
     cli_boundary = by_id["galileoctl.interface.cli"]["automation_boundary"]
     assert "required first-install UI" in cli_boundary
+
+
+def test_optional_galileo_data_node_pool_accepted_and_unknown_labels_rejected(
+    tmp_path: Path,
+) -> None:
+    spec, output, _ = build_fixture(tmp_path)
+    payload = json.loads(spec.read_text(encoding="utf-8"))
+    payload["node_pools"]["data"] = {
+        "minimum_nodes": 2,
+        "labels": ["galileo-node-type=galileo-data"],
+        "taints": [],
+    }
+    spec.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    spec.chmod(0o600)
+
+    rendered = run(
+        "bash",
+        str(SETUP),
+        "--render",
+        "--validate",
+        "--spec",
+        str(spec),
+        "--galileo-console-url",
+        CONSOLE_URL,
+        "--output-dir",
+        str(output),
+        "--json",
+    )
+    assert rendered.returncode == 0, rendered.stdout + rendered.stderr
+
+    # Unknown galileo-node-type label must fail closed before output is created.
+    bad_label_output = tmp_path / "bad-label-output"
+    bad_payload = json.loads(spec.read_text(encoding="utf-8"))
+    bad_payload["node_pools"]["data"]["labels"] = ["galileo-node-type=galileo-bogus"]
+    bad_spec = write_private(
+        tmp_path / "inputs/bad-label.json",
+        json.dumps(bad_payload, indent=2, sort_keys=True) + "\n",
+    )
+    rejected_label = run(
+        "bash",
+        str(SETUP),
+        "--render",
+        "--spec",
+        str(bad_spec),
+        "--galileo-console-url",
+        CONSOLE_URL,
+        "--output-dir",
+        str(bad_label_output),
+    )
+    assert rejected_label.returncode != 0
+    assert "galileo-node-type" in rejected_label.stdout + rejected_label.stderr
+    assert not bad_label_output.exists()
+
+    # Unknown node_pools key must also fail closed.
+    bad_pool_output = tmp_path / "bad-pool-output"
+    bad_pool_payload = json.loads(spec.read_text(encoding="utf-8"))
+    bad_pool_payload["node_pools"]["bogus"] = {
+        "minimum_nodes": 1,
+        "labels": ["galileo-node-type=galileo-bogus"],
+        "taints": [],
+    }
+    bad_pool_spec = write_private(
+        tmp_path / "inputs/bad-pool.json",
+        json.dumps(bad_pool_payload, indent=2, sort_keys=True) + "\n",
+    )
+    rejected_pool = run(
+        "bash",
+        str(SETUP),
+        "--render",
+        "--spec",
+        str(bad_pool_spec),
+        "--galileo-console-url",
+        CONSOLE_URL,
+        "--output-dir",
+        str(bad_pool_output),
+    )
+    assert rejected_pool.returncode != 0
+    assert "unknown node_pools key" in rejected_pool.stdout + rejected_pool.stderr
+    assert not bad_pool_output.exists()
+
+
+def test_sao_portal_host_equivalence_and_unofficial_host_rejection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import importlib.util
+
+    renderer_path = SKILL / "scripts" / "render_router.py"
+    spec_obj = importlib.util.spec_from_file_location("test_galileo_render_router", renderer_path)
+    assert spec_obj is not None and spec_obj.loader is not None
+    router = importlib.util.module_from_spec(spec_obj)
+    spec_obj.loader.exec_module(router)
+
+    sao_url = "https://helm.sao.splunkcloud.com/docs/deployment/deployment-guide/"
+    matrix_payload = json.loads(MATRIX.read_text(encoding="utf-8"))
+    matrix_payload["official_source_inventory"][0]["url"] = sao_url
+    old_url = "https://helm.galileo.ai/docs/getting-started/overview/"
+    for row in matrix_payload["features"]:
+        row["source_urls"] = [sao_url if u == old_url else u for u in row["source_urls"]]
+
+    sao_matrix = write_private(
+        tmp_path / "sao-matrix.json", json.dumps(matrix_payload, indent=2) + "\n"
+    )
+    ledger_text = (SKILL / "references/source-ledger.md").read_text(encoding="utf-8") + f"\n{sao_url}\n"
+    sao_ledger = write_private(tmp_path / "sao-ledger.md", ledger_text)
+
+    monkeypatch.setattr(router, "MATRIX_PATH", sao_matrix)
+    monkeypatch.setattr(router, "SOURCE_LEDGER_PATH", sao_ledger)
+    loaded, *_ = router.load_matrix()
+    assert loaded["official_source_inventory"][0]["url"] == sao_url
+
+    # Unofficial host must still be rejected.
+    bad_url = "https://unofficial.example.invalid/docs/deployment/deployment-guide/"
+    matrix_payload["official_source_inventory"][0]["url"] = bad_url
+    bad_matrix = write_private(
+        tmp_path / "bad-matrix.json", json.dumps(matrix_payload, indent=2) + "\n"
+    )
+    monkeypatch.setattr(router, "MATRIX_PATH", bad_matrix)
+    with pytest.raises(router.ContractError, match="helm.galileo.ai or helm.sao.splunkcloud.com"):
+        router.load_matrix()

@@ -19,11 +19,28 @@ infrastructure, packaged Agent Control, or Luna Studio deployment.
 - Galileo AI Assistant beta: `https://docs.galileo.ai/concepts/ai-assistant`
 - Galileo generic alert webhooks:
   `https://docs.galileo.ai/how-to-guides/basics/set-up-alerts-on-logs#generic-webhook-notifications`
-- Galileo release notes through August 7, 2026:
+- Galileo release notes through November 11, 2026:
   `https://docs.galileo.ai/release-notes`
 - Splunk Agent Observability documentation for customers onboarded after
   August 7, 2026: `https://agent-observability-docs.splunk.com`
+- Galileo how data reaches Agent Observability:
+  `https://docs.galileo.ai/concepts/logging/how-data-reaches-ao.md`
 - Galileo OpenTelemetry/OpenInference: `https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference`
+- Galileo Mastra integration:
+  `https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/mastra.md`
+- Galileo Vercel AI SDK integration:
+  `https://docs.galileo.ai/sdk-api/third-party-integrations/opentelemetry-and-openinference/vercel-ai.md`
+- Galileo Gemini Enterprise credentials:
+  `https://docs.galileo.ai/sdk-api/third-party-integrations/model-integrations/gemini-enterprise/gemini-enterprise-credentials.md`
+- Galileo Evaluate Selected Spans (`Full Trace (selected spans)`):
+  `https://docs.galileo.ai/concepts/metrics/custom-metrics/trace-selected-spans.md`
+- Galileo Decision Model Metrics & TypeSafe Jev integration:
+  `https://docs.galileo.ai/concepts/metrics/custom-metrics/custom-decision-model-metrics.md`,
+  `https://docs.galileo.ai/sdk-api/third-party-integrations/decision-models/decision-models.md`
+- Galileo Control Metric Access by Project and Role:
+  `https://docs.galileo.ai/concepts/access-control.md#metric-access`
+- Galileo Unsafe Output safety metric:
+  `https://docs.galileo.ai/concepts/metrics/safety-and-compliance/unsafe-output.md`
 - Galileo multimodal observability:
   `https://docs.galileo.ai/concepts/logging/multimodal-observability`
 - Galileo multimodal quality metrics:
@@ -209,13 +226,16 @@ Product coverage surfaces tracked in the matrix:
 - Evaluate experiments and agentic workflow runs
 - Python and TypeScript SDK parity, Observe/Evaluate workflow classes, package
   versioning, and runtime package handoffs
-- Metric taxonomy across agentic, RAG, response-quality, safety/compliance,
-  expression/readability, model-confidence, multimodal-quality, text-to-SQL,
-  and Autotune/metric-improvement handoffs
-- Evaluate metrics, built-in scorers, custom scorers, scorer validation, and
-  scorer settings
-- Scorer governance including Autogen LLM scorers, multipart validation, scorer
-  RBAC/scope, version restore, and scorer health-score read/write handoffs
+- Metric taxonomy across agentic, RAG, response-quality, safety/compliance
+  (including `Unsafe Output`), expression/readability, model-confidence,
+  multimodal-quality, text-to-SQL, and Autotune/metric-improvement handoffs
+- Evaluate metrics, built-in scorers, custom scorers (including Evaluate
+  Selected Spans `Full Trace (selected spans)` for LLM-as-a-judge and decision
+  model metrics, and TypeSafe Jev Decision Model Metrics), scorer validation,
+  and scorer settings
+- Scorer governance including Autogen LLM scorers, multipart validation,
+  project- and role-scoped metric access (`#metric-access`), scorer RBAC/scope,
+  version restore, and scorer health-score read/write handoffs
 - Luna Enterprise, model/provider integrations, model aliases, Model Pricing,
   Integration Costs, organization Billing Usage, and pricing readiness
 - Luna-2 fine-tuning, Luna metric evaluation, experiment use, and feature
@@ -243,11 +263,12 @@ Product coverage surfaces tracked in the matrix:
   Interruption Detection, plus the eight out-of-the-box text, image/PDF, and
   audio metric variants released July 21, 2026
 - Third-party framework integrations and wrappers including A2A, CrewAI,
-  Google ADK, LangChain/LangGraph, Microsoft Agent Framework, OpenAI,
-  OpenAI Agents SDK, Mastra, Pydantic AI, Strands Agents, Vercel AI SDK,
-  custom spans, OpenInference, AWS Bedrock inference profiles, Gemini
-  Enterprise credentials, LangGraph Command/Send, LangChain middleware, and
-  LangChain/LangGraph runtime protection
+  Google ADK native (`galileo-adk`) and OpenTelemetry, LangChain/LangGraph,
+  Microsoft Agent Framework, OpenAI, OpenAI Agents SDK, Mastra, Pydantic AI,
+  Strands Agents, Vercel AI SDK, custom spans, OpenInference, AWS Bedrock
+  inference profiles, Gemini Enterprise credentials, LangGraph Command/Send,
+  LangChain middleware, and LangChain/LangGraph runtime protection, plus
+  ingestion architecture (`how-data-reaches-ao.md`)
 - MCP tool-call logging and tool spans
 - Galileo alerts, email notifications, Slack webhooks, Trace Count system
   metric alerts, and Splunk detector mapping, plus generic webhook delivery

@@ -1,6 +1,6 @@
 # Skill Validation Matrix
 
-_Generated from `skills/catalog.yaml` (SHA-256 `e31a0ab2ea12381846f8989d9acdcf67d2880d2d02741064ee7cd59f7cd9402b`), checked-in skill/test surfaces, and the manifest-generated identity plus maintained evidence in `skills/shared/skill_validation_registry.json` by `skills/shared/scripts/generate_skill_validation_matrix.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (SHA-256 `81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8`), checked-in skill/test surfaces, and the manifest-generated identity plus maintained evidence in `skills/shared/skill_validation_registry.json` by `skills/shared/scripts/generate_skill_validation_matrix.py`; do not edit manually._
 
 This matrix separates checked-in validation capability from observed target
 results. A working `--help` interface is an interface contract; it is never
@@ -17,16 +17,16 @@ target results below. Missing source inputs remain explicit blockers.
 
 | Dimension | Skills | What the count means |
 | --- | ---: | --- |
-| Interface contract | 170 / 170 | CI can invoke the checked-in validator help surface. |
-| Direct automated test reference | 168 / 170 | At least one test file names the exact skill or is its dedicated module; this does not imply full behavioral coverage. |
-| Dedicated test module | 66 / 170 | A `test_<skill_name>` Python or Bats module exists. |
-| Standalone offline smoke | 20 / 170 | The skill ships `scripts/smoke_offline.sh`. |
-| Advertised live mode | 71 / 170 | Validator help explicitly exposes `--live`; availability is not a pass result. |
-| Strict/completion mode | 57 / 170 | Validator help exposes `--strict` or `--completion`. |
-| TA/app completion gate | 71 / 170 | The skill requires ingest plus dashboard/macro evidence, or no-dashboard proof. |
-| Recorded integration/mock result | 10 / 170 | A sanitized result is checked into the evidence registry. |
-| Recorded live read-only result | 7 / 170 | A sanitized target-backed read-only result is checked in. |
-| Recorded live apply/E2E result | 19 / 170 | A sanitized apply/readback/rollback or E2E result is checked in. |
+| Interface contract | 171 / 171 | CI can invoke the checked-in validator help surface. |
+| Direct automated test reference | 169 / 171 | At least one test file names the exact skill or is its dedicated module; this does not imply full behavioral coverage. |
+| Dedicated test module | 67 / 171 | A `test_<skill_name>` Python or Bats module exists. |
+| Standalone offline smoke | 20 / 171 | The skill ships `scripts/smoke_offline.sh`. |
+| Advertised live mode | 71 / 171 | Validator help explicitly exposes `--live`; availability is not a pass result. |
+| Strict/completion mode | 57 / 171 | Validator help exposes `--strict` or `--completion`. |
+| TA/app completion gate | 71 / 171 | The skill requires ingest plus dashboard/macro evidence, or no-dashboard proof. |
+| Recorded integration/mock result | 10 / 171 | A sanitized result is checked into the evidence registry. |
+| Recorded live read-only result | 7 / 171 | A sanitized target-backed read-only result is checked in. |
+| Recorded live apply/E2E result | 19 / 171 | A sanitized apply/readback/rollback or E2E result is checked in. |
 
 ## Interpretation
 
@@ -109,6 +109,7 @@ record secrets, local credential paths, or unsanitized live-run output.
 | [`splunk-admin-doctor`](skills/splunk-admin-doctor/SKILL.md) | Canonical | [validate.sh](skills/splunk-admin-doctor/scripts/validate.sh)<br>default path only | 4 refs: [test_flag_parsing.bats](tests/test_flag_parsing.bats), [test_live_validation_runner.py](tests/test_live_validation_runner.py) +2 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-agent-management-setup`](skills/splunk-agent-management-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-agent-management-setup/scripts/validate.sh)<br>`--live` | 7 refs: [test_deployment_docs.py](tests/test_deployment_docs.py), [test_flag_parsing.bats](tests/test_flag_parsing.bats) +5 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-agent-observability-setup`](skills/splunk-agent-observability-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-agent-observability-setup/scripts/validate.sh)<br>default path only | 1 ref: [test_splunk_admin_doctor.py](tests/test_splunk_admin_doctor.py) | Not provided | Not referenced | Partial<br>targets: Temporary standalone copy of the Agent Observability skill; offline planner and feature/action matrices<br>verified: 2026-09-28<br>evidence: [splunk_agent_observability_validation_evidence.json](skills/shared/references/splunk_agent_observability_validation_evidence.json)<br>Frontmatter, feature/action matrix validation, standalone-copy portability, and feature/object planning passed. This is offline packaging and contract evidence only; live trace readback and Agent Control allow/deny enforcement were not exercised. | Not recorded | Blocked<br>Live SaaS validation needs an approved disposable project and Agent Stream, scoped Agent Observability credentials, and a disposable runtime. None was configured for this run; no production trace or Agent Control object was created. |
+| [`splunk-agent-observability-sizing`](skills/splunk-agent-observability-sizing/SKILL.md) | Canonical | [validate.sh](skills/splunk-agent-observability-sizing/scripts/validate.sh)<br>default path only | 2 refs: [test_splunk_agent_observability_sizing.bats](tests/test_splunk_agent_observability_sizing.bats), [test_splunk_agent_observability_sizing.py](tests/test_splunk_agent_observability_sizing.py) | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |
 | [`splunk-ai-assistant-setup`](skills/splunk-ai-assistant-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-ai-assistant-setup/scripts/validate.sh)<br>`--completion` | 5 refs: [test_deployment_docs.py](tests/test_deployment_docs.py), [test_install_regressions.py](tests/test_install_regressions.py) +3 more | Not provided | [Required](skills/shared/ta_completion_gate.md) | Not recorded | Not recorded | Not recorded |
 | [`splunk-ai-ml-toolkit-setup`](skills/splunk-ai-ml-toolkit-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-ai-ml-toolkit-setup/scripts/validate.sh)<br>`--completion` | 5 refs: [test_cisco_data_fabric_setup.py](tests/test_cisco_data_fabric_setup.py), [test_product_branding_routes.py](tests/test_product_branding_routes.py) +3 more | Not provided | [Required](skills/shared/ta_completion_gate.md) | Not recorded | Not recorded | Not recorded |
 | [`splunk-amazon-kinesis-firehose-setup`](skills/splunk-amazon-kinesis-firehose-setup/SKILL.md) | Canonical | [validate.sh](skills/splunk-amazon-kinesis-firehose-setup/scripts/validate.sh)<br>`--live` | 4 refs: [test_first_class_asa_firehose_security_readiness_packs.py](tests/test_first_class_asa_firehose_security_readiness_packs.py), [test_splunk_data_source_readiness_doctor.py](tests/test_splunk_data_source_readiness_doctor.py) +2 more | Not provided | Not referenced | Not recorded | Not recorded | Not recorded |

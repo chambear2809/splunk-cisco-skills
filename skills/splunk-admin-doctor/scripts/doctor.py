@@ -391,13 +391,15 @@ PRODUCT_ROUTE_CATALOG = [
             "splunk-observability-deep-native-workflows",
             "splunk-observability-native-ops",
             "splunk-agent-observability-setup",
+            "splunk-agent-observability-sizing",
             "lemonade-splunk-otel",
         ],
         "covered_skill_names": [
             "lemonade-splunk-otel",
             "splunk-agent-observability-setup",
+            "splunk-agent-observability-sizing",
         ],
-        "covered_skill_prefixes": ["splunk-observability-"],
+        "covered_skill_prefixes": ["splunk-observability-", "splunk-agent-observability-"],
         "source_doc": SOURCE_DOCS["products"],
     },
     {

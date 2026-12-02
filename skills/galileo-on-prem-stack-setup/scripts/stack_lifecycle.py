@@ -788,8 +788,8 @@ def load_spec(path: Path, cli_console: str) -> dict[str, Any]:
         pool = assert_mapping(pool_value, f"spec.node_pools.pools[{index}]")
         check_keys(pool, {"role", "label_value", "min_nodes", "max_nodes", "min_cpu", "min_memory", "min_ephemeral_storage", "architecture", "failure_domains", "taints"}, f"spec.node_pools.pools[{index}]")
         role = require_str(pool, "role", f"spec.node_pools.pools[{index}]")
-        if role not in {"core", "runner", "ml"} or role in seen_roles:
-            fail("node pool roles must be unique core, runner, or optional ml")
+        if role not in {"core", "runner", "ml", "data"} or role in seen_roles:
+            fail("node pool roles must be unique core, runner, or optional ml/data")
         seen_roles.add(role)
         if pool.get("label_value") != f"galileo-{role}":
             fail(f"node pool {role} must use label value galileo-{role}")
@@ -6633,8 +6633,8 @@ def lab_action(args: argparse.Namespace, action: str) -> dict[str, Any]:
         "spec.lab_bootstrap",
     )
     labels = assert_mapping(lab.get("node_labels"), "spec.lab_bootstrap.node_labels")
-    if any(value not in {"galileo-core", "galileo-runner", "galileo-ml"} for value in labels.values()):
-        fail("lab node labels must use exact values galileo-core, galileo-runner, or galileo-ml")
+    if any(value not in {"galileo-core", "galileo-runner", "galileo-ml", "galileo-data"} for value in labels.values()):
+        fail("lab node labels must use exact values galileo-core, galileo-runner, galileo-ml, or galileo-data")
     pool = lab.get("metallb_address_pool")
     if pool:
         try:

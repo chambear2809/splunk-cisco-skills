@@ -15,7 +15,7 @@ DEFAULT_DOCS_INDEX_URL = "https://docs.galileo.ai/llms-full.txt"
 DEFAULT_NEW_ERA_DOCS_INDEX_URL = (
     "https://agent-observability-docs.splunk.com/llms-full.txt"
 )
-LATEST_REVIEWED_RELEASE = "2026-08-07"
+LATEST_REVIEWED_RELEASE = "2026-11-11"
 RELEASE_LABEL_RE = re.compile(r'<Update\s+label=["\'](\d{4}-\d{2}-\d{2})["\']')
 
 PRODUCT_RULES: list[dict[str, Any]] = [
@@ -82,6 +82,47 @@ PRODUCT_RULES: list[dict[str, Any]] = [
         "matrix_markers": [
             "AI-assisted custom-code metrics, organization billing usage, model pricing, and integration costs"
         ],
+    },
+    {
+        "id": "decision_model_metrics",
+        "docs_markers": [
+            "custom-decision-model-metrics",
+            "TypeSafe Jev",
+        ],
+        "matrix_markers": [
+            "Decision Model Metrics (TypeSafe Jev integration)"
+        ],
+    },
+    {
+        "id": "evaluate_selected_spans",
+        "docs_markers": [
+            "trace-selected-spans",
+            "Full Trace (selected spans)",
+        ],
+        "matrix_markers": [
+            "Evaluate Selected Spans (`Full Trace (selected spans)` input type)"
+        ],
+    },
+    {
+        "id": "project_scoped_metric_access",
+        "docs_markers": [
+            "metric-access",
+            "Control metric access",
+        ],
+        "matrix_markers": [
+            "Project-scoped and role-based metric access control"
+        ],
+    },
+    {
+        "id": "sao_mcp_signals_fix_in_codebase",
+        "docs_markers": [
+            "Fix in your codebase",
+            "signals-labels",
+        ],
+        "matrix_markers": [
+            "Splunk Agent Observability MCP Signals \"Fix in your codebase\" (Codex/Cursor)"
+        ],
+        "optional_docs": True,
     },
     {
         "id": "trace_count_and_multimodal_metrics",

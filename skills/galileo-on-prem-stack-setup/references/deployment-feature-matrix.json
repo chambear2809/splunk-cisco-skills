@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "product_area": "Galileo On-Prem Kubernetes deployment surfaces",
-  "reviewed_on": "2026-08-13",
+  "reviewed_on": "2026-12-02",
   "feature_count": 110,
   "supported_statuses": [
     "delegated_apply",
@@ -385,13 +385,13 @@
     {
       "id": "stack.runners",
       "domain": "core-stack",
-      "name": "Galileo runner workloads",
+      "name": "Galileo runner workloads (including Forecast Tokenomics runner)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Node placement, capacity, queue execution, HPA/PDB, and job completion evidence.",
+      "validation_evidence": "Node placement on galileo-runner (including Forecast Tokenomics runner), capacity, queue execution, HPA/PDB, and job completion evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/deployment/galileo-stack/"
@@ -442,13 +442,13 @@
     {
       "id": "data.postgresql",
       "domain": "data-services",
-      "name": "PostgreSQL 13+ and preferred version 16",
+      "name": "PostgreSQL 13+ and preferred version 16 (2 vCPU / 4 GB baseline)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Connectivity, migration jobs, version, HA, performance settings, backup, and restore-drill evidence.",
+      "validation_evidence": "Connectivity, migration jobs, version (PostgreSQL 16 preferred, 2 vCPU / 4 GB baseline), HA, performance settings, backup, and restore-drill evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/guides/configuration/"
@@ -472,13 +472,13 @@
     {
       "id": "data.redis",
       "domain": "data-services",
-      "name": "Redis 6+ non-cluster topology",
+      "name": "Redis 6+ HA non-cluster topology (1 GB baseline)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Version, topology, replication, persistence and support-exception evidence.",
+      "validation_evidence": "Version (6+ HA non-cluster, 1 GB baseline), topology, replication, persistence and support-exception evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/guides/configuration/"
@@ -501,13 +501,13 @@
     {
       "id": "data.clickhouse-keeper",
       "domain": "data-services",
-      "name": "ClickHouse Keeper",
+      "name": "ClickHouse Keeper (3 fixed pods on core)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Keeper quorum, storage, pod placement, alerts and failure-recovery evidence.",
+      "validation_evidence": "Keeper 3-pod quorum on galileo-core, storage, pod placement, alerts and failure-recovery evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/galileo-stack/"
       ]
@@ -515,13 +515,13 @@
     {
       "id": "data.clickhouse",
       "domain": "data-services",
-      "name": "ClickHouse cluster",
+      "name": "ClickHouse cluster (optional galileo-data pool or ClickHouse Cloud)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Cluster health, replicas, PVCs, disk alerts, backup and restore evidence.",
+      "validation_evidence": "Cluster health, 1 shard / 2 replicas across separate failure zones (optional galileo-data pool, x86 AVX2, backup sidecar +0.5 CPU / +1 GiB req and +2 CPU / +4 GiB limit) or optional ClickHouse Cloud mode, PVCs, disk alerts, backup and restore evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/galileo-stack/",
         "https://helm.galileo.ai/docs/post-deployment/overview/"
@@ -544,13 +544,13 @@
     {
       "id": "data.rabbitmq-cluster",
       "domain": "data-services",
-      "name": "RabbitMQ cluster",
+      "name": "RabbitMQ cluster (3 fixed pods on core)",
       "status": "handoff",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Cluster health, queues, PVCs, alerts, credentials, UI exposure and recovery evidence.",
+      "validation_evidence": "Cluster 3-pod health on galileo-core, queues, PVCs, alerts, credentials, UI exposure and recovery evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/galileo-stack/",
         "https://helm.galileo.ai/docs/post-deployment/overview/"
@@ -580,7 +580,7 @@
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Credential policy, PVC/reclaim policy, five application buckets, optional buckets, TLS, backup and restore evidence.",
+      "validation_evidence": "Credential policy, PVC/reclaim policy, pinned-chart bucket count (SAO sizing guide lists 4 buckets vs 5 in legacy Galileo docs; exact pinned chart wins), optional buckets, TLS, backup and restore evidence.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/galileo-stack/",
         "https://helm.galileo.ai/docs/guides/configuration/"
@@ -595,7 +595,7 @@
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Endpoint/TLS/auth method, required bucket inventory, access, lifecycle, encryption, backup and restore checks.",
+      "validation_evidence": "Endpoint/TLS/auth method, pinned-chart bucket inventory (SAO sizing guide lists 4 buckets vs 5 in legacy Galileo docs; exact pinned chart wins), access, lifecycle, encryption, backup and restore checks.",
       "source_urls": [
         "https://helm.galileo.ai/docs/guides/configuration/"
       ]
@@ -994,7 +994,7 @@
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Static fixture plus live node/device-plugin, placement and inference evidence; CPU labs remain static-only.",
+      "validation_evidence": "Static fixture plus live node/device-plugin (NVIDIA driver R580+, 324 GiB pod memory limit, >=2 replicas HA guidance), placement and inference evidence; CPU labs remain static-only.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/guides/configuration/"
@@ -1499,8 +1499,8 @@
       "owners": [
         "galileo-on-prem-kubernetes-setup"
       ],
-      "automation_boundary": "Expose conflicting public estimates and bind deployment to the exact questionnaire; never promote the three-node functional lab to production.",
-      "validation_evidence": "Version-specific CSE sizing, node/pool/storage capacity report and approved exceptions.",
+      "automation_boundary": "Expose conflicting public estimates across helm.sao.splunkcloud.com and helm.galileo.ai (both require HTTP 401 portal sign-in on /docs/...), route early offline advisory sizing to splunk-agent-observability-sizing, and bind deployment to the exact questionnaire; never promote the three-node functional lab to production.",
+      "validation_evidence": "Version-specific CSE sizing, node/pool/storage capacity report (including core monitoring/operator overhead) and approved exceptions.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/deployment/galileo-stack/"
@@ -1509,13 +1509,13 @@
     {
       "id": "production.kubernetes-version",
       "domain": "production-readiness",
-      "name": "Kubernetes compatibility floor",
+      "name": "Kubernetes compatibility floor (1.24/1.25/1.27 vs SAO 1.32+)",
       "status": "validate_only",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
-      "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Server version, chart constraint and exception evidence when applicable.",
+      "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; preserve max(floor, Chart.yaml kubeVersion) while surfacing the 1.24/1.25/1.27 vs current SAO 1.32+ conflict; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
+      "validation_evidence": "Server version, chart kubeVersion constraint (1.32+ in current SAO On-Prem docs vs legacy 1.24/1.25/1.27), and exception evidence when applicable.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/deployment/galileo-stack/"
@@ -1524,13 +1524,13 @@
     {
       "id": "production.node-pools",
       "domain": "production-readiness",
-      "name": "Core, runner and optional ML node pools",
+      "name": "Core, runner, optional ML, and optional data (ClickHouse) node pools",
       "status": "validate_only",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
-      "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "Node inventory, allocatable resources, pool labels/taints, scheduling simulation, drain and failure tests.",
+      "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; support 3-pool (galileo-core, galileo-runner, galileo-ml) and 4-pool SAO layouts adding galileo-data (min 2 nodes across separate failure zones); any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
+      "validation_evidence": "Node inventory, allocatable resources, pool labels/taints (galileo-core, galileo-runner, optional galileo-ml, optional galileo-data), scheduling simulation, drain and failure tests.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/"
       ]
@@ -1538,13 +1538,13 @@
     {
       "id": "production.storage",
       "domain": "production-readiness",
-      "name": "Persistent storage, snapshots, expansion and retention",
+      "name": "Persistent SSD storage (200 MiB/s sustained write), snapshots, expansion and retention",
       "status": "validate_only",
       "owners": [
         "galileo-on-prem-stack-setup"
       ],
       "automation_boundary": "Inventory and validate this feature from exact pinned artifacts and connected read-only evidence; any change is a Galileo/CSE joint-session handoff and this skill performs no live mutation.",
-      "validation_evidence": "PVC inventory, size/access/class, binding, reclaim, expansion, snapshots, performance and restore tests.",
+      "validation_evidence": "PVC inventory, SSD dynamic provisioning (200 MiB/s sustained write; HDD unsupported), size/access/class, binding, reclaim, expansion, snapshots, performance and restore tests.",
       "source_urls": [
         "https://helm.galileo.ai/docs/deployment/deployment-guide/",
         "https://helm.galileo.ai/docs/deployment/galileo-stack/"

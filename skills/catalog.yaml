@@ -1,5 +1,5 @@
 schema_version: 1
-skill_count: 170
+skill_count: 171
 alias_count: 0
 shared_sections:
   local_skill_mcp_server: |-
@@ -1111,8 +1111,16 @@ skills:
   - name: "splunk-agent-observability-setup"
     path: "skills/splunk-agent-observability-setup/SKILL.md"
     target: "Splunk Agent Observability SaaS and on-premises product workflows"
-    purpose: "Operate the post-rebrand Splunk Agent Observability product across SaaS and on-premises: discover access, instrument agent applications, configure evaluations and experiments, validate Agent Control, review Signals and Tokenomics, manage product MCP/API/SDK paths, and route legacy Galileo and APM AI Monitoring separately"
+    purpose: "Operate the post-rebrand Splunk Agent Observability product across SaaS and on-premises: discover access, instrument agent applications, configure Luna-3 and Decision Model evaluators, AI Assistant, experiments, Agent Control, Signals, Tokenomics, Alert History, dashboard RBAC, and MCP/API/SDK paths; route on-premises footprint sizing to splunk-agent-observability-sizing and legacy Galileo or APM AI Monitoring separately"
     command_summary: "Set up, instrument, evaluate, secure, and troubleshoot Splunk Agent Observability across SaaS and on-premises deployments."
+    product: "splunk-observability-cloud"
+    capability: "agentic-application-observability"
+    status: "canonical"
+  - name: "splunk-agent-observability-sizing"
+    path: "skills/splunk-agent-observability-sizing/SKILL.md"
+    target: "Splunk Agent Observability on-premises (`galileo-stack`) pod, node, GPU, and PVC sizing"
+    purpose: "Offline advisory sizing calculator for Splunk Agent Observability on-premises (`galileo-stack`) Helm deployments across Core, Data (`galileo-data`), Runner, and ML/GPU node pools; renders `sizing-report.md`, `sizing.json`, and an interactive `sizing-calculator.html` from chart defaults and hands production capacity sign-off to your CSE and pinned deployment skills"
+    command_summary: "Estimate Splunk Agent Observability on-premises (`galileo-stack`) pod, node, GPU, and storage footprints offline and render Markdown, JSON, and interactive HTML sizing artifacts."
     product: "splunk-observability-cloud"
     capability: "agentic-application-observability"
     status: "canonical"

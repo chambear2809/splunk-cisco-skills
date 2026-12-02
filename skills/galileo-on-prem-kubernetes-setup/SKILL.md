@@ -74,7 +74,8 @@ version, support, or default claim.
 
 | Work | Canonical owner |
 | --- | --- |
-| Intake, topology, coverage, consolidated status | This parent (read-only) |
+| Early pod, node, GPU, and PVC footprint sizing (offline advisory calculator) | `splunk-agent-observability-sizing` |
+| Intake, pinned deployment planning, topology, coverage doctor, consolidated status | This parent (read-only) |
 | Core Stack, galileoctl, CRDs, data plane, monitoring, Wizard/GPU | `galileo-on-prem-stack-setup` |
 | Packaged Agent Control deployment | `galileo-on-prem-agent-control-setup` |
 | Luna Studio deployment and training infrastructure | `galileo-on-prem-luna-studio-setup` |

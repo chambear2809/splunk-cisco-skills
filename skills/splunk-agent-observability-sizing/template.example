@@ -1,0 +1,83 @@
+# Splunk Agent Observability On-Premises Sizing Intake Template
+#
+# Copy this file to template.local and fill in non-secret planning values only.
+# No credentials or cluster access are required for offline sizing.
+
+# -----------------------------------------------------------------------------
+# Starting preset: min | prod | scaled
+# -----------------------------------------------------------------------------
+# PRESET=prod
+
+# -----------------------------------------------------------------------------
+# Optional component toggles (true | false)
+# -----------------------------------------------------------------------------
+# Include monitoring stack, operators, and cert-manager overhead (default: true).
+# MONITORING=true
+
+# Use ClickHouse Cloud instead of in-cluster ClickHouse + Keeper (default: false).
+# CLICKHOUSE_CLOUD=false
+
+# Enable Wizard GPU inference for Luna models (default: false for min, true for prod/scaled).
+# WIZARD=true
+
+# Enable packaged Agent Control (default: false).
+# AGENT_CONTROL=false
+
+# Enable Luna Studio UI/backend (note: requires dedicated PostgreSQL, bucket, and GPU/remote training).
+# LUNA_STUDIO=false
+
+# Enable Forecast runner for tokenomics forecast (default: false).
+# FORECAST=false
+
+# In-cluster backing services (external services are recommended for production).
+# IN_CLUSTER_POSTGRES=false
+# IN_CLUSTER_REDIS=false   # unsupported for production
+# IN_CLUSTER_MINIO=false
+
+# -----------------------------------------------------------------------------
+# ClickHouse server sizing (per pod, excluding 0.5 vCPU / 1 GiB backup sidecar)
+# -----------------------------------------------------------------------------
+# CLICKHOUSE_CPU=6
+# CLICKHOUSE_MEM_GIB=24
+
+# -----------------------------------------------------------------------------
+# Optional replica overrides (repeatable --replicas COMPONENT=N flags)
+# Valid IDs: api, authz, comet, dataSvc, ingest, ui, keeper, rabbit, agentCtl,
+#   lunaUi, lunaBe, pgLocal, redisLoc, minio, runners, runnersL, scorers,
+#   metrics, audit, runApi, forecast, ch, wizard
+# -----------------------------------------------------------------------------
+# REPLICAS_CH=2
+# REPLICAS_WIZARD=2
+# REPLICAS_RUNNERS=4
+# REPLICAS_SCORERS=4
+
+# -----------------------------------------------------------------------------
+# Optional Kubernetes node packing assumptions (new clusters only)
+# Shapes: s4 (4 vCPU / 16 GiB) | s8 (8 vCPU / 32 GiB) | s16 (16 vCPU / 64 GiB)
+# -----------------------------------------------------------------------------
+# CORE_SHAPE=s4
+# DATA_SHAPE=s8
+# RUNNER_SHAPE=s8
+# USABLE_PCT=85
+# HEADROOM_PCT=0
+# GPUS_PER_NODE=1
+
+# -----------------------------------------------------------------------------
+# Output directory (default: ./splunk-agent-observability-sizing-rendered)
+# -----------------------------------------------------------------------------
+# OUTPUT_DIR=./splunk-agent-observability-sizing-rendered
+
+# -----------------------------------------------------------------------------
+# Example commands
+# -----------------------------------------------------------------------------
+# bash skills/splunk-agent-observability-sizing/scripts/size.sh --preset min
+#
+# bash skills/splunk-agent-observability-sizing/scripts/size.sh \
+#   --preset prod \
+#   --agent-control \
+#   --replicas runners=4 \
+#   --replicas scorers=4 \
+#   --headroom-pct 15
+#
+# bash skills/splunk-agent-observability-sizing/scripts/size.sh \
+#   --preset scaled --dry-run --json

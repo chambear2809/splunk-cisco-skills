@@ -1833,6 +1833,18 @@
       "notes": "Offline advisory sizing workflow for Splunk Platform, Splunk on Kubernetes, and Splunk Cloud planning. Renders reports and handoffs but does not install or configure a Splunk runtime role."
     },
     {
+      "skill": "splunk-agent-observability-sizing",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Offline advisory sizing calculator for Splunk Agent Observability on-premises (galileo-stack) Helm deployments. Renders Markdown, JSON, and interactive HTML sizing reports and handoffs without installing or mutating any cluster or Splunk runtime role."
+    },
+    {
       "skill": "splunk-admin-doctor",
       "role_support": {
         "search-tier": "supported",
