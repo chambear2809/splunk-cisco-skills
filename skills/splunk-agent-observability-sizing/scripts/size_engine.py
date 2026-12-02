@@ -529,7 +529,7 @@ def render_markdown(res: dict[str, Any], preset_label: str) -> str:
         "- **Kubernetes**: 1.32+ with `galileo-node-type=galileo-{core,data,runner,ml}` node labels.",
         "- **Storage**: Dynamic SSD storage class with >= 200 MiB/s sustained write (HDD unsupported).",
         "- **CPU / GPU**: x86 AVX2 for ClickHouse nodes; NVIDIA driver R580+ for Wizard GPU nodes (check host memory for 324 GiB Wizard limit).",
-        "- **Next-step skills**: `splunk-agent-observability-setup`, `galileo-on-prem-kubernetes-setup`, `galileo-on-prem-stack-setup`, `galileo-on-prem-agent-control-setup`, `galileo-on-prem-luna-studio-setup`, `galileo-on-prem-air-gap-setup`.",
+        "- **Next-step skills**: `splunk-agent-observability-setup`, `splunk-agent-observability-on-prem-kubernetes-setup`, `splunk-agent-observability-on-prem-stack-setup`, `splunk-agent-observability-on-prem-agent-control-setup`, `splunk-agent-observability-on-prem-luna-studio-setup`, `splunk-agent-observability-on-prem-air-gap-setup`.",
         "",
     ])
     return "\n".join(lines)

@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = (
     ROOT
     / "skills"
-    / "galileo-lemonade-instrumentation-setup"
+    / "splunk-agent-observability-lemonade-instrumentation-setup"
     / "scripts"
     / "transactional_runtime_bundle.py"
 )

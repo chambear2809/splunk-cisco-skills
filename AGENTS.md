@@ -33,10 +33,10 @@ verify shipped dashboards are visible, macro-aligned, and returning data, or
 record explicit evidence that the package ships no pre-built dashboards.
 
 <!-- BEGIN GENERATED SKILL CATALOG -->
-<!-- source: skills/catalog.yaml; schema: 1; sha256: 81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8 -->
+<!-- source: skills/catalog.yaml; schema: 1; sha256: f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448 -->
 ## Skill Index
 
-The complete 171-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
+The complete 180-entry catalog is maintained in `skills/catalog.yaml`. If a product term or alias does not clearly match a skill name below, search that catalog for the term before selecting a skill. Read only the selected skill's `SKILL.md` on demand.
 
 | Skill | Instructions | Lifecycle |
 | --- | --- | --- |
@@ -170,16 +170,25 @@ The complete 171-entry catalog is maintained in `skills/catalog.yaml`. If a prod
 | `splunk-observability-mobile-rum-setup` | `skills/splunk-observability-mobile-rum-setup/SKILL.md` | Canonical |
 | `splunk-observability-cloud-integration-setup` | `skills/splunk-observability-cloud-integration-setup/SKILL.md` | Canonical |
 | `splunk-observability-thousandeyes-integration` | `skills/splunk-observability-thousandeyes-integration/SKILL.md` | Canonical |
-| `galileo-on-prem-kubernetes-setup` | `skills/galileo-on-prem-kubernetes-setup/SKILL.md` | Canonical |
-| `galileo-on-prem-stack-setup` | `skills/galileo-on-prem-stack-setup/SKILL.md` | Canonical |
-| `galileo-on-prem-agent-control-setup` | `skills/galileo-on-prem-agent-control-setup/SKILL.md` | Canonical |
-| `galileo-on-prem-luna-studio-setup` | `skills/galileo-on-prem-luna-studio-setup/SKILL.md` | Canonical |
-| `galileo-on-prem-air-gap-setup` | `skills/galileo-on-prem-air-gap-setup/SKILL.md` | Canonical |
-| `galileo-mcp-server-setup` | `skills/galileo-mcp-server-setup/SKILL.md` | Canonical |
-| `galileo-platform-setup` | `skills/galileo-platform-setup/SKILL.md` | Canonical |
-| `galileo-lemonade-instrumentation-setup` | `skills/galileo-lemonade-instrumentation-setup/SKILL.md` | Canonical |
+| `splunk-agent-observability-on-prem-kubernetes-setup` | `skills/splunk-agent-observability-on-prem-kubernetes-setup/SKILL.md` | Canonical |
+| `galileo-on-prem-kubernetes-setup` | `skills/galileo-on-prem-kubernetes-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-on-prem-kubernetes-setup` |
+| `splunk-agent-observability-on-prem-stack-setup` | `skills/splunk-agent-observability-on-prem-stack-setup/SKILL.md` | Canonical |
+| `galileo-on-prem-stack-setup` | `skills/galileo-on-prem-stack-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-on-prem-stack-setup` |
+| `splunk-agent-observability-on-prem-agent-control-setup` | `skills/splunk-agent-observability-on-prem-agent-control-setup/SKILL.md` | Canonical |
+| `galileo-on-prem-agent-control-setup` | `skills/galileo-on-prem-agent-control-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-on-prem-agent-control-setup` |
+| `splunk-agent-observability-on-prem-luna-studio-setup` | `skills/splunk-agent-observability-on-prem-luna-studio-setup/SKILL.md` | Canonical |
+| `galileo-on-prem-luna-studio-setup` | `skills/galileo-on-prem-luna-studio-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-on-prem-luna-studio-setup` |
+| `splunk-agent-observability-on-prem-air-gap-setup` | `skills/splunk-agent-observability-on-prem-air-gap-setup/SKILL.md` | Canonical |
+| `galileo-on-prem-air-gap-setup` | `skills/galileo-on-prem-air-gap-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-on-prem-air-gap-setup` |
+| `splunk-agent-observability-mcp-server-setup` | `skills/splunk-agent-observability-mcp-server-setup/SKILL.md` | Canonical |
+| `galileo-mcp-server-setup` | `skills/galileo-mcp-server-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-mcp-server-setup` |
+| `splunk-agent-observability-platform-setup` | `skills/splunk-agent-observability-platform-setup/SKILL.md` | Canonical |
+| `galileo-platform-setup` | `skills/galileo-platform-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-platform-setup` |
+| `splunk-agent-observability-lemonade-instrumentation-setup` | `skills/splunk-agent-observability-lemonade-instrumentation-setup/SKILL.md` | Canonical |
+| `galileo-lemonade-instrumentation-setup` | `skills/galileo-lemonade-instrumentation-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-lemonade-instrumentation-setup` |
 | `lemonade-splunk-otel` | `skills/lemonade-splunk-otel/SKILL.md` | Canonical |
-| `galileo-agent-control-setup` | `skills/galileo-agent-control-setup/SKILL.md` | Canonical |
+| `splunk-agent-observability-agent-control-setup` | `skills/splunk-agent-observability-agent-control-setup/SKILL.md` | Canonical |
+| `galileo-agent-control-setup` | `skills/galileo-agent-control-setup/SKILL.md` | Deprecated -> `splunk-agent-observability-agent-control-setup` |
 | `splunk-observability-isovalent-integration` | `skills/splunk-observability-isovalent-integration/SKILL.md` | Canonical |
 | `splunk-observability-cisco-nexus-integration` | `skills/splunk-observability-cisco-nexus-integration/SKILL.md` | Canonical |
 | `splunk-observability-cisco-intersight-integration` | `skills/splunk-observability-cisco-intersight-integration/SKILL.md` | Canonical |
@@ -222,7 +231,7 @@ after running the `splunk-mcp-server-setup` skill. Use MCP search tools for live
 Splunk queries when available.
 
 <!-- BEGIN GENERATED LOCAL SKILL MCP SAFETY -->
-<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: 81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8 -->
+<!-- source: skills/catalog.yaml#shared_sections.local_skill_mcp_server; schema: 1; sha256: f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448 -->
 ## Local Skill MCP Server
 
 The project also exposes a local `splunk-cisco-skills` MCP server through

@@ -15,7 +15,7 @@ import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "galileo-lemonade-instrumentation-setup"
+SKILL = ROOT / "skills" / "splunk-agent-observability-lemonade-instrumentation-setup"
 SCRIPT = SKILL / "scripts" / "transactional_proxy_bundle.py"
 ASSETS = SKILL / "assets"
 REFERENCE = SKILL / "references" / "proxy-bundle-transaction.md"

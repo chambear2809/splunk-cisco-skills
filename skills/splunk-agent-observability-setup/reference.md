@@ -34,10 +34,10 @@ Use the requested tenant and release as the source of truth:
 |---|---|
 | New Splunk Agent Observability SaaS | This skill. Confirm Free Edition or paid subscription/entitlement, organization and realm, current feature availability, role, and API key scope. |
 | Splunk Agent Observability on-premises | This skill for app integration, SDK/API usage, and product readiness. Current public docs announce the deployment but do not expose a complete installation/upgrade procedure; installation is a support/customer-managed handoff until a release-specific official runbook is available. |
-| Legacy Galileo tenant or explicitly identified pre-rebrand API contract | `galileo-platform-setup`; confirm the actual product and tenant-linked contract with the customer or Splunk. The 2026-08-07 date is the on-premises announcement date, not an established Galileo migration cutoff. |
+| Legacy Galileo tenant or explicitly identified pre-rebrand API contract | `splunk-agent-observability-platform-setup`; confirm the actual product and tenant-linked contract with the customer or Splunk. The 2026-08-07 date is the on-premises announcement date, not an established Galileo migration cutoff. |
 | Splunk AI Agent Monitoring in APM | `splunk-observability-ai-agent-monitoring-setup`; use only for the legacy APM pages, migration assessment, and its supported OTel/Python workflow. |
 | AI Infrastructure Monitoring in Observability Cloud | `splunk-observability-ai-agent-monitoring-setup` for product readiness and `splunk-observability-otel-collector-setup` for collector deployment. This is a separate infrastructure telemetry workflow. |
-| Standalone legacy Galileo Agent Control | `galileo-agent-control-setup`; do not apply its legacy endpoints to new Splunk Agent Observability. |
+| Standalone legacy Galileo Agent Control | `splunk-agent-observability-agent-control-setup`; do not apply its legacy endpoints to new Splunk Agent Observability. |
 
 The new SaaS product is reachable from the Splunk Observability Cloud menu when
 enabled. Current access docs say to contact a Splunk team for SaaS product

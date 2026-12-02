@@ -486,7 +486,7 @@ class SplunkAdminDoctorTests(unittest.TestCase):
         )
         route = next(item for item in galileo["routes"] if item["detected"])
         self.assertEqual(route["id"], "galileo-agent-control")
-        self.assertEqual(route["handoff_skills"], ["galileo-agent-control-setup"])
+        self.assertEqual(route["handoff_skills"], ["splunk-agent-observability-agent-control-setup"])
 
         agent_observability = doctor.build_product_coverage(
             {"products": {"detected": ["Splunk Agent Observability"]}},
@@ -512,7 +512,7 @@ class SplunkAdminDoctorTests(unittest.TestCase):
             self.assertEqual(on_prem_route["id"], "galileo-on-prem")
             self.assertEqual(
                 on_prem_route["handoff_skills"][0],
-                "galileo-on-prem-kubernetes-setup",
+                "splunk-agent-observability-on-prem-kubernetes-setup",
             )
 
         soar = doctor.build_product_coverage(

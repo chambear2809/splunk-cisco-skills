@@ -385,7 +385,7 @@
       "next_action": "Obtain a primary vendor statement for Enterprise 10.6 on selected release 0.4.1, or review a separately qualified release and its archive identity/checksum before changing the pin. Then run configured ingest and shipped-dashboard/no-dashboard completion checks.",
       "notes": "Exact selected package 8704 release 0.4.1 lacks explicit Enterprise10.6 vendor qualification in reviewed evidence. Current release 0.161.0 also omits10.6. No replacement pin or functional live pass is claimed."
     },
-    "galileo-platform-setup": {
+    "splunk-agent-observability-platform-setup": {
       "status": "partial",
       "last_verified": "2026-10-08",
       "evidence": [

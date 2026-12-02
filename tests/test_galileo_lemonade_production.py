@@ -18,7 +18,7 @@ import pytest
 from tests.regression_helpers import REPO_ROOT
 
 
-SKILL = REPO_ROOT / "skills/galileo-lemonade-instrumentation-setup"
+SKILL = REPO_ROOT / "skills/splunk-agent-observability-lemonade-instrumentation-setup"
 RENDER = SKILL / "scripts/render_collector_config.py"
 VALIDATE = SKILL / "scripts/validate_collector_config.py"
 

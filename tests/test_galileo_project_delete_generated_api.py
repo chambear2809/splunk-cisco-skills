@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "skills/galileo-platform-setup/scripts/galileo_object_lifecycle.py"
+SCRIPT = ROOT / "skills/splunk-agent-observability-platform-setup/scripts/galileo_object_lifecycle.py"
 spec = importlib.util.spec_from_file_location("galileo_object_lifecycle_generated_delete", SCRIPT)
 assert spec and spec.loader
 module = importlib.util.module_from_spec(spec)

@@ -50,7 +50,7 @@ Evidence keys:
 | `splunk-monitoring-console-setup` | Native MC REST/views and distributed peers | MC admin capability and peer access | Standalone MC apply/status, 111 shipped views and representative populated searches passed; distributed health pending | Platform owner: validate MC distributed-health panels on a host with peer access. |
 | `splunk-observability-ai-agent-monitoring-setup` | Observability tenant/API and OTLP/HEC export | Observability subscription | Service/package path only; tenant/export evidence unproven | Observability owner: confirm export path and validate telemetry plus UI readback. |
 | `splunk-observability-cloud-integration-setup` | Observability realm/API and Splunk integration endpoint | Observability subscription/token file | Package 5247 available; archived 5608 available but support/integration access unproven | Observability owner: determine whether 5608 is required, then validate supported path. |
-| `galileo-platform-setup` | Galileo API/control plane and HEC/OTLP endpoint | Galileo subscription/tenant | Service path only; release and tenant evidence unproven | Galileo owner: record release, confirm export compatibility, validate canary trace/log. |
+| `splunk-agent-observability-platform-setup` | Galileo API/control plane and HEC/OTLP endpoint | Galileo subscription/tenant | Service path only; release and tenant evidence unproven | Galileo owner: record release, confirm export compatibility, validate canary trace/log. |
 | `splunk-oncall-setup` | On-Call tenant/API and alert-action endpoint | On-Call subscription and integration token | Packages 3546/4886 available; 5863 available but connector support unproven; tenant unproven | On-Call owner: validate alert action and connector separately, without sending notifications. |
 | `splunk-stream-windows-setup` | Windows host, Stream endpoints, and index target | Windows/UF version, Npcap, host capture permissions | Stream 8.1.6 package path; exact UF/Windows evidence unproven | Windows owner: pin host/UF versions, validate Npcap/capture and indexed canary. |
 | `splunk-connect-for-syslog-setup` | Syslog listener, HEC/index endpoint | SC4S container host and image release | Container path only; image/version and listener evidence unproven | Syslog owner: pin image/collector versions and validate syslog-to-index canary. |
@@ -170,7 +170,7 @@ workflow-specific package and next-action notes.
 | splunk-observability-ai-agent-monitoring-setup | conditional | pending | unknown/unchecked |
 | splunk-observability-coding-agent-instrumentation-setup | delegated | pending | unknown/unchecked |
 | splunk-observability-cloud-integration-setup | conditional | pending | unknown/unchecked |
-| galileo-platform-setup | conditional | pending | unknown/unchecked |
+| splunk-agent-observability-platform-setup | conditional | pending | unknown/unchecked |
 | splunk-oncall-setup | conditional | pending | unknown/unchecked |
 | splunk-stream-setup | supported | pending | unknown/unchecked |
 | splunk-stream-windows-setup | conditional | pending | unknown/unchecked |
@@ -210,7 +210,7 @@ read or recorded.
 | Affected workflow(s) | Source and missing prerequisite | Verification | Next action |
 |---|---|---|---|
 | splunk-observability-ai-agent-monitoring-setup, splunk-observability-cloud-integration-setup | credentials:SPLUNK_O11Y_TOKEN_FILE | Field exists in credentials, but its configured file path does not exist (Path.exists=False) | Observability owner supplies a protected token file, then proves tenant/export and UI readback. |
-| galileo-platform-setup | credentials:GALILEO_API_KEY_FILE | pending | unknown/unchecked |
+| splunk-agent-observability-platform-setup | credentials:GALILEO_API_KEY_FILE | pending | unknown/unchecked |
 | cisco-appdynamics-setup, splunk-appdynamics-setup | credentials:APPD_CLIENT_SECRET_FILE | Field exists in credentials, but its configured file path does not exist (Path.exists=False) | AppDynamics owner supplies a protected client-secret file, then proves controller/account access. |
 | splunk-oncall-setup | Required On-Call fields SPLUNK_ONCALL_API_ID, SPLUNK_ONCALL_API_KEY_FILE, and SPLUNK_ONCALL_REST_INTEGRATION_KEY_FILE | pending | unknown/unchecked |
 

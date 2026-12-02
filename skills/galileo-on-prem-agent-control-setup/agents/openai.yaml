@@ -1,4 +1,6 @@
 interface:
-  display_name: "Galileo On-Prem Agent Control"
-  short_description: "Validate Agent Control and prepare a CSE handoff"
-  default_prompt: "Use $galileo-on-prem-agent-control-setup to render, preflight, validate, and prepare the packaged Agent Control Galileo/CSE lifecycle handoff without mutating Kubernetes."
+  display_name: "SAO On-Prem Agent Control Setup (Deprecated)"
+  short_description: "Deprecated alias; use SAO on-prem Agent Control"
+  default_prompt: "Note: $galileo-on-prem-agent-control-setup is deprecated; use $splunk-agent-observability-on-prem-agent-control-setup instead."
+policy:
+  allow_implicit_invocation: false

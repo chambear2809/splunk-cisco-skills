@@ -63,7 +63,7 @@ status, automation boundary, validation evidence, and official source URLs.
 The On-Prem matrix is a documentation baseline: its router validator must also
 compare a pinned entitled chart archive against the runtime inventory and fail
 on any unclassified dependency or Kubernetes surface. The application matrix
-is consumed directly by `galileo-platform-setup` so renderer and audit coverage
+is consumed directly by `splunk-agent-observability-platform-setup` so renderer and audit coverage
 cannot drift.
 
 ## Reviewing catalog changes

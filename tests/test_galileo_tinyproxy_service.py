@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "galileo-lemonade-instrumentation-setup"
+SKILL = ROOT / "skills" / "splunk-agent-observability-lemonade-instrumentation-setup"
 ASSETS = SKILL / "assets"
 WRAPPER = SKILL / "scripts" / "collector_runtime_wrapper.py"
 

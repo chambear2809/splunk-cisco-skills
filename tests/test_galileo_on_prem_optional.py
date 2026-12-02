@@ -42,18 +42,18 @@ def load_pair(prefix: str, directory: Path):
 
 
 AC_RENDER, AC_LIFECYCLE = load_pair(
-    "optional_ac", SKILLS / "galileo-on-prem-agent-control-setup/scripts"
+    "optional_ac", SKILLS / "splunk-agent-observability-on-prem-agent-control-setup/scripts"
 )
 LUNA_RENDER, LUNA_LIFECYCLE = load_pair(
-    "optional_luna", SKILLS / "galileo-on-prem-luna-studio-setup/scripts"
+    "optional_luna", SKILLS / "splunk-agent-observability-on-prem-luna-studio-setup/scripts"
 )
 AIR_GAP = load_module(
     "optional_air_gap",
-    SKILLS / "galileo-on-prem-air-gap-setup/scripts/supply_chain.py",
+    SKILLS / "splunk-agent-observability-on-prem-air-gap-setup/scripts/supply_chain.py",
 )
 STACK_CONTRACT = load_module(
     "optional_stack_contract",
-    SKILLS / "galileo-on-prem-stack-setup/scripts/stack_lifecycle.py",
+    SKILLS / "splunk-agent-observability-on-prem-stack-setup/scripts/stack_lifecycle.py",
 )
 
 
@@ -561,7 +561,7 @@ def test_registry_push_cli_fails_before_bundle_or_auth_access(
     )
     rejects(AIR_GAP.main)
     source = (
-        SKILLS / "galileo-on-prem-air-gap-setup/scripts/supply_chain.py"
+        SKILLS / "splunk-agent-observability-on-prem-air-gap-setup/scripts/supply_chain.py"
     ).read_text(encoding="utf-8")
     assert '"skopeo"' not in source
     assert '"status": "pushed-and-verified"' not in source
@@ -1157,7 +1157,7 @@ def test_air_gap_consumes_exact_stack_rendered_image_evidence(
     )
     evidence = {
         "schema": "galileo-on-prem-stack-rendered-image-inventory/v1",
-        "generated_by": "galileo-on-prem-stack-setup",
+        "generated_by": "splunk-agent-observability-on-prem-stack-setup",
         "source_bundle_sha256": bundle_sha,
         "charts": [
             {
@@ -1392,10 +1392,10 @@ def test_chart_delete_risk_includes_stateful_claims_and_finalizers(
 ) -> None:
     # The static inspectors must conservatively treat VCT/finalizers as delete risk.
     ac_source = (
-        SKILLS / "galileo-on-prem-agent-control-setup/scripts/render_bundle.py"
+        SKILLS / "splunk-agent-observability-on-prem-agent-control-setup/scripts/render_bundle.py"
     ).read_text(encoding="utf-8")
     luna_source = (
-        SKILLS / "galileo-on-prem-luna-studio-setup/scripts/render_bundle.py"
+        SKILLS / "splunk-agent-observability-on-prem-luna-studio-setup/scripts/render_bundle.py"
     ).read_text(encoding="utf-8")
     for source in (ac_source, luna_source):
         assert 'b"volumeclaimtemplates"' in source
@@ -1404,8 +1404,8 @@ def test_chart_delete_risk_includes_stateful_claims_and_finalizers(
 
 def test_child_lifecycles_contain_no_helm_mutation_implementation() -> None:
     for path in (
-        SKILLS / "galileo-on-prem-agent-control-setup/scripts/lifecycle.py",
-        SKILLS / "galileo-on-prem-luna-studio-setup/scripts/lifecycle.py",
+        SKILLS / "splunk-agent-observability-on-prem-agent-control-setup/scripts/lifecycle.py",
+        SKILLS / "splunk-agent-observability-on-prem-luna-studio-setup/scripts/lifecycle.py",
     ):
         source = path.read_text(encoding="utf-8")
         assert "--dry-run=server" in source
@@ -1867,7 +1867,7 @@ def test_air_gap_rejects_endpoint_evidence_omitting_static_public_url(
     )
     nonsecret.chmod(0o600)
     common = {
-        "generated_by": "galileo-on-prem-stack-setup",
+        "generated_by": "splunk-agent-observability-on-prem-stack-setup",
         "source_bundle_sha256": "a" * 64,
         "charts": [
             {
@@ -2188,7 +2188,7 @@ def child_evidence_fixture(
     digest = "f" * 64
     evidence = {
         "schema": "galileo-on-prem-child-rendered-image-inventory/v1",
-        "generated_by": "galileo-on-prem-agent-control-setup",
+        "generated_by": "splunk-agent-observability-on-prem-agent-control-setup",
         "component": component,
         "source_bundle_sha256": bundle_sha,
         "parent_stack_bundle_sha256": parent_sha,
@@ -2353,7 +2353,7 @@ def test_air_gap_expanded_union_render_and_offline_verify_happy_path(
     created_at = created_at.replace(microsecond=0).isoformat().replace("+00:00", "Z")
     stack_evidence = {
         "schema": "galileo-on-prem-stack-rendered-image-inventory/v1",
-        "generated_by": "galileo-on-prem-stack-setup",
+        "generated_by": "splunk-agent-observability-on-prem-stack-setup",
         "source_bundle_sha256": stack_bundle_sha,
         "charts": [
             {
@@ -2404,7 +2404,7 @@ def test_air_gap_expanded_union_render_and_offline_verify_happy_path(
     child_bundle_sha = "8" * 64
     child_evidence = {
         "schema": "galileo-on-prem-child-rendered-image-inventory/v1",
-        "generated_by": "galileo-on-prem-agent-control-setup",
+        "generated_by": "splunk-agent-observability-on-prem-agent-control-setup",
         "component": "agent-control",
         "source_bundle_sha256": child_bundle_sha,
         "parent_stack_bundle_sha256": stack_bundle_sha,
@@ -2522,7 +2522,7 @@ def test_air_gap_expanded_union_render_and_offline_verify_happy_path(
         "schema": "galileo-chart-image-inventory/v1",
         "release": "fixture-1.2.3",
         "generated_by": {
-            "tool": "galileo-on-prem-stack-setup",
+            "tool": "splunk-agent-observability-on-prem-stack-setup",
             "stack_bundle_sha256": stack_bundle_sha,
         },
         "charts": [
@@ -2617,7 +2617,7 @@ def test_air_gap_expanded_union_render_and_offline_verify_happy_path(
         },
     )
     spec = {
-        "api_version": "galileo-on-prem-air-gap-setup/v1",
+        "api_version": "splunk-agent-observability-on-prem-air-gap-setup/v1",
         "galileo": {"console_url": ""},
         "release": {
             "id": "fixture-1.2.3",

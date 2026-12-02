@@ -1,0 +1,4 @@
+interface:
+  display_name: "Galileo Platform Setup"
+  short_description: "Operate a running Galileo application platform"
+  default_prompt: "Use $splunk-agent-observability-platform-setup to operate application and Splunk workflows on an already-running Galileo instance; delegate On-Prem Kubernetes and packaged-service deployment to $splunk-agent-observability-on-prem-kubernetes-setup. Before tenant-specific work, ask for the Galileo instance console URL and pass it as --galileo-console-url."

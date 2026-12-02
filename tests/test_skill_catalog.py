@@ -264,7 +264,7 @@ def test_repository_manifest_is_the_complete_versioned_identity_source() -> None
     assert catalog.declared_skill_count == len(catalog.skills)
     assert catalog.declared_alias_count == len(catalog.aliases)
     assert set(catalog.by_name) == disk_skills
-    assert not catalog.aliases
+    assert len(catalog.aliases) == 9
     for legacy, canonical in catalog.aliases.items():
         assert catalog.by_name[legacy].deprecated
         assert catalog.by_name[legacy].replaced_by == canonical
@@ -1033,14 +1033,13 @@ def test_generated_alias_migration_guide_covers_every_manifest_alias() -> None:
         assert f"| `{legacy}` | `{canonical}` | {escaped} |" in text
 
     for token in (
-        "--max-data-size",
-        "dbinspect/archive audit",
-        "direct-token transport",
-        "direct restore shell",
-        "regional endpoint health checks",
-        "Enterprise app enable/disable",
-        "endpoint/instance-ID skeleton",
-        "MDM/registration operator runbooks",
+        "splunk-agent-observability-on-prem-kubernetes-setup",
+        "splunk-agent-observability-on-prem-stack-setup",
+        "splunk-agent-observability-mcp-server-setup",
+        "splunk-agent-observability-platform-setup",
+        "splunk-agent-observability-agent-control-setup",
+        "splunk-agent-observability-lemonade-instrumentation-setup",
+        "galileo-stack",
     ):
         assert token in text
 

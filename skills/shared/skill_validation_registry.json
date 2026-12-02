@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8"
+    "sha256": "f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448"
   },
   "description": "Catalog parity and sanitized environment-specific validation evidence for the generated skill validation matrix.",
   "skills": [
@@ -43,6 +43,15 @@
     "lemonade-splunk-otel",
     "splunk-admin-doctor",
     "splunk-agent-management-setup",
+    "splunk-agent-observability-agent-control-setup",
+    "splunk-agent-observability-lemonade-instrumentation-setup",
+    "splunk-agent-observability-mcp-server-setup",
+    "splunk-agent-observability-on-prem-agent-control-setup",
+    "splunk-agent-observability-on-prem-air-gap-setup",
+    "splunk-agent-observability-on-prem-kubernetes-setup",
+    "splunk-agent-observability-on-prem-luna-studio-setup",
+    "splunk-agent-observability-on-prem-stack-setup",
+    "splunk-agent-observability-platform-setup",
     "splunk-agent-observability-setup",
     "splunk-agent-observability-sizing",
     "splunk-ai-assistant-setup",

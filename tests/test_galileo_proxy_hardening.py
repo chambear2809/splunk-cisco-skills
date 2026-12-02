@@ -14,7 +14,7 @@ import yaml
 from tests.regression_helpers import REPO_ROOT
 
 
-SKILL = REPO_ROOT / "skills/galileo-lemonade-instrumentation-setup"
+SKILL = REPO_ROOT / "skills/splunk-agent-observability-lemonade-instrumentation-setup"
 SCRIPTS = SKILL / "scripts"
 RENDER = SCRIPTS / "render_collector_config.py"
 VALIDATE = SCRIPTS / "validate_collector_config.py"

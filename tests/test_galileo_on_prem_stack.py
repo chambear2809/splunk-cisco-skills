@@ -17,7 +17,7 @@ import yaml
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SKILL = REPO_ROOT / "skills" / "galileo-on-prem-stack-setup"
+SKILL = REPO_ROOT / "skills" / "splunk-agent-observability-on-prem-stack-setup"
 ENGINE = SKILL / "scripts" / "stack_lifecycle.py"
 SPEC = importlib.util.spec_from_file_location("test_galileo_stack_lifecycle", ENGINE)
 MODULE = importlib.util.module_from_spec(SPEC)
@@ -249,7 +249,7 @@ def test_rendered_image_evidence_contract_rejects_tampering() -> None:
     }
     evidence = {
         "schema": MODULE.IMAGE_EVIDENCE_SCHEMA,
-        "generated_by": "galileo-on-prem-stack-setup",
+        "generated_by": "splunk-agent-observability-on-prem-stack-setup",
         "source_bundle_sha256": "a" * 64,
         "charts": [{"name": "galileo-stack", "release": "galileo", "version": "1.2.3", "sha256": "c" * 64}],
         "inputs": {

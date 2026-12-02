@@ -29,8 +29,21 @@ def run_cmd(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     return result
 
 
+CANONICAL_SAO_GALILEO_SKILLS = [
+    "splunk-agent-observability-agent-control-setup",
+    "splunk-agent-observability-lemonade-instrumentation-setup",
+    "splunk-agent-observability-mcp-server-setup",
+    "splunk-agent-observability-on-prem-agent-control-setup",
+    "splunk-agent-observability-on-prem-air-gap-setup",
+    "splunk-agent-observability-on-prem-kubernetes-setup",
+    "splunk-agent-observability-on-prem-luna-studio-setup",
+    "splunk-agent-observability-on-prem-stack-setup",
+    "splunk-agent-observability-platform-setup",
+]
+
+
 def test_all_galileo_skill_entrypoints_require_console_url_intake() -> None:
-    skill_files = sorted((REPO_ROOT / "skills").glob("galileo-*/SKILL.md"))
+    skill_files = [REPO_ROOT / "skills" / name / "SKILL.md" for name in CANONICAL_SAO_GALILEO_SKILLS]
     assert skill_files
 
     for path in skill_files:
@@ -42,7 +55,10 @@ def test_all_galileo_skill_entrypoints_require_console_url_intake() -> None:
 
 
 def test_all_galileo_setup_scripts_accept_console_url() -> None:
-    setup_scripts = sorted((REPO_ROOT / "skills").glob("galileo-*/scripts/setup.sh"))
+    setup_scripts = [
+        REPO_ROOT / "skills" / name / "scripts" / "setup.sh"
+        for name in CANONICAL_SAO_GALILEO_SKILLS
+    ]
     assert setup_scripts
 
     for setup in setup_scripts:
@@ -50,11 +66,38 @@ def test_all_galileo_setup_scripts_accept_console_url() -> None:
         assert "--galileo-console-url" in result.stdout + result.stderr, setup
 
 
+def test_deprecated_galileo_aliases_are_help_only_and_fail_closed() -> None:
+    expected = {
+        "galileo-agent-control-setup": "splunk-agent-observability-agent-control-setup",
+        "galileo-lemonade-instrumentation-setup": "splunk-agent-observability-lemonade-instrumentation-setup",
+        "galileo-mcp-server-setup": "splunk-agent-observability-mcp-server-setup",
+        "galileo-on-prem-agent-control-setup": "splunk-agent-observability-on-prem-agent-control-setup",
+        "galileo-on-prem-air-gap-setup": "splunk-agent-observability-on-prem-air-gap-setup",
+        "galileo-on-prem-kubernetes-setup": "splunk-agent-observability-on-prem-kubernetes-setup",
+        "galileo-on-prem-luna-studio-setup": "splunk-agent-observability-on-prem-luna-studio-setup",
+        "galileo-on-prem-stack-setup": "splunk-agent-observability-on-prem-stack-setup",
+        "galileo-platform-setup": "splunk-agent-observability-platform-setup",
+    }
+    for legacy, canonical in expected.items():
+        for script_name in ("setup.sh", "validate.sh"):
+            script = REPO_ROOT / "skills" / legacy / "scripts" / script_name
+            help_res = run_cmd("bash", str(script), "--help")
+            assert canonical in help_res.stdout
+            fail_res = subprocess.run(
+                ["bash", str(script)],
+                cwd=REPO_ROOT,
+                text=True,
+                capture_output=True,
+            )
+            assert fail_res.returncode == 1
+            assert canonical in fail_res.stderr
+
+
 def test_platform_render_uses_user_supplied_console_url(tmp_path: Path) -> None:
     output_dir = tmp_path / "platform"
     run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         GALILEO_CONSOLE_URL,
@@ -102,7 +145,7 @@ def test_platform_and_mcp_share_console_url_derivation(
     mcp_output = tmp_path / "mcp"
     run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         console_url,
@@ -111,7 +154,7 @@ def test_platform_and_mcp_share_console_url_derivation(
     )
     run_cmd(
         "bash",
-        "skills/galileo-mcp-server-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-mcp-server-setup/scripts/setup.sh",
         "--render",
         "--client",
         "cursor",
@@ -148,7 +191,7 @@ def test_platform_rejects_unsafe_or_ambiguous_console_urls(
 ) -> None:
     platform_result = run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         console_url,
@@ -160,7 +203,7 @@ def test_platform_rejects_unsafe_or_ambiguous_console_urls(
     )
     mcp_result = run_cmd(
         "bash",
-        "skills/galileo-mcp-server-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-mcp-server-setup/scripts/setup.sh",
         "--render",
         "--client",
         "cursor",
@@ -172,7 +215,7 @@ def test_platform_rejects_unsafe_or_ambiguous_console_urls(
     )
     agent_control_result = run_cmd(
         "bash",
-        "skills/galileo-agent-control-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-agent-control-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         console_url,
@@ -204,7 +247,7 @@ def test_platform_rejects_unsafe_api_base_even_with_valid_console(
 ) -> None:
     result = run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         GALILEO_CONSOLE_URL,
@@ -222,10 +265,10 @@ def test_platform_rejects_unsafe_api_base_even_with_valid_console(
 def test_platform_template_requires_galileo_url_intake(tmp_path: Path) -> None:
     result = run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--spec",
-        "skills/galileo-platform-setup/template.example",
+        "skills/splunk-agent-observability-platform-setup/template.example",
         "--output-dir",
         str(tmp_path / "platform-template"),
         "--json",
@@ -239,7 +282,7 @@ def test_platform_template_requires_galileo_url_intake(tmp_path: Path) -> None:
 def test_platform_rejects_remote_plaintext_otel_endpoint(tmp_path: Path) -> None:
     result = run_cmd(
         "bash",
-        "skills/galileo-platform-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-platform-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         GALILEO_CONSOLE_URL,
@@ -258,7 +301,7 @@ def test_agent_control_render_preserves_user_supplied_console_url(tmp_path: Path
     output_dir = tmp_path / "agent-control"
     run_cmd(
         "bash",
-        "skills/galileo-agent-control-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-agent-control-setup/scripts/setup.sh",
         "--render",
         "--galileo-console-url",
         GALILEO_CONSOLE_URL,
@@ -286,7 +329,7 @@ def test_mcp_render_derives_mcp_url_from_user_supplied_console_url(tmp_path: Pat
     output_dir = tmp_path / "mcp"
     run_cmd(
         "bash",
-        "skills/galileo-mcp-server-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-mcp-server-setup/scripts/setup.sh",
         "--render",
         "--client",
         "cursor",
@@ -304,7 +347,7 @@ def test_mcp_render_derives_mcp_url_from_user_supplied_console_url(tmp_path: Pat
 
     dry_run = run_cmd(
         "bash",
-        "skills/galileo-mcp-server-setup/scripts/setup.sh",
+        "skills/splunk-agent-observability-mcp-server-setup/scripts/setup.sh",
         "--render",
         "--dry-run",
         "--json",

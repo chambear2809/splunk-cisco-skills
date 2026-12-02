@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "81acba6d2efa4c0738c95dc72ed51438f39e9f171f3f662e16b011b12d50e0d8"
+    "sha256": "f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448"
   },
   "skill_records": [
     {
@@ -657,44 +657,84 @@
       "replaced_by": null
     },
     {
+      "name": "splunk-agent-observability-on-prem-kubernetes-setup",
+      "status": "canonical",
+      "replaced_by": null
+    },
+    {
       "name": "galileo-on-prem-kubernetes-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-on-prem-kubernetes-setup"
+    },
+    {
+      "name": "splunk-agent-observability-on-prem-stack-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-on-prem-stack-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-on-prem-stack-setup"
+    },
+    {
+      "name": "splunk-agent-observability-on-prem-agent-control-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-on-prem-agent-control-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-on-prem-agent-control-setup"
+    },
+    {
+      "name": "splunk-agent-observability-on-prem-luna-studio-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-on-prem-luna-studio-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-on-prem-luna-studio-setup"
+    },
+    {
+      "name": "splunk-agent-observability-on-prem-air-gap-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-on-prem-air-gap-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-on-prem-air-gap-setup"
+    },
+    {
+      "name": "splunk-agent-observability-mcp-server-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-mcp-server-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-mcp-server-setup"
+    },
+    {
+      "name": "splunk-agent-observability-platform-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-platform-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-platform-setup"
+    },
+    {
+      "name": "splunk-agent-observability-lemonade-instrumentation-setup",
       "status": "canonical",
       "replaced_by": null
     },
     {
       "name": "galileo-lemonade-instrumentation-setup",
-      "status": "canonical",
-      "replaced_by": null
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-lemonade-instrumentation-setup"
     },
     {
       "name": "lemonade-splunk-otel",
@@ -702,9 +742,14 @@
       "replaced_by": null
     },
     {
-      "name": "galileo-agent-control-setup",
+      "name": "splunk-agent-observability-agent-control-setup",
       "status": "canonical",
       "replaced_by": null
+    },
+    {
+      "name": "galileo-agent-control-setup",
+      "status": "deprecated",
+      "replaced_by": "splunk-agent-observability-agent-control-setup"
     },
     {
       "name": "splunk-observability-isovalent-integration",
@@ -1115,7 +1160,16 @@
             "galileo-on-prem-kubernetes-setup",
             "galileo-on-prem-luna-studio-setup",
             "galileo-on-prem-stack-setup",
-            "galileo-platform-setup"
+            "galileo-platform-setup",
+            "splunk-agent-observability-agent-control-setup",
+            "splunk-agent-observability-lemonade-instrumentation-setup",
+            "splunk-agent-observability-mcp-server-setup",
+            "splunk-agent-observability-on-prem-agent-control-setup",
+            "splunk-agent-observability-on-prem-air-gap-setup",
+            "splunk-agent-observability-on-prem-kubernetes-setup",
+            "splunk-agent-observability-on-prem-luna-studio-setup",
+            "splunk-agent-observability-on-prem-stack-setup",
+            "splunk-agent-observability-platform-setup"
           ]
         },
         {

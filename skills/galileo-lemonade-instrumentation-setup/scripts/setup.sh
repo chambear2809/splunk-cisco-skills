@@ -1,5 +1,28 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python3 "${SCRIPT_DIR}/render_collector_config.py" "$@"
+LEGACY_SKILL="galileo-lemonade-instrumentation-setup"
+CANONICAL_SKILL="splunk-agent-observability-lemonade-instrumentation-setup"
+CANONICAL_SCRIPT="skills/${CANONICAL_SKILL}/scripts/setup.sh"
+
+usage() {
+    cat <<EOF
+DEPRECATED ALIAS: ${LEGACY_SKILL}
+
+This skill is deprecated and replaced by ${CANONICAL_SKILL}.
+Use the canonical script instead:
+  bash ${CANONICAL_SCRIPT} --help
+EOF
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    *)
+        printf 'ERROR: %s is a deprecated compatibility alias. Use %s (%s) instead.\n' \
+            "${LEGACY_SKILL}" "${CANONICAL_SKILL}" "${CANONICAL_SCRIPT}" >&2
+        exit 1
+        ;;
+esac

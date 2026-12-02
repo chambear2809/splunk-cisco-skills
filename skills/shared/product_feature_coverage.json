@@ -450,19 +450,19 @@
     {
       "id": "galileo-platform",
       "product_area": "Galileo application and integration surfaces for an already-running instance",
-      "router_skill": "galileo-platform-setup",
+      "router_skill": "splunk-agent-observability-platform-setup",
       "inventory_classification": "coverage_owner",
       "adapter": "galileo_platform_json_matrix",
-      "source_path": "skills/galileo-platform-setup/references/product-feature-matrix.json",
-      "reference_path": "skills/galileo-platform-setup/reference.md",
-      "validation_path": "skills/galileo-platform-setup/scripts/validate.sh",
+      "source_path": "skills/splunk-agent-observability-platform-setup/references/product-feature-matrix.json",
+      "reference_path": "skills/splunk-agent-observability-platform-setup/reference.md",
+      "validation_path": "skills/splunk-agent-observability-platform-setup/scripts/validate.sh",
       "allowed_source_hosts": [
         "docs.galileo.ai",
         "help.splunk.com"
       ],
       "provenance": [
         {
-          "path": "skills/galileo-platform-setup/references/product-feature-matrix.json",
+          "path": "skills/splunk-agent-observability-platform-setup/references/product-feature-matrix.json",
           "format": "json",
           "date_field": "last_verified",
           "url_fields": [
@@ -497,7 +497,7 @@
       },
       "feature_count": 59,
       "feature_ids_sha256": "ec82fd623d0f282ddf532b58b8ec8ed47f8a2d460031ab65370d71e37ca600ff",
-      "feature_contracts_sha256": "50aed4e1956d176253c749c769341a99587db7caf412c9d81afee132cb298f52"
+      "feature_contracts_sha256": "bcd32e3a6c8cba6c2b39099a6f70e368006c278706506dd99f95b51a266e1bf5"
     },
     {
       "id": "splunk-agent-observability",
@@ -555,19 +555,19 @@
     {
       "id": "galileo-on-prem",
       "product_area": "Galileo On-Prem Kubernetes deployment surfaces",
-      "router_skill": "galileo-on-prem-kubernetes-setup",
+      "router_skill": "splunk-agent-observability-on-prem-kubernetes-setup",
       "inventory_classification": "catalog_explicit_router",
       "adapter": "galileo_on_prem_json_matrix",
-      "source_path": "skills/galileo-on-prem-kubernetes-setup/references/deployment-feature-matrix.json",
-      "reference_path": "skills/galileo-on-prem-kubernetes-setup/reference.md",
-      "validation_path": "skills/galileo-on-prem-kubernetes-setup/scripts/validate.sh",
+      "source_path": "skills/splunk-agent-observability-on-prem-kubernetes-setup/references/deployment-feature-matrix.json",
+      "reference_path": "skills/splunk-agent-observability-on-prem-kubernetes-setup/reference.md",
+      "validation_path": "skills/splunk-agent-observability-on-prem-kubernetes-setup/scripts/validate.sh",
       "allowed_source_hosts": [
         "helm.galileo.ai",
         "helm.sao.splunkcloud.com"
       ],
       "provenance": [
         {
-          "path": "skills/galileo-on-prem-kubernetes-setup/references/source-ledger.md",
+          "path": "skills/splunk-agent-observability-on-prem-kubernetes-setup/references/source-ledger.md",
           "format": "text",
           "date_pattern": "Verified (?P<date>\\d{4}-\\d{2}-\\d{2})",
           "extract_https_urls": true
@@ -605,7 +605,7 @@
       },
       "feature_count": 110,
       "feature_ids_sha256": "48600479ce66b0b0ad3df3db968f446038f4748dac816aeca3b8f997e994319c",
-      "feature_contracts_sha256": "512f0117ccc8a0a5ef7a6709e141f2cda40c3057e2ee8066508af8b8483bbe60"
+      "feature_contracts_sha256": "84aff966cf0068190d597e1624e55487ac2ba9668bd3496a82c4b9e361e4e032"
     }
   ]
 }

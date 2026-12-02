@@ -5,7 +5,7 @@ _Generated from `skills/catalog.yaml`, skill frontmatter, `app_registry.json`, a
 This matrix is the self-managed Enterprise track. Splunk Cloud Platform `10.5.2605` and its Splunkbase `10.5` package evidence remain separate. Cloud compatibility does not qualify Enterprise 10.6 support.
 A skill or package without explicit Enterprise 10.6 evidence for its exact default-selected package release remains conditional or blocked. A newer public release does not qualify a different verified pin. Public package metadata is not binary or checksum verification.
 
-Baseline evidence date: `2026-10-05`. Canonical skills audited: `171`. Newly verified skills retain their own dates below.
+Baseline evidence date: `2026-10-05`. Canonical skills audited: `180`. Newly verified skills retain their own dates below.
 
 ## Summary
 
@@ -13,7 +13,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `171`. Newly ver
 | --- | ---: |
 | blocked | 1 |
 | conditional | 39 |
-| delegated | 6 |
+| delegated | 15 |
 | not-applicable | 68 |
 | supported | 57 |
 
@@ -151,16 +151,25 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `171`. Newly ver
 | `splunk-observability-mobile-rum-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-cloud-integration-setup` | conditional | 2026-10-05 | 5247 `Splunk_TA_sim` selected `1.3.1` explicitly lists Enterprise 10.6; 5608 `splunk_synthetic_monitoring` selected `1.1.0` has no explicit Enterprise 10.6 evidence |
 | `splunk-observability-thousandeyes-integration` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-on-prem-kubernetes-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-on-prem-stack-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-on-prem-agent-control-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-on-prem-luna-studio-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-on-prem-air-gap-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-mcp-server-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-platform-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
-| `galileo-lemonade-instrumentation-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-on-prem-kubernetes-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-on-prem-kubernetes-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-on-prem-stack-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-on-prem-stack-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-on-prem-agent-control-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-on-prem-agent-control-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-on-prem-luna-studio-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-on-prem-luna-studio-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-on-prem-air-gap-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-on-prem-air-gap-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-mcp-server-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-mcp-server-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-platform-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
+| `galileo-platform-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-lemonade-instrumentation-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-lemonade-instrumentation-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
 | `lemonade-splunk-otel` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `galileo-agent-control-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `splunk-agent-observability-agent-control-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
+| `galileo-agent-control-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-isovalent-integration` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-cisco-nexus-integration` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `splunk-observability-cisco-intersight-integration` | not-applicable | 2026-10-05 | No direct package evidence recorded |
