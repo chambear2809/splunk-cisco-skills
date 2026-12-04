@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "last_researched": "2026-06-06",
+  "last_researched": "2026-12-04",
   "description": "Splunk Supported Add-ons router catalog. Coverage includes first-class Unix/Linux profiles plus package-verified handoffs for selected cloud, endpoint, database, Microsoft infrastructure, NetApp, web/proxy/syslog, and security appliance add-ons; unresolved products remain install-only handoffs.",
   "supported_statuses": [
     "first_class_profile",
@@ -10,7 +10,7 @@
   ],
   "official_glossary": {
     "source_url": "https://help.splunk.com/en/supported-add-ons/about-the-splunk-supported-add-ons",
-    "last_researched": "2026-06-06",
+    "last_researched": "2026-12-04",
     "entries": [
       {
         "key": "amazon-kinesis-firehose",
@@ -227,6 +227,13 @@
       {
         "key": "netapp-data-ontap-indexes",
         "name": "NetApp Data ONTAP Indexes"
+      },
+      {
+        "key": "network-intelligence-application",
+        "name": "Network Intelligence Application",
+        "docs": [
+          "https://help.splunk.com/en/supported-add-ons/splunk-supported-add-ons/network-intelligence-application"
+        ]
       },
       {
         "key": "nginx",

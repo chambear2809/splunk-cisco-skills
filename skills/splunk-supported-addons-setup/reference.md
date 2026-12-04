@@ -1,6 +1,6 @@
 # Splunk Supported Add-ons Reference
 
-Research date: 2026-06-06.
+Research date: 2026-12-04.
 
 ## Unix/Linux Domain Coverage
 
@@ -17,7 +17,7 @@ AuditD workflows.
 
 ## Router Coverage Boundary
 
-The router tracks all 80 entries currently listed in the official Splunk
+The router tracks all 81 entries currently listed in the official Splunk
 Supported Add-ons glossary. Only the Unix/Linux domain is implemented as a
 first-class renderer inside this skill:
 
@@ -64,6 +64,13 @@ extracted and verified.
 
 ## Current Research Notes
 
+- The current Splunk Supported Add-ons sitemap adds Network Intelligence
+  Application, bringing the glossary from 80 to 81 entries. Its official page
+  describes a unified view of supported Cisco-managed network inventory,
+  health, alerts, and topology; the app reads events from the Meraki,
+  Enterprise Networking, ThousandEyes, and Splunk Connect for SNMP integrations.
+  It remains a generic install-only handoff because this repository has no
+  dedicated Network Intelligence setup skill.
 - The Splunk Supported Add-ons glossary says supported add-ons provide source
   types and, when possible, CIM knowledge. It also states that data defaults to
   `main` unless the administrator configures a different index in the input.
