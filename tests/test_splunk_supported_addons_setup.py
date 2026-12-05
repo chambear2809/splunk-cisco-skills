@@ -7,6 +7,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+from datetime import date
 from pathlib import Path
 
 from tests.regression_helpers import REPO_ROOT
@@ -48,10 +49,15 @@ class SplunkSupportedAddonsSetupTests(unittest.TestCase):
         catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
         profiles = {profile["key"]: profile for profile in catalog["profiles"]}
 
-        self.assertEqual(catalog["last_researched"], "2026-06-06")
+        researched = date.fromisoformat(catalog["last_researched"])
+        glossary_researched = date.fromisoformat(
+            catalog["official_glossary"]["last_researched"]
+        )
+        self.assertEqual(researched, glossary_researched)
+        self.assertLessEqual((date.today() - researched).days, 180)
         self.assertIn("unix-linux-os-scripts", profiles)
         self.assertIn("linux-collectd-auditd", profiles)
-        self.assertEqual(len(catalog["official_glossary"]["entries"]), 80)
+        self.assertEqual(len(catalog["official_glossary"]["entries"]), 81)
         routes = catalog["official_glossary"]["routes"]
         self.assertEqual(routes["unix-and-linux"]["profile"], "unix-linux-os-scripts")
         self.assertEqual(routes["linux"]["profile"], "linux-collectd-auditd")
@@ -128,11 +134,27 @@ class SplunkSupportedAddonsSetupTests(unittest.TestCase):
         self.assertEqual(coverage.returncode, 0, msg=coverage.stdout + coverage.stderr)
         payload = json.loads(coverage.stdout)
 
-        self.assertEqual(payload["entry_count"], 80)
+        self.assertEqual(payload["entry_count"], 81)
         self.assertEqual(payload["summary"]["first_class_profile"], 2)
         self.assertNotIn("manual_gap", payload["summary"])
-        self.assertEqual(payload["summary"]["install_only_handoff"], 20)
+        self.assertEqual(payload["summary"]["install_only_handoff"], 21)
         self.assertEqual(payload["summary"]["handoff_profile"], 58)
+
+        network_intelligence = self.run_setup(
+            "--phase", "resolve", "--profile", "Network Intelligence Application", "--json"
+        )
+        self.assertEqual(
+            network_intelligence.returncode,
+            0,
+            msg=network_intelligence.stdout + network_intelligence.stderr,
+        )
+        network_payload = json.loads(network_intelligence.stdout)
+        self.assertEqual(
+            network_payload["coverage"]["status"], "install_only_handoff"
+        )
+        self.assertEqual(
+            network_payload["coverage"]["handoff_skill"], "splunk-app-install"
+        )
 
         windows = self.run_setup("--phase", "resolve", "--profile", "Microsoft Windows", "--json")
         self.assertEqual(windows.returncode, 0, msg=windows.stdout + windows.stderr)
