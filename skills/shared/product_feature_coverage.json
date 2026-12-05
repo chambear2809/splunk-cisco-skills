@@ -425,9 +425,9 @@
           ]
         }
       ],
-      "feature_count": 80,
-      "feature_ids_sha256": "785f71265e4d942ca0cd3d79ccc41df330906c62f177d92dddde29b8f667ada8",
-      "feature_contracts_sha256": "84f943a1c0b989879ac4b7053b0c204b66413ceff965893f5fb0da8f3e052b50",
+      "feature_count": 81,
+      "feature_ids_sha256": "8270f4996862ee7883a08b9ec334219ba0dc572c41bc6268a88f1844d4b6e05b",
+      "feature_contracts_sha256": "6d7f6c6623c9a6177f7ed63b7b8ed0a313b6d38c7d2b61cdd24ecd8547fc0bf9",
       "status_contracts": {
         "first_class_profile": {
           "coverage_status": "delegated_apply",
