@@ -270,7 +270,12 @@ def resolve_token_file(token_file: str | None, *env_names: str) -> str:
     if alt:
         candidates = [Path(alt).expanduser()]
     else:
-        candidates = [root / "credentials", Path.home() / ".splunk" / "credentials"]
+        project_credentials = root / "credentials"
+        candidates = [
+            project_credentials
+            if project_credentials.exists()
+            else Path.home() / ".splunk" / "credentials"
+        ]
     for cred_file in candidates:
         if not cred_file.is_file():
             continue

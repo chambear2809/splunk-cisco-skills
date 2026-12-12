@@ -480,3 +480,22 @@ def test_legacy_ucc_build_reads_packaged_app_conf(tmp_path):
     conf.parent.mkdir(parents=True)
     conf.write_text("[install]\nbuild = 17\n")
     assert release_build(tmp_path, {"starter": "ucc"}, source) == 17
+
+
+def test_build_accepts_inline_version_comment(tmp_path):
+    project = tmp_path / "comments"
+    run(
+        "--phase",
+        "init",
+        "--project",
+        str(project),
+        "--starter",
+        "parsing",
+        "--app-id",
+        "comment_app",
+    )
+    conf = project / "comment_app/default/app.conf"
+    conf.write_text(
+        conf.read_text().replace("version = 0.1.0", "version = 0.1.0 # release")
+    )
+    run("--phase", "build", "--project", str(project))

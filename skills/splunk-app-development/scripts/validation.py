@@ -179,7 +179,7 @@ def inspect_contents(metadata: dict, package: Path, scratch: Path) -> None:
                             )
                         tail = block[-128:]
             try:
-                conf = configparser.RawConfigParser()
+                conf = configparser.RawConfigParser(inline_comment_prefixes=("#", ";"))
                 with archive.extractfile(f"{app}/default/app.conf") as source:
                     conf.read_string(source.read().decode("utf-8-sig"))
                 if metadata["target"] == "dual":
