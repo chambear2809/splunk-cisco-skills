@@ -1,5 +1,5 @@
 schema_version: 1
-skill_count: 180
+skill_count: 181
 alias_count: 9
 shared_sections:
   local_skill_mcp_server: |-
@@ -931,6 +931,14 @@ skills:
     command_summary: "Render and preflight production-safe DB Connect JDBC ingestion, lookup, enrichment, and export plans with explicit Java, driver, topology, secret-file, and Splunk Cloud handoffs."
     product: "splunk-platform"
     capability: "data-management-search-and-governance"
+    status: "canonical"
+  - name: "splunk-app-development"
+    path: "skills/splunk-app-development/SKILL.md"
+    target: "Splunk Platform app and technology add-on authors"
+    purpose: "Develop, qualify, and release apps and add-ons for Splunk Cloud Platform and Splunk Enterprise"
+    command_summary: "Scaffold a project, build its release archive, inspect exact bytes, qualify behavior, and opt in to hosted AppInspect, private Cloud installation, or Splunkbase submission."
+    product: "splunk-platform"
+    capability: "administration-and-applications"
     status: "canonical"
   - name: "splunk-app-install"
     path: "skills/splunk-app-install/SKILL.md"

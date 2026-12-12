@@ -1,0 +1,25 @@
+{
+  "title": "Starter events",
+  "description": "A deterministic search to verify dashboard installation.",
+  "inputs": {},
+  "defaults": {},
+  "visualizations": {
+    "viz_events": {
+      "type": "splunk.table",
+      "dataSources": {"primary": "ds_events"}
+    }
+  },
+  "dataSources": {
+    "ds_events": {
+      "type": "ds.search",
+      "options": {"query": "| makeresults | eval status=\"starter\" | table status"}
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {"width": 800, "height": 300},
+    "structure": [
+      {"item": "viz_events", "type": "block", "position": {"x": 0, "y": 0, "w": 800, "h": 300}}
+    ]
+  }
+}

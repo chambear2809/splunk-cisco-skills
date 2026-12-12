@@ -1,0 +1,30 @@
+"""Emit one synthetic event per poll and persist each input's cursor in KV Store."""
+import hashlib
+import json
+
+from solnlib.modular_input import checkpointer
+from splunklib import modularinput as smi
+
+APP_ID = "__APP_ID__"
+
+
+def validate_input(definition: smi.ValidationDefinition):
+    # The fixture only requires the name, interval and index validated by UCC.
+    return None
+
+
+def stream_events(inputs: smi.InputDefinition, event_writer: smi.EventWriter):
+    for stanza, options in inputs.inputs.items():
+        if str(options.get("disabled", "0")).lower() in ("1", "true"):
+            continue
+        store = checkpointer.KVStoreCheckpointer("starter_checkpoints", inputs.metadata["session_key"], APP_ID)
+        key = hashlib.sha256(stanza.encode("utf-8")).hexdigest()
+        previous = store.get(key) or {"cursor": 0}
+        cursor = previous["cursor"]
+        event_writer.write_event(smi.Event(
+            data=json.dumps({"input": stanza, "cursor": cursor, "message": "starter"}),
+            stanza=stanza,
+            index=options.get("index"),
+            sourcetype=APP_ID + ":sample",
+        ))
+        store.update(key, {"cursor": cursor + 1})

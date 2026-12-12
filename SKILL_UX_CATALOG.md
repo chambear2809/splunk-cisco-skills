@@ -1,6 +1,6 @@
 # Skill UX Catalog
 
-_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448`), repo-local skill files, and the manifest-generated `skills/shared/skill_product_registry.json` by `skills/shared/scripts/generate_skill_ux_catalog.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `2ba7a7c2c19288ca8bc0bedbbe0b1aa2c7c84aea56084934d8b92f2a6c008be3`), repo-local skill files, and the manifest-generated `skills/shared/skill_product_registry.json` by `skills/shared/scripts/generate_skill_ux_catalog.py`; do not edit manually._
 
 This product-first catalog is the user-facing entry point for choosing and
 consuming a skill. Canonical skill directories remain flat at
@@ -20,7 +20,7 @@ skill summary to identify cross-product handoffs.
 
 | Product | Scope | Skills |
 | --- | --- | --- |
-| [Splunk Platform](#splunk-platform) | Capabilities shared by Splunk Cloud Platform and Splunk Enterprise, including applications, data management, collection, and data-source integrations. | 64 |
+| [Splunk Platform](#splunk-platform) | Capabilities shared by Splunk Cloud Platform and Splunk Enterprise, including applications, data management, collection, and data-source integrations. | 65 |
 | [Splunk Cloud Platform](#splunk-cloud-platform) | Cloud-only administration, archive, onboarding, and ingest-processing capabilities for Splunk Cloud Platform. | 5 |
 | [Splunk Enterprise](#splunk-enterprise) | Self-managed Splunk Enterprise runtime, topology, storage, security, and operational administration. | 12 |
 | [Splunk Enterprise Security and Security Portfolio](#splunk-enterprise-security-and-security-portfolio) | Splunk Enterprise Security lifecycle, security content, adjacent security products, and security-specific integrations. | 13 |
@@ -43,6 +43,7 @@ Capabilities shared by Splunk Cloud Platform and Splunk Enterprise, including ap
 | `splunk-admin-doctor` | Canonical | Diagnose full admin-domain coverage, render doctor/fix-plan reports, create safe fix packets or handoffs, and run checkpointed live validation sweeps | Splunk Cloud Platform 10.5.2605: supported. | Start with `template.example` | `bash skills/splunk-admin-doctor/scripts/setup.sh --help` | `bash skills/splunk-admin-doctor/scripts/validate.sh --help` | `reference.md` |
 | `splunk-ai-assistant-setup` | Canonical | Install and configure Splunk AI Assistant (formerly Splunk AI Assistant for SPL); drive Enterprise cloud-connected onboarding | Splunk Cloud Platform 10.5.2605: conditional. | Start with `SKILL.md` and the safe command | `bash skills/splunk-ai-assistant-setup/scripts/setup.sh --help` | `bash skills/splunk-ai-assistant-setup/scripts/validate.sh --help` | `reference.md` |
 | `splunk-ai-ml-toolkit-setup` | Canonical | Install, render, validate, and audit Splunk-owned AI/ML workflows beyond AI Assistant, including AI Toolkit, Python for Scientific Computing, DSDL... | Splunk Cloud Platform 10.5.2605: conditional. | Start with `template.example` | `bash skills/splunk-ai-ml-toolkit-setup/scripts/setup.sh --help` | `bash skills/splunk-ai-ml-toolkit-setup/scripts/validate.sh --help` | `reference.md` |
+| `splunk-app-development` | Canonical | Develop, qualify, and release apps and add-ons for Splunk Cloud Platform and Splunk Enterprise | Splunk Cloud Platform 10.5.2605: conditional. | Start with `template.example` | `bash skills/splunk-app-development/scripts/setup.sh --help` | `bash skills/splunk-app-development/scripts/validate.sh --help` | `reference.md` plus 3 more |
 | `splunk-app-install` | Canonical | Install, list, or uninstall Splunk apps | Splunk Cloud Platform 10.5.2605: conditional. | Start with `SKILL.md` and the safe command | `bash skills/splunk-app-install/scripts/setup.sh --help` | `bash skills/splunk-app-install/scripts/validate.sh --help` | `reference.md` |
 | `splunk-mcp-server-setup` | Canonical | Install and configure Splunk MCP Server settings, tokens, and shared Cursor/Codex/Claude Code bridge bundles | Splunk Cloud Platform 10.5.2605: conditional. | Start with `template.example` | `bash skills/splunk-mcp-server-setup/scripts/setup.sh --help` | `bash skills/splunk-mcp-server-setup/scripts/validate.sh --help` | `reference.md` |
 | `splunk-platform-restart-orchestrator` | Canonical | Plan, validate, audit, and safely execute Splunk Cloud ACS restarts, Enterprise systemd/CLI restarts, deployment-server reloads, and cluster-aware... | Splunk Cloud Platform 10.5.2605: conditional. | Start with `template.example` | `bash skills/splunk-platform-restart-orchestrator/scripts/setup.sh --help` | `bash skills/splunk-platform-restart-orchestrator/scripts/validate.sh --help` | `reference.md` |

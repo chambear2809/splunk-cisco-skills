@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448"
+    "sha256": "2ba7a7c2c19288ca8bc0bedbbe0b1aa2c7c84aea56084934d8b92f2a6c008be3"
   },
   "skill_records": [
     {
@@ -487,6 +487,11 @@
       "replaced_by": null
     },
     {
+      "name": "splunk-app-development",
+      "status": "canonical",
+      "replaced_by": null
+    },
+    {
       "name": "splunk-app-install",
       "status": "canonical",
       "replaced_by": null
@@ -920,6 +925,7 @@
             "splunk-admin-doctor",
             "splunk-ai-assistant-setup",
             "splunk-ai-ml-toolkit-setup",
+            "splunk-app-development",
             "splunk-app-install",
             "splunk-mcp-server-setup",
             "splunk-platform-restart-orchestrator",

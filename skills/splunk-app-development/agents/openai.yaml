@@ -1,0 +1,4 @@
+interface:
+  display_name: "Splunk App Development"
+  short_description: "Build and qualify Splunk apps and technology add-ons"
+  default_prompt: "Use $splunk-app-development to build and validate a Splunk app or TA for Splunk Cloud Platform and Splunk Enterprise."

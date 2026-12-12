@@ -5,14 +5,14 @@ _Generated from `skills/catalog.yaml`, skill frontmatter, `app_registry.json`, a
 This matrix is the self-managed Enterprise track. Splunk Cloud Platform `10.5.2605` and its Splunkbase `10.5` package evidence remain separate. Cloud compatibility does not qualify Enterprise 10.6 support.
 A skill or package without explicit Enterprise 10.6 evidence for its exact default-selected package release remains conditional or blocked. A newer public release does not qualify a different verified pin. Public package metadata is not binary or checksum verification.
 
-Baseline evidence date: `2026-10-05`. Canonical skills audited: `180`. Newly verified skills retain their own dates below.
+Baseline evidence date: `2026-10-05`. Canonical skills audited: `181`. Newly verified skills retain their own dates below.
 
 ## Summary
 
 | Status | Skills |
 | --- | ---: |
 | blocked | 1 |
-| conditional | 39 |
+| conditional | 40 |
 | delegated | 15 |
 | not-applicable | 68 |
 | supported | 57 |
@@ -117,6 +117,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `180`. Newly ver
 | `splunk-ingest-processor-setup` | not-applicable | 2026-10-08 | No direct package evidence recorded |
 | `splunk-cloud-data-manager-setup` | not-applicable | 2026-10-08 | No direct package evidence recorded |
 | `splunk-db-connect-setup` | supported | 2026-10-05 | 2686 `splunk_app_db_connect` selected `4.3.0` explicitly lists Enterprise 10.6; 6149 `Amazon Redshift JDBC Driver Add-on for Splunk DB Connect` selected `1.2.2` explicitly lists Enterprise 10.6; 6150 `Microsoft SQL Server JDBC Driver Add-on for Splunk DB Connect` selected `1.3.2` explicitly lists Enterprise 10.6; 6151 `Oracle JDBC Driver Add-on for Splunk DB Connect` selected `2.2.2` explicitly lists Enterprise 10.6; 6152 `PostgreSQL JDBC Driver Add-on for Splunk DB Connect` selected `1.2.2` explicitly lists Enterprise 10.6; 6153 `Snowflake JDBC Driver Add-on for Splunk DB Connect` selected `1.2.4` explicitly lists Enterprise 10.6; 6154 `MySQL JDBC Driver Add-on for Splunk DB Connect` selected `1.1.3` explicitly lists Enterprise 10.6; 6332 `IBM DB2 JDBC Driver Add-on for Splunk DB Connect` selected `1.1.1` explicitly lists Enterprise 10.6; 7095 `MongoDB JDBC Driver Add-on for Splunk DB Connect` selected `1.3.0` explicitly lists Enterprise 10.6; 8133 `Amazon Athena JDBC Driver Add-on for Splunk DB Connect` selected `1.0.1` explicitly lists Enterprise 10.6 |
+| `splunk-app-development` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-app-install` | supported | 2026-10-05 | No direct package evidence recorded |
 | `splunk-universal-forwarder-setup` | supported | 2026-10-05 | No direct package evidence recorded |
 | `splunk-agent-management-setup` | conditional | 2026-10-05 | No direct package evidence recorded |

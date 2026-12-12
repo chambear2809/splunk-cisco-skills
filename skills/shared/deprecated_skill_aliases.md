@@ -1,6 +1,6 @@
 # Deprecated Skill Alias Migration Guide
 
-_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448`) by `skills/shared/scripts/generate_skill_catalog.py`; do not edit manually._
+_Generated from `skills/catalog.yaml` (schema 1, SHA-256 `2ba7a7c2c19288ca8bc0bedbbe0b1aa2c7c84aea56084934d8b92f2a6c008be3`) by `skills/shared/scripts/generate_skill_catalog.py`; do not edit manually._
 
 Deprecated names are help-only compatibility aliases. Their setup, validation,
 and renderer entrypoints fail closed and name the canonical replacement.

@@ -24,6 +24,7 @@ UPDATE=false
 UPDATE_SET=false
 RESTART_SPLUNK=true
 PRE_VETTED=false
+PRIVATE_PACKAGE_ONLY=false
 TARGET_SPLUNK_VERSION="${SPLUNK_TARGET_VERSION:-}"
 ACCEPT_UNSUPPORTED_PLATFORM="${SPLUNK_ACCEPT_UNSUPPORTED_PLATFORM:-false}"
 ACCEPT_UNVERIFIED_RELEASE="${SPLUNK_ACCEPT_UNVERIFIED_RELEASE:-false}"
@@ -886,6 +887,11 @@ cloud_prefer_splunkbase_for_known_package() {
     metadata="$(cloud_known_splunkbase_metadata_from_package "${package_path}")"
     [[ -n "${metadata}" ]] || return 0
 
+    if [[ "${PRIVATE_PACKAGE_ONLY}" == "true" ]]; then
+        log "ERROR: Private package filename matches a registered Splunkbase package. Verify its identity before installation."
+        return 1
+    fi
+
     if [[ -n "${EXPECTED_SHA256}" ]]; then
         log "Checksum-pinned local package detected for Splunk Cloud; preserving the exact verified archive."
         return 0
@@ -919,6 +925,7 @@ while [[ $# -gt 0 ]]; do
         --no-update)    UPDATE=false; UPDATE_SET=true;  shift ;;
         --no-restart)   RESTART_SPLUNK=false; shift ;;
         --pre-vetted)   PRE_VETTED=true; shift ;;
+        --private-package-only) PRIVATE_PACKAGE_ONLY=true; shift ;;
         --target-splunk-version) require_arg "$1" $# || exit 1; TARGET_SPLUNK_VERSION="$2"; shift 2 ;;
         --accept-unsupported-platform) ACCEPT_UNSUPPORTED_PLATFORM=true; shift ;;
         --accept-unverified-release) ACCEPT_UNVERIFIED_RELEASE=true; shift ;;
@@ -947,6 +954,8 @@ Optional flags (skip the corresponding prompt):
   --no-update           Fresh install (skip upgrade prompt)
   --no-restart          Skip the automatic restart after install
   --pre-vetted          Skip ACS app inspection for pre-vetted private apps
+  --private-package-only Keep the exact local/remote package for Cloud private install;
+                        refuse Splunkbase substitution on app-ID collisions.
   --target-splunk-version VER
                         Compatibility target (MAJOR.MINOR[.PATCH]); defaults to the
                         shared Cloud or Enterprise platform contract.
@@ -992,6 +1001,13 @@ if [[ -n "${APP_ID}" ]]; then
         log "ERROR: --app-id must be a positive numeric Splunkbase ID or a Splunkbase app URL."
         exit 1
     fi
+fi
+if [[ "${PRIVATE_PACKAGE_ONLY}" == "true" ]]; then
+    SOURCE="${SOURCE:-local}"
+    case "${SOURCE}" in
+        local|remote|url) ;;
+        *) log "ERROR: --private-package-only requires a local or remote package source."; exit 1 ;;
+    esac
 fi
 if [[ -n "${EXPECTED_SHA256}" ]] && ! validate_expected_sha256 "${EXPECTED_SHA256}"; then
     log "ERROR: --expected-sha256 must be a 64-character hexadecimal SHA-256 digest."
@@ -1411,7 +1427,7 @@ print("\x1f".join(values), end="")
                     printf '%s' "${metadata}"
                     return 0
                     ;;
-                pending|installing|updating|processing|queued|in_progress|in-progress) ;;
+                uploaded|pending|installing|updating|processing|queued|in_progress|in-progress) ;;
                 *)
                     log "ERROR: ACS reports ambiguous status '${status}' for '${name}'."
                     return 1
@@ -2126,12 +2142,12 @@ main() {
         case "${SOURCE}" in
             local)
                 prompt_local_file
-                cloud_prefer_splunkbase_for_known_package "${APP_FILE}"
+                cloud_prefer_splunkbase_for_known_package "${APP_FILE}" || exit 1
                 ;;
             remote|url)
                 prompt_url
                 download_from_url
-                cloud_prefer_splunkbase_for_known_package "${APP_FILE}"
+                cloud_prefer_splunkbase_for_known_package "${APP_FILE}" || exit 1
                 ;;
             splunkbase)
                 prompt_splunkbase
