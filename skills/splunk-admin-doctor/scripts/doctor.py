@@ -533,7 +533,7 @@ PRODUCT_ROUTE_CATALOG = [
         "aliases": ["supported add-ons", "technology add-on", "data integration"],
         "handoff_skills": ["splunk-supported-addons-setup", "splunk-data-source-readiness-doctor"],
         "covered_skill_names": [
-            "splunk-amazon-kinesis-firehose-setup", "splunk-app-install", "splunk-db-connect-setup",
+            "splunk-amazon-kinesis-firehose-setup", "splunk-app-development", "splunk-app-install", "splunk-db-connect-setup",
             "splunk-microsoft-cloud-setup", "splunk-supported-addons-setup",
             "splunk-stream-windows-setup",
         ],
