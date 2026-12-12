@@ -68,6 +68,14 @@ def test_preflight_refuses_unsafe_contents(tmp_path, additional):
         v.inspect_contents(v.identity(project, package), package, tmp_path / "scratch")
 
 
+def test_preflight_accepts_empty_credential_followed_by_setting(tmp_path):
+    project, package = package_fixture(
+        tmp_path,
+        {"demo/default/config.conf": b"[auth]\npassword =\nusername = admin\n"},
+    )
+    v.inspect_contents(v.identity(project, package), package, tmp_path / "scratch")
+
+
 def test_inspection_and_smoke_are_bound_to_bytes(tmp_path, monkeypatch):
     project, package = package_fixture(tmp_path)
     report = {

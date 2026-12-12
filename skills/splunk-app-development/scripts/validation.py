@@ -96,8 +96,8 @@ SECRET = re.compile(
     rb"\b(?:ghp_|github_pat_)[A-Za-z0-9_]{32,}|\bAKIA[A-Z0-9]{16}\b"
 )
 CONFIG_SECRET = re.compile(
-    rb"(?im)^\s*(?:password|client_secret|api[_-]?key|access_token|secret_access_key)\s*=\s*"
-    rb"(?!\s*(?:$|[\$<]))[^\s#;]+"
+    rb"(?im)^[ \t]*(?:password|client_secret|api[_-]?key|access_token|secret_access_key)[ \t]*=[ \t]*"
+    rb"(?![ \t]*(?:$|[\$<]))[^\s#;]+"
 )
 FORBIDDEN = {
     "local.meta",
