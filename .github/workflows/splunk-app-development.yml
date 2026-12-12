@@ -1,0 +1,44 @@
+name: Splunk app starter qualification
+
+on:
+  pull_request:
+    paths:
+      - 'skills/splunk-app-development/**'
+      - 'skills/shared/scripts/safe_extract_tar.py'
+      - 'tests/test_splunk_app_development*.py'
+      - '.github/workflows/splunk-app-development.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify-starters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install the documented developer tools
+        run: python -m pip install 'splunk-add-on-ucc-framework==6.6.1' 'splunk-appinspect==4.4.1'
+      - name: Build and inspect each generated archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          skill=skills/splunk-app-development/scripts
+          for starter in parsing dashboard spl2 ucc; do
+            project="$RUNNER_TEMP/qualify-$starter"
+            app="qualify_$starter"
+            bash "$skill/setup.sh" --phase init --project "$project" --app-id "$app" --starter "$starter"
+            bash "$skill/setup.sh" --phase build --project "$project"
+            package="$project/dist/$app-0.1.0.tgz"
+            bash "$skill/validate.sh" inspect --project "$project" --package "$package"
+            bash "$skill/validate.sh" verify --project "$project" --package "$package"
+            if [[ "$starter" == ucc ]]; then
+              unpacked="$(mktemp -d)"
+              tar -xzf "$package" -C "$unpacked"
+              python -I -S "$project/tests/check_ucc_fixture.py" "$unpacked/$app"
+            fi
+          done

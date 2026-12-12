@@ -21,6 +21,7 @@ TA_COMPANION_SKILLS = {
     "cisco-talos-intelligence-setup",
     "cisco-thousandeyes-setup",
     "cisco-webex-setup",
+    "splunk-app-development",
     "splunk-attack-analyzer-setup",
     "splunk-microsoft-cloud-setup",
     "splunk-observability-cloud-integration-setup",

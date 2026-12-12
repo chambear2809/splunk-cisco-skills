@@ -1,6 +1,6 @@
 # Deployment Role Matrix
 
-_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
+_Generated from the validated extension `skills/shared/app_registry.json` against `skills/catalog.yaml` (SHA-256 `2ba7a7c2c19288ca8bc0bedbbe0b1aa2c7c84aea56084934d8b92f2a6c008be3`) by `skills/shared/scripts/generate_deployment_docs.py`; do not edit manually._
 
 This document defines the repo's role-based placement model across all
 supported Splunk deployment topologies.
@@ -52,6 +52,7 @@ For Cloud-specific install and API behavior, see
 | `cisco-cloud-control-setup` | Canonical | Supported | None | Supported | None | Supported | Search tier, HF, or External collector | Render-first Cisco Cloud Control parent workflow for AgenticOps adoption, Cloud Control Studio, AI Canvas, Cisco Data Fabric, MCP, AI Agent Monitoring, Observability content, and Cisco domain-readiness handoffs. Direct Cisco Cloud Control mutation is intentionally not implemented. |
 | `cisco-data-fabric-setup` | Canonical | Supported | None | Supported | None | Supported | Search tier, HF, or External collector | Render-first Cisco Data Fabric architecture router and readiness doctor covering data management, federation, storage and catalog, context, AI activation, governance, lifecycle stages, and cross-domain product handoffs. It has no standalone Data Fabric API or package apply path. |
 | `cisco-thousandeyes-setup` | Canonical | Supported | None | Supported | None | None | None | Hybrid-capable app that combines HEC push with polling and dashboard setup. |
+| `splunk-app-development` | Canonical | None | None | None | None | None | None | Developer workstation or CI authoring workflow. Generated package placement depends on its extension points and the selected deployment topology. |
 | `splunk-app-install` | Canonical | Supported | Supported | Supported | Supported | None | None | Generic package delivery skill; actual package compatibility comes from the package or app metadata. |
 | `splunk-connect-for-otlp-setup` | Canonical | Supported | None | Supported | None | Supported | HF or External collector | Splunkbase app 8704 can run on a self-managed search tier or customer-managed heavy forwarder, but its public cloud_compatible=false and rejected install-method metadata prohibit Victoria search-tier ACS installation. Cloud pairing uses a customer-managed heavy forwarder or Splunk-approved IDM; external collectors and SDKs are senders/clients only. |
 | `splunk-db-connect-setup` | Canonical | Supported | None | Supported | None | None | Search tier or HF | Render-first Splunk DB Connect workflow for JDBC ingestion, lookup, enrichment, and export. DBX runs on search-tier or heavy-forwarder only, with SHC deployer placement, Enterprise/customer-managed Java 17/21, Cloud Victoria Splunk-managed JRE validation, KV Store, driver parity, Cloud Victoria outbound allowlist planning, and Classic Cloud IDM/HF/support routing. |

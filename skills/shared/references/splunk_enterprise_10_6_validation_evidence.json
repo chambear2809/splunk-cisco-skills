@@ -30,6 +30,14 @@
       ],
       "notes": "Corrected host setup installed Enterprise 10.6.0.5 on Ubuntu 24.04 x86_64. Selected ports were free and the package checksum was verified. Standalone search tier installation without boot start and authenticated host validation passed, including cohosted KV readiness."
     },
+    "splunk-app-development": {
+      "status": "partial",
+      "last_verified": "2026-12-11",
+      "evidence": [
+        "skills/splunk-app-development/references/verification.md"
+      ],
+      "notes": "On Linux/amd64 Enterprise 10.6.0.5 the parsing fixture loaded its props and transforms, and the packaged Dashboard Studio search returned one expected row. Deployed ingestion, dashboard rendering, UCC persistence, SPL2 module registration and upgrade coverage remain open."
+    },
     "splunk-app-install": {
       "status": "pass",
       "last_verified": "2026-10-05",

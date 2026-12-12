@@ -2,7 +2,7 @@
   "assessment_date": "2026-10-07",
   "compatibility_counts": {
     "blocked": 1,
-    "conditional": 39,
+    "conditional": 40,
     "delegated": 15,
     "not-applicable": 68,
     "supported": 57
@@ -11,13 +11,13 @@
   "functional_counts": {
     "blocked": 8,
     "not-applicable": 68,
-    "partial": 11,
+    "partial": 12,
     "pass": 21,
     "pending": 72
   },
   "schema_version": 1,
   "scope": "Default documented Enterprise workflow per skill; optional variants remain explicitly qualified. Historical evidence is not transferred to a new version.",
-  "skill_count": 180,
+  "skill_count": 181,
   "workflows": [
     {
       "child_results": [
@@ -4495,6 +4495,37 @@
       "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
       "validation_entrypoint": "bash skills/splunk-db-connect-setup/scripts/validate.sh",
       "workflow": "Render, preflight, validate, and hand off production-safe DB Connect JDBC ingestion, lookup, enrichment, and export assets with Java, driver, topology, secret-file, and Cloud guardrails"
+    },
+    {
+      "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
+      "documented_skill_handoffs": [
+        "splunk-app-install"
+      ],
+      "enterprise_compatibility": "conditional",
+      "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
+      "existing_validation_dimensions": {},
+      "functional_status": "partial",
+      "observation": {
+        "evidence": [
+          "skills/splunk-app-development/references/verification.md"
+        ],
+        "last_verified": "2026-12-11",
+        "notes": "On Linux/amd64 Enterprise 10.6.0.5 the parsing fixture loaded its props and transforms, and the packaged Dashboard Studio search returned one expected row. Deployed ingestion, dashboard rendering, UCC persistence, SPL2 module registration and upgrade coverage remain open.",
+        "status": "partial"
+      },
+      "required_evidence": [
+        "reviewed render/preflight",
+        "authenticated operation and readback",
+        "health and persistence",
+        "enabled source ingest",
+        "visible populated shipped dashboards, or explicit no-dashboard package evidence"
+      ],
+      "required_skills": [],
+      "selected_packages": [],
+      "skill": "splunk-app-development",
+      "test_target": "dedicated supported Enterprise 10.6.0.5 lab; product dependencies must be available",
+      "validation_entrypoint": "bash skills/splunk-app-development/scripts/validate.sh",
+      "workflow": "Develop, qualify, and release apps and add-ons for Splunk Cloud Platform and Splunk Enterprise"
     },
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",

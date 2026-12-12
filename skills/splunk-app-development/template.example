@@ -1,0 +1,10 @@
+# Non-secret project intake. This worksheet stays outside the shipped app.
+Display name, app ID, owner, version, supported prior versions:
+Purpose, expected user and success search:
+Platform target (default dual), exact builds, architectures and Cloud experience:
+Enterprise-only choice, reason and approver, if selected:
+Collection host, parsing tier, indexers, search heads and cluster owner:
+Source format, expected rate, delay, sensitive fields and sanitized fixture:
+Required capabilities, object sharing, data models and licensed dependencies:
+Selected starter, extension points, runtime tests and release channel:
+Support contact, upgrade plan, state migration, rollback and monitoring:

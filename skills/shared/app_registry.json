@@ -1417,6 +1417,18 @@
       "notes": "Hybrid-capable app that combines HEC push with polling and dashboard setup."
     },
     {
+      "skill": "splunk-app-development",
+      "role_support": {
+        "search-tier": "none",
+        "indexer": "none",
+        "heavy-forwarder": "none",
+        "universal-forwarder": "none",
+        "external-collector": "none"
+      },
+      "cloud_pairing": [],
+      "notes": "Developer workstation or CI authoring workflow. Generated package placement depends on its extension points and the selected deployment topology."
+    },
+    {
       "skill": "splunk-app-install",
       "role_support": {
         "search-tier": "supported",

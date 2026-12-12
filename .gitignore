@@ -40,6 +40,13 @@ venv/
 /SKILL.md
 
 # --- IDE / agent scaffolding (not project content) ---
+agent-transcripts/
+/.cursor/projects/
+/.cursor/chats/
+/.cursor/sessions/
+/.cursor/agent-transcripts/
+/.cursor/**/*.jsonl
+/.cursor/**/*.ndjson
 skills-cursor/
 plugins/
 /commands/

@@ -3,7 +3,7 @@
   "generated_from": {
     "path": "skills/catalog.yaml",
     "schema_version": 1,
-    "sha256": "f11e98e5af9270a26f29c2de1f400f71935c4cf62fb0fdbd047217c51eca2448"
+    "sha256": "2ba7a7c2c19288ca8bc0bedbbe0b1aa2c7c84aea56084934d8b92f2a6c008be3"
   },
   "description": "Catalog parity and sanitized environment-specific validation evidence for the generated skill validation matrix.",
   "skills": [
@@ -57,6 +57,7 @@
     "splunk-ai-assistant-setup",
     "splunk-ai-ml-toolkit-setup",
     "splunk-amazon-kinesis-firehose-setup",
+    "splunk-app-development",
     "splunk-app-install",
     "splunk-appdynamics-agent-management-setup",
     "splunk-appdynamics-alerting-content-setup",
