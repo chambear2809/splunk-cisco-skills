@@ -112,6 +112,19 @@ def test_upload_pending_resume_and_gate(tmp_path, monkeypatch):
     receipt = remote.inspect_hosted(args, read_only=True)
     assert receipt == remote.verified_hosted(tmp_path, meta, "private-victoria")
     assert calls.count(remote.APPINSPECT_BASE + "app/validate") == 1
+    journal = tmp_path / "release-evidence/journal.json"
+    original = journal.read_bytes()
+    entries = json.loads(original)
+    entry = next(iter(entries.values()))
+    entry["request_id"] = "different-inspection"
+    journal.write_text(json.dumps(entries))
+    with pytest.raises(ValueError, match="journaled inspection"):
+        remote.verified_hosted(tmp_path, meta, args.route)
+    journal.write_text("{}")
+    with pytest.raises(ValueError, match="no matching journal entry"):
+        remote.inspect_hosted(args)
+    assert calls.count(remote.APPINSPECT_BASE + "app/validate") == 1
+    journal.write_bytes(original)
     report = next(tmp_path.rglob("report.json"))
     report.write_text("{}")
     with pytest.raises(ValueError, match="changed"):
@@ -423,3 +436,82 @@ def test_rejected_hosted_upload_can_retry_after_authentication(tmp_path, monkeyp
             remote.inspect_hosted(args)
     with remote.journal(tmp_path) as entries:
         assert not entries
+
+
+def test_remote_resolves_token_file_from_credentials_file(tmp_path, monkeypatch):
+    token_file = tmp_path / "appinspect.token"
+    token_file.write_text("tok", encoding="utf-8")
+    token_file.chmod(0o600)
+    creds = tmp_path / "credentials"
+    creds.write_text(f"SPLUNK_APPINSPECT_TOKEN_FILE={token_file}\n", encoding="utf-8")
+    creds.chmod(0o600)
+    monkeypatch.delenv("SPLUNK_APPINSPECT_TOKEN_FILE", raising=False)
+    monkeypatch.setenv("SPLUNK_CREDENTIALS_FILE", str(creds))
+    assert remote.resolve_token_file(None, "SPLUNK_APPINSPECT_TOKEN_FILE") == str(
+        token_file
+    )
+
+
+def test_explicit_credentials_file_does_not_fall_back_to_project_credentials(
+    tmp_path, monkeypatch
+):
+    project_token = tmp_path / "project.token"
+    project_token.write_text("project", encoding="utf-8")
+    project_credentials = tmp_path / "credentials"
+    project_credentials.write_text(
+        f"SPLUNK_APPINSPECT_TOKEN_FILE={project_token}\n", encoding="utf-8"
+    )
+    alternate = tmp_path / "alternate-credentials"
+    alternate.write_text("SPLUNKBASE_TOKEN_FILE=/secure/publisher\n", encoding="utf-8")
+    alternate.chmod(0o600)
+    monkeypatch.setenv("SPLUNK_CREDENTIALS_FILE", str(alternate))
+    monkeypatch.setattr(
+        remote,
+        "__file__",
+        str(tmp_path / "skills/splunk-app-development/scripts/remote.py"),
+    )
+    # The selected alternate file has no AppInspect key; a project credential
+    # must not be silently selected for this operation.
+    with pytest.raises(ValueError, match="Provide --token-file"):
+        remote.resolve_token_file(None, "SPLUNK_APPINSPECT_TOKEN_FILE")
+
+
+def test_project_credentials_precede_home_credentials(tmp_path, monkeypatch):
+    root = tmp_path / "repo"
+    (root / "skills/splunk-app-development/scripts").mkdir(parents=True)
+    project_token = tmp_path / "project.token"
+    project_token.write_text("project", encoding="utf-8")
+    project_credentials = root / "credentials"
+    project_credentials.write_text(
+        f"SPLUNK_APPINSPECT_TOKEN_FILE={project_token}\n", encoding="utf-8"
+    )
+    project_credentials.chmod(0o600)
+    home = tmp_path / "home"
+    (home / ".splunk").mkdir(parents=True)
+    home_token = tmp_path / "home.token"
+    home_token.write_text("home", encoding="utf-8")
+    home_credentials = home / ".splunk/credentials"
+    home_credentials.write_text(
+        f"SPLUNK_APPINSPECT_TOKEN_FILE={home_token}\n", encoding="utf-8"
+    )
+    home_credentials.chmod(0o600)
+    monkeypatch.delenv("SPLUNK_CREDENTIALS_FILE", raising=False)
+    monkeypatch.setenv("HOME", str(home))
+    monkeypatch.setattr(
+        remote,
+        "__file__",
+        str(root / "skills/splunk-app-development/scripts/remote.py"),
+    )
+    assert remote.resolve_token_file(None, "SPLUNK_APPINSPECT_TOKEN_FILE") == str(
+        project_token
+    )
+
+
+@pytest.mark.parametrize("mode", [0o644, 0o666])
+def test_credentials_file_requires_owner_only_mode(tmp_path, monkeypatch, mode):
+    creds = tmp_path / "credentials"
+    creds.write_text("SPLUNK_APPINSPECT_TOKEN_FILE=/secure/token\n", encoding="utf-8")
+    creds.chmod(mode)
+    monkeypatch.setenv("SPLUNK_CREDENTIALS_FILE", str(creds))
+    with pytest.raises(ValueError, match="permissions"):
+        remote.resolve_token_file(None, "SPLUNK_APPINSPECT_TOKEN_FILE")

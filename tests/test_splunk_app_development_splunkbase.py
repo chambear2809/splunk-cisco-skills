@@ -355,6 +355,7 @@ def test_editing_release_notes_omits_untouched_public_and_cim_fields(
     )
     monkeypatch.setattr(sb, "verified_package", lambda *_: meta)
     patch_bodies = []
+    visibility = {}
 
     def service(url, **kw):
         path = url.removeprefix(sb.API)
@@ -375,7 +376,7 @@ def test_editing_release_notes_omits_untouched_public_and_cim_fields(
                         "release_id": 23,
                         "release_name": "1.0.0",
                         "sha256": hashlib.sha256(b"a").hexdigest(),
-                        "public": False,
+                        **visibility,
                     }
                 ]
             }
@@ -394,6 +395,10 @@ def test_editing_release_notes_omits_untouched_public_and_cim_fields(
 
     monkeypatch.setattr(remote, "request_json", service)
     monkeypatch.setattr(remote._OPENER, "open", lambda req, **kw: Uploaded())
+    with pytest.raises(ValueError, match="visibility"):
+        sb.submit_splunkbase(args)
+    assert not patch_bodies
+    visibility["public"] = False
     sb.submit_splunkbase(args)
     assert patch_bodies == [{"release_notes": "Updated notes"}]
 
@@ -674,6 +679,10 @@ def test_splunkbase_journal_allows_clear_cim_and_followup_notes_on_submitted_rel
     res = sb.submit_splunkbase(followup)
     assert res["state"] == "submitted"
     assert patch_bodies[-1] == {"CIM_versions": [], "release_notes": "Corrected notes"}
+    assert sb.submit_splunkbase(args)["submitted"]
+    patch_bodies.clear()
+    sb.submit_splunkbase(followup)
+    assert patch_bodies == [{"CIM_versions": [], "release_notes": "Corrected notes"}]
 
 
 def test_splunkbase_409_conflict_allows_retry(tmp_path, monkeypatch):

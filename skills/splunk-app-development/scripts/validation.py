@@ -205,6 +205,24 @@ def inspect_contents(metadata: dict, package: Path, scratch: Path) -> None:
                 raise ValueError(
                     "Invalid or missing packaged default/app.conf"
                 ) from exc
+            try:
+                manifest_member = archive.getmember(f"{app}/app.manifest")
+            except KeyError:
+                manifest_member = None
+            if manifest_member is not None:
+                if not manifest_member.isfile():
+                    raise ValueError("Expected a regular packaged app.manifest file")
+                try:
+                    with archive.extractfile(manifest_member) as stream:
+                        manifest = json.load(stream)
+                    manifest_id = manifest["info"]["id"]
+                    name, version = manifest_id["name"], manifest_id["version"]
+                except (KeyError, TypeError, ValueError, UnicodeError) as exc:
+                    raise ValueError("Invalid packaged app.manifest") from exc
+                if name != app or version != metadata["version"]:
+                    raise ValueError(
+                        "Packaged app.manifest disagrees with release identity"
+                    )
 
 
 def check_report(
@@ -398,6 +416,11 @@ def _validate_smoke_schema(
     checks = data.get("checks")
     if not isinstance(checks, list) or not checks:
         raise ValueError("Record observed runtime checks")
+    if any(
+        data[key].strip().startswith("REPLACE_WITH_")
+        for key in ("platform_build", "topology")
+    ):
+        raise ValueError("Replace template placeholders with runtime observations")
     names = set()
     for check in checks:
         if (
@@ -411,6 +434,8 @@ def _validate_smoke_schema(
             raise ValueError(
                 "Each runtime check needs name, observed result and passed/failed status"
             )
+        if check["observed"].strip().startswith("REPLACE_WITH_"):
+            raise ValueError("Replace template placeholders with runtime observations")
         if check["name"] in names:
             raise ValueError("Runtime checks must have unique names")
         names.add(check["name"])
@@ -636,6 +661,37 @@ def validate_smoke(
             )
 
 
+def runtime_evidence(index: Path) -> tuple[dict, dict]:
+    """Keep historical observations until the same deployment has been retested."""
+    store = read_json(index) if index.exists() else {"reports": {}, "selectors": {}}
+    reports, selectors = store.get("reports"), store.get("selectors")
+    if not isinstance(reports, dict) or not isinstance(selectors, dict):
+        raise ValueError("Invalid runtime evidence index")
+
+    def deployment(report):
+        try:
+            return (
+                report["sha256"],
+                report["target"],
+                report["environment"],
+                report["platform"],
+                report.get("cloud_experience"),
+                observed_version(report) or report["platform_build"],
+                report["topology"].strip(),
+            )
+        except (KeyError, TypeError, AttributeError) as exc:
+            raise ValueError("Invalid runtime evidence report") from exc
+
+    indexed = {deployment(report) for report in reports.values()}
+    combined = dict(reports)
+    for path in sorted(index.parent.glob("*-*.json")):
+        if path.stem.startswith(("production-", "nonproduction-")):
+            legacy = read_json(path)
+            if deployment(legacy) not in indexed:
+                combined["legacy:" + path.stem] = legacy
+    return combined, selectors
+
+
 def verified_runtime(
     project: Path,
     metadata: dict,
@@ -649,53 +705,45 @@ def verified_runtime(
     )
     index = path.with_name("receipts.json")
     data = None
-    if index.exists():
-        store = read_json(index)
-        reports = store.get("reports")
-        selectors = store.get("selectors")
-        if not isinstance(reports, dict) or not isinstance(selectors, dict):
-            raise ValueError("Invalid runtime evidence index")
-        for candidate in reports.values():
-            if not isinstance(candidate, dict):
-                continue
-            if (
-                candidate.get("environment") != environment
-                or candidate.get("platform") != platform
-            ):
-                continue
-            if (
-                experience is not None
-                and candidate.get("cloud_experience") != experience
-            ):
-                continue
-            try:
-                obs = observed_version(candidate)
-            except (KeyError, AttributeError, TypeError) as exc:
-                raise ValueError("Invalid runtime evidence report") from exc
-            if product_version is None or (
-                obs == product_version
-                or (obs and obs.startswith(product_version + "."))
-            ):
-                if candidate.get("status") != "passed":
-                    topo = candidate.get("topology", "unknown topology")
-                    raise ValueError(
-                        f"Runtime qualification failed: unresolved {environment} failure for {platform} {obs or product_version or ''} ({topo})"
-                    )
-        key = selectors.get(path.stem)
-        if key is not None:
-            if not isinstance(key, str) or not isinstance(reports.get(key), dict):
-                raise ValueError("Invalid runtime evidence selector")
-            data = reports[key]
+    reports, selectors = runtime_evidence(index)
+    for candidate in reports.values():
+        if not isinstance(candidate, dict):
+            continue
+        if (
+            candidate.get("environment") != environment
+            or candidate.get("platform") != platform
+        ):
+            continue
+        if experience is not None and candidate.get("cloud_experience") != experience:
+            continue
+        try:
+            obs = observed_version(candidate)
+        except (KeyError, AttributeError, TypeError) as exc:
+            raise ValueError("Invalid runtime evidence report") from exc
+        if product_version is None or (
+            obs == product_version or (obs and obs.startswith(product_version + "."))
+        ):
+            if candidate.get("status") != "passed":
+                topo = candidate.get("topology", "unknown topology")
+                raise ValueError(
+                    f"Runtime qualification failed: unresolved {environment} failure for {platform} {obs or product_version or ''} ({topo})"
+                )
+    key = selectors.get(path.stem)
+    if key is not None:
+        if not isinstance(key, str) or not isinstance(reports.get(key), dict):
+            raise ValueError("Invalid runtime evidence selector")
+        data = reports[key]
     if data is None:
         # Older releases wrote a receipt for each platform and Cloud experience.
         # Their observed build can still qualify a compatible version claim.
-        if product_version and not path.exists():
-            path = runtime_path(project, metadata, environment, platform, experience)
-            if not path.exists():
-                raise ValueError(
-                    f"Missing {environment} runtime evidence for {platform} {product_version}"
-                )
-        data = read_json(path)
+        data = reports.get("legacy:" + path.stem)
+        if data is None and product_version:
+            generic = runtime_path(project, metadata, environment, platform, experience)
+            data = reports.get("legacy:" + generic.stem)
+        if data is None:
+            raise ValueError(
+                f"Missing {environment} runtime evidence for {platform} {product_version or ''}".rstrip()
+            )
     if experience is not None and data.get("cloud_experience") != experience:
         raise ValueError("Runtime evidence identifies a different Cloud experience")
     validate_smoke(
@@ -804,9 +852,131 @@ def record_runtime(project: Path, meta: dict, data: dict) -> None:
         raise ValueError("Runtime qualification failed")
 
 
+def smoke_template(
+    project: Path,
+    package: Path,
+    *,
+    environment: str = "nonproduction",
+    platform: str = "enterprise",
+    experience: str | None = None,
+) -> dict:
+    meta = identity(project, package)
+    if environment not in ("production", "nonproduction") or platform not in (
+        "enterprise",
+        "cloud",
+    ):
+        raise ValueError("Invalid runtime environment or platform")
+    if platform == "cloud" and meta["target"] == "enterprise-only":
+        raise ValueError("Enterprise-only release excludes Splunk Cloud Platform")
+    if platform == "cloud" and experience not in ("classic", "victoria"):
+        raise ValueError("Select the observed Cloud experience")
+    starter = read_json(project / "project.json").get("starter")
+    if starter not in REQUIRED_OBSERVATIONS:
+        raise ValueError("Unknown starter in project configuration")
+    checks = [
+        {
+            "name": "installed-version",
+            "app_id": "",
+            "app_version": "",
+            "observed": "",
+            "status": "pending",
+        }
+    ]
+    for name in sorted(REQUIRED_OBSERVATIONS[starter]):
+        checks.append({"name": name, "observed": "", "status": "pending"})
+    template = {
+        **meta,
+        "environment": environment,
+        "platform": platform,
+        "platform_build": "",
+        "topology": "",
+        "status": "pending",
+        "checks": checks,
+    }
+    if platform == "cloud":
+        template["cloud_experience"] = experience
+    return template
+
+
+def release_summary(project: Path, package: Path) -> dict:
+    meta = identity(project, package)
+    sha = meta["sha256"]
+    try:
+        local = verified_package(project, package)
+        local_status = {"status": "passed", "target": local["target"]}
+    except (ValueError, OSError) as exc:
+        local_status = {"status": "unverified", "reason": str(exc)}
+
+    starter = read_json(project / "project.json").get("starter")
+    runtime_reports = []
+    runtime_index = project / "evidence" / "runtime" / sha / "receipts.json"
+    reports, _ = runtime_evidence(runtime_index)
+    for key, report in sorted(reports.items()):
+        if isinstance(report, dict):
+            try:
+                validate_smoke(
+                    report,
+                    meta,
+                    report.get("environment"),
+                    report.get("platform"),
+                    starter,
+                    allow_incomplete_failure=True,
+                )
+                status = report["status"]
+            except ValueError:
+                status = "unverified"
+            runtime_reports.append(
+                {
+                    "key": key,
+                    "environment": report.get("environment"),
+                    "platform": report.get("platform"),
+                    "cloud_experience": report.get("cloud_experience"),
+                    "platform_build": report.get("platform_build"),
+                    "topology": report.get("topology"),
+                    "status": status,
+                }
+            )
+
+    hosted = {}
+    hosted_root = project / "release-evidence" / "hosted" / sha
+    if hosted_root.is_dir():
+        for route_dir in sorted(hosted_root.iterdir()):
+            receipt_file = route_dir / "receipt.json"
+            if receipt_file.is_file():
+                from remote import verified_hosted
+
+                try:
+                    receipt = verified_hosted(project, meta, route_dir.name)
+                    hosted[route_dir.name] = {
+                        "state": "passed",
+                        "request_id": receipt["request_id"],
+                    }
+                except (ValueError, OSError) as exc:
+                    hosted[route_dir.name] = {"state": "unverified", "reason": str(exc)}
+
+    journal_entries = {}
+    journal_file = project / "release-evidence" / "journal.json"
+    if journal_file.is_file():
+        journal_data = read_json(journal_file)
+        for key, entry in sorted(journal_data.items()):
+            if sha in key and isinstance(entry, dict):
+                journal_entries[key] = entry.get("status") or entry.get("state")
+
+    return {
+        "identity": meta,
+        "local_inspection": local_status,
+        "runtime_observations": runtime_reports,
+        "hosted_inspections": hosted,
+        "release_journal": journal_entries,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["inspect", "verify", "record-runtime"])
+    parser.add_argument(
+        "action",
+        choices=["inspect", "verify", "record-runtime", "summary", "smoke-template"],
+    )
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument(
@@ -819,12 +989,37 @@ def main() -> None:
         type=Path,
         help="Sanitized JSON observations from the tested deployment",
     )
+    parser.add_argument(
+        "--environment",
+        choices=["nonproduction", "production"],
+        default="nonproduction",
+    )
+    parser.add_argument(
+        "--platform",
+        choices=["enterprise", "cloud"],
+        default="enterprise",
+    )
+    parser.add_argument(
+        "--experience",
+        choices=["classic", "victoria"],
+        default=None,
+    )
     args = parser.parse_args()
     if args.action == "inspect":
         result = verify_local(
             args.project,
             args.package,
             read_json(args.enterprise_exceptions) if args.enterprise_exceptions else {},
+        )
+    elif args.action == "summary":
+        result = release_summary(args.project, args.package)
+    elif args.action == "smoke-template":
+        result = smoke_template(
+            args.project,
+            args.package,
+            environment=args.environment,
+            platform=args.platform,
+            experience=args.experience,
         )
     else:
         result = verified_package(args.project, args.package)

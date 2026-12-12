@@ -38,8 +38,14 @@ def read_private_text_file(
     *,
     label: str,
     maximum_bytes: int = DEFAULT_MAXIMUM_BYTES,
+    single_line: bool = True,
 ) -> str:
-    """Read one stable UTF-8 secret line from a private regular file."""
+    """Read stable UTF-8 text from a private regular file.
+
+    Secret files remain single-line by default. ``single_line=False`` is for
+    owner-only configuration files whose contents must still be read through
+    the same descriptor-bound checks.
+    """
 
     target = Path(path).expanduser()
     if maximum_bytes < 1:
@@ -94,16 +100,18 @@ def read_private_text_file(
         os.close(descriptor)
 
     try:
-        lines = data.decode("utf-8").splitlines()
+        content = data.decode("utf-8")
     except UnicodeDecodeError as exc:
         raise SecureSecretFileError(
             f"{label} must contain UTF-8 text: {target}"
         ) from exc
-    if len(lines) != 1 or "\x00" in lines[0]:
+    if "\x00" in content:
+        raise SecureSecretFileError(f"{label} must not contain NUL bytes: {target}")
+    if single_line and len(content.splitlines()) != 1:
         raise SecureSecretFileError(
             f"{label} must contain exactly one non-empty line: {target}"
         )
-    value = lines[0].strip()
+    value = content.strip()
     if not value:
         raise SecureSecretFileError(f"{label} must contain a non-empty line: {target}")
     return value

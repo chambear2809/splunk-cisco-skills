@@ -66,10 +66,25 @@ check_for_updates = false
 """
 
 
+def app_manifest(app_id: str, name: str, version: str) -> str:
+    payload = {
+        "schemaVersion": "2.0.0",
+        "info": {
+            "title": name,
+            "id": {"group": None, "name": app_id, "version": version},
+            "author": [{"name": "App Developer"}],
+            "description": f"{name} Splunk app",
+        },
+        "supportedDeployments": ["*"],
+    }
+    return json.dumps(payload, indent=2) + "\n"
+
+
 def starter_files(
     starter: str, app_id: str, name: str, version: str, build_number: int = 1
 ) -> dict[str, str]:
     files = {
+        "app.manifest": app_manifest(app_id, name, version),
         "default/app.conf": app_conf(
             app_id,
             name,
@@ -85,7 +100,16 @@ def starter_files(
     if starter == "parsing":
         files.update(
             {
-                "default/props.conf": "[sample:events]\nSHOULD_LINEMERGE = false\nTIME_PREFIX = ^\nTIME_FORMAT = %Y-%m-%dT%H:%M:%S.%3N%z\nREPORT-sample = sample_fields\n",
+                "default/props.conf": (
+                    "[sample:events]\n"
+                    "SHOULD_LINEMERGE = false\n"
+                    "LINE_BREAKER = ([\\r\\n]+)\n"
+                    "TIME_PREFIX = ^\n"
+                    "TIME_FORMAT = %Y-%m-%dT%H:%M:%S.%3N%z\n"
+                    "MAX_TIMESTAMP_LOOKAHEAD = 32\n"
+                    "TRUNCATE = 10000\n"
+                    "REPORT-sample = sample_fields\n"
+                ),
                 "default/transforms.conf": "[sample_fields]\nREGEX = level=(?<level>\\w+) message=(?<message>.*)\nFORMAT = level::$1 message::$2\n",
             }
         )
@@ -421,7 +445,7 @@ def _replace_section_key(
         nonlocal replaced
         body = match.group()
         updated, count = re.subn(
-            rf"(?m)^([ \t]*{re.escape(key)}[ \t]*=[ \t]*)[^\n]*",
+            rf"(?m)^([ \t]*{re.escape(key)}[ \t]*=[ \t]*)[^#;\r\n]*?(?=[ \t]*(?:[#;]|$))",
             rf"\g<1>{value}",
             body,
             count=1,
@@ -451,17 +475,34 @@ def with_app_identity(config: str, version: str, build_number: int) -> str:
     return config
 
 
+def with_app_manifest(manifest: str, version: str) -> str:
+    """Apply the recorded release version without mutating the source manifest."""
+    try:
+        payload = json.loads(manifest)
+        payload["info"]["id"]["version"] = version
+    except (AttributeError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError("Invalid app.manifest") from exc
+    return json.dumps(payload, indent=2) + "\n"
+
+
+def current_build_number(data: dict, source: Path) -> int:
+    if "build" in data:
+        return data["build"]
+    packaged = source / "package" if data["starter"] == "ucc" else source
+    conf = configparser.RawConfigParser()
+    conf.read(packaged / "default" / "app.conf", encoding="utf-8-sig")
+    return conf.getint("install", "build", fallback=1)
+
+
 def release_build(project: Path, data: dict, source: Path) -> int:
     """Select the recorded build, advancing generated projects on version upgrades.
 
     Imported/legacy projects may not have a ``build`` key; in that case retain
     the build already present in their app.conf instead of silently resetting it.
     """
+    selected = current_build_number(data, source)
     if "build" not in data:
-        conf = configparser.RawConfigParser()
-        conf.read(source / "default" / "app.conf", encoding="utf-8-sig")
-        return conf.getint("install", "build", fallback=1)
-    selected = data["build"]
+        return selected
     evidence_path = project / "build-evidence.json"
     if evidence_path.is_file():
         try:
@@ -671,6 +712,13 @@ def build_project(project: Path) -> None:
                                 info.size = len(content)
                                 archive.addfile(info, io.BytesIO(content))
                                 continue
+                            if rel.as_posix() == "app.manifest":
+                                content = with_app_manifest(
+                                    path.read_text(encoding="utf-8"), version
+                                ).encode("utf-8")
+                                info.size = len(content)
+                                archive.addfile(info, io.BytesIO(content))
+                                continue
                             with path.open("rb") as handle:
                                 archive.addfile(info, handle)
                         else:
@@ -709,20 +757,88 @@ def build_project(project: Path) -> None:
     print(json.dumps(evidence, indent=2))
 
 
+def bump_project(
+    project: Path, version: str, build_override: int | None = None
+) -> dict:
+    project = project.resolve()
+    manifest_path = project / "project.json"
+    if manifest_path.is_symlink() or not manifest_path.is_file():
+        die(f"missing {manifest_path}")
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    validate_project(data)
+    if not isinstance(version, str) or not VERSION.fullmatch(version):
+        die("--version must be Major.Minor.Revision")
+    app_id = data["app_id"]
+    source = source_dir(project, app_id)
+    if source.is_symlink() or any(path.is_symlink() for path in source.rglob("*")):
+        die("remove symbolic links in the source path before bumping")
+    current_build = current_build_number(data, source)
+    if type(current_build) is not int or current_build < 1:
+        die("project.json build must be a positive integer")
+    changing_version = version != data["version"]
+    new_build = (
+        current_build + int(changing_version)
+        if build_override is None
+        else build_override
+    )
+    if type(new_build) is not int or new_build < 1:
+        die("--build must be a positive integer")
+    if new_build < current_build or (changing_version and new_build == current_build):
+        die("A new release must advance the build number")
+    data["version"] = version
+    data["build"] = new_build
+
+    updates = {}
+    packaged = source
+    if data["starter"] == "ucc":
+        packaged = source / "package"
+        gc_path = project / "globalConfig.json"
+        if gc_path.is_symlink():
+            die("remove symbolic links from globalConfig.json before bumping")
+        config = json.loads(gc_path.read_text(encoding="utf-8"))
+        if not isinstance(config, dict) or not isinstance(config.get("meta"), dict):
+            die("Invalid UCC globalConfig.json metadata")
+        config["meta"]["version"] = version
+        updates[gc_path] = json.dumps(config, indent=2) + "\n"
+    conf_path = packaged / "default" / "app.conf"
+    if conf_path.is_file() or data["starter"] != "ucc":
+        updates[conf_path] = with_app_identity(
+            conf_path.read_text(encoding="utf-8"), version, new_build
+        )
+    mf_path = packaged / "app.manifest"
+    if mf_path.is_file():
+        updates[mf_path] = with_app_manifest(
+            mf_path.read_text(encoding="utf-8"), version
+        )
+    updates[manifest_path] = json.dumps(data, indent=2) + "\n"
+    # Prepare every edit before changing sources. Commit project.json last so
+    # retrying an interrupted bump uses the original recorded release number.
+    with tempfile.TemporaryDirectory(dir=project, prefix=".bump-") as work:
+        for index, (path, content) in enumerate(updates.items()):
+            staged = Path(work) / str(index)
+            staged.write_text(content, encoding="utf-8")
+            shutil.copymode(path, staged)
+        for index, path in enumerate(updates):
+            os.replace(Path(work) / str(index), path)
+    result = {"app_id": app_id, "version": version, "build": new_build}
+    print(json.dumps(result, indent=2))
+    return result
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Create and package Splunk app development starters"
     )
-    p.add_argument("--phase", choices=("init", "build"), required=True)
+    p.add_argument("--phase", choices=("init", "build", "bump"), required=True)
     p.add_argument("--project", type=Path, required=True)
     p.add_argument("--starter", choices=("parsing", "ucc", "dashboard", "spl2"))
     p.add_argument("--app-id")
     p.add_argument("--name", default="Splunk App Starter")
-    p.add_argument("--version", default="0.1.0")
+    p.add_argument("--version", default=None)
     p.add_argument(
         "--build",
         type=int,
-        default=1,
+        default=None,
         help="Positive app build number; increment it for every release",
     )
     p.add_argument(
@@ -744,6 +860,10 @@ def main() -> int:
     if args.phase == "init":
         if not args.starter or not args.app_id:
             die("init requires --starter and --app-id")
+        if args.version is None:
+            args.version = "0.1.0"
+        if args.build is None:
+            args.build = 1
         args.target = args.target or "dual"
         destination = args.project.resolve()
         if destination.exists() and (
@@ -758,6 +878,12 @@ def main() -> int:
             init_project(args)
             os.replace(args.project, destination)
         print(f"Initialized {args.starter} starter at {destination}")
+    elif args.phase == "bump":
+        if not args.version:
+            die("bump requires --version")
+        with (args.project / ".build.lock").open("a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            bump_project(args.project, args.version, args.build)
     else:
         if args.target or args.reason or args.accept_enterprise_only:
             die(

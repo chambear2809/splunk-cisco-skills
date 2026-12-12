@@ -8,6 +8,7 @@ import fcntl
 import hashlib
 from http.client import HTTPException
 import json
+import os
 import re
 import sys
 import time
@@ -227,12 +228,77 @@ def verified_hosted(project, meta, route):
         raise ValueError(
             "Hosted inspection evidence does not match the selected release and route"
         )
-    safe_id(receipt.get("request_id"))
+    request_id = safe_id(receipt.get("request_id"))
+    key = f"appinspect:{meta['sha256']}:{meta['target']}:{route}"
+    entry = _validation.read_json(project / "release-evidence" / "journal.json").get(
+        key
+    )
+    if not isinstance(entry, dict) or any(
+        entry.get(field) != expected
+        for field, expected in {
+            "identity": meta,
+            "route": route,
+            "state": "passed",
+            "request_id": request_id,
+            "binding": "request-upload-v1",
+            "upload_sha256": meta["sha256"],
+        }.items()
+    ):
+        raise ValueError(
+            "Hosted receipt does not match the current journaled inspection"
+        )
     report = directory / "report.json"
     if _validation.digest(report) != receipt.get("report_sha256"):
         raise ValueError("Hosted report has changed")
     _gate(_validation.read_json(report), meta, route, project)
     return receipt
+
+
+def resolve_token_file(token_file: str | None, *env_names: str) -> str:
+    if token_file:
+        return token_file
+    root = Path(__file__).resolve().parents[3]
+    for name in env_names:
+        val = os.environ.get(name, "").strip()
+        if val:
+            return val
+    # SPLUNK_CREDENTIALS_FILE is an explicit alternate configuration source,
+    # not an extra fallback layered over the project and home files.  Falling
+    # through would silently select credentials for a different account when
+    # the requested key is absent from the selected file.
+    alt = os.environ.get("SPLUNK_CREDENTIALS_FILE", "").strip()
+    if alt:
+        candidates = [Path(alt).expanduser()]
+    else:
+        candidates = [root / "credentials", Path.home() / ".splunk" / "credentials"]
+    for cred_file in candidates:
+        if not cred_file.is_file():
+            continue
+        try:
+            contents = read_private_text_file(
+                cred_file, label="credentials file", single_line=False
+            )
+        except ValueError as exc:
+            raise ValueError(str(exc)) from exc
+        lines = contents.splitlines()
+        for raw_line in lines:
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            if key.startswith("export "):
+                key = key[7:].strip()
+            if key not in env_names:
+                continue
+            val = val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
+            if val:
+                return val
+    raise ValueError(
+        f"Provide --token-file or set {' / '.join(env_names)} in environment or credentials"
+    )
 
 
 def inspect_hosted(args, *, read_only=False):
@@ -249,12 +315,23 @@ def inspect_hosted(args, *, read_only=False):
         raise ValueError("Hosted submission requires explicit opt-in")
     if not (1 <= args.poll_attempts <= 100 and 0 <= args.poll_delay <= 60):
         raise ValueError("Use 1–100 polls with a 0–60 second interval")
-    token = read_private_text_file(args.token_file, label="AppInspect token")
+    token = read_private_text_file(
+        resolve_token_file(args.token_file, "SPLUNK_APPINSPECT_TOKEN_FILE"),
+        label="AppInspect token",
+    )
     key = f"appinspect:{meta['sha256']}:{meta['target']}:{route}"
     directory = args.project / "release-evidence" / "hosted" / meta["sha256"] / route
     with journal(args.project) as state:
         entry = state.get(key)
-        if entry is not None and getattr(args, "new_inspection", False):
+        has_evidence = any(
+            (directory / name).exists() for name in ("receipt.json", "report.json")
+        )
+        fresh = getattr(args, "new_inspection", False)
+        if entry is None and has_evidence and not fresh:
+            raise ValueError(
+                "Hosted evidence has no matching journal entry. Reconcile the prior inspection before using --new-inspection."
+            )
+        if (entry is not None or has_evidence) and fresh:
             attempt = uuid.uuid4().hex
             archived = directory / "superseded" / attempt
             for filename in ("receipt.json", "report.json"):
@@ -262,7 +339,8 @@ def inspect_hosted(args, *, read_only=False):
                 if current.exists():
                     archived.mkdir(mode=0o700, parents=True, exist_ok=True)
                     current.replace(archived / filename)
-            state[f"{key}:superseded:{attempt}"] = entry
+            if entry is not None:
+                state[f"{key}:superseded:{attempt}"] = entry
             state.pop(key, None)
             entry = None
         if entry is None:
@@ -407,7 +485,7 @@ def build_parser():
         child.add_argument(
             "--expected-sha256", help="SHA-256 reviewed for this operation"
         )
-        child.add_argument("--token-file", required=True)
+        child.add_argument("--token-file", default=None)
     for child in (inspect, submit):
         child.add_argument("--opt-in", action="store_true", required=True)
     for child in (inspect, status):

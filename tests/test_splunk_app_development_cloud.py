@@ -935,3 +935,58 @@ def test_unknown_stack_or_unidentified_404_cannot_authorize_upload(monkeypatch, 
         cloud.acs_readback(
             "example", "classic", "demo", scope="all", target_search_head=""
         )
+
+
+def test_cloud_status_readback_only_polls_without_mutation_flags(
+    tmp_path: Path, monkeypatch
+) -> None:
+    project, package = make_project(tmp_path)
+    monkeypatch.setattr(cloud, "_hosted", lambda *a: {"request_id": "req-1"})
+    monkeypatch.setattr(cloud, "_read_token", lambda *a: "dummy")
+    observations = iter(
+        [
+            None,
+            None,
+            {"name": "demo_app", "status": "installed", "version": "1.0.0"},
+        ]
+    )
+    monkeypatch.setattr(cloud, "acs_readback", lambda *a, **k: next(observations))
+    writes = []
+    monkeypatch.setattr(
+        cloud,
+        "acs_request",
+        lambda *a, **k: writes.append(1) or {"status": "uploaded"},
+    )
+    base_args = [
+        "--project",
+        str(project),
+        "--package",
+        str(package),
+        "--stack",
+        "example",
+        "--experience",
+        "victoria",
+        "--environment",
+        "nonproduction",
+        "--scope",
+        "all",
+        "--poll-attempts",
+        "1",
+    ]
+    assert cloud.main([*base_args, "--opt-in", "--accept-acs-legal"]) == 3
+    assert cloud.main([*base_args, "--readback-only"]) == 0
+    assert len(writes) == 1
+
+
+def test_cloud_resolves_token_paths_from_credentials_file(
+    tmp_path: Path, monkeypatch
+) -> None:
+    token_file = tmp_path / "cloud.jwt"
+    token_file.write_text("jwt-from-file", encoding="utf-8")
+    token_file.chmod(0o600)
+    creds = tmp_path / "credentials"
+    creds.write_text(f'SPLUNK_CLOUD_JWT_FILE="{token_file}"\n', encoding="utf-8")
+    creds.chmod(0o600)
+    monkeypatch.delenv("SPLUNK_CLOUD_JWT_FILE", raising=False)
+    monkeypatch.setenv("SPLUNK_CREDENTIALS_FILE", str(creds))
+    assert cloud._read_token("SPLUNK_CLOUD_JWT_FILE") == "jwt-from-file"

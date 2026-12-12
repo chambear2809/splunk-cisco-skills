@@ -403,3 +403,80 @@ def test_init_rejects_reserved_app_ids(tmp_path: Path) -> None:
             check=False,
         )
         assert failed.returncode != 0
+
+
+def test_bump_phase_syncs_version_build_and_app_manifest(tmp_path: Path) -> None:
+    project = tmp_path / "bump"
+    run(
+        "--phase",
+        "init",
+        "--project",
+        str(project),
+        "--starter",
+        "parsing",
+        "--app-id",
+        "demo_bump",
+    )
+    run("--phase", "bump", "--project", str(project), "--version", "1.2.3")
+    run("--phase", "bump", "--project", str(project), "--version", "1.2.3")
+    assert (
+        run(
+            "--phase",
+            "bump",
+            "--project",
+            str(project),
+            "--version",
+            "1.2.4",
+            "--build",
+            "1",
+            check=False,
+        ).returncode
+        != 0
+    )
+    proj = json.loads((project / "project.json").read_text())
+    assert proj["version"] == "1.2.3"
+    assert proj["build"] == 2
+    manifest = json.loads((project / "demo_bump/app.manifest").read_text())
+    assert manifest["info"]["id"]["version"] == "1.2.3"
+    run("--phase", "build", "--project", str(project))
+    with tarfile.open(project / "dist/demo_bump-1.2.3.tgz") as archive:
+        conf = archive.extractfile("demo_bump/default/app.conf").read().decode()
+        assert "build = 2" in conf
+        assert "version = 1.2.3" in conf
+
+
+def test_parsing_starter_includes_magic_six_props_and_app_manifest(
+    tmp_path: Path,
+) -> None:
+    project = tmp_path / "magic6"
+    run(
+        "--phase",
+        "init",
+        "--project",
+        str(project),
+        "--starter",
+        "parsing",
+        "--app-id",
+        "demo_magic",
+    )
+    props = (project / "demo_magic/default/props.conf").read_text()
+    for key in (
+        "SHOULD_LINEMERGE = false",
+        "LINE_BREAKER =",
+        "TIME_PREFIX =",
+        "TIME_FORMAT =",
+        "MAX_TIMESTAMP_LOOKAHEAD =",
+        "TRUNCATE =",
+    ):
+        assert key in props
+    assert (project / "demo_magic/app.manifest").is_file()
+
+
+def test_legacy_ucc_build_reads_packaged_app_conf(tmp_path):
+    from build import release_build
+
+    source = tmp_path / "legacy"
+    conf = source / "package/default/app.conf"
+    conf.parent.mkdir(parents=True)
+    conf.write_text("[install]\nbuild = 17\n")
+    assert release_build(tmp_path, {"starter": "ucc"}, source) == 17
