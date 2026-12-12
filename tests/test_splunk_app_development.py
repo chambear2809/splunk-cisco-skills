@@ -749,3 +749,100 @@ def test_enterprise_only_check_report_surfaces_package_id_finding_when_null():
     }
     with pytest.raises(ValueError, match="check_for_valid_package_id"):
         v.check_report(report, identity, {})
+
+
+def test_smoke_template_and_release_summary(tmp_path):
+    project, package = package_fixture(tmp_path)
+    tmpl = v.smoke_template(
+        project,
+        package,
+        environment="nonproduction",
+        platform="cloud",
+        experience="victoria",
+    )
+    assert tmpl["cloud_experience"] == "victoria"
+    names = {c["name"] for c in tmpl["checks"]}
+    assert names == {"installed-version", "ingest", "fields", "dashboard-inventory"}
+    meta = v.identity(project, package)
+    with pytest.raises(ValueError):
+        v.record_runtime(project, meta, tmpl)
+    tmpl["status"] = "passed"
+    tmpl["checks"] = runtime_checks(meta, sorted(names))
+    tmpl["platform_build"] = "10.6.2605"
+    tmpl["topology"] = "Victoria SHC"
+    v.record_runtime(project, v.identity(project, package), tmpl)
+    summary = v.release_summary(project, package)
+    assert summary["local_inspection"]["status"] == "unverified"
+    assert len(summary["runtime_observations"]) == 1
+    assert summary["runtime_observations"][0]["status"] == "passed"
+
+
+def test_summary_marks_unbound_hosted_receipt_as_unverified(tmp_path):
+    project, package = package_fixture(tmp_path)
+    meta = v.identity(project, package)
+    path = project / "release-evidence" / "hosted" / meta["sha256"] / "public"
+    v.save(path / "receipt.json", {"state": "passed", "request_id": "old"})
+    summary = v.release_summary(project, package)
+    assert summary["hosted_inspections"]["public"]["state"] == "unverified"
+
+
+def test_summary_includes_legacy_runtime_receipt(tmp_path):
+    project, package = package_fixture(tmp_path)
+    meta = v.identity(project, package)
+    receipt = {
+        **meta,
+        "environment": "nonproduction",
+        "platform": "enterprise",
+        "status": "passed",
+        "platform_build": "10.6.0",
+        "topology": "standalone",
+        "checks": runtime_checks(
+            meta, {"installed-version"} | v.REQUIRED_OBSERVATIONS["parsing"]
+        ),
+    }
+    v.save(v.runtime_path(project, meta, "nonproduction", "enterprise"), receipt)
+    observations = v.release_summary(project, package)["runtime_observations"]
+    assert [row["status"] for row in observations] == ["passed"]
+
+
+def test_flat_runtime_failure_survives_pass_for_another_topology(tmp_path):
+    project, package = package_fixture(tmp_path)
+    meta = v.identity(project, package)
+    passed = dict(
+        meta,
+        environment="nonproduction",
+        platform="enterprise",
+        platform_build="10.6.0",
+        topology="cluster",
+        status="passed",
+        checks=runtime_checks(
+            meta, {"installed-version"} | v.REQUIRED_OBSERVATIONS["parsing"]
+        ),
+    )
+    failed = {
+        **passed,
+        "status": "failed",
+        "checks": [
+            {"name": "ingest", "status": "failed", "observed": "No events received"}
+        ],
+    }
+    v.save(v.runtime_path(project, meta, "nonproduction", "enterprise"), failed)
+    v.record_runtime(project, meta, {**passed, "topology": "standalone"})
+    with pytest.raises(ValueError, match="unresolved.*cluster"):
+        v.verified_runtime(
+            project, meta, "nonproduction", "enterprise", product_version="10.6"
+        )
+    summary = v.release_summary(project, package)
+    assert {r["status"] for r in summary["runtime_observations"]} == {
+        "passed",
+        "failed",
+    }
+    v.record_runtime(project, meta, passed)
+    assert (
+        v.verified_runtime(project, meta, "nonproduction", "enterprise")["status"]
+        == "passed"
+    )
+    assert all(
+        r["status"] == "passed"
+        for r in v.release_summary(project, package)["runtime_observations"]
+    )

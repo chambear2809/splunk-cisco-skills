@@ -21,8 +21,8 @@ python3 "$script_dir/validation.py" verify --project "$project" --package "$work
 app="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["app_id"])' "$work/identity.json")"
 starter="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["starter"])' "$project/project.json")"
 case "$starter" in
-    parsing|dashboard) ;;
-    *) echo "This offline check covers the parsing and Dashboard Studio fixtures. Use the qualification guide for $starter." >&2; exit 2 ;;
+    parsing|dashboard|ucc|spl2) ;;
+    *) echo "Unsupported starter for offline smoke check: $starter" >&2; exit 2 ;;
 esac
 arch="$(docker image inspect --format '{{.Architecture}}' "$image")"
 docker run -i --rm --pull never --network none --platform "linux/$arch" --user splunk \
@@ -37,13 +37,26 @@ docker run -i --rm --pull never --network none --platform "linux/$arch" --user s
         bin/splunk btool transforms list sample_fields --app="$app" --debug > /tmp/transforms
         grep -F "/etc/apps/$app/" /tmp/props | grep -F "REPORT-sample = sample_fields"
         grep -F "/etc/apps/$app/" /tmp/transforms | grep -F "FORMAT = level::\$1 message::\$2"
-    else
+    elif [[ "$2" == dashboard ]]; then
         query=$(python3 -c "import json,sys,xml.etree.ElementTree as E; root=E.parse(sys.argv[1]).getroot(); assert root.get(\"version\")==\"2\"; print(json.loads(root.findtext(\"definition\"))[\"dataSources\"][\"ds_events\"][\"options\"][\"query\"])" "etc/apps/$app/default/data/ui/views/dashboard.xml")
         expected="| makeresults | eval status=\"starter\" | table status"
         [[ "$query" == "$expected" ]] || { echo "Use runtime qualification for a customized dashboard." >&2; exit 1; }
         bin/splunk cmd splunkd search --id=studio --search="$query | where status=\"starter\""
         python3 -c "import csv; row=next(csv.DictReader(open(\"var/run/splunk/dispatch/studio/status.csv\"))); assert row[\"done\"]==\"1\" and row[\"resultcount\"]==\"1\" and not row[\"error\"], \"Expected one matching row\""
         echo "Dashboard panel search returned one row with status=starter."
+    elif [[ "$2" == ucc ]]; then
+        bin/splunk btool collections list starter_checkpoints --app="$app" --debug > /tmp/collections
+        grep -F "/etc/apps/$app/" /tmp/collections
+        grep -F "[sample_input]" "etc/apps/$app/default/inputs.conf"
+        grep -F "python.required = 3.13" "etc/apps/$app/default/inputs.conf"
+        test -f "etc/apps/$app/bin/sample_input_helper.py"
+        echo "UCC inputs, collections, and helper module verified."
+    else
+        test -f "etc/apps/$app/default/data/spl2/_resources.spl2"
+        grep -F "export function starter_double" "etc/apps/$app/default/data/spl2/_resources.spl2"
+        bin/splunk btool app list --app="$app" --debug > /tmp/app
+        grep -F "/etc/apps/$app/" /tmp/app
+        echo "SPL2 module and app configuration verified."
     fi
     head -2 etc/splunk.version
     ' smoke "$app" "$starter" < "$work/release.tgz"

@@ -77,8 +77,18 @@ For other app IDs or versions, set `package` to the archive reported by the buil
 ```bash
 bash "$skill/validate.sh" inspect --project "$project" --package "$package"
 bash "$skill/validate.sh" verify --project "$project" --package "$package"
+bash "$skill/validate.sh" smoke-template --project "$project" --package "$package" > "$project/smoke-result.json"
+# Fill in the observed deployment, installed app identity and check results.
+# Set each check and the overall status to passed or failed before recording.
 bash "$skill/validate.sh" record-runtime --project "$project" --package "$package" \
   --smoke-report "$project/smoke-result.json"
+bash "$skill/validate.sh" summary --project "$project" --package "$package"
+```
+
+Bump the release version and increment the integer build number cleanly across `project.json`, `app.conf`, `app.manifest`, and `globalConfig.json`:
+
+```bash
+bash "$skill/setup.sh" --phase bump --project "$project" --version 0.2.0
 ```
 
 ## Development and qualification

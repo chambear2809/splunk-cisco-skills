@@ -10,7 +10,6 @@ from http.client import HTTPException
 import hashlib
 import json
 import math
-import os
 import time
 import re
 import sys
@@ -29,7 +28,12 @@ from validation import (  # noqa: E402
     verified_package as _verified_package,
     verified_runtime,
 )
-from remote import upload_body, journal, verified_hosted  # noqa: E402
+from remote import (  # noqa: E402
+    journal,
+    resolve_token_file,
+    upload_body,
+    verified_hosted,
+)
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -120,9 +124,7 @@ def _hosted(project, metadata, route):
 
 
 def _read_token(name: str) -> str:
-    path = os.environ.get(name, "")
-    if not path:
-        raise ValueError(f"{name} must point to an owner-only token file")
+    path = resolve_token_file(None, name)
     from skills.shared.lib.secure_secret_file import read_private_text_file
 
     return read_private_text_file(path, label=name)
@@ -251,6 +253,7 @@ def parse_args(argv=None):
     parser.add_argument("--opt-in", action="store_true")
     parser.add_argument("--accept-acs-legal", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--readback-only", action="store_true")
     parser.add_argument("--poll-attempts", type=int, default=30)
     parser.add_argument("--poll-delay", type=float, default=5)
     return parser.parse_args(argv)
@@ -343,9 +346,9 @@ def main(argv=None) -> int:
         metadata = verified_package(args.project, args.package)
         match_expected_digest(metadata, args.expected_sha256)
         _validate_args(args, metadata)
-        if not args.dry_run and not args.opt_in:
+        if not args.dry_run and not args.readback_only and not args.opt_in:
             raise ValueError("Cloud install requires --opt-in")
-        if not args.dry_run and not args.accept_acs_legal:
+        if not args.dry_run and not args.readback_only and not args.accept_acs_legal:
             raise ValueError("Cloud install requires --accept-acs-legal")
         record = dict(
             metadata,
@@ -417,6 +420,8 @@ def main(argv=None) -> int:
                     raise ValueError(
                         "A previous ACS installation attempt for this destination and app has an uncertain outcome. Reconcile the stack before starting another release."
                     )
+            if args.readback_only and prior is None:
+                raise ValueError("No matching Cloud installation to poll")
             observed = readback()
             if observed and not _matches_readback_identity(
                 observed, metadata, args.package.name, args.experience
@@ -427,6 +432,10 @@ def main(argv=None) -> int:
                     observed.get("status") == "installed"
                     and observed.get("version") != metadata["version"]
                 ):
+                    if args.readback_only:
+                        raise ValueError(
+                            "Previously installed app is no longer present at this version on the stack"
+                        )
                     # An administrator removed or rolled back this installation.
                     # Reapply the normal install/upgrade preconditions.
                     prior = None

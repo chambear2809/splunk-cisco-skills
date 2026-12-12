@@ -264,7 +264,12 @@ def submit_splunkbase(args: Any) -> dict:
     release_os = args.platform or (
         "independent" if args.public or args.submit_review else None
     )
-    token = remote.read_private_text_file(args.token_file, label="Splunkbase token")
+    token = remote.read_private_text_file(
+        remote.resolve_token_file(
+            args.token_file, "SPLUNKBASE_TOKEN_FILE", "SPLUNK_BASE_TOKEN_FILE"
+        ),
+        label="Splunkbase token",
+    )
     key = f"splunkbase:{meta['sha256']}"
     selection = {
         "public": args.public,
@@ -344,18 +349,12 @@ def submit_splunkbase(args: Any) -> dict:
             )
         if not entry.get("app_id"):
             checkpoint("selected", app_id=app_id)
-        if (
-            entry.get("submitted")
-            and args.submit_review
-            and entry.get("selection") != selection
-        ):
-            raise ValueError(
-                "This release has already been submitted with different metadata"
-            )
-        # A submitted release is idempotent, but a prepared release must be
-        # revalidated against the live listing and release collection.  The
-        # publisher can change visibility/metadata outside this journal.
-        if entry.get("selection") == selection and entry.get("state") == "submitted":
+        if args.submit_review and entry.get("submitted"):
+            original = entry.get("submission_selection", entry.get("selection"))
+            if original != selection:
+                raise ValueError(
+                    "This release has already been submitted with different metadata"
+                )
             return entry
         if args.submit_review and listing.get("draft") is not True:
             raise ValueError(
@@ -425,11 +424,7 @@ def submit_splunkbase(args: Any) -> dict:
                 # An explicit public/hidden claim can be used when the newly
                 # validated release has not reached the collection yet.  All
                 # other effective claims still come from explicit arguments.
-            elif (
-                args.public is None
-                and not isinstance(found.get("public"), bool)
-                and set(body) != {"release_notes"}
-            ):
+            elif args.public is None and not isinstance(found.get("public"), bool):
                 raise ValueError(
                     "Cannot establish existing release visibility from Splunkbase release collection; pass --public or --hide explicitly"
                 )
@@ -545,6 +540,10 @@ def submit_splunkbase(args: Any) -> dict:
                 publication_checks()
                 with writing("submission_uncertain"):
                     remote.request_json(url + "submit/", method="POST", token=token)
+        if args.submit_review:
+            entry["submission_selection"] = selection
+        elif entry.get("submitted") and entry.get("selection", {}).get("review"):
+            entry.setdefault("submission_selection", entry["selection"])
         was_submitted = bool(entry.get("submitted"))
         is_submitted = was_submitted or args.submit_review
         checkpoint(
@@ -564,7 +563,12 @@ def status_splunkbase(args: Any) -> dict:
             raise ValueError(
                 "Package ID does not match this project's Splunkbase receipt"
             )
-        token = remote.read_private_text_file(args.token_file, label="Splunkbase token")
+        token = remote.read_private_text_file(
+            remote.resolve_token_file(
+                args.token_file, "SPLUNKBASE_TOKEN_FILE", "SPLUNK_BASE_TOKEN_FILE"
+            ),
+            label="Splunkbase token",
+        )
         result = remote.request_json(
             f"{API}apps/validation/{args.request_id}/", token=token
         ).get("result")
