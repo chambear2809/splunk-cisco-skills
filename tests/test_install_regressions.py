@@ -312,11 +312,11 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                     raise SystemExit(0)
 
                 if cmd.startswith("apps install splunkbase --splunkbase-id 7245"):
-                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": "2.2.0", "status": "installed"}))
+                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": os.environ["MOCK_INSTALL_VERSION"], "status": "installed"}))
                     raise SystemExit(0)
 
                 if cmd == "apps describe Splunk AI Assistant for SPL":
-                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": "2.2.0", "status": "installed"}))
+                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": os.environ["MOCK_INSTALL_VERSION"], "status": "installed"}))
                     raise SystemExit(0)
 
                 if cmd == "status current-stack":
@@ -384,19 +384,22 @@ class InstallRegressionTests(ShellScriptRegressionBase):
             env["SPLUNK_CREDENTIALS_FILE"] = str(credentials_file)
             env["SPLUNK_SKIP_ALLOWLIST"] = "true"
 
-            # The reviewed 2.0.0 pin is no longer published in the public release API, so
-            # pin current public 2.2.0 to exercise the ACS install path.
+            # Exercise the explicitly selected public release without changing the pin.
+            registry = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())
+            app = next(a for a in registry["apps"] if a["splunkbase_id"] == "7245")
+            version = app["latest_release_version"]
+            env["MOCK_INSTALL_VERSION"] = version
             result = self.run_script(
                 "skills/splunk-ai-assistant-setup/scripts/setup.sh",
                 "--install",
                 "--app-version",
-                "2.2.0",
+                version,
                 env=env,
             )
 
             self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
             self.assertIn(
-                "apps install splunkbase --splunkbase-id 7245 --version 2.2.0",
+                f"apps install splunkbase --splunkbase-id 7245 --version {version}",
                 acs_log.read_text(encoding="utf-8"),
             )
             self.assertIn(
@@ -1795,8 +1798,13 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                 "3088/Splunk_TA_google-cloudplatform",
                 "3449/DA-ESS-ContentUpdate",
                 "5160/Splunk_TA_cyberark_epm",
+                "5478/Splunk_TA_checkpoint_log_exporter",
+                "5558/cisco-cloud-security",
                 "6254/Splunk_TA_github",
                 "7180/SplunkAssetRiskIntelligence",
+                "7245/Splunk_AI_Assistant_Cloud",
+                "7557/Splunk_TA_Talos_Intelligence",
+                "8566/splunk-cisco-app-navigator",
                 "8704/splunk-connect-for-otlp",
             ],
         )
@@ -1820,7 +1828,44 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                     "is historical-review-only and cannot be reproduced", text
                 )
 
-    def test_cloud_installers_block_explicit_cloud_incompatibility_before_mutation(self):
+    def test_cloud_batch_refuses_blocked_apps_before_acs_even_with_overrides(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            env, acs_log = self.build_selected_release_cloud_env(Path(tmpdir))
+            for args in (
+                ("7931",),
+                ("--accept-unsupported-platform", "--accept-unverified-release",
+                 "--accept-historical-review-only-pin", "1761", "7931"),
+            ):
+                with self.subTest(args=args):
+                    result = self.run_script(
+                        "skills/shared/scripts/cloud_batch_install.sh",
+                        "--no-restart", *args, env=env,
+                    )
+                    output = result.stdout + result.stderr
+                    self.assertNotEqual(result.returncode, 0, msg=output)
+                    self.assertIn("production_status=blocked", output)
+                    self.assertIn("approved single-app workflow", output)
+                    self.assertFalse(acs_log.exists())
+
+    def test_cloud_installers_use_exact_release_placement_before_acs(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            env, acs_log = self.build_selected_release_cloud_env(Path(tmpdir))
+            # Latest accepts Cloud, but the reviewed release rejects it.
+            for app_id in ("2891", "8365"):
+                for script, args in (
+                    ("skills/splunk-app-install/scripts/install_app.sh",
+                     ("--source", "splunkbase", "--app-id", app_id, "--no-update")),
+                    ("skills/shared/scripts/cloud_batch_install.sh", (app_id,)),
+                ):
+                    with self.subTest(script=script, app_id=app_id):
+                        result = self.run_script(script, "--no-restart", *args, env=env)
+                        output = result.stdout + result.stderr
+                        self.assertEqual(result.returncode, 1, msg=output)
+                        self.assertIn("explicitly cloud_compatible=false", output)
+                        self.assertIn("single=rejected, distributed=rejected", output)
+                        self.assertFalse(acs_log.exists())
+
+    def test_cloud_installers_block_unreproducible_platform_before_mutation(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             tmp_path = Path(tmpdir)
             bin_dir = tmp_path / "bin"
@@ -1896,8 +1941,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
             )
             generic_output = generic.stdout + generic.stderr
             self.assertEqual(generic.returncode, 1, msg=generic_output)
-            self.assertIn("explicitly cloud_compatible=false", generic_output)
-            self.assertIn("single=rejected, distributed=rejected", generic_output)
+            self.assertIn("does not advertise Splunk 10.5 compatibility", generic_output)
             self.assertFalse(acs_log.exists())
 
             batch = self.run_script(
@@ -1909,7 +1953,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
             )
             batch_output = batch.stdout + batch.stderr
             self.assertEqual(batch.returncode, 1, msg=batch_output)
-            self.assertIn("explicitly cloud_compatible=false", batch_output)
+            self.assertIn("does not advertise Splunk 10.5 compatibility", batch_output)
             self.assertIn("Refusing the entire batch before ACS mutation", batch_output)
             self.assertFalse(acs_log.exists())
 
@@ -1923,7 +1967,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
             )
             approved_output = approved.stdout + approved.stderr
             self.assertEqual(approved.returncode, 0, msg=approved_output)
-            self.assertIn("documented Splunk Support/vendor approval", approved_output)
+            self.assertIn("Explicit override accepted", approved_output)
             self.assertIn(
                 "apps install splunkbase --splunkbase-id 8704 --version 0.4.1",
                 acs_log.read_text(encoding="utf-8"),
@@ -2065,7 +2109,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                     raise SystemExit(0)
 
                 if cmd == "apps describe Splunk_AI_Assistant_Cloud":
-                    print(json.dumps({"name": "Splunk_AI_Assistant_Cloud", "version": "2.3.6", "status": "updated"}))
+                    print(json.dumps({"name": "Splunk_AI_Assistant_Cloud", "version": os.environ["MOCK_UPDATED_VERSION"], "status": "updated"}))
                     raise SystemExit(0)
 
                 if cmd.startswith("apps install splunkbase --splunkbase-id 7245"):
@@ -2095,6 +2139,9 @@ class InstallRegressionTests(ShellScriptRegressionBase):
 
             env = os.environ.copy()
             env["PATH"] = f"{bin_dir}:{env['PATH']}"
+            registry = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())
+            app = next(a for a in registry["apps"] if a["splunkbase_id"] == "7245")
+            env["MOCK_UPDATED_VERSION"] = app["latest_release_version"]
             env["ACS_LOG"] = str(acs_log)
             env["SPLUNK_CREDENTIALS_FILE"] = str(credentials_file)
 
@@ -2114,6 +2161,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
 
             output = result.stdout + result.stderr
             self.assertEqual(result.returncode, 0, msg=output)
+            self.assertIn(f"public latest {app['latest_release_version']}", output)
             acs_output = acs_log.read_text(encoding="utf-8")
             self.assertIn("apps list --splunkbase --count 100 --offset 0", acs_output)
             self.assertIn("apps list --splunkbase --count 100 --offset 100", acs_output)

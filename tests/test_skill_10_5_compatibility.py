@@ -113,7 +113,7 @@ def test_review_blocked_mcp_package_is_explicitly_classified() -> None:
             "name": "Splunk_MCP_Server",
             "relationship": "primary",
             "status": "supported",
-            "release_version": "2.1.0",
+            "release_version": "2.2.0",
             "verified_version": "1.3.1",
             "verified_status": "supported",
             "cloud_compatible": True,

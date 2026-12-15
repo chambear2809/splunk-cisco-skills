@@ -2,18 +2,15 @@
   "entries": [
     {
       "added_sourcetypes": [
-        "cisco:sdwan:custom:*",
-        "cisco:sdwan:syslog"
+        "cisco:catalyst:syslog"
       ],
       "change_kind": "addition",
-      "current_sourcetypes_sha256": "a703af835fc6f69c5b3be92569d88e4453c86a465b37521c42b8fbc9ddb92c09",
-      "previous_sourcetypes_sha256": "9937170397067438b7b1d944bb69ae49b62fe7a3747c092813ceade6e539a716",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
       "evidence": [
         {
           "path": "skills/cisco-catalyst-ta-setup/reference.md",
           "required_tokens": [
-            "cisco:sdwan:custom:*",
-            "cisco:sdwan:syslog"
+            "cisco:catalyst:syslog"
           ]
         }
       ],
@@ -21,22 +18,157 @@
         "cisco-catalyst-ta-setup",
         "cisco-enterprise-networking-setup"
       ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_access_points",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Access Points (AP) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:aci:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "890af7d4ec8b5895ff6b13d1e626dd60b9b1abb427322a6a79575e14f16b5189",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:aci:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f9ea1ab8398be9884441fc2c67ab016f960daccc662e66a3ecef430518b4f91",
+      "product_id": "cisco_aci",
+      "removed_sourcetypes": [],
+      "resolution": "Preserve the reviewed ACI route. Inspect custom input and parser support separately before counting custom events."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_asr",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Aggregation Services Routers (ASR) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:client",
+        "cisco:catalyst:clienthealth",
+        "cisco:catalyst:compliance",
+        "cisco:catalyst:devicehealth",
+        "cisco:catalyst:issue",
+        "cisco:catalyst:networkhealth",
+        "cisco:catalyst:securityadvisory",
+        "cisco:dnac:ap:position",
+        "cisco:dnac:application:inventory",
+        "cisco:dnac:compliance:report",
+        "cisco:dnac:custom",
+        "cisco:dnac:event",
+        "cisco:dnac:inventory:report",
+        "cisco:dnac:report",
+        "cisco:dnac:sitehealth"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "56a1428df7ffcfe8b1bce34dba0aebe90fe3e95d1d0de6a5ea838685a02bd918",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:client",
+            "cisco:catalyst:clienthealth",
+            "cisco:catalyst:compliance",
+            "cisco:catalyst:devicehealth",
+            "cisco:catalyst:issue",
+            "cisco:catalyst:networkhealth",
+            "cisco:catalyst:securityadvisory",
+            "cisco:dnac:ap:position",
+            "cisco:dnac:application:inventory",
+            "cisco:dnac:compliance:report",
+            "cisco:dnac:custom",
+            "cisco:dnac:event",
+            "cisco:dnac:inventory:report",
+            "cisco:dnac:report",
+            "cisco:dnac:sitehealth"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "51ec2166fd8dbd13342ed31097873b3434bded1125c6d5314faf3a50abfcc1c9",
+      "product_id": "cisco_catalyst_center",
+      "removed_sourcetypes": [],
+      "resolution": "Compare the Catalyst aliases, reports and unqualified custom type with actual DNAC inputs and the dashboard macros before accepting coverage."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:firewall:logs",
+        "cisco:sdwan:access:logs",
+        "cisco:sdwan:custom",
+        "cisco:sdwan:firewall:logs",
+        "cisco:sdwan:insecureconfig",
+        "cisco:sdwan:realtime",
+        "cisco:sdwan:securityadvisory",
+        "cisco:sdwan:sytem:logs",
+        "cisco:sgacl:logs"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "ee118f9af12a6b3b7d10f99ed5a6a7bf6d1d98905d1ef6ad983df187e7743f2c",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:firewall:logs",
+            "cisco:sdwan:access:logs",
+            "cisco:sdwan:custom",
+            "cisco:sdwan:firewall:logs",
+            "cisco:sdwan:insecureconfig",
+            "cisco:sdwan:realtime",
+            "cisco:sdwan:securityadvisory",
+            "cisco:sdwan:sytem:logs",
+            "cisco:sgacl:logs"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "a703af835fc6f69c5b3be92569d88e4453c86a465b37521c42b8fbc9ddb92c09",
       "product_id": "cisco_catalyst_sdwan",
       "removed_sourcetypes": [],
-      "resolution": "Adopt the package-backed bounded REST wildcard and IOS-XE text-syslog family, while keeping completion searches source constrained and distinct from API snapshots."
+      "resolution": "Retain the upstream spelling for discovery, then verify normalized log types and distinguish syslog senders from polled SD-WAN sources."
     },
     {
       "added_sourcetypes": [
-        "cisco:cybervision:custom:*"
+        "cisco:catalyst:syslog"
       ],
       "change_kind": "addition",
-      "current_sourcetypes_sha256": "849da67d8bfb6ff60948a1f28a505b0a51c952ea3ea49d7fc388adb72d8f3033",
-      "previous_sourcetypes_sha256": "a49b57d2a49d53ac3f1e711933603eefaf818f597b598450d5903ab9c87a3359",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
       "evidence": [
         {
           "path": "skills/cisco-catalyst-ta-setup/reference.md",
           "required_tokens": [
-            "cisco:cybervision:custom:*"
+            "cisco:catalyst:syslog"
           ]
         }
       ],
@@ -44,215 +176,325 @@
         "cisco-catalyst-ta-setup",
         "cisco-enterprise-networking-setup"
       ],
-      "product_id": "cisco_cyber_vision",
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_catalyst_switches",
       "removed_sourcetypes": [],
-      "resolution": "Adopt the package-backed bounded custom REST family and retain the named activity, component, device, event, flow, syslog, and vulnerability completion targets."
-    },
-    {
-      "added_sourcetypes": [],
-      "change_kind": "version_boundary",
-      "current_sourcetypes_sha256": "f7b9696498b56ae4fc17f24585c8f665b8335750cd3e10b71742e924766a9c15",
-      "previous_sourcetypes_sha256": "38c30246012ac52c7a6a6912fe06bffb6ac2f41ef8a4e74c5b775b9e6ff3db60",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "cisco:duo",
-            "cisco:duo:*"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-security-cloud-setup"
-      ],
-      "product_id": "cisco_duo",
-      "removed_sourcetypes": [
-        "cisco:duo"
-      ],
-      "resolution": "Use granular cisco:duo:* events for data-readiness checks while preserving the aggregate value as 3.6.10 modular-input ingress compatibility rather than deleting working stanzas."
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Catalyst Switches (IOS) sender separately from shared Catalyst Center polling and dashboard evidence."
     },
     {
       "added_sourcetypes": [
-        "cisco:evm:authentication",
-        "cisco:evm:dns_activity",
-        "cisco:evm:http_activity"
+        "cisco:crossworkassurance"
       ],
-      "change_kind": "addition_with_version_boundary",
-      "current_sourcetypes_sha256": "bd08306cdc0551eca4b7e67a9cb444fccbe58a73bd5e020700e6d863385007be",
-      "previous_sourcetypes_sha256": "8665fe4c27c69377e012dc09c1da856d1f0f808d7739a48e549d0903ec1c2c73",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "cisco:evm:authentication",
-            "cisco:evm:dns_activity",
-            "cisco:evm:http_activity"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-security-cloud-setup",
-        "splunk-app-install"
-      ],
-      "product_id": "cisco_evm",
-      "removed_sourcetypes": [],
-      "resolution": "Adopt the three parser-backed EVM families for validation, but retain the install-and-ingest handoff because Cisco Security Cloud exposes no EVM modular input."
-    },
-    {
-      "added_sourcetypes": [],
-      "change_kind": "version_boundary",
-      "current_sourcetypes_sha256": "9e695d6ea6dbf7df352407fedcd08602ce706354d95b692fe9b4a9b581793f8b",
-      "previous_sourcetypes_sha256": "5b951ddf95f4e29193b8bcbeb7a2b53eb63e233455be6af7578b4e2d1e6f45e5",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "cisco:isovalent",
-            "cisco:isovalent:alert",
-            "cisco:isovalent:telemetry:network"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-security-cloud-setup"
-      ],
-      "product_id": "cisco_isovalent",
-      "removed_sourcetypes": [
-        "cisco:isovalent"
-      ],
-      "resolution": "Validate child Isovalent event families as completion targets while retaining the aggregate 3.6.10 parser stanza only as version-specific ingress compatibility."
-    },
-    {
-      "added_sourcetypes": [],
-      "change_kind": "version_boundary",
-      "current_sourcetypes_sha256": "48a5e0e5ad21f70f9fa0ae4c1650ffc07b21345ad947fe6349ed851b2eb4a4de",
-      "previous_sourcetypes_sha256": "ebf1c0f51b31ab4191a6bf182a4f13fd7f2649e105c1010c89c996021083ee2d",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "cisco:isovalent:edge_processor",
-            "cisco:isovalent:edge_processor:alert",
-            "cisco:isovalent:edge_processor:telemetry:network"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-security-cloud-setup"
-      ],
-      "product_id": "cisco_isovalent_edge_processor",
-      "removed_sourcetypes": [
-        "cisco:isovalent:edge_processor"
-      ],
-      "resolution": "Validate child Edge Processor event families as completion targets while retaining the aggregate 3.6.10 parser stanza only as version-specific ingress compatibility."
-    },
-    {
-      "added_sourcetypes": [],
-      "change_kind": "canonicalization",
-      "current_sourcetypes_sha256": "05d71b47a2d7f1cb05be897c346dbddc3533d386db0a4e515e8735243fdf0464",
-      "previous_sourcetypes_sha256": "9bfe666030dab304ac93f9e74c02296511e62e77053f414c37a28d69c8cba817",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "gateway",
-            "cisco:multicloud:defense:*"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-security-cloud-setup"
-      ],
-      "product_id": "cisco_multicloud_defense",
-      "removed_sourcetypes": [
-        "gateway"
-      ],
-      "resolution": "Remove the generic gateway parser label from Multicloud Defense completion coverage and validate only the product-qualified cisco:multicloud:defense family."
-    },
-    {
-      "added_sourcetypes": [
-        "cisco:ftd:adv:conn",
-        "cisco:ftd:adv:dns",
-        "cisco:ftd:adv:ftp",
-        "cisco:ftd:adv:http",
-        "cisco:ftd:adv:notice",
-        "cisco:ftd:adv:weird",
-        "cisco:ftd:connection",
-        "cisco:ftd:connection:security",
-        "cisco:ftd:correlation",
-        "cisco:ftd:discovery",
-        "cisco:ftd:file",
-        "cisco:ftd:intrusion",
-        "cisco:ftd:intrusionpacket",
-        "cisco:ftd:malware",
-        "cisco:ftd:useractivity"
-      ],
-      "change_kind": "split_and_expand",
-      "current_sourcetypes_sha256": "6a27be65cebce017c6b5ec6b098581d252538673eab70cccecd7b5e2686f2627",
-      "previous_sourcetypes_sha256": "19fa289e81c8ffc1783d95c5fc75dc3d2e9122dc2bc642189f51f307d83c9f66",
-      "evidence": [
-        {
-          "path": "skills/cisco-security-cloud-setup/reference.md",
-          "required_tokens": [
-            "cisco:ftd:adv:conn",
-            "cisco:ftd:adv:dns",
-            "cisco:ftd:adv:ftp",
-            "cisco:ftd:adv:http",
-            "cisco:ftd:adv:notice",
-            "cisco:ftd:adv:weird",
-            "cisco:ftd:connection",
-            "cisco:ftd:connection:security",
-            "cisco:ftd:correlation",
-            "cisco:ftd:discovery",
-            "cisco:ftd:file",
-            "cisco:ftd:intrusion",
-            "cisco:ftd:intrusionpacket",
-            "cisco:ftd:malware",
-            "cisco:ftd:useractivity",
-            "cisco:ftd:syslog"
-          ]
-        }
-      ],
-      "owner_skills": [
-        "cisco-asa-ta-setup",
-        "cisco-security-cloud-setup"
-      ],
-      "product_id": "cisco_secure_firewall",
-      "removed_sourcetypes": [
-        "cisco:ftd:syslog"
-      ],
-      "resolution": "Use version-aware validation: retain cisco:ftd:syslog for the pinned 3.6.10 line and require the granular families only for an explicitly reviewed 4.0.x deployment."
-    },
-    {
-      "added_sourcetypes": [],
-      "change_kind": "product_reclassification",
-      "current_sourcetypes_sha256": "bd16552d4655f546e86763e2b8a6b56a26f0e3f37eea2e134f7fc5f0e8539ec4",
-      "previous_sourcetypes_sha256": "d07e94f180bcd27664084720302585de199078a7efc11c548cdbb773e59c689d",
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "73b72d1aedea021c00991ac6b4f2e229eac6a455bc51da625518bd4dc9076d4e",
       "evidence": [
         {
           "path": "skills/cisco-product-setup/reference.md",
           "required_tokens": [
-            "cisco:ips:input",
-            "cisco:ips:syslog",
-            "sdee_connection",
-            "unsupported_legacy"
+            "cisco:crossworkassurance"
           ]
         }
       ],
       "owner_skills": [
-        "cisco-product-setup"
+        "splunk-hec-service-setup"
       ],
-      "product_id": "cisco_secure_ips",
-      "removed_sourcetypes": [
-        "cisco:ips:input",
-        "sdee_connection"
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_crosswork_assurance",
+      "removed_sourcetypes": [],
+      "resolution": "Route Enterprise alerts through the HEC render workflow and verify policy-specific events. Keep exporter configuration with the operator."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
       ],
-      "resolution": "Keep the product retired and unsupported, retain only the SCAN syslog identity, and route existing SDEE deployments to a Secure Firewall migration handoff."
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_crs",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Carrier Routing System (CRS) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:cybervision:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "ce7c55883a581737ed005e068d9b2180c60f293af0c1fd0b6839e2bb7a264f37",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:cybervision:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "849da67d8bfb6ff60948a1f28a505b0a51c952ea3ea49d7fc388adb72d8f3033",
+      "product_id": "cisco_cyber_vision",
+      "removed_sourcetypes": [],
+      "resolution": "Inventory the unqualified custom name alongside the reviewed REST wildcard. Verify the emitted type for the selected Cyber Vision source."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:ise",
+        "cisco:ise:custom",
+        "cisco:ise:dataconnect",
+        "cisco:ise:endpoint_context",
+        "cisco:ise:ers",
+        "cisco:ise:guest",
+        "cisco:ise:monitoring",
+        "cisco:ise:policy",
+        "cisco:ise:pxgrid",
+        "cisco:ise:threat",
+        "cisco:ise:vulnerability"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "4b37e850aae7a3ba329a52506c08ed42d92e2af38e79984bdb735d6b7e02d35c",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:ise",
+            "cisco:ise:custom",
+            "cisco:ise:dataconnect",
+            "cisco:ise:endpoint_context",
+            "cisco:ise:ers",
+            "cisco:ise:guest",
+            "cisco:ise:monitoring",
+            "cisco:ise:policy",
+            "cisco:ise:pxgrid",
+            "cisco:ise:threat",
+            "cisco:ise:vulnerability"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "dab4ba13a7661b59e9e472e89a360366aba66078476b6968661b42410815fa66",
+      "product_id": "cisco_ise",
+      "removed_sourcetypes": [],
+      "resolution": "Check ISE source families against the configured account and transport. Keep compatibility labels separate from validated parser outputs."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_isr",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Integrated Services Routers (ISR) sender separately from shared Catalyst Center polling and dashboard evidence."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:mds:alarm",
+        "cisco:dc:mds:congestion",
+        "cisco:dc:mds:custom",
+        "cisco:dc:mds:inventory",
+        "cisco:dc:mds:performance",
+        "cisco:dc:mds:san_analytics",
+        "cisco:dc:mds:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "12fcf7cf09c7c01d644a4c7fb6662bb006c682ef5fe846fa16cb18534cb9a32b",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:mds:alarm",
+            "cisco:dc:mds:congestion",
+            "cisco:dc:mds:custom",
+            "cisco:dc:mds:inventory",
+            "cisco:dc:mds:performance",
+            "cisco:dc:mds:san_analytics",
+            "cisco:dc:mds:syslog",
+            "mds_san_command_center"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_mds_switches",
+      "removed_sourcetypes": [],
+      "resolution": "Hand off MDS SAN inputs and the command center to staged review of app 7777. The pinned collector cannot configure MDS."
+    },
+    {
+      "added_sourcetypes": [
+        "meraki:custom",
+        "meraki:syslog",
+        "meraki:syslog:airmarshal",
+        "meraki:syslog:events",
+        "meraki:syslog:flows",
+        "meraki:syslog:security",
+        "meraki:syslog:unknown",
+        "meraki:syslog:urls"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "a9d1cd6b0a29253c99ab141ed3f8304ff822a38d0fef1e853cc790d8d68bd0ef",
+      "evidence": [
+        {
+          "path": "skills/cisco-meraki-ta-setup/reference.md",
+          "required_tokens": [
+            "meraki:custom",
+            "meraki:syslog",
+            "meraki:syslog:airmarshal",
+            "meraki:syslog:events",
+            "meraki:syslog:flows",
+            "meraki:syslog:security",
+            "meraki:syslog:unknown",
+            "meraki:syslog:urls"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-meraki-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "5df1d4a30b19aa18ff2f20e473ec734a048c5614e8d002134131abbed1e8e063",
+      "product_id": "cisco_meraki",
+      "removed_sourcetypes": [],
+      "resolution": "Check the API custom family separately from device syslog. Verify subtype routing and investigate unknown events before accepting dashboard coverage."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:nexus9k:custom"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "6f7010e5a9d95cc9e406816ede8c3dd7ceb995ebd5a9c9940018bfc0bb5f7f13",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:nexus9k:custom"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "edcf286feb26e201e4fe5a6f816380b43efefea1bd12884124bc1819f4b124a4",
+      "product_id": "cisco_nexus",
+      "removed_sourcetypes": [],
+      "resolution": "Keep the Nexus 9K workflow and verify custom events against the staged package and the selected source."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:nd:custom",
+        "cisco:dc:nd:fabrics",
+        "cisco:dc:nd:operational",
+        "cisco:dc:nd:switches"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "d1e4a1873145907540be02b1d81cfddb44c6f349f4a5e567bc5066f58b4d42ab",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:nd:custom",
+            "cisco:dc:nd:fabrics",
+            "cisco:dc:nd:operational",
+            "cisco:dc:nd:switches"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "68b1921c71d157515b883590268caf8f9c1f82470570cc3e7cc6d35583deb075",
+      "product_id": "cisco_nexus_dashboard",
+      "removed_sourcetypes": [],
+      "resolution": "Reconcile fabrics and switches with the installed input specs. Stage custom and operational sources separately and verify the dashboard searches."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:dc:hyperfabric:audit",
+        "cisco:dc:hyperfabric:custom",
+        "cisco:dc:hyperfabric:inventory",
+        "cisco:dc:hyperfabric:notification",
+        "cisco:dc:hyperfabric:performance"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "d320ccc118fa8a5c9ef87fb6a81871e87ebb0b80d115ca78a70229149bc92451",
+      "evidence": [
+        {
+          "path": "skills/cisco-dc-networking-setup/reference.md",
+          "required_tokens": [
+            "cisco:dc:hyperfabric:audit",
+            "cisco:dc:hyperfabric:custom",
+            "cisco:dc:hyperfabric:inventory",
+            "cisco:dc:hyperfabric:notification",
+            "cisco:dc:hyperfabric:performance",
+            "nexus_hyperfabric_command_center"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-dc-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "product_id": "cisco_nexus_hyperfabric",
+      "removed_sourcetypes": [],
+      "resolution": "Hand off Hyperfabric inputs, authentication and the command center to staged review of app 7777. No 1.x account type is interchangeable."
+    },
+    {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "change_kind": "addition",
+      "current_sourcetypes_sha256": "960e71d6c58470e760e8c17455f62eb8e17cf0e90a94766fbfbd8d823bb22f41",
+      "evidence": [
+        {
+          "path": "skills/cisco-catalyst-ta-setup/reference.md",
+          "required_tokens": [
+            "cisco:catalyst:syslog"
+          ]
+        }
+      ],
+      "owner_skills": [
+        "cisco-catalyst-ta-setup",
+        "cisco-enterprise-networking-setup"
+      ],
+      "previous_sourcetypes_sha256": "09d1899e8cb613594dc5bd5663a2adac97173e0a9f29267c9a0ef9e81bca90db",
+      "product_id": "cisco_wlc",
+      "removed_sourcetypes": [],
+      "resolution": "Verify cisco:catalyst:syslog for a known Cisco Wireless LAN Controller (WLC) sender separately from shared Catalyst Center polling and dashboard evidence."
     }
   ],
-  "previous_source_catalog_version": "2026_07_09_1837",
-  "reviewed_date": "2026-08-20",
+  "previous_source_catalog_version": "2026_08_01_2130",
+  "reviewed_date": "2026-12-15",
   "schema_version": 2,
-  "source_catalog_version": "2026_08_01_2130",
-  "unchanged_products_sourcetypes_sha256": "8cf2c8437b524d2083aeac3f25e2329665d672434118fc33d4ea20394afd64e8"
+  "source_catalog_version": "2026_11_08_0352",
+  "unchanged_products_sourcetypes_sha256": "0916c1597f8e68de8667ccca3164d7953f07868b609dd7c3fe0869213215351e"
 }

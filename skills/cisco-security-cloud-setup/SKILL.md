@@ -94,7 +94,7 @@ to the local package `cisco-security-cloud_*.tar.gz` when needed.
 
 The repo-verified `3.6.10` release advertises
 `10.5`, and is Cloud-compatible, so the default install path needs no review
-override. Splunkbase lists `4.1.3` as the default as of November 16, 2026.
+override. The December 15, 2026 Splunkbase default is `4.2.0`. The November 16 package review covered `4.1.3`.
 The 4.x FTD sourcetype changes require a package and custom-content review
 before adopting that line. Do not select `3.6.7` on a `10.5` stack: that release advertises
 versions only through `10.4`, and the `3.6.x` line re-advertises `10.5` from

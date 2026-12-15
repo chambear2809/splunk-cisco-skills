@@ -14,7 +14,7 @@ source hash must never be described as a package checksum.
 
 ## Current snapshot
 
-The tracked snapshot is dated `2026-11-16` and covers 120 numeric apps. The
+The tracked snapshot is dated `2026-12-15` and covers 120 numeric apps. The
 registry and JSON snapshot are authoritative for current selected releases;
 the notes below preserve earlier review history. See the
 [Cisco package audit](../../../docs/cisco-splunkbase-audit-2026-11-16/README.md)
@@ -30,13 +30,21 @@ advance unrelated package pins or establish package/runtime inspection for them.
   are refreshed separately from the selected pin.
 - Google Workspace (`5556`) retains `4.0.0`. Cisco package-specific adoption
   decisions and outstanding holds are recorded in the dated audit.
-- Seven selected pins now carry historical-only provenance: Connect for OTLP
-  (`8704`, `0.4.1`), GCP
-  (`3088`, `5.1.1`), GitHub (`6254`, `4.0.0`), and CyberArk EPM
-  (`5160`, `5.0.0`), Infoblox (`2934`, `2.2.0`), Security Content Update
-  (`3449`, `6.4.0`), and Asset and Risk Intelligence (`7180`, `1.2.2`).
-  They require the historical-pin acknowledgement and
-  separate platform evidence gates described below.
+- Twelve reviewed pins have historical-only provenance. The December review
+  added Check Point (5478), Cisco Secure Access (5558), AI Assistant (7245),
+  Cisco Talos (7557) and SCAN (8566) to the existing set of Infoblox (2934),
+  GCP (3088), Security Content Update (3449), CyberArk EPM (5160), GitHub
+  (6254), Asset and Risk Intelligence (7180) and Connect for OTLP (8704).
+  The exact versions remain in the registry. Each needs independent approval
+  for the package and target platform before installation.
+
+Cloud placement is release-specific. The unprefixed Cloud fields describe
+the listing default. For a different, reproducible reviewed release, both
+installers use `verified_cloud_compatible`, `verified_install_method_single`
+and `verified_install_method_distributed`. Historical pins have no current
+Cloud placement facts and carry an empty platform list. The evidence binds
+these fields and `production_status`. A production block stops the entire
+Cloud batch, including expanded dependencies, before ACS is called.
 
 ## Audit and refresh
 
@@ -120,11 +128,11 @@ some apps, so a previously reviewed pin can stop being reproducible from that
 API. Such pins are explicitly classified
 `historical-review-only-not-currently-reproducible`.
 
-As of the 2026-08-20 snapshot no registry entry carries this classification.
+The August 20, 2026 snapshot had no historical entries. The table below records that earlier review only.
 Every previously historical pin was advanced to a release that the current
 public API returns and whose package was downloaded, unpacked, and inspected:
 
-| App | Old historical pin | Verified now |
+| App | Old historical pin | Verified in August |
 | --- | --- | --- |
 | `1620` `Splunk_TA_cisco-asa` | `6.0.1` | `6.1.2` |
 | `1761` `Splunk_TA_cisco-esa` | `1.7.0` | `1.7.1` |

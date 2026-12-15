@@ -91,6 +91,10 @@ Automates the **Cisco Intersight Add-On for Splunk** (`Splunk_TA_Cisco_Intersigh
 installer defaults to the repository-verified package. If Splunkbase is
 unavailable, fall back to the local package in `splunk-ta/`.
 
+On December 15, 2026, [Splunkbase](https://splunkbase.splunk.com/app/7828) lists
+`3.3.1` as the default with Enterprise 10.6 support. Keep `3.1.1` until the
+physical-disk input, checkpoints, migration and dashboards are qualified.
+
 The selected pin remains `3.1.1`. The newer `3.2.2` release was downloaded
 and inspected on November 16, 2026; it advertises Splunk 10.5 and Cloud
 compatibility but does not advertise Enterprise 10.6. Package inspection cannot

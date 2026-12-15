@@ -149,6 +149,12 @@ the Cisco Enterprise Networking and Security Cloud routes. Preserve their
 support, license, collector, and migration boundaries in a package-specific
 handoff; do not substitute an existing route's configuration fields.
 
+- For Crosswork Assurance (Provider Connectivity Assurance), preview the
+  [Enterprise HEC alert handoff](reference.md#crosswork-assurance-alert-export).
+  MDS and Nexus Hyperfabric require a separate DC Networking package review.
+  All three routes stop at handoff. The preview field `scan_sourcetypes`
+  lists advertised discovery terms. Confirm actual output against the selected
+  package, the source and the shipped dashboard searches.
 - Automated products use the existing Cisco family skills already in this repo.
 - Partial products list the backed collector or handoff workflow and succeed
   in `--dry-run` previews, but do not perform live configuration through this

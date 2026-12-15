@@ -3,10 +3,10 @@
   "splunkbase_metadata_evidence": {
     "schema_version": 1,
     "path": "skills/shared/references/splunkbase_registry_evidence.json",
-    "sha256": "299efa6e38c9b4dba1da60d0be4c9cc2ec4f12f85aa6da7d5a8256ae6787ef28",
-    "generated_date": "2026-11-16",
+    "sha256": "57934d414f3d23ea45da0fab9834d84ddc942a95a301a6d024fead63e620a900",
+    "generated_date": "2026-12-15",
     "max_evidence_age_days": 90,
-    "registry_package_facts_sha256": "27e63e69e9f03c8fc36f2eb7823325676f5e1716a17ff110d2cdeb8b8358d4a7",
+    "registry_package_facts_sha256": "38f6c48b7586ee1eaa98166767e6ea72288291dd0a371f20c6c60fefee91c299",
     "scope": "Public Splunkbase listing and release API metadata/release provenance only; does not verify downloadable package binaries or package checksums."
   },
   "compatibility_target": "10.5",
@@ -55,15 +55,15 @@
         "kind": "app",
         "app_name": "CiscoSecurityCloud",
         "label": "`cisco-security-cloud-setup`",
-        "cloud_install_path": "ACS Splunkbase pinned to repo-verified 3.6.6 for Splunk 10.5; render/handoff for public 3.6.7 unless a vendor-approved override is recorded",
+        "cloud_install_path": "ACS Splunkbase pinned to reviewed 3.6.10 for Splunk 10.5. Public 4.2.0 requires a separate migration review.",
         "cloud_config_path": "Target/version preflight, then REST via CiscoSecurityCloud custom admin handlers",
-        "notes": "Cisco EULA license-ack required. Verified 3.6.6 advertises Splunk 10.5 and is Cloud-compatible; public 3.6.7 does not advertise 10.5. The setup wrapper reads the installed version and fails before REST mutation unless --accept-unsupported-platform is backed by vendor approval."
+        "notes": "Cisco EULA license-ack required. Review changes to FTD routing and dependent searches before any 4.x migration. The wrapper checks the installed version before REST writes. Use --accept-unsupported-platform only with vendor approval."
       },
       {
         "kind": "app",
         "app_name": "cisco-cloud-security",
         "label": "`cisco-secure-access-setup`",
-        "cloud_install_path": "ACS Splunkbase",
+        "cloud_install_path": "Historical pin. Verify exact package availability and obtain platform approval before ACS installation.",
         "cloud_config_path": "REST via `org_accounts`, `update_settings`, and related app APIs",
         "notes": "Cisco EULA license-ack required. Secure Access automation installs both the event add-on and dashboard app, then covers org onboarding plus dashboard settings/bootstrap."
       },
@@ -79,7 +79,7 @@
         "kind": "app",
         "app_name": "ta_cisco_webex_add_on_for_splunk",
         "label": "`cisco-webex-setup` Webex add-on",
-        "cloud_install_path": "ACS Splunkbase",
+        "cloud_install_path": "Reviewed 1.4.3 is rejected for Cloud installation. Qualify a newer release separately.",
         "cloud_config_path": "REST via Webex add-on account/input handlers for OAuth accounts and Webex REST API inputs",
         "notes": "Installs with the companion Webex App dashboards. Covers meetings, admin/security audit, meeting quality, detailed call history, generic endpoint, and Contact Center Search inputs."
       },
@@ -119,7 +119,7 @@
         "kind": "app",
         "app_name": "Splunk_TA_Talos_Intelligence",
         "label": "`cisco-talos-intelligence-setup`",
-        "cloud_install_path": "ACS Splunkbase for supported ES Cloud stacks",
+        "cloud_install_path": "Historical pin. Verify exact package availability and obtain platform approval before ACS installation.",
         "cloud_config_path": "Validate ES Cloud support posture, service-account fingerprint, get_talos_enrichment capability, alert actions, and threatlist state",
         "notes": "Enterprise Security Cloud-first integration. Service account certificate/private key is normally Splunk Cloud-provisioned and remains file-based for diagnostics only."
       },
@@ -135,7 +135,7 @@
         "kind": "app",
         "app_name": "Splunk_TA_Cisco_Intersight",
         "label": "`cisco-intersight-setup`",
-        "cloud_install_path": "ACS Splunkbase pinned to reviewed 3.1.1; inspected 3.2.2 has no advertised Enterprise 10.6 support",
+        "cloud_install_path": "ACS Splunkbase pinned to reviewed 3.1.1. Public 3.3.1 requires input and dashboard qualification.",
         "cloud_config_path": "Target/version preflight, then REST via custom account/input handlers",
         "notes": "Cisco EULA license-ack required. Retain 3.1.1 for the shared Enterprise 10.6 default. Inspected 3.2.2 advertises Cloud/Splunk 10.5 but not Enterprise 10.6. Exact package guards precede configuration; live ingestion and dashboard evidence remain required."
       },
@@ -177,7 +177,7 @@
         "kind": "app",
         "app_name": "splunk-cisco-app-navigator",
         "label": "`cisco-scan-setup`",
-        "cloud_install_path": "ACS Splunkbase",
+        "cloud_install_path": "Historical pin. Verify exact package availability and obtain platform approval before ACS installation.",
         "cloud_config_path": "Search-tier REST validation and optional S3 catalog sync",
         "notes": "Cisco EULA license-ack required. Search-head-only catalog app; no data inputs, indexes, or forwarder deployment."
       },
@@ -235,7 +235,7 @@
         "kind": "app",
         "app_name": "DA-ESS-ContentUpdate",
         "label": "`splunk-security-content-update-setup`",
-        "cloud_install_path": "ACS Splunkbase or ES Cloud managed content workflow",
+        "cloud_install_path": "Historical pin. Confirm package availability, entitlement and platform approval before installation. ACS Splunkbase or ES Cloud managed content workflow",
         "cloud_config_path": "Rendered ESCU install/upgrade plan, analytic-story inventory checks, and correlation-search activation review; ES changes delegate to splunk-enterprise-security-config",
         "notes": "Search-tier ES content app. This renderer does not enable or disable correlation searches."
       },
@@ -284,7 +284,7 @@
         "kind": "app",
         "app_name": "SplunkAssetRiskIntelligence",
         "label": "`splunk-asset-risk-intelligence-setup`",
-        "cloud_install_path": "ACS Splunkbase or Cloud app request for restricted entitlement; local package fallback when provided",
+        "cloud_install_path": "Historical pin. Confirm package availability, entitlement and platform approval before installation. ACS Splunkbase or Cloud app request for restricted entitlement; local package fallback when provided",
         "cloud_config_path": "ACS/REST index readiness for ari_staging, ari_asset, ari_internal, and ari_ta plus KV Store, roles/capabilities, post-install configuration, data source, metric, response/audit, investigation, ES integration, Add-on, Echo, upgrade, and uninstall-prerequisite handoffs",
         "notes": "Restricted Asset and Risk Intelligence app. Normal ES integration covers asset/identity sync and risk factors; ES 8.5+ Exposure Analytics routes to splunk-enterprise-security-config with ARI Asset/IP/Mac/User discovery sources only."
       },
@@ -356,9 +356,9 @@
         "kind": "app",
         "app_name": "Splunk_AI_Assistant_Cloud",
         "label": "`splunk-ai-assistant-setup`",
-        "cloud_install_path": "ACS Splunkbase",
+        "cloud_install_path": "Historical 2.2.0 pin. Confirm availability and obtain exact platform approval before ACS installation.",
         "cloud_config_path": "App-local Context, Model Runtime, and feature settings happen in the app UI",
-        "notes": "Search-tier app only. Splunk Cloud installs stay on the public Splunkbase path; Enterprise uses cloud-connected activation after install. Latest verified Splunkbase release is 2.0.0; Agent Mode is Cloud-region gated and FedRAMP IL2 support is limited."
+        "notes": "Search-tier app only. Enterprise requires cloud-connected activation. Agent Mode is region dependent. Confirm the target entitlement."
       },
       {
         "kind": "app",
@@ -546,7 +546,7 @@
         "kind": "app",
         "app_name": "splunk-connect-for-otlp",
         "label": "`splunk-connect-for-otlp-setup`",
-        "cloud_install_path": "No Victoria search-tier ACS install: Splunkbase marks 0.4.1 cloud_compatible=false and rejects both install methods. Run it on a customer-managed heavy forwarder, or coordinate an approved IDM placement through Splunk Support.",
+        "cloud_install_path": "No Victoria search-tier ACS install: the public listing reports cloud_compatible=false. Reviewed 0.4.1 is historical. Use a customer-managed heavy forwarder or obtain Splunk Support approval for IDM placement.",
         "cloud_config_path": "Configure the modular input on the customer-managed heavy forwarder; approved IDM configuration remains a Splunk Support handoff. Splunk Cloud 10.5 remains the HEC/data destination.",
         "notes": "Conditional Cloud 10.5 workflow because Cloud can receive the data, not because app 8704 can run on the managed search tier. External collectors and SDKs are senders/clients only."
       },
@@ -1082,7 +1082,7 @@
         "kind": "app",
         "app_name": "Splunk_TA_microsoft-sqlserver",
         "label": "`splunk-database-ta-setup` SQL Server",
-        "cloud_install_path": "ACS Splunkbase for supported Cloud search-tier/parser placement; Windows host collection remains customer-managed",
+        "cloud_install_path": "Splunkbase rejects the reviewed 3.1.0 package for Cloud installation. Keep Windows host collection customer-managed and review search-tier needs with Splunk Support.",
         "cloud_config_path": "SQL Server add-on knowledge, host file/perfmon overlay, DB Connect handoff, and source-type readiness",
         "notes": "Package-verified SQL Server supported add-on, Splunkbase 2648."
       },
@@ -1130,7 +1130,7 @@
         "kind": "app",
         "app_name": "Splunk_TA_ontap",
         "label": "`splunk-netapp-ontap-ta-setup` ONTAP core",
-        "cloud_install_path": "ACS Splunkbase for supported search-tier knowledge; scheduler/worker collection on approved collection tier",
+        "cloud_install_path": "Splunkbase rejects the reviewed 3.2.1 package for Cloud installation. Use an approved collection tier and review search-tier needs with Splunk Support.",
         "cloud_config_path": "ONTAP scheduler/worker placement, Hydra troubleshooting, and source-type readiness",
         "notes": "Package-verified ONTAP core app, Splunkbase 3418."
       },
@@ -3605,11 +3605,12 @@
         "uf_safe": true
       },
       "latest_verified_version": "10.3.3",
-      "latest_release_version": "10.3.4",
+      "latest_release_version": "10.4.0",
       "latest_verified_date": "August 11, 2026",
-      "latest_release_date": "September 1, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 14, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3622,6 +3623,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3631,7 +3633,13 @@
         "10.1",
         "10.0",
         "9.4"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-supported-addons-setup",
@@ -3662,8 +3670,9 @@
       "latest_release_version": "2.1.1",
       "latest_verified_date": "March 30, 2026",
       "latest_release_date": "March 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3675,7 +3684,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-scan-setup",
@@ -3702,22 +3714,13 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.0.30",
-      "latest_release_version": "1.0.50",
-      "verified_platform_versions": [
-        "10.7",
-        "10.6",
-        "10.5",
-        "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4"
-      ],
+      "latest_release_version": "1.0.60",
+      "verified_platform_versions": [],
       "latest_verified_date": "August 1, 2026",
-      "latest_release_date": "November 9, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3726,7 +3729,11 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Reviewed 1.0.30 is retained behind inspected 1.0.50. Python 3.13 sync commands, catalog fixture/reconciliation, per-member lookup sync, and all four views require qualification before adoption. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Reviewed 1.0.30 is retained behind inspected 1.0.50. Python 3.13 sync commands, catalog fixture/reconciliation, per-member lookup sync, and all four views require qualification before adoption. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed.",
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-catalyst-ta-setup",
@@ -3753,8 +3760,9 @@
         "uf_safe": false
       },
       "latest_verified_version": "3.2.44",
-      "latest_release_version": "4.0.60",
+      "latest_release_version": "4.0.80",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3763,18 +3771,28 @@
         "10.2"
       ],
       "latest_verified_date": "August 15, 2026",
-      "latest_release_date": "October 20, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 8, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
-        "10.2"
+        "10.2",
+        "10.1",
+        "10.0",
+        "9.4"
       ],
       "compatibility_status": "supported",
-      "notes": "Reviewed pin 3.2.44 is retained behind inspected listing default 4.0.60. The TA/app/NetFlow 4.x pair requires migration and dashboard/data-model qualification. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Verified pin 3.2.44 remains the installer's default. Splunkbase lists 4.0.80 (released December 8, 2026) and advertises Enterprise support for 9.4 through 10.8. The Catalyst skill records static inspection of the 4.0.80 Splunk Attack Range archive; live 10.6 HF validation is pending. The TA/app/NetFlow 4.x pair requires migration and dashboard/data-model qualification. Prior package evidence is in docs/cisco-package-review-*-2026-11-16.md.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-dc-networking-setup",
@@ -3801,11 +3819,12 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.2.2",
-      "latest_release_version": "2.0.0",
+      "latest_release_version": "2.0.10",
       "latest_verified_date": "July 24, 2026",
-      "latest_release_date": "November 3, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 18, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3831,7 +3850,13 @@
         "9.1",
         "9.0"
       ],
-      "notes": "Reviewed 1.2.2 is retained behind inspected Beta 2.0.0. Existing wrappers cover ACI/APIC, Nexus Dashboard and Nexus 9K; new Hyperfabric and MDS/SAN paths require manual handoff and staged migration. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Reviewed 1.2.2 is retained behind inspected Beta 2.0.0. Existing wrappers cover ACI/APIC, Nexus Dashboard and Nexus 9K; new Hyperfabric and MDS/SAN paths require manual handoff and staged migration. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-enterprise-networking-setup",
@@ -3863,6 +3888,7 @@
       "latest_verified_version": "3.2.20",
       "latest_release_version": "4.0.20",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3872,8 +3898,9 @@
       ],
       "latest_verified_date": "August 11, 2026",
       "latest_release_date": "October 8, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3882,7 +3909,13 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Reviewed pin 3.2.20 is retained behind inspected listing default 4.0.20. The 4.x app changes summariesonly defaults and needs paired TA, saved-search, dashboard, and acceleration qualification. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Reviewed pin 3.2.20 is retained behind inspected listing default 4.0.20. The 4.x app changes summariesonly defaults and needs paired TA, saved-search, dashboard, and acceleration qualification. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-catalyst-enhanced-netflow-setup",
@@ -3912,8 +3945,9 @@
       "latest_release_version": "4.0.0",
       "latest_verified_date": "September 10, 2024",
       "latest_release_date": "August 26, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3923,6 +3957,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3935,7 +3970,13 @@
         "9.3",
         "9.2"
       ],
-      "notes": "Reviewed pin 2.1.0 is retained behind inspected 4.0.0, which is coordinated with Enterprise Networking 4.x. This mapping add-on does not collect flows; retain the reviewed pair until receiver/decoding and companion dashboard qualification. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Reviewed pin 2.1.0 is retained behind inspected 4.0.0, which is coordinated with Enterprise Networking 4.x. This mapping add-on does not collect flows; retain the reviewed pair until receiver/decoding and companion dashboard qualification. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-security-cloud-setup",
@@ -3962,8 +4003,9 @@
         "uf_safe": false
       },
       "latest_verified_version": "3.6.10",
-      "latest_release_version": "4.1.3",
+      "latest_release_version": "4.2.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3978,9 +4020,10 @@
         "9.1"
       ],
       "latest_verified_date": "August 12, 2026",
-      "latest_release_date": "October 26, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 25, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -3995,7 +4038,13 @@
         "9.1"
       ],
       "compatibility_status": "supported",
-      "notes": "Reviewed 3.6.10 is retained behind inspected listing default 4.1.3. The 4.x granular FTD routing changes require migration of custom SPL, alerts, dashboards, eventtypes, tags, and accelerated models before adoption. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed."
+      "notes": "Reviewed 3.6.10 is retained after inspection of 4.1.3. The December 15 listing default is 4.2.0. The 4.x granular FTD routing changes require migration of custom SPL, alerts, dashboards, eventtypes, tags, and accelerated models before adoption. Exact binary evidence and static contract findings are in the dated docs/cisco-package-review-*-2026-11-16.md reports. No live runtime validation was performed.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-secure-access-setup",
@@ -4022,32 +4071,28 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.0.60",
-      "latest_release_version": "1.0.60",
+      "latest_release_version": "1.0.61",
       "latest_verified_date": "October 21, 2026",
-      "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 8, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
         "10.2",
         "10.1",
-        "10.0",
-        "9.4"
+        "10.0"
       ],
       "compatibility_status": "supported",
-      "verified_platform_versions": [
-        "10.6",
-        "10.5",
-        "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4"
-      ],
-      "notes": "Package 1.0.60 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 45c6e683f41659552f70f3d49692d67b978a71b362a6ed9374d805a71052d803. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "verified_platform_versions": [],
+      "notes": "Package 1.0.60 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 45c6e683f41659552f70f3d49692d67b978a71b362a6ed9374d805a71052d803. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-secure-access-setup",
@@ -4077,8 +4122,10 @@
       "latest_release_version": "1.0.57",
       "latest_verified_date": "October 21, 2026",
       "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
@@ -4090,6 +4137,8 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
@@ -4099,7 +4148,10 @@
         "10.0",
         "9.4"
       ],
-      "notes": "Package 1.0.57 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 1c7811dd49976f4a923321f3c02a0dfd04dca1411d66f4c846750f5dffdf13f9. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 1.0.57 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 1c7811dd49976f4a923321f3c02a0dfd04dca1411d66f4c846750f5dffdf13f9. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-intersight-setup",
@@ -4126,7 +4178,7 @@
         "uf_safe": false
       },
       "latest_verified_version": "3.1.1",
-      "latest_release_version": "3.2.2",
+      "latest_release_version": "3.3.1",
       "verified_platform_versions": [
         "10.6",
         "10.5",
@@ -4139,20 +4191,28 @@
         "9.3"
       ],
       "latest_verified_date": "March 27, 2026",
-      "latest_release_date": "September 23, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
         "10.5",
         "10.4",
         "10.3",
         "10.2",
         "10.1",
         "10.0",
-        "9.4",
-        "9.3"
+        "9.4"
       ],
       "compatibility_status": "supported",
-      "notes": "Inspected 3.2.2 on 2026-11-16, binary SHA-256 5046084bbe9d0ce76dcdd442e1b231f9f0a86cc5aef5bb3536d0e73b2c333a5f. Retain selected 3.1.1 because the current 3.2.2 release advertises Splunk through 10.5 and does not explicitly advertise Enterprise 10.6. Package inspection does not override the platform evidence gate. See docs/cisco-package-review-network-dc-2026-11-16.md."
+      "notes": "Retain the reviewed 3.1.1 pin for Splunk 10.5 and Enterprise 10.6. Splunkbase now defaults to 3.3.1. Its physical-disk input, checkpoint migration and dashboards need qualification. The 3.2.2 archive inspected on November 16 did not advertise 10.6. See docs/cisco-package-review-network-dc-2026-11-16.md for static inspection evidence.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-appdynamics-setup",
@@ -4179,11 +4239,12 @@
         "uf_safe": false
       },
       "latest_verified_version": "3.3.0",
-      "latest_release_version": "3.3.0",
+      "latest_release_version": "3.3.1",
       "latest_verified_date": "October 22, 2026",
-      "latest_release_date": "October 22, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 2, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4195,6 +4256,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4204,7 +4266,13 @@
         "10.1",
         "10.0"
       ],
-      "notes": "Package 3.3.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 ee7f6de3160a1a4cdf5c1193484dd23e8d4f2fb6e91c9990456259e82068a7e6. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 3.3.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 ee7f6de3160a1a4cdf5c1193484dd23e8d4f2fb6e91c9990456259e82068a7e6. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-meraki-ta-setup",
@@ -4231,8 +4299,9 @@
         "uf_safe": false
       },
       "latest_verified_version": "3.5.0",
-      "latest_release_version": "3.5.0",
+      "latest_release_version": "3.5.10",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4241,9 +4310,10 @@
         "10.2"
       ],
       "latest_verified_date": "September 24, 2026",
-      "latest_release_date": "September 24, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 23, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4252,7 +4322,13 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Package 3.5.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 edd12274203a367e73c8f3ae2115ad18008b6f20f46614602b724fc7758ac8e8. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 3.5.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 edd12274203a367e73c8f3ae2115ad18008b6f20f46614602b724fc7758ac8e8. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-webex-setup",
@@ -4279,11 +4355,23 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.4.3",
-      "latest_release_version": "1.4.3",
+      "latest_release_version": "1.6.1",
       "latest_verified_date": "July 15, 2026",
-      "latest_release_date": "July 15, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 24, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
+        "10.5",
+        "10.4",
+        "10.3",
+        "10.2",
+        "10.1",
+        "10.0"
+      ],
+      "compatibility_status": "supported",
+      "verified_platform_versions": [
         "10.6",
         "10.5",
         "10.4",
@@ -4294,7 +4382,12 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "cloud_compatible": true,
+      "verified_cloud_compatible": false,
+      "install_method_single": "simple",
+      "verified_install_method_single": "rejected",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "cisco-webex-setup",
@@ -4324,8 +4417,9 @@
       "latest_release_version": "2.0.0",
       "latest_verified_date": "April 30, 2026",
       "latest_release_date": "April 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4340,7 +4434,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-ucs-ta-setup",
@@ -4369,6 +4466,7 @@
       "latest_verified_version": "5.0.0",
       "latest_release_version": "5.0.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4384,8 +4482,9 @@
       ],
       "latest_verified_date": "October 21, 2026",
       "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4400,7 +4499,10 @@
         "9.1"
       ],
       "compatibility_status": "supported",
-      "notes": "Package 5.0.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 dbda2c808b0cd56881e34b43c07ccfb0d6de4ec8623e9ffc6d6356efae181570. See docs/cisco-package-review-network-dc-2026-11-16.md for handlers, fields, dashboards, and migration boundaries. No live deployment or runtime validation was performed."
+      "notes": "Package 5.0.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 dbda2c808b0cd56881e34b43c07ccfb0d6de4ec8623e9ffc6d6356efae181570. See docs/cisco-package-review-network-dc-2026-11-16.md for handlers, fields, dashboards, and migration boundaries. No live deployment or runtime validation was performed.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-secure-email-web-gateway-setup",
@@ -4429,6 +4531,7 @@
       "latest_verified_version": "1.8.0",
       "latest_release_version": "1.8.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4444,8 +4547,9 @@
       ],
       "latest_verified_date": "October 12, 2026",
       "latest_release_date": "October 12, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4460,7 +4564,10 @@
         "9.1"
       ],
       "compatibility_status": "supported",
-      "notes": "Package 1.8.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 486010da6765b8eb63b616912b38a0186c80c95ef7dc3f74e19592346bdb1a5a. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 1.8.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 486010da6765b8eb63b616912b38a0186c80c95ef7dc3f74e19592346bdb1a5a. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-secure-email-web-gateway-setup",
@@ -4490,8 +4597,9 @@
       "latest_release_version": "5.0.0",
       "latest_verified_date": "December 13, 2024",
       "latest_release_date": "December 13, 2024",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4505,7 +4613,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-talos-intelligence-setup",
@@ -4532,29 +4643,32 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.0.3",
-      "latest_release_version": "1.0.3",
-      "verified_platform_versions": [
-        "10.6",
-        "10.5",
-        "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0"
-      ],
+      "latest_release_version": "1.0.4",
+      "verified_platform_versions": [],
       "latest_verified_date": "June 18, 2026",
-      "latest_release_date": "June 18, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 8, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
         "10.2",
         "10.1",
-        "10.0"
+        "10.0",
+        "9.4",
+        "9.3",
+        "9.2",
+        "9.1",
+        "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-stream-setup",
@@ -4581,12 +4695,11 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.1.6",
-      "latest_release_version": "8.1.7",
+      "latest_release_version": "8.1.8",
       "latest_verified_date": "March 3, 2026",
-      "latest_release_date": "October 12, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 1, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
-        "10.7",
         "10.6",
         "10.5",
         "10.4",
@@ -4607,7 +4720,13 @@
         "10.0",
         "9.4",
         "9.3"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-stream-setup",
@@ -4638,10 +4757,10 @@
         "uf_safe": true
       },
       "latest_verified_version": "8.1.6",
-      "latest_release_version": "8.1.7",
+      "latest_release_version": "8.1.8",
       "latest_verified_date": "March 3, 2026",
-      "latest_release_date": "October 12, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 1, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -4663,7 +4782,10 @@
         "10.0",
         "9.4",
         "9.3"
-      ]
+      ],
+      "verified_cloud_compatible": false,
+      "verified_install_method_single": "rejected",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-stream-setup",
@@ -4693,8 +4815,9 @@
       "latest_release_version": "8.1.7",
       "latest_verified_date": "March 3, 2026",
       "latest_release_date": "October 12, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4707,6 +4830,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4720,7 +4844,13 @@
         "9.2",
         "9.1",
         "9.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-thousandeyes-setup",
@@ -4750,8 +4880,9 @@
       "latest_release_version": "0.9.0",
       "latest_verified_date": "August 24, 2026",
       "latest_release_date": "August 24, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4767,6 +4898,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4780,7 +4912,10 @@
         "9.2",
         "9.1"
       ],
-      "notes": "Package 0.9.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 2206fe9a288060a0a8d4e780cbba8c56ecd1c18cf53c965b60b505c3524cf6af. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 0.9.0 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 2206fe9a288060a0a8d4e780cbba8c56ecd1c18cf53c965b60b505c3524cf6af. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-itsi-setup",
@@ -4811,26 +4946,30 @@
       "latest_verified_version": "5.0.2",
       "latest_release_version": "5.0.3",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
-        "10.4",
-        "10.3",
-        "10.2"
+        "10.4"
       ],
       "latest_verified_date": "September 17, 2026",
       "latest_release_date": "October 28, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
-        "10.4",
-        "10.3",
-        "10.2"
+        "10.4"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk IT Service Intelligence 5.0.2. Splunkbase lists Enterprise 10.6, 10.5, 10.4, 10.3, and 10.2. The local SA-ITOA 5.0.2 build 117138 package was checksum-verified (SHA-256 88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b). ITSI 5.0.x requires deferring the Enterprise 10.6 cohosted PostgreSQL KV Store migration; review 5.0 native-object assumptions before configuration changes."
+      "notes": "Splunk IT Service Intelligence 5.0.2. Splunkbase lists Enterprise 10.6, 10.5, 10.4, 10.3, and 10.2. The local SA-ITOA 5.0.2 build 117138 package was checksum-verified (SHA-256 88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b). ITSI 5.0.x requires deferring the Enterprise 10.6 cohosted PostgreSQL KV Store migration; review 5.0 native-object assumptions before configuration changes.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "assisted",
+      "verified_install_method_single": "assisted",
+      "install_method_distributed": "assisted",
+      "verified_install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-itsi-config",
@@ -4865,6 +5004,7 @@
       "latest_verified_version": "2.5.1",
       "latest_release_version": "2.5.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4874,8 +5014,9 @@
       ],
       "latest_verified_date": "July 2, 2026",
       "latest_release_date": "July 2, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4912,7 +5053,7 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.5.1",
-      "latest_release_version": "8.8.0",
+      "latest_release_version": "8.9.0",
       "verified_platform_versions": [
         "10.6",
         "10.5",
@@ -4925,18 +5066,24 @@
         "9.3"
       ],
       "latest_verified_date": "April 16, 2026",
-      "latest_release_date": "November 4, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 14, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
-        "10.3",
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk Enterprise Security. Repo-verified 8.5.1 advertises Splunk 10.5; current public 8.6.1 could not be downloaded for package verification because the Splunkbase download is entitlement-gated (HTTP 403 without an ES entitlement). Keep 8.5.1 pinned until an entitled download verifies 8.6.1."
+      "notes": "Splunk Enterprise Security. Repo-verified 8.5.1 advertises Splunk 10.5; current public 8.6.1 could not be downloaded for package verification because the Splunkbase download is entitlement-gated (HTTP 403 without an ES entitlement). Keep 8.5.1 pinned until an entitled download verifies 8.6.1.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "assisted",
+      "verified_install_method_single": "assisted",
+      "install_method_distributed": "assisted",
+      "verified_install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-security-essentials-setup",
@@ -4967,8 +5114,9 @@
       "latest_release_version": "3.8.4",
       "latest_verified_date": "January 21, 2026",
       "latest_release_date": "October 28, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -4993,7 +5141,13 @@
         "9.2",
         "9.1",
         "9.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-asset-risk-intelligence-setup",
@@ -5024,8 +5178,9 @@
       "latest_release_version": "1.2.3",
       "latest_verified_date": "June 10, 2026",
       "latest_release_date": "November 11, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5035,7 +5190,10 @@
       ],
       "compatibility_status": "supported",
       "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
-      "verified_platform_versions": []
+      "verified_platform_versions": [],
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-asset-risk-intelligence-setup",
@@ -5066,8 +5224,9 @@
       "latest_release_version": "1.2.0",
       "latest_verified_date": "September 17, 2025",
       "latest_release_date": "September 17, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5082,7 +5241,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-asset-risk-intelligence-setup",
@@ -5113,8 +5275,9 @@
       "latest_release_version": "1.2.0",
       "latest_verified_date": "September 17, 2025",
       "latest_release_date": "September 17, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5129,7 +5292,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-asset-risk-intelligence-setup",
@@ -5161,8 +5327,9 @@
       "latest_release_version": "1.2.0",
       "latest_verified_date": "September 17, 2025",
       "latest_release_date": "September 17, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5177,7 +5344,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-attack-analyzer-setup",
@@ -5208,8 +5378,9 @@
       "latest_release_version": "1.3.2",
       "latest_verified_date": "July 3, 2026",
       "latest_release_date": "November 5, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5222,6 +5393,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5231,7 +5403,13 @@
         "10.1",
         "10.0",
         "9.4"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-attack-analyzer-setup",
@@ -5265,8 +5443,9 @@
       "latest_release_version": "1.3.0",
       "latest_verified_date": "July 3, 2026",
       "latest_release_date": "July 3, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5277,7 +5456,10 @@
         "10.0",
         "9.4"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-soar-setup",
@@ -5308,8 +5490,9 @@
       "latest_release_version": "8.8.0",
       "latest_verified_date": "July 20, 2026",
       "latest_release_date": "November 3, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5319,13 +5502,20 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
         "10.2"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-soar-setup",
@@ -5356,11 +5546,12 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.7.0",
-      "latest_release_version": "8.8.0",
+      "latest_release_version": "8.8.1",
       "latest_verified_date": "September 2, 2026",
-      "latest_release_date": "November 3, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 19, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5370,6 +5561,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5377,7 +5569,13 @@
         "10.3",
         "10.2"
       ],
-      "notes": "Package 8.7.0 was downloaded and inspected on 2026-10-06; SHA-256 769c0d749040194aa7c6a5e057741854691e90b91870333f91c467a674625d77. Splunkbase release metadata explicitly lists Enterprise 10.6."
+      "notes": "Package 8.7.0 was downloaded and inspected on 2026-10-06; SHA-256 769c0d749040194aa7c6a5e057741854691e90b91870333f91c467a674625d77. Splunkbase release metadata explicitly lists Enterprise 10.6.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-uba-setup",
@@ -5410,8 +5608,9 @@
       "latest_release_version": "1.4.7",
       "latest_verified_date": "March 18, 2025",
       "latest_release_date": "September 16, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5433,7 +5632,13 @@
         "9.4",
         "9.3",
         "9.2"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-security-content-update-setup",
@@ -5464,28 +5669,27 @@
         "uf_safe": false
       },
       "latest_verified_version": "6.4.0",
-      "latest_release_version": "6.10.0",
+      "latest_release_version": "6.12.0",
       "verified_platform_versions": [],
       "latest_verified_date": "August 12, 2026",
-      "latest_release_date": "November 4, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 2, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
         "10.2",
-        "10.1",
         "10.0",
-        "9.4",
-        "9.3",
-        "9.2",
-        "9.1",
-        "9.0"
+        "9.4"
       ],
       "compatibility_status": "supported",
-      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible"
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-asa-ta-setup",
@@ -5515,6 +5719,7 @@
       "latest_verified_version": "6.1.2",
       "latest_release_version": "6.1.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5528,8 +5733,9 @@
       ],
       "latest_verified_date": "July 29, 2026",
       "latest_release_date": "July 29, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5541,7 +5747,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-cim-data-model-setup",
@@ -5569,11 +5778,12 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.5.0",
-      "latest_release_version": "8.8.0",
+      "latest_release_version": "8.9.0",
       "latest_verified_date": "April 2, 2026",
-      "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 8, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5586,6 +5796,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5596,7 +5807,13 @@
         "10.0",
         "9.4",
         "9.3"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-pci-compliance-setup",
@@ -5627,16 +5844,16 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.6.1",
-      "latest_release_version": "8.8.0",
+      "latest_release_version": "8.9.0",
       "latest_verified_date": "August 4, 2026",
-      "latest_release_date": "November 4, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 14, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
-        "10.3",
         "10.2"
       ],
       "compatibility_status": "supported",
@@ -5649,7 +5866,13 @@
         "10.2",
         "10.1",
         "10.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "assisted",
+      "verified_install_method_single": "assisted",
+      "install_method_distributed": "assisted",
+      "verified_install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-pci-compliance-setup",
@@ -5681,16 +5904,16 @@
         "uf_safe": false
       },
       "latest_verified_version": "8.6.1",
-      "latest_release_version": "8.8.0",
+      "latest_release_version": "8.9.0",
       "latest_verified_date": "August 4, 2026",
-      "latest_release_date": "November 4, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 14, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
-        "10.3",
         "10.2"
       ],
       "compatibility_status": "supported",
@@ -5703,7 +5926,13 @@
         "10.2",
         "10.1",
         "10.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "assisted",
+      "verified_install_method_single": "assisted",
+      "install_method_distributed": "assisted",
+      "verified_install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-infosec-app-setup",
@@ -5737,6 +5966,7 @@
       "latest_verified_version": "1.7.2",
       "latest_release_version": "1.7.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5750,8 +5980,9 @@
       ],
       "latest_verified_date": "June 26, 2026",
       "latest_release_date": "June 26, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5763,7 +5994,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-lookup-file-editing-setup",
@@ -5794,8 +6028,9 @@
       "latest_release_version": "4.0.8",
       "latest_verified_date": "August 13, 2026",
       "latest_release_date": "August 13, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5808,7 +6043,10 @@
         "9.3",
         "9.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-assistant-setup",
@@ -5821,19 +6059,8 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "2.2.0",
-      "latest_release_version": "2.3.6",
-      "verified_platform_versions": [
-        "10.7",
-        "10.6",
-        "10.5",
-        "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
-      ],
+      "latest_release_version": "2.4.1",
+      "verified_platform_versions": [],
       "role_support": {
         "search-tier": "required",
         "indexer": "none",
@@ -5850,21 +6077,20 @@
         "uf_safe": false
       },
       "latest_verified_date": "July 22, 2026",
-      "latest_release_date": "October 16, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 11, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
-        "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.4"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -5877,8 +6103,9 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "4.3.4",
-      "latest_release_version": "4.3.5",
+      "latest_release_version": "4.3.6",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5907,21 +6134,24 @@
       },
       "notes": "PSC target for Linux 64-bit search heads and the default Splunk Cloud AI Toolkit runtime dependency.",
       "latest_verified_date": "July 22, 2026",
-      "latest_release_date": "October 13, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 17, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -5934,8 +6164,9 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "4.3.4",
-      "latest_release_version": "4.3.5",
+      "latest_release_version": "4.3.6",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -5964,21 +6195,24 @@
       },
       "notes": "PSC target for Windows 64-bit search heads.",
       "latest_verified_date": "July 22, 2026",
-      "latest_release_date": "October 13, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 17, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -5991,8 +6225,9 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "4.3.4",
-      "latest_release_version": "4.3.4",
+      "latest_release_version": "4.3.6",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6021,21 +6256,24 @@
       },
       "notes": "PSC target for Mac Intel search heads.",
       "latest_verified_date": "July 22, 2026",
-      "latest_release_date": "July 22, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 17, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -6048,8 +6286,9 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "4.3.4",
-      "latest_release_version": "4.3.5",
+      "latest_release_version": "4.3.6",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6078,21 +6317,24 @@
       },
       "notes": "PSC target for Mac Apple Silicon search heads.",
       "latest_verified_date": "July 22, 2026",
-      "latest_release_date": "October 13, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 17, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
         "10.4",
         "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -6105,8 +6347,9 @@
       ],
       "min_splunk_version": "9.3",
       "latest_verified_version": "6.0.2",
-      "latest_release_version": "6.2.0",
+      "latest_release_version": "6.3.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6135,9 +6378,10 @@
       },
       "notes": "Splunk AI Toolkit / MLTK app. Requires the PSC add-on matching the search-head OS; supports ML-SPL, Smart Assistants, anomaly workflows, LLM ai command provider handoffs, ONNX, alerts, and model inventory.",
       "latest_verified_date": "August 10, 2026",
-      "latest_release_date": "October 14, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 25, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6149,7 +6393,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -6165,7 +6415,7 @@
       ],
       "min_splunk_version": "8.0",
       "latest_verified_version": "5.2.4",
-      "latest_release_version": "5.2.4",
+      "latest_release_version": "5.2.5",
       "role_support": {
         "search-tier": "required",
         "indexer": "none",
@@ -6183,9 +6433,10 @@
       },
       "notes": "DSDL extends AI Toolkit with external Docker, Kubernetes, OpenShift, HPC, GPU, air-gapped image, Jupyter notebook, RAG/LLM, and model governance workflows. Runtime setup is rendered as a handoff by default.",
       "latest_verified_date": "May 22, 2026",
-      "latest_release_date": "May 22, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 23, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6200,7 +6451,29 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
+        "10.5",
+        "10.4",
+        "10.3",
+        "10.2",
+        "10.1",
+        "10.0",
+        "9.4",
+        "9.3",
+        "9.2",
+        "9.1",
+        "9.0"
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-mcp-server-setup",
@@ -6233,11 +6506,12 @@
         "uf_safe": false
       },
       "latest_verified_version": "1.3.1",
-      "latest_release_version": "2.1.0",
+      "latest_release_version": "2.2.0",
       "latest_verified_date": "August 3, 2026",
-      "latest_release_date": "October 24, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 25, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6250,6 +6524,7 @@
         "9.3"
       ],
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6265,7 +6540,10 @@
       "install_method_single": "simple",
       "install_method_distributed": "appmgmt_phase",
       "compatibility_status": "supported",
-      "notes": "Official Splunkbase app 7931. Version 1.3.1 is checksum-pinned and review-blocked for production because internal Splunk API calls still disable TLS certificate verification and other vendor-review items remain. Setup fails closed unless --accept-nonproduction-package is supplied for isolated evaluation. Splunkbase platform compatibility does not override this repository security gate."
+      "notes": "Official Splunkbase app 7931. Version 1.3.1 is checksum-pinned and review-blocked for production because internal Splunk API calls still disable TLS certificate verification and other vendor-review items remain. Setup fails closed unless --accept-nonproduction-package is supplied for isolated evaluation. Splunkbase platform compatibility does not override this repository security gate.",
+      "verified_cloud_compatible": true,
+      "verified_install_method_single": "simple",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "cisco-spaces-setup",
@@ -6294,6 +6572,7 @@
       "latest_verified_version": "2.0.20",
       "latest_release_version": "2.0.20",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6303,8 +6582,9 @@
       ],
       "latest_verified_date": "September 21, 2026",
       "latest_release_date": "September 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6313,7 +6593,10 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Package 2.0.20 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion."
+      "notes": "Package 2.0.20 downloaded, safely extracted, and statically inspected on 2026-11-16; binary SHA-256 b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e. See docs/cisco-package-review-security-2026-11-16.md for wrapper/schema, companion, support, runtime, and dashboard boundaries. Live ingestion and dashboard results remain required for completion.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-connect-for-otlp-setup",
@@ -6343,11 +6626,14 @@
       },
       "notes": "OTLP gRPC/HTTP modular input backed by HEC token authentication. Audited package contains Linux x86_64 and Windows x86_64 binaries only, no Darwin/default-bin executable, no dashboards, no setup page, no KV Store, no custom REST handlers, and no Python runtime. External-collector role means sender/client configuration only. Splunkbase lists platform 10.5 but marks this release cloud_compatible=false and rejects both single-instance and distributed Cloud install methods.",
       "latest_verified_version": "0.4.1",
-      "latest_release_version": "0.164.0",
+      "latest_release_version": "0.166.0",
       "latest_verified_date": "May 1, 2026",
-      "latest_release_date": "October 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 4, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
         "10.5",
         "10.4",
         "10.3",
@@ -6394,11 +6680,12 @@
       },
       "notes": "Splunk DB Connect JDBC ingestion, lookup, enrichment, and export app. Requires Java 17 or 21 on Enterprise/customer-managed runtimes, Splunk-managed JRE validation on Cloud Victoria search heads, KV Store, JDBC drivers on every DBX runtime host, and topology-specific placement guardrails. Live DBX object mutation is intentionally out of splunk-db-connect-setup/v1.",
       "latest_verified_version": "4.3.0",
-      "latest_release_version": "4.3.0",
+      "latest_release_version": "4.4.0",
       "latest_verified_date": "May 11, 2026",
-      "latest_release_date": "May 11, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 9, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6413,7 +6700,29 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
+        "10.5",
+        "10.4",
+        "10.3",
+        "10.2",
+        "10.1",
+        "10.0",
+        "9.4",
+        "9.3",
+        "9.2",
+        "9.1",
+        "9.0"
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6446,8 +6755,9 @@
       "latest_release_version": "1.2.3",
       "latest_verified_date": "September 3, 2025",
       "latest_release_date": "September 16, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6461,6 +6771,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6471,7 +6782,13 @@
         "10.0",
         "9.4",
         "9.3"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6504,8 +6821,9 @@
       "latest_release_version": "1.3.2",
       "latest_verified_date": "August 8, 2025",
       "latest_release_date": "August 8, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6520,7 +6838,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6553,8 +6874,9 @@
       "latest_release_version": "2.2.2",
       "latest_verified_date": "September 3, 2025",
       "latest_release_date": "September 3, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6569,7 +6891,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6602,8 +6927,9 @@
       "latest_release_version": "1.2.2",
       "latest_verified_date": "September 3, 2025",
       "latest_release_date": "September 3, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6615,7 +6941,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6648,8 +6977,9 @@
       "latest_release_version": "1.2.4",
       "latest_verified_date": "March 19, 2026",
       "latest_release_date": "March 19, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6664,7 +6994,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6697,8 +7030,9 @@
       "latest_release_version": "1.1.3",
       "latest_verified_date": "September 3, 2025",
       "latest_release_date": "September 3, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6712,7 +7046,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6745,8 +7082,9 @@
       "latest_release_version": "1.1.1",
       "latest_verified_date": "September 22, 2025",
       "latest_release_date": "September 22, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6758,7 +7096,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6791,8 +7132,9 @@
       "latest_release_version": "1.3.0",
       "latest_verified_date": "September 3, 2025",
       "latest_release_date": "September 3, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6807,7 +7149,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-db-connect-setup",
@@ -6840,8 +7185,9 @@
       "latest_release_version": "1.0.2",
       "latest_verified_date": "December 16, 2025",
       "latest_release_date": "September 23, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6858,6 +7204,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6871,7 +7218,13 @@
         "9.2",
         "9.1",
         "9.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-cloud-integration-setup",
@@ -6898,11 +7251,12 @@
       },
       "notes": "Provides the sim SPL command + splunk_infrastructure_monitoring_data_streams modular input. Splunk Synthetic Monitoring Add-on (Splunkbase 5608) is archived and replaced by SIM streams; treat that legacy app as deprecated and do not install it.",
       "latest_verified_version": "1.3.1",
-      "latest_release_version": "1.3.1",
+      "latest_release_version": "1.3.2",
       "latest_verified_date": "July 13, 2026",
-      "latest_release_date": "July 13, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 1, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6910,7 +7264,22 @@
         "10.3",
         "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
+        "10.5",
+        "10.4",
+        "10.3",
+        "10.2"
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-azure-integration",
@@ -6938,8 +7307,9 @@
       },
       "notes": "Azure log ingestion TA (Activity Logs, Audit Logs, Azure AD Sign-in Logs, Azure Monitor Logs). Azure Monitor metrics go through the Splunk Observability Azure integration; logs go through this TA. Hand-off from splunk-observability-azure-integration.",
       "latest_verified_version": "6.3.1",
-      "latest_release_version": "6.3.3",
+      "latest_release_version": "6.3.4",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6952,9 +7322,10 @@
         "9.3"
       ],
       "latest_verified_date": "July 28, 2026",
-      "latest_release_date": "September 10, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 2, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -6966,7 +7337,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-azure-integration",
@@ -6997,8 +7374,9 @@
       "latest_release_version": "2.1.1",
       "latest_verified_date": "December 11, 2024",
       "latest_release_date": "December 11, 2024",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7012,7 +7390,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-gcp-integration",
@@ -7044,8 +7425,9 @@
       "verified_platform_versions": [],
       "latest_verified_date": "August 13, 2026",
       "latest_release_date": "September 23, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7057,7 +7439,10 @@
         "9.4"
       ],
       "compatibility_status": "supported",
-      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible"
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-google-workspace-ta-setup",
@@ -7099,7 +7484,7 @@
       ],
       "latest_verified_date": "May 27, 2026",
       "latest_release_date": "November 2, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.7",
         "10.6",
@@ -7113,7 +7498,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "Google Workspace collection TA. Repo-reviewed 4.0.0 is retained for Splunk 10.5. Public 5.1.0 now advertises 10.5, but its package/configuration contract was not inspected in this Cisco audit. The former public-version platform gap does not justify advancing the selected pin without package review."
+      "notes": "Google Workspace collection TA. Repo-reviewed 4.0.0 is retained for Splunk 10.5. Public 5.1.0 now advertises 10.5, but its package/configuration contract was not inspected in this Cisco audit. The former public-version platform gap does not justify advancing the selected pin without package review.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-microsoft-security-ta-setup",
@@ -7142,6 +7533,7 @@
       "latest_verified_version": "4.0.0",
       "latest_release_version": "5.0.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7156,8 +7548,9 @@
       ],
       "latest_verified_date": "July 21, 2026",
       "latest_release_date": "November 5, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7169,7 +7562,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-sysmon-ta-setup",
@@ -7196,8 +7595,9 @@
         "uf_safe": true
       },
       "latest_verified_version": "5.0.1",
-      "latest_release_version": "5.0.1",
+      "latest_release_version": "5.0.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7211,9 +7611,10 @@
         "9.2"
       ],
       "latest_verified_date": "July 6, 2026",
-      "latest_release_date": "July 6, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 3, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7226,7 +7627,13 @@
         "9.3",
         "9.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-github-ta-setup",
@@ -7253,12 +7660,13 @@
         "uf_safe": false
       },
       "latest_verified_version": "4.0.0",
-      "latest_release_version": "4.0.1",
+      "latest_release_version": "4.0.2",
       "verified_platform_versions": [],
       "latest_verified_date": "August 11, 2026",
-      "latest_release_date": "September 10, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 7, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7271,7 +7679,10 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible"
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-salesforce-ta-setup",
@@ -7301,6 +7712,7 @@
       "latest_verified_version": "7.0.0",
       "latest_release_version": "7.0.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7314,8 +7726,9 @@
       ],
       "latest_verified_date": "July 31, 2026",
       "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7327,7 +7740,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-box-ta-setup",
@@ -7357,6 +7776,7 @@
       "latest_verified_version": "5.0.1",
       "latest_release_version": "5.0.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7370,8 +7790,9 @@
       ],
       "latest_verified_date": "September 24, 2026",
       "latest_release_date": "September 24, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7383,7 +7804,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-cyberark-ta-setup",
@@ -7414,9 +7838,10 @@
       "latest_release_version": "5.0.1",
       "latest_verified_date": "July 3, 2026",
       "latest_release_date": "September 7, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "verified_platform_versions": [],
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7429,7 +7854,10 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible"
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-cyberark-ta-setup",
@@ -7464,8 +7892,9 @@
       "latest_release_version": "2.0.0",
       "latest_verified_date": "December 2, 2021",
       "latest_release_date": "October 2, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7491,7 +7920,10 @@
         "9.2",
         "9.1",
         "9.0"
-      ]
+      ],
+      "verified_cloud_compatible": false,
+      "verified_install_method_single": "rejected",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-rsa-securid-ta-setup",
@@ -7521,6 +7953,7 @@
       "latest_verified_version": "1.2.3",
       "latest_release_version": "1.2.3",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7534,8 +7967,9 @@
       ],
       "latest_verified_date": "August 12, 2026",
       "latest_release_date": "August 12, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7547,7 +7981,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-rsa-securid-ta-setup",
@@ -7578,8 +8015,9 @@
       "latest_release_version": "1.5.0",
       "latest_verified_date": "November 6, 2025",
       "latest_release_date": "November 6, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7592,7 +8030,10 @@
         "9.3",
         "9.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7623,8 +8064,9 @@
       "latest_release_version": "3.0.0",
       "latest_verified_date": "April 9, 2026",
       "latest_release_date": "April 9, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7636,7 +8078,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7666,6 +8111,7 @@
       "latest_verified_version": "3.3.2",
       "latest_release_version": "3.3.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7678,8 +8124,9 @@
       ],
       "latest_verified_date": "September 10, 2026",
       "latest_release_date": "September 10, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7690,7 +8137,10 @@
         "10.0",
         "9.4"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7721,8 +8171,9 @@
       "latest_release_version": "2.0.0",
       "latest_verified_date": "April 9, 2025",
       "latest_release_date": "April 9, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7736,7 +8187,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7767,6 +8221,7 @@
       "latest_verified_version": "4.0.4",
       "latest_release_version": "4.0.4",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7780,8 +8235,9 @@
       ],
       "latest_verified_date": "September 10, 2026",
       "latest_release_date": "September 10, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7793,7 +8249,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7828,7 +8287,7 @@
       "latest_release_version": "2.0.0",
       "latest_verified_date": "November 23, 2020",
       "latest_release_date": "November 23, 2020",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -7878,7 +8337,7 @@
       "latest_release_version": "2.1.0",
       "latest_verified_date": "December 1, 2023",
       "latest_release_date": "December 1, 2023",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -7924,8 +8383,9 @@
       "latest_release_version": "3.9.0",
       "latest_verified_date": "August 31, 2025",
       "latest_release_date": "August 31, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -7938,7 +8398,10 @@
         "9.3",
         "9.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -7973,7 +8436,7 @@
       "latest_release_version": "1.1.0",
       "latest_verified_date": "December 11, 2018",
       "latest_release_date": "December 11, 2018",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -7995,9 +8458,9 @@
       "app_name": "Splunk_TA_checkpoint_log_exporter",
       "splunkbase_id": "5478",
       "relationship": "customer-managed-runtime",
-      "cloud_compatible": false,
-      "install_method_single": "rejected",
-      "install_method_distributed": "rejected",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
       "label": "Splunk Add-on for Check Point Log Exporter",
       "license_ack_url": "https://www.splunk.com/en_us/legal/splunk-general-terms.html",
       "package_patterns": [
@@ -8020,11 +8483,13 @@
       },
       "notes": "Shared parser/web/proxy profile; transport ownership rendered per product.",
       "latest_verified_version": "1.2.0",
-      "latest_release_version": "1.2.0",
+      "latest_release_version": "1.2.1",
       "latest_verified_date": "February 15, 2024",
-      "latest_release_date": "February 15, 2024",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 17, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
@@ -8037,7 +8502,9 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "verified_platform_versions": [],
+      "verified_release_evidence_status": "historical-review-only-not-currently-reproducible"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -8079,8 +8546,9 @@
       ],
       "latest_verified_date": "July 27, 2026",
       "latest_release_date": "September 2, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8092,7 +8560,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -8122,6 +8596,7 @@
       "latest_verified_version": "8.2.5",
       "latest_release_version": "8.2.5",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8135,8 +8610,9 @@
       ],
       "latest_verified_date": "September 24, 2026",
       "latest_release_date": "September 24, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8148,7 +8624,10 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -8183,8 +8662,9 @@
       "latest_release_version": "2.2.1",
       "latest_verified_date": "October 6, 2022",
       "latest_release_date": "October 29, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8228,7 +8708,7 @@
       "latest_verified_date": "August 22, 2024",
       "notes": "SQL Server package includes search-time knowledge, ERRORLOG/SQLAGENT file monitors, Perfmon stanzas, and DB Connect templates.",
       "latest_release_date": "August 22, 2024",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -8242,7 +8722,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-database-ta-setup",
@@ -8273,8 +8756,9 @@
       "latest_verified_date": "April 18, 2025",
       "notes": "MySQL package knowledge and DB Connect templates; JDBC collection delegated to splunk-db-connect-setup.",
       "latest_release_date": "April 18, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8288,7 +8772,10 @@
         "9.2",
         "9.1"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-database-ta-setup",
@@ -8319,8 +8806,9 @@
       "latest_verified_date": "August 27, 2025",
       "notes": "Oracle package knowledge, alert/listener/audit source types, and DB Connect templates; JDBC collection delegated to splunk-db-connect-setup.",
       "latest_release_date": "October 22, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8334,6 +8822,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8346,7 +8835,13 @@
         "9.3",
         "9.2",
         "9.1"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-microsoft-exchange-ta-setup",
@@ -8375,6 +8870,7 @@
       "latest_verified_version": "4.1.1",
       "latest_release_version": "4.1.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8387,8 +8883,9 @@
       "latest_verified_date": "July 31, 2026",
       "notes": "Multi-app Exchange bundle containing ClientAccess, Mailbox, SMTP Reputation, and Windows Exchange IIS component apps.",
       "latest_release_date": "July 31, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8398,7 +8895,10 @@
         "10.1",
         "10.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "assisted",
+      "install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-microsoft-exchange-ta-setup",
@@ -8429,8 +8929,9 @@
       "latest_verified_date": "August 8, 2025",
       "notes": "Exchange index definitions for msexchange, perfmon, windows, wineventlog, and msad.",
       "latest_release_date": "August 8, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8445,7 +8946,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-microsoft-scom-ta-setup",
@@ -8474,6 +8978,7 @@
       "latest_verified_version": "4.5.1",
       "latest_release_version": "4.5.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8488,8 +8993,9 @@
       "latest_verified_date": "August 12, 2026",
       "notes": "SCOM PowerShell modular inputs and microsoft:scom source types; run collection on one approved search tier or heavy forwarder.",
       "latest_release_date": "August 31, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8501,7 +9007,13 @@
         "9.4",
         "9.3"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-netapp-ontap-ta-setup",
@@ -8530,6 +9042,7 @@
       "latest_verified_version": "3.2.1",
       "latest_release_version": "3.2.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8540,8 +9053,9 @@
       "latest_verified_date": "July 14, 2026",
       "notes": "ONTAP scheduler/worker collection package using SA-Hydra runtime components.",
       "latest_release_date": "July 14, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8549,7 +9063,10 @@
         "10.3",
         "10.2"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-netapp-ontap-ta-setup",
@@ -8580,8 +9097,9 @@
       "latest_verified_date": "August 8, 2025",
       "notes": "ONTAP field extractions, eventtypes, and Hydra troubleshooting source types.",
       "latest_release_date": "August 8, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8596,7 +9114,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-netapp-ontap-ta-setup",
@@ -8627,8 +9148,9 @@
       "latest_verified_date": "August 8, 2025",
       "notes": "ONTAP index definition package.",
       "latest_release_date": "August 8, 2025",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8643,7 +9165,10 @@
         "9.1",
         "9.0"
       ],
-      "compatibility_status": "supported"
+      "compatibility_status": "supported",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-security-appliance-ta-setup",
@@ -8674,8 +9199,9 @@
       "latest_verified_date": "August 27, 2025",
       "notes": "Carbon Black JSON file monitor parser package; upstream export or bridge owns file delivery.",
       "latest_release_date": "October 19, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8689,6 +9215,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8700,7 +9227,13 @@
         "9.4",
         "9.3",
         "9.2"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-security-appliance-ta-setup",
@@ -8727,12 +9260,13 @@
         "uf_safe": true
       },
       "latest_verified_version": "4.0.1",
-      "latest_release_version": "4.0.1",
+      "latest_release_version": "4.1.0",
       "latest_verified_date": "September 10, 2026",
       "notes": "Symantec EP file and syslog parser package; SC4S/syslog or file monitor owns transport. Package 4.0.1 was downloaded and inspected on 2026-10-06; SHA-256 3c7049cffc6ec0bc040ba06d5e886d8ec0a30ed1851ff6ac919e31eddea585eb. Splunkbase release metadata explicitly lists Enterprise 10.6.",
-      "latest_release_date": "September 10, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 9, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8746,6 +9280,7 @@
       ],
       "compatibility_status": "supported",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8756,7 +9291,13 @@
         "10.0",
         "9.4",
         "9.3"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-windows-ta-setup",
@@ -8786,6 +9327,7 @@
       "latest_verified_version": "11.0.2",
       "latest_release_version": "12.0.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8799,8 +9341,9 @@
       ],
       "latest_verified_date": "August 17, 2026",
       "latest_release_date": "October 27, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8813,7 +9356,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "Windows endpoint collection TA for WinEventLog, Perfmon, WinHostMon, registry, network, print, AD, and scripted inputs. Deploy through splunk-windows-ta-setup and forwarder fleet management."
+      "notes": "Windows endpoint collection TA for WinEventLog, Perfmon, WinHostMon, registry, network, print, AD, and scripted inputs. Deploy through splunk-windows-ta-setup and forwarder fleet management.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-aws-ta-setup",
@@ -8844,6 +9393,7 @@
       "latest_verified_version": "8.2.2",
       "latest_release_version": "8.3.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8857,8 +9407,9 @@
       ],
       "latest_verified_date": "August 19, 2026",
       "latest_release_date": "October 21, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8871,7 +9422,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "Manual AWS log ingestion TA. Data Manager remains the preferred fully managed cloud onboarding path; this entry covers self-managed TA installs and heavy-forwarder collection."
+      "notes": "Manual AWS log ingestion TA. Data Manager remains the preferred fully managed cloud onboarding path; this entry covers self-managed TA installs and heavy-forwarder collection.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-servicenow-ta-setup",
@@ -8901,6 +9458,7 @@
       "latest_verified_version": "11.0.2",
       "latest_release_version": "11.2.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8914,8 +9472,9 @@
       ],
       "latest_verified_date": "July 31, 2026",
       "latest_release_date": "October 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -8928,7 +9487,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "ServiceNow table modular inputs and CIM knowledge objects. Use a search tier or dedicated heavy forwarder, not Universal Forwarders."
+      "notes": "ServiceNow table modular inputs and CIM knowledge objects. Use a search tier or dedicated heavy forwarder, not Universal Forwarders.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-platform-pki-setup",
@@ -8960,7 +9525,7 @@
       "latest_release_version": "4.2.0",
       "latest_verified_date": "November 27, 2023",
       "latest_release_date": "November 27, 2023",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "9.4",
         "9.3",
@@ -8969,7 +9534,10 @@
         "9.0"
       ],
       "compatibility_status": "unsupported",
-      "notes": "Archived certificate-monitoring helper referenced only as an optional PKI post-install monitoring handoff. Splunkbase does not advertise Splunk 10.5 support."
+      "notes": "Archived certificate-monitoring helper referenced only as an optional PKI post-install monitoring handoff. Splunkbase does not advertise Splunk 10.5 support.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-oncall-setup",
@@ -9000,8 +9568,9 @@
       "latest_release_version": "1.0.44",
       "latest_verified_date": "July 21, 2026",
       "latest_release_date": "November 16, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9019,6 +9588,7 @@
       "compatibility_status": "supported",
       "notes": "Splunk On-Call alert action app. Install on a search head or SHC deployer; the package folder remains victorops_app.",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9032,7 +9602,13 @@
         "9.2",
         "9.1",
         "9.0"
-      ]
+      ],
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-microsoft-cloud-setup",
@@ -9060,8 +9636,9 @@
         "uf_safe": false
       },
       "latest_verified_version": "6.1.0",
-      "latest_release_version": "6.1.1",
+      "latest_release_version": "6.1.2",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9074,9 +9651,10 @@
         "9.3"
       ],
       "latest_verified_date": "July 30, 2026",
-      "latest_release_date": "September 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "November 24, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9089,7 +9667,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "Office 365 Management Activity, Entra metadata, service status, and related Microsoft 365 modular inputs. Paired with Splunk_TA_microsoft-cloudservices for Azure cloud services coverage."
+      "notes": "Office 365 Management Activity, Entra metadata, service status, and related Microsoft 365 modular inputs. Paired with Splunk_TA_microsoft-cloudservices for Azure cloud services coverage.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-oncall-setup",
@@ -9120,8 +9704,9 @@
       "latest_release_version": "2.1.0",
       "latest_verified_date": "June 30, 2026",
       "latest_release_date": "June 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9137,7 +9722,10 @@
         "9.0"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk On-Call public API ingestion add-on. Install on a heavy forwarder and pre-create the victorops_* indexes expected by its dashboards and macros."
+      "notes": "Splunk On-Call public API ingestion add-on. Install on a heavy forwarder and pre-create the victorops_* indexes expected by its dashboards and macros.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-cloud-integration-setup",
@@ -9168,7 +9756,7 @@
       "latest_release_version": "1.1.0",
       "latest_verified_date": "May 18, 2022",
       "latest_release_date": "May 18, 2022",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "9.4",
         "9.3",
@@ -9177,7 +9765,10 @@
         "9.0"
       ],
       "compatibility_status": "unsupported",
-      "notes": "Archived legacy Synthetic Monitoring add-on. Modern Observability workflows use SIM streams and native Synthetics workflows instead; do not install for Splunk 10.5."
+      "notes": "Archived legacy Synthetic Monitoring add-on. Modern Observability workflows use SIM streams and native Synthetics workflows instead; do not install for Splunk 10.5.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-oncall-setup",
@@ -9209,8 +9800,9 @@
       "latest_release_version": "3.0.0",
       "latest_verified_date": "August 7, 2026",
       "latest_release_date": "August 7, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "8.9",
         "8.8",
         "8.7",
         "8.6",
@@ -9234,7 +9826,10 @@
       "compatibility_status": "unsupported",
       "compatibility_classification": "not_applicable",
       "target_product": "Splunk SOAR",
-      "notes": "Splunk SOAR-only connector, not a Splunk Enterprise or Splunk Cloud Platform app. The mechanical compatibility_status is unsupported because 10.5 is a Splunk Platform target, but Platform 10.5 compatibility is not applicable to this package. Install and validate it only against a listed Splunk SOAR release."
+      "notes": "Splunk SOAR-only connector, not a Splunk Enterprise or Splunk Cloud Platform app. The mechanical compatibility_status is unsupported because 10.5 is a Splunk Platform target, but Platform 10.5 compatibility is not applicable to this package. Install and validate it only against a listed Splunk SOAR release.",
+      "cloud_compatible": true,
+      "install_method_single": "unknown",
+      "install_method_distributed": "unknown"
     },
     {
       "skill": "splunk-okta-ta-setup",
@@ -9262,8 +9857,9 @@
         "uf_safe": false
       },
       "latest_verified_version": "5.1.0",
-      "latest_release_version": "5.1.0",
+      "latest_release_version": "5.1.1",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9276,9 +9872,10 @@
         "9.3"
       ],
       "latest_verified_date": "July 30, 2026",
-      "latest_release_date": "July 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 1, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9291,7 +9888,13 @@
         "9.3"
       ],
       "compatibility_status": "supported",
-      "notes": "Okta Identity Cloud modular inputs and CIM Authentication mapping. Run collection on a search tier or dedicated heavy forwarder."
+      "notes": "Okta Identity Cloud modular inputs and CIM Authentication mapping. Run collection on a search tier or dedicated heavy forwarder.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-data-source-readiness-doctor",
@@ -9324,8 +9927,9 @@
       "latest_release_version": "1.1.0",
       "latest_verified_date": "July 30, 2026",
       "latest_release_date": "July 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9340,7 +9944,10 @@
         "9.1"
       ],
       "compatibility_status": "supported",
-      "notes": "Search-time OCSF-to-CIM bridge used by data source readiness checks and Enterprise Security OCSF handoffs."
+      "notes": "Search-time OCSF-to-CIM bridge used by data source readiness checks and Enterprise Security OCSF handoffs.",
+      "cloud_compatible": true,
+      "install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -9371,7 +9978,7 @@
       "latest_release_version": "1.1.2",
       "latest_verified_date": "November 15, 2023",
       "latest_release_date": "November 15, 2023",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "9.4",
         "9.3",
@@ -9380,7 +9987,10 @@
         "9.0"
       ],
       "compatibility_status": "unsupported",
-      "notes": "Archived legacy Anomaly Detection app. The AI/ML Toolkit skill treats it as migration-only and does not recommend new Splunk 10.5 installs."
+      "notes": "Archived legacy Anomaly Detection app. The AI/ML Toolkit skill treats it as migration-only and does not recommend new Splunk 10.5 installs.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-observability-otel-collector-setup",
@@ -9410,8 +10020,9 @@
         "uf_safe": true
       },
       "latest_verified_version": "0.158.0",
-      "latest_release_version": "0.164.0",
+      "latest_release_version": "0.166.0",
       "verified_platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9427,9 +10038,10 @@
         "9.0"
       ],
       "latest_verified_date": "August 7, 2026",
-      "latest_release_date": "October 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 4, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9445,7 +10057,13 @@
         "9.0"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk Add-On for OpenTelemetry Collector on UF/HF fleets. The skill owns digest/package/dashboard audit, atomic staging, secret handling, and explicit FIPS/FedRAMP metadata guardrails; fleet rollout/restart is delegated to Agent Management."
+      "notes": "Splunk Add-On for OpenTelemetry Collector on UF/HF fleets. The skill owns digest/package/dashboard audit, atomic staging, secret handling, and explicit FIPS/FedRAMP metadata guardrails; fleet rollout/restart is delegated to Agent Management.",
+      "cloud_compatible": true,
+      "verified_cloud_compatible": true,
+      "install_method_single": "simple",
+      "verified_install_method_single": "simple",
+      "install_method_distributed": "appmgmt_phase",
+      "verified_install_method_distributed": "appmgmt_phase"
     },
     {
       "skill": "splunk-observability-otel-collector-setup",
@@ -9474,7 +10092,7 @@
         "uf_safe": true
       },
       "latest_verified_version": "0.158.0",
-      "latest_release_version": "0.164.0",
+      "latest_release_version": "0.166.0",
       "verified_platform_versions": [
         "10.6",
         "10.5",
@@ -9490,9 +10108,12 @@
         "9.0"
       ],
       "latest_verified_date": "August 7, 2026",
-      "latest_release_date": "October 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 4, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
         "10.5",
         "10.4",
         "10.3",
@@ -9506,7 +10127,13 @@
         "9.0"
       ],
       "compatibility_status": "supported",
-      "notes": "Official Linux x86_64 split collector artifact. Splunkbase marks it non-Cloud-compatible; deploy on customer-managed UF/HF runtimes and delegate fleet rollout/restart to Agent Management."
+      "notes": "Official Linux x86_64 split collector artifact. Splunkbase marks it non-Cloud-compatible; deploy on customer-managed UF/HF runtimes and delegate fleet rollout/restart to Agent Management.",
+      "cloud_compatible": false,
+      "verified_cloud_compatible": false,
+      "install_method_single": "rejected",
+      "verified_install_method_single": "rejected",
+      "install_method_distributed": "rejected",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-observability-otel-collector-setup",
@@ -9535,7 +10162,7 @@
         "uf_safe": true
       },
       "latest_verified_version": "0.158.0",
-      "latest_release_version": "0.164.0",
+      "latest_release_version": "0.166.0",
       "verified_platform_versions": [
         "10.6",
         "10.5",
@@ -9551,9 +10178,12 @@
         "9.0"
       ],
       "latest_verified_date": "August 7, 2026",
-      "latest_release_date": "October 30, 2026",
-      "last_verified_date": "November 16, 2026",
+      "latest_release_date": "December 4, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
+        "10.7",
+        "10.6",
         "10.5",
         "10.4",
         "10.3",
@@ -9567,7 +10197,13 @@
         "9.0"
       ],
       "compatibility_status": "supported",
-      "notes": "Official Windows x86_64 split collector artifact. Splunkbase marks it non-Cloud-compatible; deploy through a deployment server to customer-managed forwarders. Direct local Bash apply is intentionally disabled."
+      "notes": "Official Windows x86_64 split collector artifact. Splunkbase marks it non-Cloud-compatible; deploy through a deployment server to customer-managed forwarders. Direct local Bash apply is intentionally disabled.",
+      "cloud_compatible": false,
+      "verified_cloud_compatible": false,
+      "install_method_single": "rejected",
+      "verified_install_method_single": "rejected",
+      "install_method_distributed": "rejected",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -9599,10 +10235,13 @@
       "latest_release_version": "1.3",
       "latest_verified_date": "July 27, 2018",
       "latest_release_date": "July 27, 2018",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [],
       "compatibility_status": "unsupported",
-      "notes": "Legacy PSC Linux 32-bit runtime tracked for migration/blocking coverage only. Modern Splunk 10.5 deployments must use supported 64-bit PSC packages."
+      "notes": "Legacy PSC Linux 32-bit runtime tracked for migration/blocking coverage only. Modern Splunk 10.5 deployments must use supported 64-bit PSC packages.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-vmware-ta-setup",
@@ -9633,7 +10272,7 @@
       "latest_release_version": "4.2.1",
       "latest_verified_date": "July 14, 2026",
       "latest_release_date": "July 14, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "10.6",
         "10.5",
@@ -9642,7 +10281,10 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "VMware vCenter inventory, task, event, and log collection add-on. Use splunk-vmware-ta-setup for rendered indexes, collection runbooks, and ITSI readiness."
+      "notes": "VMware vCenter inventory, task, event, and log collection add-on. Use splunk-vmware-ta-setup for rendered indexes, collection runbooks, and ITSI readiness.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-platform-pki-setup",
@@ -9677,8 +10319,9 @@
       "latest_release_version": "2026.11.2",
       "latest_verified_date": "May 21, 2026",
       "latest_release_date": "November 2, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9700,7 +10343,10 @@
         "10.1",
         "10.0",
         "9.4"
-      ]
+      ],
+      "verified_cloud_compatible": false,
+      "verified_install_method_single": "rejected",
+      "verified_install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-vmware-ta-setup",
@@ -9731,8 +10377,9 @@
       "latest_release_version": "5.0.1",
       "latest_verified_date": "July 14, 2026",
       "latest_release_date": "July 14, 2026",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
+        "10.8",
         "10.7",
         "10.6",
         "10.5",
@@ -9741,7 +10388,10 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "VMware performance, inventory, tasks, and events metrics add-on. Use with VMware metrics indexes and the splunk-vmware-ta-setup readiness handoff."
+      "notes": "VMware performance, inventory, tasks, and events metrics add-on. Use with VMware metrics indexes and the splunk-vmware-ta-setup readiness handoff.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     },
     {
       "skill": "splunk-ai-ml-toolkit-setup",
@@ -9772,7 +10422,7 @@
       "latest_release_version": "0.1.20",
       "latest_verified_date": "June 14, 2022",
       "latest_release_date": "June 14, 2022",
-      "last_verified_date": "November 16, 2026",
+      "last_verified_date": "December 15, 2026",
       "platform_versions": [
         "9.4",
         "9.3",
@@ -9781,7 +10431,10 @@
         "9.0"
       ],
       "compatibility_status": "unsupported",
-      "notes": "Archived/beta Smart Alerts Assistant tracked for migration-only AI/ML Toolkit coverage. Do not install for Splunk 10.5."
+      "notes": "Archived/beta Smart Alerts Assistant tracked for migration-only AI/ML Toolkit coverage. Do not install for Splunk 10.5.",
+      "cloud_compatible": false,
+      "install_method_single": "rejected",
+      "install_method_distributed": "rejected"
     }
   ]
 }

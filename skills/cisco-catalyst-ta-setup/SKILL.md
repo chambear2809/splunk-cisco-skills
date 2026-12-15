@@ -95,25 +95,36 @@ Automates the **Cisco Catalyst Add-on for Splunk** (`TA_cisco_catalyst`).
 installer defaults to the repository-verified release. If Splunkbase is
 unavailable, fall back to the local package in `splunk-ta/`.
 
+For the current 4.0.80 live validation candidate, inspect the exact package
+before installing. Select it with `--accept-unverified-release --no-restart`
+after confirming the registry still records 4.0.80. Use `--no-update` for a
+fresh install or `--update` for an existing installation. Splunkbase's
+advertised compatibility is listing evidence. Record package inspection and
+live results separately.
+
 After installation, use this skill to configure accounts, inputs, and
 validation over search-tier REST. Any `splunk-ta/_unpacked/` tree is
 review-only.
 
 ### Package Verification Boundary
 
-The source-contract baseline and the Splunkbase package-evidence baseline are
-both `3.2.44`. Splunkbase lists `4.0.60` as the default as of November 16,
-2026. The 4.0.60 package was downloaded and inspected, but its 43-input
-contract and new runtime/report handlers are not yet modeled by this skill. The reviewed
-package was downloaded, unpacked, and inspected here: 29 modular input types,
-per-input polling defaults, generic endpoint catalogs, scheduled reports, SD-WAN
-audit and energy collection, and the TA's Data Collection Health dashboard. The
-shared installer's default pin therefore needs no review override.
+The source-contract baseline and installer verified pin remain `3.2.44`. On
+November 16, 2026, Splunkbase listed `4.0.60`; that package was downloaded and
+inspected, but its 43-input contract and new runtime/report handlers were not
+modeled by this skill. On December 14, 2026, Splunkbase lists
+`4.0.80` (released December 8) as the default and advertises Splunk Enterprise
+support from 9.4 through 10.8. Static inspection of the Splunk Attack Range
+archive `cisco-enterprise-networking-add-on-for-splunk_4080.tgz` confirmed app
+ID `TA_cisco_catalyst`, version `4.0.80`, 44 input stanzas in
+`default/inputs.conf`, Catalyst Center account and input REST handlers, and
+the packaged Data Collection Health view. The archive SHA-256 is
+`06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41`.
+Keep the installer on the verified pin until the 4.0.80 onboarding workflow
+and dashboard pass live validation on Splunk 10.6.
 
-One gap survives package inspection: no public release through `3.2.44` ships
-IOS-XE CLI account or input handlers. The setup scripts capability-probe for
-them before mutation, so the Beta CLI path still fails closed with a
-verification message; optional missing Catalyst Center handlers are skipped.
+The inspected 3.2.44 and 4.0.80 packages lack the IOS-XE CLI account and
+input handlers. The setup scripts probe for those handlers before making
+changes and stop the Beta CLI workflow when they are absent.
 
 ### Source Contract Highlights
 
@@ -241,6 +252,25 @@ Partial runs: `--indexes-only`.
 
 ### Step 2: Configure Account
 
+For a heavy forwarder, run the HTTPS reachability check from the forwarder
+because it runs the collector. Use a Catalyst Center URL that matches the
+certificate and verify the certificate chain from that host. If the
+management API listens only on loopback, use an SSH local port forward and
+authenticate with the forwarder's Splunk REST credentials.
+
+For an isolated lab with operator approval, add `--no-verify-ssl` to the
+Catalyst Center account command. This disables certificate verification for
+that account's connection to Catalyst Center. It does not affect Splunk
+management API TLS settings. Verify that the Catalyst Center token endpoint
+accepts the account from the forwarder before enabling collection.
+
+When given multiple Catalyst Center addresses, determine whether they are
+separate deployments or members of one cluster. Use the cluster's supported
+API address for a single deployment. For separate deployments, use a distinct
+account and unique input stanza names for each. The bulk input command below
+uses fixed names, so configure the second deployment's inputs through the
+add-on UI with distinct names.
+
 Before running, the agent must obtain from the user (non-secret values only):
 - Account type (catalyst_center, ise, sdwan, cybervision, iosxe_cli)
 - Account name (e.g., "CVF_Cat_Center")
@@ -306,6 +336,15 @@ issues, advisories, SWIM, application traffic, clients, audit logs, and site
 topology. Cyber Vision covers activities, components, devices, events, flows,
 and vulnerabilities. Setup preserves the TA's tuned 300, 900, and 3600-second
 polling intervals instead of applying a uniform interval.
+
+The bulk command models the 3.2.44 input set. For a 4.0.80 evaluation, review
+the installed input forms and use the package defaults in the UI. Device
+Health defaults to 900 seconds and Issue defaults to 1800 seconds in 4.0.80.
+The package also includes Site Health, AP Positions, and Events. Interface
+Statistics is opt-in and has separate device and request limits. Generic
+API Endpoint Collection uses `cisco:dnac:custom` with endpoint identity in
+the event fields. Record enabled inputs and verify the emitted sourcetypes
+on the receiving deployment.
 
 The six environment-specific input families are not created automatically:
 Catalyst Center, ISE, and Cyber Vision generic endpoint inputs and the SD-WAN
@@ -406,43 +445,9 @@ Networking app is installed, its views and index macro are checked too.
 
 ## Sourcetypes
 
-| Sourcetype | Product | Content |
-|---|---|---|
-| `cisco:dnac:issue` | Catalyst Center | Network issues and assurance |
-| `cisco:dnac:clienthealth` | Catalyst Center | Client health scores |
-| `cisco:dnac:devicehealth` | Catalyst Center | Device health scores |
-| `cisco:dnac:compliance` | Catalyst Center | Device compliance status |
-| `cisco:dnac:networkhealth` | Catalyst Center | Network health summary |
-| `cisco:dnac:securityadvisory` | Catalyst Center | PSIRTs and advisories |
-| `cisco:dnac:swim` | Catalyst Center | Software image inventory and compliance |
-| `cisco:dnac:application:traffic` | Catalyst Center | Application visibility traffic statistics |
-| `cisco:dnac:client` | Catalyst Center | Client details |
-| `cisco:dnac:audit:logs` | Catalyst Center | Audit trail |
-| `cisco:dnac:site:topology` | Catalyst Center | Site hierarchy |
-| `cisco:dnac:custom:*` | Catalyst Center | Allow-listed generic endpoint data |
-| `cisco:catalyst:center:*:report` | Catalyst Center | Scheduled report data |
-| `cisco:ise:*` | ISE | Administrative, analytics-report, and generic API data |
-| `cisco:sdwan:*` | SD-WAN | Health, tunnels, audit, energy, and generic API data |
-| `cisco:sdwan:custom:device_bfd_summary` | SD-WAN | Per-device BFD summary from API Endpoint Collection |
-| `cisco:sdwan:custom:device_bfd_synced_sessions` | SD-WAN | Current synchronized per-device BFD sessions |
-| `cisco:sdwan:custom:device_bfd_history` | SD-WAN | Per-device BFD session history |
-| `cisco:firewall:logs` | SD-WAN | Required ingress sourcetype for dedicated text-syslog splitting; normally rewritten at index time |
-| `cisco:sdwan:utd:logs` | SD-WAN | UTD IPS/IDS, URL filtering, AMP/file, and TLS-decryption text events |
-| `cisco:sdwan:syslog` | SD-WAN | Stable generic IOS-XE `%FAC-SEV-MNEM:` operational syslog |
-| `cisco:sdwan:system:logs` | SD-WAN | Unmatched SD-WAN text-syslog fallback |
-| `cisco:iosxe:cli:*` | IOS-XE CLI (Beta) | Cataloged direct-device command snapshots |
-| `cisco:cybervision:activities` | Cyber Vision | OT activities |
-| `cisco:cybervision:components` | Cyber Vision | OT components |
-| `cisco:cybervision:devices` | Cyber Vision | OT devices |
-| `cisco:cybervision:events` | Cyber Vision | OT events |
-| `cisco:cybervision:flows` | Cyber Vision | OT network flows |
-| `cisco:cybervision:vulnerabilities` | Cyber Vision | OT vulnerabilities |
-
-ISE and SD-WAN sourcetypes vary by data type and are prefixed `cisco:ise*` and
-`cisco:sdwan*` respectively. Completion and dashboard searches use those
-canonical families. The installed TA may still accept old raw aliases and
-normalize them, but the current SCAN contract no longer advertises
-unqualified `cisco:ise`, `cisco:sdwan:sytem:logs`, or `cisco:sgacl:logs`.
+Use the [sourcetype table](reference.md#sourcetypes) and
+[SCAN reconciliation](reference.md#2026-12-15-scan-sourcetype-reconciliation)
+to verify indexed output before mapping legacy names to dashboard searches.
 
 ## MCP Server Integration
 

@@ -13,7 +13,7 @@ Reference for the Cisco Security Cloud package and its configurable input types.
 | Packaged version inspected | `3.6.3` |
 | Repo-verified Splunkbase version | `3.6.10` |
 | Splunkbase default observed November 16, 2026 | [`4.1.3`](https://splunkbase.splunk.com/app/7404) |
-| Repo-verified `3.6.10` platforms | `9.1` through `10.5`; Cloud-compatible |
+| Repo-verified `3.6.10` platforms | `9.1` through `10.8`; Cloud-compatible |
 | Current package inspected in this audit | `4.1.3`, downloaded through the repository helper on 2026-11-16; binary SHA-256 `54345d6220e288942ec245a0cfa2f1f9433b4b9f9e82c1426f9c4689505104a6`; extracted identity `CiscoSecurityCloud` |
 | Current package shipped views | 26 files under `default/data/ui/views`; FTD mappings include granular families and retained `cisco:ftd:syslog` compatibility views |
 | Superseded `3.6.6` platforms | `9.1` through `10.5`; Cloud-compatible |
@@ -22,7 +22,7 @@ Reference for the Cisco Security Cloud package and its configurable input types.
 The `10.5` platform gap that previously motivated a `3.6.6` pin was specific to
 `3.6.7`. The `3.6.x` line re-advertises `10.5` from `3.6.8` onward, and `3.6.10`
 was downloaded, unpacked, and inspected here, so the verified pin needs no
-review override. Splunkbase now defaults to `4.1.3`; its 4.x line changes FTD
+review override. Splunkbase lists `4.2.0` on December 15, 2026. The 4.x line changes FTD
 sourcetype routing and may break custom content. Review the exact package,
 dashboards, searches, and data models before adopting it. Cisco recommends the
 maintained 3.x line for customers who need the existing FTD behavior.
@@ -78,8 +78,7 @@ This repo exposes them through product keys in `products.json` and
 For Multicloud Defense, the correct FQDN-resolution sourcetype is
 `cisco:multicloud:defense:fqdn_resolve`. Package `3.6.10` renames the
 `props.conf` stanza from the misspelled `cisco:multicloud:defense:fqdn_resoleve`
-used through `3.6.6`, confirming the pinned SCAN catalog `2026_08_01_2130`
-correction. The misspelling belongs only to older catalog metadata and to
+used through `3.6.6`, matching the spelling in SCAN `2026_11_08_0352`. The misspelling belongs only to older catalog metadata and to
 migration notes for stacks still running `3.6.6` or earlier; never use it in new
 searches or validation.
 
@@ -92,9 +91,9 @@ sourcetypes (`cisco:evm:authentication`, `cisco:evm:dns_activity`,
 `3.6.6`, so no input stanza, parameter, or handler path changes with this
 upgrade.
 
-## SCAN August 1, 2026 sourcetype boundary
+## SCAN sourcetype boundary
 
-SCAN catalog `2026_08_01_2130` reflects both current canonical search families
+SCAN catalog `2026_11_08_0352` reflects both current canonical search families
 and the separately published Cisco Security Cloud `4.0.x` line. It must not be
 used to pretend that every one of those families is emitted by the repo-pinned
 `3.6.10` package:

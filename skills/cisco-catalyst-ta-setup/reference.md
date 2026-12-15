@@ -9,12 +9,10 @@ recommended index mapping from the inspected TA `3.2.44` source contract.
 
 ## SCAN Canonicalization Boundary
 
-The pinned SCAN `2026_08_01_2130` source treats `cisco:dnac:*`,
-`cisco:ise:*`, and `cisco:sdwan:*` as the current output families. It no
-longer advertises the older Catalyst Center `cisco:catalyst:*` aliases,
-unqualified `cisco:dnac:custom` (the current wildcard is
-`cisco:dnac:custom:*`), unqualified `cisco:ise`, `cisco:ise:custom`,
-`cisco:sdwan:custom`, `cisco:sdwan:sytem:logs`, or `cisco:sgacl:logs`.
+SCAN `2026_11_08_0352` again lists legacy aliases alongside the current
+`cisco:dnac:*`, `cisco:ise:*` and `cisco:sdwan:*` families. See the
+[reconciliation](#2026-12-15-scan-sourcetype-reconciliation) for the exact
+names. Check the indexed output before choosing a completion search.
 
 The repo-inspected Catalyst TA `3.2.44` still contains compatibility parser
 stanzas for several old inputs and normalizes them to canonical outputs such as
@@ -350,3 +348,76 @@ also reports SD-WAN text-syslog receiver/event readiness and includes IOS-XE CLI
 accounts, inputs, internal poll status, and `cisco:iosxe:cli:*` event evidence.
 The optional Cisco Enterprise Networking companion app is macro-validated only
 when installed. The no-flag form remains diagnostic.
+
+## Sourcetypes
+
+| Sourcetype | Product | Content |
+|---|---|---|
+| `cisco:dnac:issue` | Catalyst Center | Network issues and assurance |
+| `cisco:dnac:clienthealth` | Catalyst Center | Client health scores |
+| `cisco:dnac:devicehealth` | Catalyst Center | Device health scores |
+| `cisco:dnac:compliance` | Catalyst Center | Device compliance status |
+| `cisco:dnac:networkhealth` | Catalyst Center | Network health summary |
+| `cisco:dnac:securityadvisory` | Catalyst Center | PSIRTs and advisories |
+| `cisco:dnac:swim` | Catalyst Center | Software image inventory and compliance |
+| `cisco:dnac:application:traffic` | Catalyst Center | Application visibility traffic statistics |
+| `cisco:dnac:client` | Catalyst Center | Client details |
+| `cisco:dnac:audit:logs` | Catalyst Center | Audit trail |
+| `cisco:dnac:site:topology` | Catalyst Center | Site hierarchy |
+| `cisco:dnac:custom:*` | Catalyst Center | Allow-listed generic endpoint data |
+| `cisco:catalyst:center:*:report` | Catalyst Center | Scheduled report data |
+| `cisco:ise:*` | ISE | Administrative, analytics-report, and generic API data |
+| `cisco:sdwan:*` | SD-WAN | Health, tunnels, audit, energy, and generic API data |
+| `cisco:sdwan:custom:device_bfd_summary` | SD-WAN | Per-device BFD summary from API Endpoint Collection |
+| `cisco:sdwan:custom:device_bfd_synced_sessions` | SD-WAN | Current synchronized per-device BFD sessions |
+| `cisco:sdwan:custom:device_bfd_history` | SD-WAN | Per-device BFD session history |
+| `cisco:firewall:logs` | SD-WAN | Required ingress sourcetype for dedicated text-syslog splitting; normally rewritten at index time |
+| `cisco:sdwan:utd:logs` | SD-WAN | UTD IPS/IDS, URL filtering, AMP/file, and TLS-decryption text events |
+| `cisco:sdwan:syslog` | SD-WAN | Stable generic IOS-XE `%FAC-SEV-MNEM:` operational syslog |
+| `cisco:sdwan:system:logs` | SD-WAN | Unmatched SD-WAN text-syslog fallback |
+| `cisco:iosxe:cli:*` | IOS-XE CLI (Beta) | Cataloged direct-device command snapshots |
+| `cisco:cybervision:activities` | Cyber Vision | OT activities |
+| `cisco:cybervision:components` | Cyber Vision | OT components |
+| `cisco:cybervision:devices` | Cyber Vision | OT devices |
+| `cisco:cybervision:events` | Cyber Vision | OT events |
+| `cisco:cybervision:flows` | Cyber Vision | OT network flows |
+| `cisco:cybervision:vulnerabilities` | Cyber Vision | OT vulnerabilities |
+
+ISE and SD-WAN sourcetypes vary by data type and are prefixed `cisco:ise*` and
+`cisco:sdwan*` respectively. Completion and dashboard searches use those
+canonical families. SCAN again lists raw aliases including
+`cisco:ise`, `cisco:sdwan:sytem:logs` and `cisco:sgacl:logs`. The installed
+TA can normalize them. Check the [observed output](reference.md#2026-12-15-scan-sourcetype-reconciliation)
+before changing completion searches.
+
+## 2026-12-15 SCAN Sourcetype Reconciliation
+
+The drift report is a discovery catalog, not proof that the pinned `3.2.44`
+package emits every exact string below. Treat the following exact tokens as
+discovery-only unless the installed package's `props.conf`, input handler, or a
+live event proves otherwise. Do not create synthetic events just to satisfy a
+catalog entry.
+
+| Product/path | Added sourcetypes (verbatim) | Operator guidance and support status |
+|---|---|---|
+| Access points, ASR, Catalyst switches, CRS, ISR, and WLC | `cisco:catalyst:syslog` | **Reviewed pin support as compatibility ingress.** Collect device text syslog through SC4S/HEC, a relay, or a permitted listener; preserve this ingress only for older mixed populations. Validate `index=<target> sourcetype="cisco:catalyst:syslog"` and then confirm downstream routing. Do not claim API coverage from this token. |
+| Catalyst Center | `cisco:catalyst:client`, `cisco:catalyst:clienthealth`, `cisco:catalyst:compliance`, `cisco:catalyst:devicehealth`, `cisco:catalyst:issue`, `cisco:catalyst:networkhealth`, `cisco:catalyst:securityadvisory` | **Discovery-only exact aliases.** The reviewed pin's operator contract is the `cisco:dnac:*` family in the Catalyst Center table above. Search both families while inventorying an upgraded package, but configure the documented DNAC inputs and confirm the actual emitted sourcetype before dashboard wiring. |
+| Catalyst Center | `cisco:dnac:ap:position`, `cisco:dnac:application:inventory`, `cisco:dnac:compliance:report`, `cisco:dnac:custom`, `cisco:dnac:event`, `cisco:dnac:inventory:report`, `cisco:dnac:report`, `cisco:dnac:sitehealth` | **Discovery-only exact tokens for this pin.** `cisco:dnac:custom` is intentionally not interchangeable with the reviewed wildcard `cisco:dnac:custom:*`. Use the catalog token only after package inspection or observed events. For API/report inputs, validate event count, `_time`, `host`, and JSON fields; then check the shipped Data Collection Health view and any companion dashboard macro. |
+| Catalyst SD-WAN | `cisco:firewall:logs`, `cisco:sdwan:access:logs`, `cisco:sdwan:custom`, `cisco:sdwan:firewall:logs`, `cisco:sdwan:insecureconfig`, `cisco:sdwan:realtime`, `cisco:sdwan:securityadvisory`, `cisco:sdwan:sytem:logs`, `cisco:sgacl:logs` | `cisco:firewall:logs` is **reviewed pin support as the text-syslog/SC4S ingress contract**; validate receiver metadata before index-time routing. The remaining exact strings are **discovery-only** for the pin. Preserve the catalog spelling `cisco:sdwan:sytem:logs` when searching drift, but the reviewed canonical spelling is `cisco:sdwan:system:logs`; never silently rename an observed event. API health/audit/energy inputs are separate from syslog. |
+| Cyber Vision | `cisco:cybervision:custom` | **Discovery-only exact alias.** The reviewed API input emits the bounded family `cisco:cybervision:custom:*`; configure that input, keep the API token file-backed, and validate recent events plus the Cyber Vision dashboard/readiness search. Do not assign the unqualified token to new events without package/event evidence. |
+| ISE | `cisco:ise`, `cisco:ise:custom`, `cisco:ise:dataconnect`, `cisco:ise:endpoint_context`, `cisco:ise:ers`, `cisco:ise:guest`, `cisco:ise:monitoring`, `cisco:ise:policy`, `cisco:ise:pxgrid`, `cisco:ise:threat`, `cisco:ise:vulnerability` | **Discovery-only exact tokens.** The reviewed pin supports the documented ISE API/analytics paths and `cisco:ise:custom:*`; `cisco:ise` and `cisco:ise:custom` are not completion contracts. For ERS, pxGrid, Data Connect, guest, policy, threat, and vulnerability data, verify the specific enabled input, account scope, and observed sourcetype. For syslog, validate receiver transport and use `cisco:catalyst:syslog` compatibility ingress where applicable. |
+
+### Safe validation and dashboard gate
+
+Replace `<target_index>` with the approved index. Check recent discovery terms:
+
+```spl
+| tstats count as events max(_time) as last_event where index=<target_index> earliest=-24h sourcetype IN ("cisco:catalyst:syslog","cisco:catalyst:client","cisco:catalyst:clienthealth","cisco:catalyst:compliance","cisco:catalyst:devicehealth","cisco:catalyst:issue","cisco:catalyst:networkhealth","cisco:catalyst:securityadvisory","cisco:dnac:ap:position","cisco:dnac:application:inventory","cisco:dnac:compliance:report","cisco:dnac:custom","cisco:dnac:event","cisco:dnac:inventory:report","cisco:dnac:report","cisco:dnac:sitehealth","cisco:firewall:logs","cisco:sdwan:access:logs","cisco:sdwan:custom","cisco:sdwan:firewall:logs","cisco:sdwan:insecureconfig","cisco:sdwan:realtime","cisco:sdwan:securityadvisory","cisco:sdwan:sytem:logs","cisco:sgacl:logs","cisco:cybervision:custom","cisco:ise","cisco:ise:custom","cisco:ise:dataconnect","cisco:ise:endpoint_context","cisco:ise:ers","cisco:ise:guest","cisco:ise:monitoring","cisco:ise:policy","cisco:ise:pxgrid","cisco:ise:threat","cisco:ise:vulnerability") by index sourcetype
+| eval last_event=strftime(last_event, "%Y-%m-%d %H:%M:%S %Z")
+| sort index sourcetype
+```
+
+Then run `validate.sh --completion`: require recent events from the enabled
+account/input, usable Data Collection Health, and visible package-shipped
+dashboard results with the correct index macro. A catalog hit alone is not
+ingest or dashboard evidence; record absent exact tokens as discovery-only.

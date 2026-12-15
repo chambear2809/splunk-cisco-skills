@@ -91,6 +91,8 @@ parser-only.
 
 ## Workflow
 
+The [CyberArk release API](https://splunkbase.splunk.com/api/v1/app/2891/release/) rejects Cloud installation of the reviewed parser `1.2.0`. Cloud eligibility for `2.0.0` applies only to that release. The separate EPM pin `5.0.0` requires historical package and platform approval.
+
 ```bash
 bash skills/splunk-cyberark-ta-setup/scripts/setup.sh --render \
   --products epm,epv_pta --index cyberark

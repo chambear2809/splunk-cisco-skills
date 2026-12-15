@@ -311,6 +311,7 @@ for app in registry.get("apps", []):
     else:
         platforms = []
         evidence = "unregistered-version"
+    cloud_prefix = "verified_" if selected == verified and verified != release else ""
     status = "supported" if target_version in platforms else "unsupported"
     fields = (
         status,
@@ -320,9 +321,9 @@ for app in registry.get("apps", []):
         release,
         selected,
         evidence,
-        str(app.get("cloud_compatible", "")).lower(),
-        str(app.get("install_method_single", "")),
-        str(app.get("install_method_distributed", "")),
+        str(app.get(cloud_prefix + "cloud_compatible", "")).lower(),
+        str(app.get(cloud_prefix + "install_method_single", "")),
+        str(app.get(cloud_prefix + "install_method_distributed", "")),
         str(app.get("verified_release_evidence_status", "source-verified-current-release-api")),
     )
     print("|".join(fields), end="")

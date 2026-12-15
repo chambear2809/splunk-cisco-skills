@@ -6,8 +6,8 @@ compatibility: >-
   entitlement, topology, and customer-managed runtime guardrails; self-managed
   paths use the separate Enterprise 10.6 compatibility contract.
 metadata:
-  splunk_enterprise_10_6: "supported"
-  enterprise_compatibility_verified: "2026-11-16"
+  splunk_enterprise_10_6: "conditional"
+  enterprise_compatibility_verified: "2026-12-15"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -15,6 +15,11 @@ metadata:
 # Cisco Secure Access Setup
 
 ## Prerequisites
+
+The December 15, 2026 [Splunkbase release API](https://splunkbase.splunk.com/api/v1/app/5558/release/) no longer lists
+`cisco-cloud-security` 1.0.60. This reviewed pin is historical.
+Confirm package availability and independent approval for the exact platform
+before installation. The listing default 1.0.61 requires separate review.
 
 | Tool or access | Purpose | Verify |
 |---|---|---|

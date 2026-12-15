@@ -2,10 +2,10 @@
   "assessment_date": "2026-10-07",
   "compatibility_counts": {
     "blocked": 1,
-    "conditional": 40,
+    "conditional": 44,
     "delegated": 15,
     "not-applicable": 68,
-    "supported": 57
+    "supported": 53
   },
   "enterprise_version": "10.6.0.5",
   "functional_counts": {
@@ -77,7 +77,7 @@
           "skill": "cisco-meraki-ta-setup"
         },
         {
-          "enterprise_compatibility": "supported",
+          "enterprise_compatibility": "conditional",
           "functional_status": "blocked",
           "skill": "cisco-secure-access-setup"
         },
@@ -97,7 +97,7 @@
           "skill": "cisco-spaces-setup"
         },
         {
-          "enterprise_compatibility": "supported",
+          "enterprise_compatibility": "conditional",
           "functional_status": "pending",
           "skill": "cisco-talos-intelligence-setup"
         },
@@ -137,6 +137,11 @@
           "skill": "splunk-enterprise-security-config"
         },
         {
+          "enterprise_compatibility": "supported",
+          "functional_status": "pass",
+          "skill": "splunk-hec-service-setup"
+        },
+        {
           "enterprise_compatibility": "not-applicable",
           "functional_status": "not-applicable",
           "skill": "splunk-observability-cisco-nexus-integration"
@@ -167,6 +172,7 @@
         "splunk-connect-for-snmp-setup",
         "splunk-connect-for-syslog-setup",
         "splunk-enterprise-security-config",
+        "splunk-hec-service-setup",
         "splunk-observability-cisco-nexus-integration"
       ],
       "enterprise_compatibility": "delegated",
@@ -300,7 +306,7 @@
         "cisco-product-setup",
         "splunk-app-install"
       ],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "pending",
@@ -315,7 +321,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.0.30` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.0.30` has no explicit Enterprise 10.6 evidence; newer public `1.0.60` lists 10.6 but is not the selected verified pin",
           "id": "8566",
           "install_requires": [],
           "name": "splunk-cisco-app-navigator",
@@ -326,7 +332,7 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "1.0.30"
         }
       ],
@@ -1069,7 +1075,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "blocked",
@@ -1095,7 +1101,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.0.60` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.0.60` has no explicit Enterprise 10.6 evidence; newer public `1.0.61` lists 10.6 but is not the selected verified pin",
           "id": "5558",
           "install_requires": [],
           "name": "cisco-cloud-security",
@@ -1106,7 +1112,7 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "1.0.60"
         },
         {
@@ -1367,7 +1373,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "pending",
@@ -1382,7 +1388,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.0.3` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.0.3` has no explicit Enterprise 10.6 evidence; newer public `1.0.4` lists 10.6 but is not the selected verified pin",
           "id": "7557",
           "install_requires": [],
           "name": "Splunk_TA_Talos_Intelligence",
@@ -1393,7 +1399,7 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "1.0.3"
         }
       ],
@@ -2063,7 +2069,7 @@
     {
       "child_results": [
         {
-          "enterprise_compatibility": "supported",
+          "enterprise_compatibility": "conditional",
           "functional_status": "pending",
           "skill": "splunk-ai-assistant-setup"
         },
@@ -2256,7 +2262,7 @@
       ],
       "selected_packages": [
         {
-          "evidence": "selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.10.0` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.12.0` lists 10.6 but is not the selected verified pin",
           "id": "3449",
           "install_requires": [
             "263"
@@ -2664,7 +2670,7 @@
       "documented_skill_handoffs": [
         "splunk-app-install"
       ],
-      "enterprise_compatibility": "supported",
+      "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "pending",
@@ -2679,7 +2685,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `2.2.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `2.2.0` has no explicit Enterprise 10.6 evidence; newer public `2.4.1` lists 10.6 but is not the selected verified pin",
           "id": "7245",
           "install_requires": [],
           "name": "Splunk_AI_Assistant_Cloud",
@@ -2690,7 +2696,7 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": true,
+          "supports": false,
           "version": "2.2.0"
         }
       ],
@@ -3541,7 +3547,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.0.0` has no explicit Enterprise 10.6 evidence; newer public `4.0.1` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `4.0.0` has no explicit Enterprise 10.6 evidence; newer public `4.0.2` lists 10.6 but is not the selected verified pin",
           "id": "6254",
           "install_requires": [],
           "name": "Splunk_TA_github",
@@ -3949,7 +3955,7 @@
           "version": "1.1.0"
         },
         {
-          "evidence": "selected `1.2.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.2.0` has no explicit Enterprise 10.6 evidence; newer public `1.2.1` lists 10.6 but is not the selected verified pin",
           "id": "5478",
           "install_requires": [],
           "name": "Splunk_TA_checkpoint_log_exporter",
@@ -3960,7 +3966,7 @@
             "search-tier": "required",
             "universal-forwarder": "supported"
           },
-          "supports": true,
+          "supports": false,
           "version": "1.2.0"
         },
         {
@@ -4732,7 +4738,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `0.4.1` has no explicit Enterprise 10.6 evidence",
+          "evidence": "selected `0.4.1` has no explicit Enterprise 10.6 evidence; newer public `0.166.0` lists 10.6 but is not the selected verified pin",
           "id": "8704",
           "install_requires": [],
           "name": "splunk-connect-for-otlp",

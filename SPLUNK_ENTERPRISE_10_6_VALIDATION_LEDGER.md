@@ -12,7 +12,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `cisco-collaboration-setup` | delegated | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-cloud-control-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-data-fabric-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `cisco-scan-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
+| `cisco-scan-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-catalyst-ta-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-catalyst-enhanced-netflow-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-appdynamics-setup` | supported | partial | TA 3.2.1 installed and owning recommended configuration/completion passed (12 pass, optional analytics warning). Status, security, audit and license ingest, shipped dashboard UI and restart retention passed. All five temporary inputs/account/stored credential removed. Controller events unavailable in direct 24h/7d checks; tier/node and ABL panels empty in this tenant. Exact version, Linux OS and source qualifications retained. |
@@ -37,12 +37,12 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-appdynamics-security-ai-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-appdynamics-sap-agent-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `cisco-security-cloud-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `cisco-secure-access-setup` | supported | blocked | Exact selected package 7569 release 1.0.53 lacks explicit Enterprise10.6 vendor qualification in reviewed evidence. Current release 1.0.55 also omits10.6. No replacement pin or functional live pass is claimed. Next: Obtain a primary vendor statement for Enterprise 10.6 on selected release 1.0.53, or review a separately qualified release and its archive identity/checksum before changing the pin. Then run configured ingest and shipped-dashboard/no-dashboard completion checks. |
+| `cisco-secure-access-setup` | conditional | blocked | Exact selected package 7569 release 1.0.53 lacks explicit Enterprise10.6 vendor qualification in reviewed evidence. Current release 1.0.55 also omits10.6. No replacement pin or functional live pass is claimed. Next: Obtain a primary vendor statement for Enterprise 10.6 on selected release 1.0.53, or review a separately qualified release and its archive identity/checksum before changing the pin. Then run configured ingest and shipped-dashboard/no-dashboard completion checks. |
 | `cisco-webex-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-ucs-ta-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-secure-email-web-gateway-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-asa-ta-setup` | supported | pass | ASA6.1.2 install and controlled SC4S3.47.0 TCP/UDP ingest, canonical parsed fields, enabled shipped dashboard with populated main panels and successful optional CIM pivots, four-record restart persistence and owned asset/token cleanup passed. Existing internal diagnostics follow normal retention; real hardware variant unqualified. Reusable lab current/cohosted KV ready after reserving custom listener ports. |
-| `cisco-talos-intelligence-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
+| `cisco-talos-intelligence-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-spaces-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-dc-networking-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-intersight-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -72,7 +72,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-asset-risk-intelligence-setup` | conditional | blocked | Authenticated package retrieval returned HTTP 403 for 7180/1.2.2. This blocks the selected package path; compatibility metadata and other releases are separate results. Next: Supply entitled archive; validate ARI plus required platform/TAs, KV Store, indexes, dashboards and ES handoff. |
 | `splunk-attack-analyzer-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-uba-setup` | conditional | blocked | Authenticated package retrieval returned HTTP 403 for 4147/1.4.6. This blocks the selected package path; compatibility metadata and other releases are separate results. Next: Obtain a vendor-supported 10.6 release or explicit support statement; validate Kafka/ES ingestion only after compatibility and entitlement. |
-| `splunk-ai-assistant-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
+| `splunk-ai-assistant-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-ai-ml-toolkit-setup` | conditional | pass | Default owning-wrapper install/update selected AI Toolkit 6.0.2 and PSC 4.3.4, completed both restarts and returned 3 PASS, 0 WARN, 0 FAIL. The exact pair also passed fit/apply, populated model dashboard and restart persistence on Ubuntu 24.04 x86_64. Post-install readback confirmed versions, healthy KV Store and completed model/temporary-role cleanup. Vendor session metadata finding remains separately documented; later 6.1.0 is research only. External model and Agent Launchpad workflows are not qualified by this result. Next: Track vendor model-session metadata handling; qualify optional external runtimes only when their access is available. |
 | `splunk-mcp-server-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-admin-doctor` | supported | pass | Historical authenticated doctor run completed 340 checks; operational collection and evaluation passed on isolated Enterprise 10.6.0.5. Individual findings are health outputs, not vendor-app compatibility. |

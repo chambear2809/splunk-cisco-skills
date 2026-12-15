@@ -155,16 +155,21 @@ def test_docs_record_current_ta_source_contract_without_overstating_package_evid
     skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
     reference = (SKILL_ROOT / "reference.md").read_text(encoding="utf-8")
 
-    # Keep the reviewed pair distinct from the newer inspected listing default.
-    assert "both `3.2.44`" in skill
-    assert "`4.0.60`" in skill
-    assert "downloaded and inspected" in skill
+    registry = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())
+    app = next(a for a in registry["apps"] if a["app_name"] == "TA_cisco_catalyst")
+    text = " ".join(skill.split())
+    assert app["latest_verified_version"] == "3.2.44"
+    assert f"installer verified pin remain `{app['latest_verified_version']}`" in text
     assert "29 modular input types" in reference
+    assert "`4.0.60`" in text and "43-input contract" in text
+    assert "downloaded and inspected" in text
+    assert app["latest_release_version"] == "4.0.80"
+    assert f"version `{app['latest_release_version']}`, 44 input stanzas" in text
+    assert "onboarding workflow and dashboard pass live validation" in text
 
-    # Closing that gap must not turn into overstated evidence: the one surviving
-    # package gap still has to be recorded rather than silently dropped.
-    assert "no public release through `3.2.44` ships" in skill
-    assert "IOS-XE CLI" in skill
+    # Limit the missing-handler claim to the packages actually inspected.
+    assert "3.2.44 and 4.0.80 packages lack the IOS-XE CLI account and input handlers" in text
+    assert "stop the Beta CLI workflow when they are absent" in text
 
 
 def test_docs_cover_sdwan_device_scope_and_bfd_example() -> None:

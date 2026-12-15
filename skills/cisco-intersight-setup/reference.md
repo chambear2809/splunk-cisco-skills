@@ -4,6 +4,10 @@ Complete catalog of all data inputs, account fields, sourcetypes, and sizing.
 
 ## Platform Compatibility
 
+On December 15, 2026, [Splunkbase](https://splunkbase.splunk.com/app/7828) lists
+`3.3.1` as the default with Enterprise 10.6 support. Keep `3.1.1` until the
+physical-disk input, checkpoints, migration and dashboards are qualified.
+
 - Selected package: `3.1.1`; newly inspected candidate: `3.2.2` (2026-11-16).
 - Splunkbase default observed November 16, 2026: [`3.2.2`](https://splunkbase.splunk.com/app/7828).
 - The candidate release advertises Enterprise 10.5 and Cloud compatibility,

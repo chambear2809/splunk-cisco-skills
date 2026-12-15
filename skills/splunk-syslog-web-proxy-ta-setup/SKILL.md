@@ -8,7 +8,7 @@ description: "Use when the user asks to onboard, configure, render, or validate 
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
   splunk_enterprise_10_6: "conditional"
-  enterprise_compatibility_verified: "2026-11-16"
+  enterprise_compatibility_verified: "2026-12-15"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -16,6 +16,11 @@ metadata:
 # Syslog, Web, And Proxy Supported Add-on Setup
 
 ## Prerequisites
+
+The December 15, 2026 [Splunkbase release API](https://splunkbase.splunk.com/api/v1/app/5478/release/) no longer lists
+`Splunk_TA_checkpoint_log_exporter` 1.2.0. This reviewed pin is historical.
+Confirm package availability and independent approval for the exact platform
+before installation. The listing default 1.2.1 requires separate review.
 
 | Tool or access | Purpose | Verify |
 |---|---|---|

@@ -88,6 +88,8 @@ Splunkbase `8365`) and the companion Webex App dashboards
 
 ## Package Model
 
+The [Webex release API](https://splunkbase.splunk.com/api/v1/app/8365/release/) rejects Cloud installation of the reviewed add-on `1.4.3`. The listing default `1.6.1` has different Cloud placement and requires separate package and workflow review.
+
 Install public Splunkbase packages through `splunk-app-install` first. The
 normal workflow installs both the add-on and app, then this skill creates the
 dashboard indexes/macros and configures Webex REST accounts/inputs over Splunk

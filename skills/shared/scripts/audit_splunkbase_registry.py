@@ -72,7 +72,9 @@ PACKAGE_FACT_FIELDS = (
     "compatibility_status",
     "compatibility_classification",
     "target_product",
+    "production_status",
     *CLOUD_RELEASE_FIELDS,
+    *("verified_" + field for field in CLOUD_RELEASE_FIELDS),
 )
 
 
@@ -550,52 +552,83 @@ def audit_offline(apps: list[dict[str, Any]], target: str) -> list[dict[str, Any
                     "message": f"{status} does not match platform_versions for {target}",
                 }
             )
-        if "cloud_compatible" in app:
-            if not isinstance(app.get("cloud_compatible"), bool):
+        split = app.get("latest_verified_version") != app.get("latest_release_version")
+        historical = (
+            app.get("verified_release_evidence_status") == HISTORICAL_ONLY_STATUS
+        )
+        cloud_declared = any(
+            prefix + field in app
+            for prefix in ("", "verified_")
+            for field in CLOUD_RELEASE_FIELDS
+        )
+        for prefix in ("", "verified_"):
+            if not cloud_declared:
+                break
+            fields = [prefix + field for field in CLOUD_RELEASE_FIELDS]
+            if prefix and (not split or historical):
+                if any(field in app for field in fields):
+                    findings.append(
+                        {
+                            "id": app_id,
+                            "severity": "error",
+                            "field": fields[0],
+                            "message": "requires a distinct, reproducible verified release",
+                        }
+                    )
+                continue
+            compatible = app.get(fields[0])
+            if not isinstance(compatible, bool):
                 findings.append(
                     {
                         "id": app_id,
                         "severity": "error",
-                        "field": "cloud_compatible",
-                        "message": "must be boolean when explicitly declared",
+                        "field": fields[0],
+                        "message": "must be boolean for this release",
                     }
                 )
-            for field in ("install_method_single", "install_method_distributed"):
-                if not isinstance(app.get(field), str) or not app[field].strip():
+            for field in fields[1:]:
+                value = app.get(field)
+                if not isinstance(value, str) or not value.strip():
                     findings.append(
                         {
                             "id": app_id,
                             "severity": "error",
                             "field": field,
-                            "message": "must be a non-empty string when cloud_compatible is declared",
+                            "message": "must be a non-empty install method",
                         }
                     )
-            if app.get("cloud_compatible") is False:
-                for field in ("install_method_single", "install_method_distributed"):
-                    value = app.get(field)
-                    if isinstance(value, str) and value.strip() and value != "rejected":
-                        findings.append(
-                            {
-                                "id": app_id,
-                                "severity": "error",
-                                "field": field,
-                                "message": "must be rejected when cloud_compatible is false",
-                            }
-                        )
-        else:
-            for field in ("install_method_single", "install_method_distributed"):
-                if field in app and (
-                    not isinstance(app.get(field), str) or not app[field].strip()
-                ):
+                elif compatible is False and value != "rejected":
                     findings.append(
                         {
                             "id": app_id,
                             "severity": "error",
                             "field": field,
-                            "message": "must be a non-empty string when explicitly declared",
+                            "message": "must be rejected when Cloud placement is false",
                         }
                     )
-        if app.get("latest_verified_version") != app.get("latest_release_version"):
+        if (
+            not split
+            and "verified_platform_versions" in app
+            and app["verified_platform_versions"] != platforms
+        ):
+            findings.append(
+                {
+                    "id": app_id,
+                    "severity": "error",
+                    "field": "verified_platform_versions",
+                    "message": "must match platform_versions for the same release",
+                }
+            )
+        if historical and app.get("verified_platform_versions"):
+            findings.append(
+                {
+                    "id": app_id,
+                    "severity": "error",
+                    "field": "verified_platform_versions",
+                    "message": "historical releases cannot claim public platform evidence",
+                }
+            )
+        if split:
             verified_platforms = app.get("verified_platform_versions")
             if not isinstance(verified_platforms, list) or not all(
                 isinstance(item, str) for item in verified_platforms
@@ -665,10 +698,10 @@ def expected_release_facts(app: dict[str, Any], *, verified: bool) -> dict[str, 
         "release_date": app.get(f"{prefix}_date"),
         "platform_versions": platforms,
     }
-    if not verified or not split:
-        result.update(
-            {field: app[field] for field in CLOUD_RELEASE_FIELDS if field in app}
-        )
+    cloud_prefix = "verified_" if verified and split else ""
+    for field in CLOUD_RELEASE_FIELDS:
+        if cloud_prefix + field in app:
+            result[field] = app[cloud_prefix + field]
     return result
 
 
@@ -993,6 +1026,10 @@ def audit_live(apps: list[dict[str, Any]], target: str, max_workers: int) -> tup
                 "verified_platform_versions",
                 [],
             )
+            for field in CLOUD_RELEASE_FIELDS:
+                key = "verified_" + field
+                if key in app:
+                    comparisons[key] = (live.get("verified_release_facts") or {}).get(field)
         has_verified_source = bool(live.get("verified_release_facts"))
         declared_historical = (
             app.get("verified_release_evidence_status") == HISTORICAL_ONLY_STATUS
@@ -1067,14 +1104,10 @@ def evidence_entry(app: dict[str, Any], live: dict[str, Any]) -> dict[str, Any]:
         if verified_from_api
         else HISTORICAL_ONLY_STATUS
     )
-    for facts, include_cloud in ((latest, True), (verified, not split)):
-        if not include_cloud:
-            for field in CLOUD_RELEASE_FIELDS:
+    for facts, prefix in ((latest, ""), (verified, "verified_" if split else "")):
+        for field in CLOUD_RELEASE_FIELDS:
+            if prefix + field not in app:
                 facts.pop(field, None)
-        else:
-            for field in CLOUD_RELEASE_FIELDS:
-                if field not in app:
-                    facts.pop(field, None)
     return {
         "splunkbase_id": str(app["splunkbase_id"]),
         "app_name": app["app_name"],

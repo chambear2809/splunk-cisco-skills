@@ -57,7 +57,7 @@ def package_evidence(app: dict[str, object]) -> str:
     if verified and (verified != release or not release):
         details.append(f"verified {verified}: {verified_status}")
     if app["cloud_compatible"] is False:
-        details.append("Cloud install: rejected")
+        details.append("Selected Cloud install: rejected")
     return f"{relationship}: {identity} ({'; '.join(details)})"
 
 

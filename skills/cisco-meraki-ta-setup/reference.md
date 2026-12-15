@@ -196,3 +196,34 @@ Configured in `local/splunk_ta_cisco_meraki_settings.conf`:
 `validate.sh --completion` (alias `--strict`) turns absent account, enabled
 input, event/sourcetype, required index, dashboard macro, and dashboard view
 evidence into failures. The no-flag validator remains diagnostic.
+
+## 2026-12-15 SCAN Sourcetype Reconciliation
+
+The drift report adds exact Meraki names that must be reconciled with the
+reviewed `3.5.0` pin. The pin's documented API inputs above remain the setup
+contract. The following additions are **discovery-only exact tokens** until the
+installed archive or observed events confirms them; do not invent events or
+change API input sourcetypes to match the catalog.
+
+| Collection path | Added sourcetypes (verbatim) | Operator guidance |
+|---|---|---|
+| Meraki custom/API output | `meraki:custom` | Discovery-only. Search for it after enabling a bounded API input; validate JSON fields, organization, account, index, and recent `_time`. Keep the input's reviewed sourcetype unless the installed package explicitly documents this token. |
+| Meraki syslog | `meraki:syslog`, `meraki:syslog:airmarshal`, `meraki:syslog:events`, `meraki:syslog:flows`, `meraki:syslog:security`, `meraki:syslog:unknown`, `meraki:syslog:urls` | Discovery-only and **syslog, not Dashboard API polling**. Configure Meraki network/syslog delivery to a customer-managed receiver/SC4S or HEC path, preserve the sender/network metadata, and validate transport plus event parsing. `meraki:syslog:unknown` is a quarantine signal to investigate, not a dashboard target. Do not enable these by adding API inputs. |
+
+### Safe validation and dashboard gate
+
+Replace `<target_index>` with the approved index and check recent events:
+
+```spl
+| tstats count as events max(_time) as last_event where index=<target_index> earliest=-24h sourcetype IN ("meraki:custom","meraki:syslog","meraki:syslog:airmarshal","meraki:syslog:events","meraki:syslog:flows","meraki:syslog:security","meraki:syslog:unknown","meraki:syslog:urls") by index sourcetype
+| eval last_event=strftime(last_event, "%Y-%m-%d %H:%M:%S %Z")
+| sort index sourcetype
+```
+
+For API evidence, also run the documented account/input validator and confirm
+the organization, region, rate limit, and target `meraki` index. For syslog,
+prove receiver/HEC delivery and inspect representative fields before relying
+on dashboards. Finish with `validate.sh --completion`: the package view must be
+visible, `meraki_index` must resolve to the target index, and dashboard searches
+must return recent data. A catalog-only token is not proof of reviewed pin
+support or dashboard compatibility.

@@ -136,6 +136,11 @@ catalog. Keep these explicit when planning MCP client setup:
   Galileo MCP tool. Hand off readiness, enablement, and console evidence to
   `splunk-agent-observability-platform-setup` (or `splunk-agent-observability-setup` for SAO
   tenants).
+- The November 24, 2026 [SaaS](https://agent-observability-docs.splunk.com/release-notes-saas)
+  and [on-premises](https://agent-observability-docs.splunk.com/release-notes)
+  releases add alert history and dashboard sharing controls. Use the console to
+  verify evaluation windows and editor permissions. Validate generally available
+  distributed tracing through the SDK or OpenTelemetry.
 - Global dashboards span projects and log streams in the console. The documented
   public Trends API remains project/log-stream scoped, so do not claim global
   dashboard CRUD automation; hand off UI readiness and evidence.
