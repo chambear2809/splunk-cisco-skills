@@ -35,7 +35,7 @@ metadata:
 
 - The user asks for Splunk-supported add-on coverage, supported-addons gap analysis, Unix or Linux add-on setup,
   database add-ons, Microsoft Exchange, Microsoft SCOM, NetApp ONTAP, Carbon Black, Symantec Endpoint Protection,
-  Splunk_TA_nix,.
+  Splunk_TA_nix and Splunk_TA_Linux.
 - Preview and review the splunk supported addons setup workflow before any live apply phase.
 - Diagnose failed prerequisites, generated assets, configuration, or validation evidence.
 
@@ -95,6 +95,13 @@ Package-verified handoffs also cover selected database, Microsoft
 infrastructure, NetApp ONTAP, web/proxy/syslog, cloud, endpoint, and security
 appliance add-ons. Unresolved entries remain install-only handoffs instead of
 invented configuration.
+
+For catalog-only packages, resolve the name or numeric ID and read the
+inspected release, input notes, views and validation steps in `handoff-plan.md`.
+The 14 unsupported historical entries are for existing-deployment assessment
+only. Their generated scripts refuse installation. For the other entries,
+review the selected release and platform before installation. A remote URL
+requires its expected SHA-256. See the [package evidence](../../docs/splunkbase-catalog-only-package-review-2026-12-18.md).
 
 ## What It Does
 

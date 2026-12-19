@@ -185,7 +185,7 @@ def make_ta_package(
     tmp_path: Path,
     *,
     root: str = "Splunk_TA_otel",
-    version: str = "0.158.0",
+    version: str = "0.167.0",
     token_style: str = "current",
     token_default: str = "",
     linux: bool = True,
@@ -3589,7 +3589,7 @@ def test_ta_current_package_render_inspects_package_and_modular_stanza(tmp_path:
     assert "'two words'" in template
 
     audit = (output_dir / "ta/package-audit.md").read_text(encoding="utf-8")
-    assert "Latest audited release: `0.158.0`" in audit
+    assert "Latest audited release: `0.167.0`" in audit
     assert "Published" not in audit
     assert "Package flavor: `multi-os`" in audit
     assert "Token field style: `current`" in audit
@@ -3599,7 +3599,7 @@ def test_ta_current_package_render_inspects_package_and_modular_stanza(tmp_path:
 
     metadata = json.loads((output_dir / "ta/metadata.json").read_text(encoding="utf-8"))
     assert metadata["splunkbase"]["splunkbase_app_id"] == "7125"
-    assert metadata["splunkbase"]["latest_version"] == "0.158.0"
+    assert metadata["splunkbase"]["latest_version"] == "0.167.0"
     assert metadata["splunkbase"]["fips_compatible"] is False
     assert metadata["splunkbase"]["fedramp_status"] == "not_documented"
     assert metadata["packages"][0]["dashboard_evidence"]["ships_prebuilt_dashboards"] is False
@@ -4447,20 +4447,19 @@ def test_ta_universal_forwarder_target_and_metadata_rejections(tmp_path: Path) -
     )
     assert version_104_accepted.returncode == 0, version_104_accepted.stdout
 
-    # 0.158.0 lists 10.5, so the top listed train is now accepted. The
-    # post-ceiling case below still proves an unlisted train is refused.
-    version_105_accepted = run_setup(
+    # Accept the lab patch release and reject an unlisted train.
+    version_106_accepted = run_setup(
         "--render-ta",
         "--realm",
         "us0",
         "--ta-package-path",
         str(package),
         "--splunk-version",
-        "10.5.0",
+        "10.6.2.5",
         "--output-dir",
         str(output_dir),
     )
-    assert version_105_accepted.returncode == 0, version_105_accepted.stdout
+    assert version_106_accepted.returncode == 0, version_106_accepted.stdout
 
     version_post_ceiling = run_setup(
         "--render-ta",

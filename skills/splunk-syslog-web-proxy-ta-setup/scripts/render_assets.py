@@ -36,7 +36,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "NGINX",
         "app": "Splunk_TA_nginx",
         "id": "3258",
-        "version": "3.3.1",
+        "version": "3.3.2",
         "transport": "local_file_uf",
         "index_arg": "index",
         "sourcetypes": [
@@ -137,7 +137,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Check Point Log Exporter",
         "app": "Splunk_TA_checkpoint_log_exporter",
         "id": "5478",
-        "version": "1.2.0",
+        "version": "1.2.1",
         "transport": "sc4s_syslog",
         "index_arg": "syslog_index",
         "sourcetypes": ["cp_log", "cp_log:syslog"],
@@ -146,7 +146,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "F5 BIG-IP",
         "app": "Splunk_TA_f5-bigip",
         "id": "2680",
-        "version": "7.0.0",
+        "version": "7.0.1",
         "transport": "sc4s_syslog_or_api",
         "index_arg": "syslog_index",
         "sourcetypes": [
@@ -154,6 +154,19 @@ PROFILES: dict[str, dict[str, Any]] = {
             "f5:bigip:asm:syslog",
             "f5:bigip:apm:syslog",
             "f5:telemetry:json",
+            "f5:bigip:ltm:locallb:icontrol",
+            "f5:bigip:ltm:locallb:pool:icontrol",
+            "f5:bigip:gtm:globallb:icontrol",
+            "f5:bigip:networking:icontrol",
+            "f5:bigip:management:icontrol",
+            "f5:bigip:management:device:icontrol",
+            "f5:bigip:management:usermanagement:icontrol",
+            "f5:bigip:networking:interfaces:icontrol",
+            "f5:bigip:networking:adminip:icontrol",
+            "f5:bigip:system:systeminfo:icontrol",
+            "f5:bigip:system:statistics:icontrol",
+            "f5:bigip:system:disk:icontrol",
+            # Legacy aliases retained for the reviewed 7.0.1 pin.
             "f5:bigip:ltm:icontrol",
             "f5:bigip:system:icontrol",
         ],
@@ -162,7 +175,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Citrix NetScaler",
         "app": "Splunk_TA_citrix-netscaler",
         "id": "2770",
-        "version": "8.2.4",
+        "version": "8.2.5",
         "transport": "sc4s_syslog_or_api",
         "index_arg": "syslog_index",
         "sourcetypes": [
@@ -179,7 +192,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Infoblox",
         "app": "Splunk_TA_infoblox",
         "id": "2934",
-        "version": "2.2.0",
+        "version": "2.2.1",
         "transport": "sc4s_syslog",
         "index_arg": "syslog_index",
         "sourcetypes": [
@@ -292,6 +305,33 @@ def render_inputs(args: argparse.Namespace, products: list[str]) -> str:
                 f"index = {index_for(args, product)}",
                 "",
             ]
+        if product == "nginx":
+            lines += [
+                "# Optional NGINX Plus status API input (Splunk_TA_nginx package input).",
+                "# Configure host and encrypted credentials in Splunk before enabling.",
+                "[nginx_status://nginx_plus_status]",
+                "disabled = 1",
+                "host_name =",
+                "nginx_plus_types = processes,connections,slabs,http,stream,resolvers,ssl",
+                "nginx_username =",
+                "nginx_pwd =",
+                "sourcetype = nginx:plus:api",
+                "interval = 30",
+                f"index = {index_for(args, product)}",
+                "",
+            ]
+    if "f5" in products:
+        lines += [
+            "# Optional F5 BIG-IP iControl/API input (Splunk_TA_f5-bigip package input).",
+            "# Configure named servers/templates and encrypted HEC destination in Splunk before enabling.",
+            "[f5_task://f5_api_collection]",
+            "disabled = 1",
+            "servers =",
+            "templates =",
+            "hec_name =",
+            "splunk_host =",
+            "",
+        ]
     if len(lines) == 3:
         lines.append("# No local file or Windows UF profiles selected.")
     return "\n".join(lines).rstrip() + "\n"
@@ -431,6 +471,16 @@ def render_account_setup(args: argparse.Namespace, products: list[str]) -> str:
         "",
         f"SC4S/syslog defaults use port `{args.syslog_port}` and index `{args.syslog_index}` unless overridden.",
     ]
+    if "nginx" in products:
+        lines += [
+            "",
+            "NGINX Plus API: configure the `nginx_status://nginx_plus_status` input with an encrypted account and enable it only after the NGINX Plus `/api` endpoint is reachable.",
+        ]
+    if "f5" in products:
+        lines += [
+            "",
+            "F5 iControl/API: configure named `servers`, `templates`, and encrypted `hec_name`/`splunk_host` values for `f5_task://f5_api_collection`; the disabled stub does not contain credentials.",
+        ]
     return "\n".join(lines).rstrip() + "\n"
 
 

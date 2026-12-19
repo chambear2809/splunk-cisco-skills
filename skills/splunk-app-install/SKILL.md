@@ -108,6 +108,11 @@ This applies to both Splunk Cloud and Splunk Enterprise targets.
   archive paths, top-level app identity, `[package] id`, and `[launcher] version`
   are inspected and the resolved exact version is compatibility-checked again.
   For remote hosts, local packages are staged over SSH first.
+- ITSI 5.0.3 (1841) is a 19-app bundle. The archive inspector recognizes
+  the exact publisher digest and member identities. Generic REST upload and
+  bundle delivery stop before installation because they cannot stage all
+  required apps together. Follow the [ITSI procedure](../splunk-itsi-setup/SKILL.md)
+  for the licensed target.
 - For known Cisco packages, the installer auto-resolves the Splunkbase ID and
   license-ack URL from `skills/shared/app_registry.json`.
 - Known registry packages are checked against the target Splunk minor before

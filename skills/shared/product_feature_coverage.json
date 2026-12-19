@@ -26,6 +26,7 @@
         "admin.webex.com",
         "appomni.com",
         "developer.cisco.com",
+        "docs.crossworkassurance.cisco.com",
         "is4s.s3.amazonaws.com",
         "isovalent.com",
         "meraki.cisco.com",
@@ -47,9 +48,9 @@
           ]
         }
       ],
-      "feature_count": 86,
-      "feature_ids_sha256": "505daf0592c0d825caa4b80a4abfadc1e5718f263ae7dc4bcadb49538c863dea",
-      "feature_contracts_sha256": "4a34158e4c7f93c0fb48d05c507e08f6b92b3f778944b4214a2c3b91946fe12b",
+      "feature_count": 87,
+      "feature_ids_sha256": "5e3e999c21385e50c3e583094af402dfe71734615ce8424238f218a62deb6274",
+      "feature_contracts_sha256": "4f260e27b5b68c601b85b0db3e197e014100fae919921271e83f43925d62cb33",
       "require_row_boundary_statuses": [
         "no_plans_available",
         "partial",
@@ -427,7 +428,7 @@
       ],
       "feature_count": 81,
       "feature_ids_sha256": "8270f4996862ee7883a08b9ec334219ba0dc572c41bc6268a88f1844d4b6e05b",
-      "feature_contracts_sha256": "6d7f6c6623c9a6177f7ed63b7b8ed0a313b6d38c7d2b61cdd24ecd8547fc0bf9",
+      "feature_contracts_sha256": "ec5d03b8cbad68302696b6b4d2ef236b9d234dffc2a7ac850f0cbe4e2e4b5add",
       "status_contracts": {
         "first_class_profile": {
           "coverage_status": "delegated_apply",
@@ -439,7 +440,7 @@
         },
         "install_only_handoff": {
           "coverage_status": "handoff",
-          "automation_boundary": "The generic route covers package delivery only; input configuration and data readiness remain official-documentation/operator handoffs."
+          "automation_boundary": "The router provides package evidence and validation guidance. Historical routes block installation. Other routes require independent package approval and operator-managed configuration."
         },
         "manual_gap": {
           "coverage_status": "manual_gap",

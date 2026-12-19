@@ -6,8 +6,8 @@ compatibility: >-
   entitlement, topology, and customer-managed runtime guardrails; self-managed
   paths use the separate Enterprise 10.6 compatibility contract.
 metadata:
-  splunk_enterprise_10_6: "supported"
-  enterprise_compatibility_verified: "2026-11-16"
+  splunk_enterprise_10_6: "conditional"
+  enterprise_compatibility_verified: "2026-12-15"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -15,6 +15,11 @@ metadata:
 # Cisco Secure Access Setup
 
 ## Prerequisites
+
+The December 15, 2026 [Splunkbase release API](https://splunkbase.splunk.com/api/v1/app/5558/release/) no longer lists
+`cisco-cloud-security` 1.0.60. This reviewed pin is historical.
+Confirm package availability and independent approval for the exact platform
+before installation. The listing default 1.0.61 requires separate review.
 
 | Tool or access | Purpose | Verify |
 |---|---|---|
@@ -89,13 +94,13 @@ Secure Access Add-on for Splunk** (`TA-cisco-cloud-security-addon`).
 
 ## Package Model
 
-**Pull from Splunkbase first (latest version), fall back to `splunk-ta/`.**
+**Use the repo-reviewed package pins by default; inspect newer Splunkbase releases separately.**
 Use the setup script with `--install` to install add-on ID `7569` and app ID
 `5558`. The shared installer falls back to local packages
 `cisco-secure-access-add-on-for-splunk_*` and
 `cisco-secure-access-app-for-splunk_*` when needed.
 
-Splunkbase listed `1.0.57` as the add-on default on November 16, 2026 ([listing](https://splunkbase.splunk.com/app/7569)). Verify the installed package contract before relying on version-specific setup details.
+Splunkbase listed `1.0.57` as the add-on default on December 18, 2026 ([listing](https://splunkbase.splunk.com/app/7569)). Its release metadata documents v17/v16 log support, S3 log-rotation proxy support, and updated CIM mapping. Verify the installed package contract before relying on version-specific setup details.
 
 The app hosts dashboards and account/settings endpoints. The add-on is required
 for Secure Access, Umbrella, and Cloudlock event-log ingestion and index

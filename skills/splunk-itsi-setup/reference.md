@@ -1,8 +1,8 @@
 # Splunk ITSI Setup — Reference
 
 Operational reference for the install-and-validate workflow exposed by
-[`SKILL.md`](SKILL.md). The skill installs the **Splunk IT Service
-Intelligence** (ITSI) bundle and verifies the post-install state. Live ITSI
+[`SKILL.md`](SKILL.md). The skill prepares the **Splunk IT Service
+Intelligence** (ITSI) bundle handoff and verifies the post-install state. Live ITSI
 content management (entities, services, KPIs, NEAPs, content packs, service
 trees) lives in the separate `splunk-itsi-config` skill.
 
@@ -13,8 +13,8 @@ trees) lives in the separate `splunk-itsi-config` skill.
 | Product name | Splunk IT Service Intelligence |
 | Premium license | Required (separate from Splunk Enterprise license) |
 | Splunkbase listing | [App ID 1841](https://splunkbase.splunk.com/app/1841) |
-| Repository-verified package | `5.0.2`, build 117138 (`SA-ITOA`), SHA-256 `88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b` |
-| Current public release | `5.0.2` (Splunkbase lists Enterprise 10.6, 10.5, 10.4, 10.3, and 10.2) |
+| Repository-verified package | `5.0.3`, build 121206 (`SA-ITOA`), SHA-256 `87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219` |
+| Current public release | `5.0.3` (Splunkbase lists Enterprise 10.4 through 10.9) |
 | Primary internal app | `SA-ITOA` (the engine; UI ships in `itsi`) |
 | Bundled apps | `SA-ITOA`, `itsi`, `SA-UserAccess`, `SA-ITSI-Licensechecker`, plus optional `DA-ITSI-*` content packs |
 | Deployment placement | Search-tier role (search head, SHC member via deployer) |
@@ -25,7 +25,9 @@ Refer to Splunk Docs for canonical version compatibility:
 - [Splunk products version compatibility matrix](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix)
 - [Plan your ITSI deployment, including Splunk Cloud requirements](https://help.splunk.com/en/splunk-it-service-intelligence/splunk-it-service-intelligence/install-and-upgrade/5.0/planning/plan-your-itsi-deployment)
 
-The shared installer defaults to verified `5.0.2`. Package identity and
+The shared installer defaults to verified `5.0.3`. Generic bundle and REST
+upload of the multi-app archive are rejected because they omit packaged apps.
+Use the reviewed multi-app extraction handoff. Package identity and
 checksum verification do not validate every native-object or content-pack
 workflow; review ITSI 5.0 contracts before using `splunk-itsi-config`. Although
 ITSI 5.0.x is supported on Enterprise 10.6, postpone the cohosted PostgreSQL
@@ -50,7 +52,7 @@ upgrade procedure.
 
 | Aspect | Splunk Enterprise | Splunk Cloud |
 |---|---|---|
-| Install path | Splunkbase → REST `/services/apps/local` (or Deployer bundle for SHC) | ACS `apps install` for Victoria-eligible stacks; otherwise Splunk Cloud Support |
+| Install path | Splunkbase → REST `/services/apps/local` (or Deployer bundle for SHC) | Coordinate the multi-app install with Splunk Cloud Support |
 | Restart | Always required after install | ACS reports `restartRequired=true`; only call `acs restart current-stack` when set |
 | KV Store sizing | Operator-managed | Stack-managed; review with Splunk Cloud Support before enabling many KPIs |
 | Backup / restore | Local `splunk backup` workflow | Stack-managed; no operator-side backup steps |
@@ -95,8 +97,8 @@ The validator confirms presence of these signals:
 5. **Restart semantics.** Enterprise: `splunk restart` on the search head
    (members via SHC deployer push). Cloud: `acs status current-stack` first,
    only restart when ACS asks.
-6. **ITSI 5.0 boundary.** ITSI `5.0.2` package identity is checksum-verified
-   and Splunkbase lists Enterprise 10.6 support. Native-object and content-pack
+6. **ITSI 5.0 boundary.** ITSI `5.0.3` package identity is checksum-verified
+   and Splunkbase lists Enterprise 10.4 through 10.9 support. Native-object and content-pack
    workflows still require review; do not promote 4.21.2 configuration
    assumptions to 5.0 without validation. Defer 10.6's cohosted KV Store
    migration while ITSI 5.0.x requires it.
@@ -105,7 +107,7 @@ The validator confirms presence of these signals:
 
 | Symptom | Likely cause | Action |
 |---|---|---|
-| `SA-ITOA` missing after install | Splunkbase package didn't unpack into `etc/apps` (permissions, low disk) | Re-run `splunk-app-install` with `--source local` and the cached package |
+| `SA-ITOA` missing after install | The multi-app handoff did not unpack into `etc/apps` (permissions, low disk) | Restore the reviewed 19-app bundle into `etc/apps`, start Splunk as its service owner, and run `validate.sh` |
 | `validate.sh` reports KV Store down | KV Store didn't restart after upgrade | `splunk start kvstore` (Enterprise) or open a ticket (Cloud) |
 | ITSI UI 500s on first open | License not applied or KV Store not seeded | Apply ITSI license; then `validate.sh` again |
 | ACS install rejects ITSI | Stack is Classic or non-Victoria | File a Splunk Cloud Support case; do not attempt private upload |

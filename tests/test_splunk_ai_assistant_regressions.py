@@ -28,7 +28,10 @@ class SplunkAIAssistantRegressionTests(ShellScriptRegressionBase):
         # 2.2.0 was downloaded, unpacked, and inspected. The public release has since
         # advanced, so retain the verified pin until the newer package is reviewed.
         self.assertEqual(app["latest_verified_version"], "2.2.0")
-        self.assertEqual(app["latest_release_version"], "2.3.6")
+        self.assertIn(app["latest_release_version"], skill_text)
+        self.assertIn(app["latest_release_version"], reference_text)
+        self.assertEqual(app["verified_release_evidence_status"], "historical-review-only-not-currently-reproducible")
+        self.assertNotIn("also the current public release", skill_text + reference_text)
         self.assertEqual(app["min_splunk_version"], "9.3")
         self.assertIn("formerly", skill_text)
         self.assertIn("Splunk AI Assistant for SPL", skill_text)
@@ -53,122 +56,30 @@ class SplunkAIAssistantRegressionTests(ShellScriptRegressionBase):
         self.assertIn('python3 - "${PROXY_URL}" "${PROXY_USERNAME}" 3<<<"${proxy_password}"', script_text)
         self.assertIn("os.fdopen(3", script_text)
 
-    def test_cloud_install_uses_acs_without_preinstall_rest_auth(self) -> None:
+    def test_cloud_install_blocks_historical_default_before_mutation(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
-            tmp_path = Path(tmpdir)
-            bin_dir = tmp_path / "bin"
-            bin_dir.mkdir()
-            credentials_file = tmp_path / "credentials"
-            acs_log = tmp_path / "acs.log"
-            curl_log = tmp_path / "curl.log"
-
-            write_executable(
-                bin_dir / "acs",
-                """\
-                #!/usr/bin/env python3
-                import json
-                import os
-                import sys
-                from pathlib import Path
-
-                args = sys.argv[1:]
-                if args[:2] == ["--format", "structured"]:
-                    args = args[2:]
-                if args[:2] == ["--server", "https://staging.admin.splunk.com"]:
-                    args = args[2:]
-
-                cmd = " ".join(args)
-                with Path(os.environ["ACS_LOG"]).open("a", encoding="utf-8") as handle:
-                    handle.write(cmd + "\\n")
-
-                if cmd == "config current-stack":
-                    print("Stack: example-stack")
-                    print("Current Search Head: sh-i-123")
-                    raise SystemExit(0)
-                if cmd == "apps list --splunkbase --count 100 --offset 0":
-                    print(json.dumps({"apps": []}))
-                    raise SystemExit(0)
-                if cmd.startswith("apps install splunkbase --splunkbase-id 7245"):
-                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": "2.2.0", "status": "installed"}))
-                    raise SystemExit(0)
-                if cmd == "apps describe Splunk AI Assistant for SPL":
-                    print(json.dumps({"name": "Splunk AI Assistant for SPL", "version": "2.2.0", "status": "installed"}))
-                    raise SystemExit(0)
-                if cmd == "status current-stack":
-                    print(json.dumps({"infrastructure": {"status": "Ready"}, "messages": {"restartRequired": False}}))
-                    raise SystemExit(0)
-
-                raise SystemExit(0)
-                """,
-            )
-            write_executable(
-                bin_dir / "curl",
-                """\
-                #!/usr/bin/env python3
-                import os
-                import sys
-                from pathlib import Path
-
-                args = sys.argv[1:]
-                url = ""
-                for arg in args:
-                    if arg.startswith("http://") or arg.startswith("https://"):
-                        url = arg
-
-                with Path(os.environ["CURL_LOG"]).open("a", encoding="utf-8") as handle:
-                    handle.write(url + "\\n")
-
-                if url.endswith("/services/auth/login"):
-                    raise SystemExit(99)
-                if url in ("https://checkip.amazonaws.com", "https://api.ipify.org"):
-                    raise SystemExit(0)
-
-                raise SystemExit(0)
-                """,
-            )
-            write_executable(
-                bin_dir / "nc",
-                """\
-                #!/usr/bin/env bash
-                exit 0
-                """,
-            )
-
-            credentials_file.write_text(
-                textwrap.dedent(
-                    """\
-                    SPLUNK_PLATFORM="cloud"
-                    SPLUNK_CLOUD_STACK="example-stack"
-                    ACS_SERVER="https://staging.admin.splunk.com"
-                    STACK_TOKEN="token"
-                    STACK_USERNAME="stack-user"
-                    STACK_PASSWORD="stack-pass"
-                    SPLUNK_SEARCH_API_URI="https://example-stack.stg.splunkcloud.com:8089"
-                    SPLUNK_URI="${SPLUNK_SEARCH_API_URI}"
-                    """
-                ),
+            root = Path(tmpdir)
+            credentials = root / "credentials"
+            credentials.write_text(
+                'SPLUNK_PLATFORM="cloud"\nSPLUNK_CLOUD_STACK="example-stack"\n',
                 encoding="utf-8",
             )
-
-            env = os.environ.copy()
-            env["PATH"] = f"{bin_dir}:{env['PATH']}"
-            env["ACS_LOG"] = str(acs_log)
-            env["CURL_LOG"] = str(curl_log)
-            env["SPLUNK_CREDENTIALS_FILE"] = str(credentials_file)
-            env["SPLUNK_SKIP_ALLOWLIST"] = "true"
-
-            # The verified pin is now current public 2.2.0, so the default path
-            # reaches ACS with no version override.
+            credentials.chmod(0o600)
+            for tool in ("acs", "curl"):
+                write_executable(root / tool, '#!/bin/sh\ntouch "$PROBE_LOG"\nexit 1\n')
+            probe = root / "external-call"
+            env = {
+                **os.environ,
+                "PATH": f"{root}:{os.environ['PATH']}",
+                "SPLUNK_CREDENTIALS_FILE": str(credentials),
+                "PROBE_LOG": str(probe),
+            }
             result = self.run_script(
-                "skills/splunk-ai-assistant-setup/scripts/setup.sh",
-                "--install",
-                env=env,
+                "skills/splunk-ai-assistant-setup/scripts/setup.sh", "--install", env=env,
             )
-
-            self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
-            self.assertIn("apps install splunkbase --splunkbase-id 7245", acs_log.read_text(encoding="utf-8"))
-            curl_output = curl_log.read_text(encoding="utf-8") if curl_log.exists() else ""
-            self.assertNotIn("/services/auth/login", curl_output)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("version 2.2.0 is historical-review-only", result.stdout + result.stderr)
+            self.assertFalse(probe.exists())
 
     def test_submit_onboarding_normalizes_region_and_auto_validates(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

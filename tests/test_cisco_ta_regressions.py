@@ -128,6 +128,16 @@ class CiscoTARegressionTests(ShellScriptRegressionBase):
             self.assertEqual(syslog_result.returncode, 0, msg=syslog_result.stdout + syslog_result.stderr)
             self.assertIn("Configuring Cisco Secure Firewall Syslog via secure_firewall_syslog", syslog_result.stdout)
 
+            json_syslog = self.run_script(
+                "skills/cisco-security-cloud-setup/scripts/configure_product.sh",
+                "--product", "secure_firewall_json_syslog",
+                "--set", "type", "udp",
+                "--set", "port", "5514",
+                "--set", "event_types", "connection,security",
+                env=env,
+            )
+            self.assertEqual(json_syslog.returncode, 0, msg=json_syslog.stdout + json_syslog.stderr)
+
             cii_result = self.run_script(
                 "skills/cisco-security-cloud-setup/scripts/configure_product.sh",
                 "--product",
@@ -186,6 +196,9 @@ class CiscoTARegressionTests(ShellScriptRegressionBase):
                 "SecureFirewall_Syslog_Default",
                 state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_sfw_syslog_input"],
             )
+            json_handler = state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_sfw_json_syslog_input"]
+            self.assertIn("SecureFirewall_JSON_Syslog_Default", json_handler)
+            self.assertIn("cisco:ftd:syslog:json", json.dumps(json_handler))
             self.assertIn(
                 "CII_Webhook_Default",
                 state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_cii_input"],
@@ -1792,6 +1805,37 @@ rest_create_input() { printf '%s\t%s\n' "$4" "$6" >> "$CURL_LOG"; }
                 self.assertEqual(fields["interval"], [expected], msg=name)
                 if name in ("cisco_meraki_airmarshal", "cisco_meraki_audit"):
                     self.assertEqual(fields["start_from_days_ago"], ["7"])
+
+    def test_meraki_current_package_only_inputs_are_documented(self):
+        skill = (REPO_ROOT / "skills/cisco-meraki-ta-setup/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        reference = (
+            REPO_ROOT / "skills/cisco-meraki-ta-setup/reference.md"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("49 input stanzas and 48 shipped views", skill)
+        self.assertIn("851652e2bc6bb730e553bacb5837393317182414adaafd4cdaede4fbc498c5bf", skill)
+        for input_name in (
+            "cisco_meraki_switch_xcvr_readings_history",
+            "cisco_meraki_wlc_avail_change_history",
+            "cisco_meraki_wlc_iface_usage_history",
+            "cisco_meraki_wlc_iface_pkts_overview",
+            "cisco_meraki_wireless_devices_by_wlc",
+            "cisco_meraki_custom_api",
+        ):
+            self.assertIn(f"`{input_name}://<name>`", reference)
+
+    def test_spaces_health_validation_is_version_bound(self):
+        source = (
+            REPO_ROOT / "skills/cisco-spaces-setup/scripts/validate.sh"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn('health_expected=false', source)
+        self.assertIn('>= (2, 0, 1)', source)
+        self.assertIn("installed TA ${version} ships this sourcetype", source)
+        self.assertIn("predates the documented health sourcetype", source)
+        self.assertIn("version is unavailable or unrecognized", source)
 
     def _build_configure_account_env(self, tmp_path: Path) -> tuple[dict, Path]:
         """Build a mock environment for configure_account.sh integration tests."""

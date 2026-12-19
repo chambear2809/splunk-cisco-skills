@@ -25,3 +25,11 @@ Firehose sources.
   required.
 - Validate AWS CloudWatch Firehose delivery metrics before scoring Splunk-side
   data readiness.
+
+## Historical parser package
+
+The [legacy Firehose add-on](../../docs/splunkbase-alternate-handoffs-2026-12-19.md)
+3719 version 1.3.2 ships neither collection inputs nor views. Its install
+methods are rejected. Use the [AWS add-on](../splunk-aws-ta-setup/reference.md)
+for current parsing knowledge. Reconcile Firehose deliveries and failures
+with recent HEC events per source, then check the consuming searches.

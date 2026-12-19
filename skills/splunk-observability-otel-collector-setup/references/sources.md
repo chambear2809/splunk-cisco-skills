@@ -204,16 +204,16 @@ Last audited: **2026-07-02**.
   `72903f7dda88d9ad70263d7c749064ede26aaa8040490807c518c62dc581aa6b`
   (`arm64`). Generated install and status helpers enforce the extracted-binary
   digest for the live architecture after the upstream archive verification.
-- App `7125` `0.158.0` package filename:
-  `splunk-add-on-for-opentelemetry-collector_01580.tgz`.
+- App `7125` `0.167.0` package filename:
+  `splunk-add-on-for-opentelemetry-collector_01670.tgz`.
 - App `7125` package SHA-256:
-  `b50a495b44577f7a4b80f9a300fce8ea2b9e0711e074d5b1be01c5c8395a44b5`.
-- App `8698` `0.158.0` package filename and SHA-256:
-  `splunk-add-on-for-opentelemetry-collector-for-linux-x86_64_01580.tgz`,
-  `6fb7e34553f59b803bf1e01d3b191e6314a431f2a6a640a50080012b100575ba`.
-- App `8699` `0.158.0` package filename and SHA-256:
-  `splunk-add-on-for-opentelemetry-collector-for-windows-x86_64_01580.tgz`,
-  `b9100e0171558bd12d8cc244569fcd5709013aac438113f92ee7397da60a822c`.
+  `5ecbf7da79f7ca28246dccf361ad6cc46fcbc5326345745d48222fca5db4f93a`.
+- App `8698` `0.167.0` package filename and SHA-256:
+  `splunk-add-on-for-opentelemetry-collector-for-linux-x86_64_01670.tgz`,
+  `6cde899371fd4eba35c094df9969dede07be6375021d381b1d9b25dfa443295c`.
+- App `8699` `0.167.0` package filename and SHA-256:
+  `splunk-add-on-for-opentelemetry-collector-for-windows-x86_64_01670.tgz`,
+  `608620a566c4b4461435863933dba568adc12ad4129cda16c0b4b38e23cb068a`.
 - App roots are `Splunk_TA_otel`, `Splunk_TA_otel_linux_x86_64`, and
   `Splunk_TA_otel_windows_x86_64`. App `7125` is Cloud-compatible; the audited
   metadata for split apps `8698` and `8699` reports Cloud compatibility false.

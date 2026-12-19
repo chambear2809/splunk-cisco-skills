@@ -23,11 +23,21 @@ and self-managed Enterprise compatibility are separate contracts. Splunkbase
 package compatibility is evaluated per exact release; a selected release with
 no explicit Enterprise 10.6 evidence remains conditional or blocked and cannot
 inherit support from Cloud 10.5 or another package release.
+The [validation ledger](SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md) records
+[local 10.6.2.5 tests](docs/enterprise-10.6.2.5-local-validation.md) separately
+from the deployment baseline and historical evidence.
+
 The numeric app registry is also bound to a tracked public-listing/release-API
 [metadata provenance snapshot](skills/shared/references/splunkbase_registry_evidence.md).
 That evidence covers release metadata, not downloadable package binaries or
 package checksums; older pins absent from the current API require an additional
 explicit installer acknowledgement.
+
+All 90 registered add-ons use the publisher-designated releases checked on
+December 19, 2026. The [add-on archive inventory](docs/splunkbase-addon-archive-inventory-2026-12-18.json)
+records the inspected version in `listing_version` and the earlier baseline in
+`reviewed_pin`. The [current registry](skills/shared/app_registry.json)
+selects the inspected version. Historical archives are optional for migration studies.
 
 Every skill declares separate machine-readable Cloud 10.5 and Enterprise 10.6
 statuses in its `SKILL.md` frontmatter. See the generated

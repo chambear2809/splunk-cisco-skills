@@ -116,9 +116,9 @@ enable_catalyst_center_inputs() {
 
     local baseline_input_specs=(
         "cisco_catalyst_dnac_clienthealth|300|Client_Health"
-        "cisco_catalyst_dnac_devicehealth|300|Device_Health"
+        "cisco_catalyst_dnac_devicehealth|900|Device_Health"
         "cisco_catalyst_dnac_compliance|900|Compliance"
-        "cisco_catalyst_dnac_issue|300|Issue"
+        "cisco_catalyst_dnac_issue|1800|Issue"
         "cisco_catalyst_dnac_networkhealth|300|Network_Health"
         "cisco_catalyst_dnac_securityadvisory|3600|Security_Advisory"
         "cisco_catalyst_dnac_audit_logs|300|Audit_Logs"
@@ -136,7 +136,7 @@ enable_catalyst_center_inputs() {
         if ta_handler_available "data/inputs/${optional_type}"; then
             input_specs+=("${optional_spec}")
         else
-            log "  INFO: Skipping ${optional_type}; the installed TA does not expose this 3.2.44 source-contract handler."
+            log "  INFO: Skipping ${optional_type}; the installed TA does not expose this 4.0.80 source-contract handler."
         fi
     done
 
@@ -323,7 +323,7 @@ enable_iosxe_cli_input() {
     fi
     if ! ta_handler_available "data/inputs/cisco_catalyst_cli_command"; then
         log "ERROR: The installed ${APP_NAME} does not expose the IOS-XE CLI input handler."
-        log "No public TA_cisco_catalyst release through 3.2.44 exposes the IOS-XE CLI handlers; this Beta path needs a package that ships them."
+        log "The latest TA_cisco_catalyst 4.0.80 package does not expose the IOS-XE CLI handlers; this Beta path needs a package that ships them."
         return 1
     fi
 

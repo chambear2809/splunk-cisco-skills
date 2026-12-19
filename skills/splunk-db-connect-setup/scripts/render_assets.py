@@ -23,8 +23,8 @@ from yaml_compat import dump_yaml, load_yaml_or_json  # noqa: E402
 SPEC_VERSION = "splunk-db-connect-setup/v1"
 APP_ID = "2686"
 APP_NAME = "splunk_app_db_connect"
-APP_VERSION = "4.3.0"
-APP_DATE = "May 11, 2026"
+APP_VERSION = "4.4.0"
+APP_DATE = "December 9, 2026"
 OUTPUT_SUBDIR = "splunk-db-connect"
 
 SUPPORTED_SECTIONS = {
@@ -85,10 +85,10 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
     "6149": {
         "name": "redshift",
         "label": "Amazon Redshift JDBC Driver Add-on for Splunk DB Connect",
-        "version": "1.2.2",
-        "release_date": "September 3, 2025",
+        "version": "1.2.3",
+        "release_date": "September 16, 2026",
         "status": "supported",
-        "package_pattern": "amazon-redshift-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-redshift-jdbc_*",
     },
     "6150": {
         "name": "mssql",
@@ -96,7 +96,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.3.2",
         "release_date": "August 8, 2025",
         "status": "supported",
-        "package_pattern": "microsoft-sql-server-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-microsoft-sql-server-jdbc_*",
     },
     "6151": {
         "name": "oracle",
@@ -104,7 +104,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "2.2.2",
         "release_date": "September 3, 2025",
         "status": "supported",
-        "package_pattern": "oracle-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-oracle-jdbc_*",
     },
     "6152": {
         "name": "postgres",
@@ -112,7 +112,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.2.2",
         "release_date": "September 3, 2025",
         "status": "supported",
-        "package_pattern": "postgresql-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-postgres-jdbc_*",
     },
     "6153": {
         "name": "snowflake",
@@ -120,7 +120,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.2.4",
         "release_date": "March 19, 2026",
         "status": "supported",
-        "package_pattern": "snowflake-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-snowflake-jdbc_*",
     },
     "6154": {
         "name": "mysql",
@@ -128,7 +128,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.1.3",
         "release_date": "September 3, 2025",
         "status": "supported",
-        "package_pattern": "mysql-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-mysql-jdbc_*",
     },
     "6332": {
         "name": "db2",
@@ -136,7 +136,7 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.1.1",
         "release_date": "September 22, 2025",
         "status": "supported",
-        "package_pattern": "ibm-db2-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-db2-jdbc_*",
     },
     "7095": {
         "name": "mongodb",
@@ -144,15 +144,15 @@ DRIVER_CATALOG: dict[str, dict[str, str]] = {
         "version": "1.3.0",
         "release_date": "September 3, 2025",
         "status": "supported",
-        "package_pattern": "mongodb-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-mongodb-jdbc_*",
     },
     "8133": {
         "name": "athena",
         "label": "Amazon Athena JDBC Driver Add-on for Splunk DB Connect",
-        "version": "1.0.1",
-        "release_date": "December 16, 2025",
+        "version": "1.0.2",
+        "release_date": "September 23, 2026",
         "status": "supported",
-        "package_pattern": "amazon-athena-jdbc-driver-add-on-for-splunk-db-connect_*",
+        "package_pattern": "splunk-dbx-add-on-for-athena-jdbc_*",
     },
     "6759": {
         "name": "influxdb",
@@ -366,11 +366,11 @@ def validate_spec(spec: dict[str, Any], *, install_requested: bool = False) -> l
 
     major = java_major(java.get("version"))
     if platform_type == "cloud_victoria":
-        if major and major not in {8, 11, 17, 21}:
+        if major and major not in {8, 11, 17, 21, 25}:
             issues.append(Issue("error", "cloud_victoria java.version must be splunk-managed/cloud-managed or the JRE major version reported by Splunk Cloud."))
         issues.append(Issue("warning", "Splunk Cloud Victoria JRE is Splunk-managed; validate Java through DB Connect setup and file a support ticket for JRE issues."))
-    elif major not in {17, 21}:
-        issues.append(Issue("error", "java.version must resolve to Java 17 or Java 21."))
+    elif major not in {17, 21, 25}:
+        issues.append(Issue("error", "java.version must resolve to Java 17, 21 or 25."))
 
     targets = install_targets(spec)
     blocked_targets = targets.intersection({"deployment-server", "indexer", "universal-forwarder"})
@@ -595,14 +595,14 @@ fi
 
 JAVA_BIN="${{JAVA_HOME_EXPECTED:+${{JAVA_HOME_EXPECTED}}/bin/}}java"
 if ! command -v "${{JAVA_BIN}}" >/dev/null 2>&1 && [[ ! -x "${{JAVA_BIN}}" ]]; then
-  echo "ERROR: java executable not found. Install Java 17 or 21 and configure JAVA_HOME." >&2
+  echo "ERROR: java executable not found. Install Java 17, 21 or 25 and configure JAVA_HOME." >&2
   exit 1
 fi
 
 version_output="$("${{JAVA_BIN}}" -version 2>&1 | head -n 1)"
 major="$(printf '%s\\n' "${{version_output}}" | sed -E 's/.*version "([0-9]+).*/\\1/')"
-if [[ "${{major}}" != "17" && "${{major}}" != "21" ]]; then
-  echo "ERROR: DB Connect requires Java 17 or 21; detected: ${{version_output}}" >&2
+if [[ "${{major}}" != "17" && "${{major}}" != "21" && "${{major}}" != "25" ]]; then
+  echo "ERROR: DB Connect requires Java 17, 21 or 25; detected: ${{version_output}}" >&2
   exit 1
 fi
 if [[ "${{major}}" != "${{EXPECTED_JAVA_MAJOR}}" ]]; then
@@ -760,7 +760,7 @@ def render_settings(spec: dict[str, Any]) -> str:
         "# DB Connect settings preview only.",
         "[dbx_settings]",
         f"java_home = {text(java.get('java_home') or '<set-on-host>')}",
-        f"java_version = {text(java.get('version') or '<17-or-21>')}",
+        f"java_version = {text(java.get('version') or '<17-21-or-25>')}",
     ]
     for key in sorted(settings):
         lines.append(f"{key} = {conf_value(settings[key])}")
@@ -880,7 +880,7 @@ Members:
 2. Put DBX local configuration in the deployer app bundle only after review.
 3. Push the deployer bundle.
 4. Run a rolling restart if DBX or driver placement requires it.
-5. Confirm every Enterprise/customer-managed member has Java 17 or 21 and the
+5. Confirm every Enterprise/customer-managed member has Java 17, 21 or 25 and the
    same driver inventory. For Cloud Victoria SHC, validate the Splunk-managed
    JRE through DB Connect setup and route JRE issues to Splunk Support.
 6. Validate KV Store and DBX task server health before enabling inputs.
@@ -1071,7 +1071,7 @@ def render_troubleshooting() -> str:
 
 ## Java
 
-- Confirm Java 17 or 21 with `java -version`.
+- Confirm Java 17, 21 or 25 with `java -version`.
 - Confirm DBX sees the intended `JAVA_HOME`.
 - Review DBX task server logs for heap, TLS, and classpath failures.
 

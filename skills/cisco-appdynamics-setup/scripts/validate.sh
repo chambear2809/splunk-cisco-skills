@@ -214,11 +214,13 @@ events_inputs=$(rest_count_conf_stanzas "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "i
 custom_inputs=$(rest_count_conf_stanzas "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "inputs" "appdynamics_custom_metrics://")
 audit_inputs=$(rest_count_conf_stanzas "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "inputs" "appdynamics_audit://")
 license_inputs=$(rest_count_conf_stanzas "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "inputs" "appdynamics_licenses://")
+topology_inputs=$(rest_count_conf_stanzas "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "inputs" "appdynamics_topology://")
 
 log "  Live inputs: total=${total_inputs}, enabled=${enabled_inputs}, disabled=${disabled_inputs}"
 log "  Status=${status_inputs} Database=${database_inputs} Hardware=${hardware_inputs} Snapshots=${snapshot_inputs}"
 log "  Analytics=${analytics_inputs} Security=${security_inputs} Events=${events_inputs} Custom=${custom_inputs}"
 log "  Audit=${audit_inputs} Licenses=${license_inputs}"
+log "  Topology=${topology_inputs}"
 
 if [[ "${total_inputs}" -gt 0 ]]; then
     if [[ "${enabled_inputs}" -eq "${total_inputs}" ]]; then

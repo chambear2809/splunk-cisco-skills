@@ -3,11 +3,14 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STRICT=false
+INDEX=intersight
+DISK=false
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
     cat <<'EOF'
-Usage: bash skills/cisco-intersight-setup/scripts/validate.sh [--strict|--completion] [--help]
+Usage: bash skills/cisco-intersight-setup/scripts/validate.sh [--strict|--completion] [--index INDEX] [--physical-disk-metrics] [--help]
 
 Validates the deployed Cisco Intersight TA using configured Splunk credentials.
+Use --physical-disk-metrics for the inspected 3.3.1 disk input and dashboard checks.
 Diagnostic mode reports incomplete onboarding as warnings. --strict and its
 alias --completion make completion-critical findings exit nonzero.
 EOF
@@ -15,12 +18,15 @@ EOF
 fi
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --index) [[ $# -ge 2 ]] || { echo "Missing index" >&2; exit 1; }; INDEX="$2"; shift 2 ;;
+        --physical-disk-metrics) DISK=true; shift ;;
         --strict|--completion) STRICT=true; shift ;;
         *) echo "ERROR: Unknown option: $1" >&2; exit 1 ;;
     esac
 done
 source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"
 
+validate_splunk_index_name "${INDEX}" || exit 1
 APP_NAME="Splunk_TA_Cisco_Intersight"
 
 PASS=0
@@ -63,31 +69,45 @@ fi
 
 log ""
 log "--- Index ---"
-if platform_check_index "$SK" "$SPLUNK_URI" "intersight" 2>/dev/null; then
-    pass "Index 'intersight' exists"
+if platform_check_index "$SK" "$SPLUNK_URI" "${INDEX}" 2>/dev/null; then
+    pass "Index '${INDEX}' exists"
 else
-    completion_issue "Index 'intersight' not found (may need setup)"
+    completion_issue "Index '${INDEX}' not found (may need setup)"
 fi
 
 log ""
 log "--- Macro ---"
 macro_def=$(rest_get_conf_value "$SK" "$SPLUNK_URI" "$APP_NAME" "macros" "cisco_intersight_index" "definition")
 if [[ -n "${macro_def}" ]]; then
-    if echo "${macro_def}" | grep -q 'intersight'; then
-        pass "Macro 'cisco_intersight_index' points to intersight index"
+    if [[ "${macro_def}" =~ (^|[,(=])[[:space:]]*\"?${INDEX}\"?[[:space:]]*([,)]|$) ]]; then
+        pass "Macro 'cisco_intersight_index' includes ${INDEX}"
     else
-        completion_issue "Macro 'cisco_intersight_index' does not reference intersight: ${macro_def}"
+        completion_issue "Macro 'cisco_intersight_index' does not reference ${INDEX}: ${macro_def}"
     fi
 else
     completion_issue "Macro 'cisco_intersight_index' not found"
 fi
 
-view_count=$(splunk_curl "$SK" "${SPLUNK_URI}/servicesNS/nobody/${APP_NAME}/data/ui/views?output_mode=json&count=0" 2>/dev/null \
-    | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("entry", [])))' 2>/dev/null || echo "0")
-if [[ "${view_count}" -gt 0 ]]; then
-    pass "Shipped dashboard views are visible: ${view_count}"
+if splunk_curl "$SK" --fail "${SPLUNK_URI}/servicesNS/nobody/${APP_NAME}/data/ui/views?output_mode=json&count=0" 2>/dev/null |
+    python3 -c '
+import json,sys
+views = set()
+for entry in json.load(sys.stdin)["entry"]:
+    content = entry.get("content") or {}
+    if str(content.get("disabled", 0)).lower() not in ("0","false"):
+        continue
+    if str(content.get("isVisible", 1)).lower() not in ("1","true"):
+        continue
+    if str(content.get("isHidden", 0)).lower() not in ("0","false"):
+        continue
+    if entry["name"] not in ("configuration", "inputs", "selection_view"):
+        views.add(entry["name"])
+required = {"disk_health_overview", "server_disk_troubleshooting"} if sys.argv[1] == "true" else set()
+sys.exit(not views or not required.issubset(views))
+' "${DISK}" 2>/dev/null; then
+    pass "Shipped dashboard views are visible"
 else
-    completion_issue "No dashboard views are visible for ${APP_NAME}"
+    completion_issue "Required operational dashboard views missing or disabled for ${APP_NAME}"
 fi
 
 log ""
@@ -148,15 +168,34 @@ fi
 
 log ""
 log "--- Data Flow Check ---"
-event_count=$(rest_oneshot_search "$SK" "$SPLUNK_URI" "| tstats count where index=intersight" "count")
-if [[ "${event_count}" -gt 0 ]]; then
-    pass "Index 'intersight' has ${event_count} events"
+scope="index=${INDEX} earliest=-24h sourcetype=cisco:intersight:*"
+if ${DISK}; then
+    scope="index=${INDEX} earliest=-24h sourcetype=cisco:intersight:metrics source=physical_disk"
+    # Exercise the same data model node as the two disk dashboards.
+    body=$(form_urlencode_pairs search \
+        "| tstats count from datamodel=Cisco_Intersight where nodename=cisco_intersight.cisco_intersight_physical_disk index=${INDEX}" \
+        earliest_time "-24h" latest_time "now" exec_mode oneshot output_mode json)
+    disk_count=$(splunk_curl_post "${SK}" "${body}" "${SPLUNK_URI%/}/servicesNS/nobody/${APP_NAME}/search/jobs" 2>/dev/null |
+        python3 -c 'import json,sys
+data=json.load(sys.stdin)
+if any(m.get("type") in ("ERROR","FATAL") for m in data.get("messages", [])):
+    sys.exit(1)
+print(data["results"][0]["count"])' 2>/dev/null || echo 0)
+    if [[ "${disk_count}" =~ ^[0-9]+$ && "${disk_count}" -gt 0 ]]; then
+        pass "Physical disk dashboard data model returned ${disk_count} events"
+    else
+        completion_issue "Physical disk dashboard data model returned no usable data"
+    fi
+fi
+event_count=$(rest_oneshot_search "$SK" "$SPLUNK_URI" "| tstats count where ${scope}" "count")
+if [[ "${event_count}" =~ ^[0-9]+$ && "${event_count}" -gt 0 ]]; then
+    pass "Index '${INDEX}' has ${event_count} recent matching events"
 else
-    completion_issue "Index 'intersight' has no events (may be normal if just configured)"
+    completion_issue "Index '${INDEX}' has no recent matching events"
 fi
 
 sourcetype_breakdown_body=$(form_urlencode_pairs \
-    search "| tstats count where index=intersight by sourcetype | sort -count" \
+    search "| tstats count where index=${INDEX} earliest=-24h sourcetype=cisco:intersight:* by sourcetype | sort -count" \
     exec_mode "oneshot" \
     output_mode "json")
 sourcetype_breakdown=$(splunk_curl_post "${SK}" \

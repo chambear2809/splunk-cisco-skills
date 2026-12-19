@@ -7,8 +7,8 @@ source "${PROJECT_ROOT}/skills/shared/lib/credential_helpers.sh"
 
 APP_ID="8704"
 APP_NAME="splunk-connect-for-otlp"
-APP_VERSION="0.4.1"
-KNOWN_SHA256="fde0d93532703e04ab5aa544815d52232ef62afae2c0a55e374dc74d2d58f9d1"
+APP_VERSION="0.167.0"
+KNOWN_SHA256="b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e"
 INPUT_TYPE="splunk-connect-for-otlp"
 
 INSTALL_APP_SCRIPT="${PROJECT_ROOT}/skills/splunk-app-install/scripts/install_app.sh"
@@ -49,6 +49,9 @@ HOST_VALUE=""
 SOURCE_VALUE="otlp"
 SOURCETYPE_VALUE="${APP_NAME}"
 INTERVAL="0"
+REFRESH_INTERVAL="3m"
+REFRESH_TIMEOUT="30s"
+MAX_STALENESS="10m"
 EXPECTED_INDEX="otlp_events"
 RECEIVER_HOST="otlp-hf.example.com"
 SENDER_PROTOCOL="both"
@@ -72,7 +75,7 @@ Lifecycle:
   --install                         Install app 8704 on a customer-managed runtime
   --update                          Update app 8704 on a customer-managed runtime
   --uninstall                       Uninstall from a customer-managed runtime
-  --local-package PATH              Use a verified local 0.4.1 package instead of Splunkbase
+  --local-package PATH              Use a verified local 0.167.0 package instead of Splunkbase
   --no-restart                      Pass --no-restart to shared app installer
 
 Modular input:
@@ -94,6 +97,9 @@ Modular input:
   --source VALUE                    Default source (default: otlp)
   --sourcetype VALUE                Default sourcetype (default: splunk-connect-for-otlp)
   --interval SECONDS                Modular input interval (default: 0)
+  --refresh-interval DURATION       HEC token snapshot interval (default: 3m)
+  --refresh-timeout DURATION        HEC token page deadline (default: 30s)
+  --max-staleness DURATION          Maximum token snapshot age (default: 10m)
 
 Sender and HEC handoff:
   --render-sender-config            Render OTel sender examples
@@ -124,6 +130,24 @@ Other:
 Direct token flags such as --token, --hec-token, and --authorization are rejected.
 EOF
     exit "${exit_code}"
+}
+
+duration_seconds() {
+    local value="$1" flag="$2" seconds
+    # Bound the input before arithmetic and stay within Go's signed nanosecond duration.
+    if [[ "${value}" =~ ^([1-9][0-9]{0,9})(s|m|h)$ ]]; then
+        seconds="${BASH_REMATCH[1]}"
+        case "${BASH_REMATCH[2]}" in
+            m) seconds=$((seconds * 60)) ;;
+            h) seconds=$((seconds * 3600)) ;;
+        esac
+        if (( seconds <= 9223372036 )); then
+            printf '%s' "${seconds}"
+            return 0
+        fi
+    fi
+    log "ERROR: ${flag} must be a positive duration such as 30s, 3m, or 1h." >&2
+    return 1
 }
 
 require_value() {
@@ -168,6 +192,9 @@ while [[ $# -gt 0 ]]; do
         --source) require_value "$1" $#; SOURCE_VALUE="$2"; shift 2 ;;
         --sourcetype) require_value "$1" $#; SOURCETYPE_VALUE="$2"; shift 2 ;;
         --interval) require_value "$1" $#; INTERVAL="$2"; shift 2 ;;
+        --refresh-interval) require_value "$1" $#; REFRESH_INTERVAL="$2"; shift 2 ;;
+        --refresh-timeout) require_value "$1" $#; REFRESH_TIMEOUT="$2"; shift 2 ;;
+        --max-staleness) require_value "$1" $#; MAX_STALENESS="$2"; shift 2 ;;
         --expected-index) require_value "$1" $#; EXPECTED_INDEX="$2"; INDEX="$2"; shift 2 ;;
         --receiver-host) require_value "$1" $#; RECEIVER_HOST="$2"; shift 2 ;;
         --sender-protocol) require_value "$1" $#; SENDER_PROTOCOL="$2"; shift 2 ;;
@@ -243,6 +270,14 @@ validate_common_args() {
     positive_port "${HTTP_PORT}" "--http-port"
     if [[ ! "${INTERVAL}" =~ ^[0-9]+$ ]]; then
         log "ERROR: --interval must be a nonnegative integer."
+        exit 1
+    fi
+    local refresh_interval_seconds refresh_timeout_seconds max_staleness_seconds
+    refresh_interval_seconds="$(duration_seconds "${REFRESH_INTERVAL}" --refresh-interval)" || exit 1
+    refresh_timeout_seconds="$(duration_seconds "${REFRESH_TIMEOUT}" --refresh-timeout)" || exit 1
+    max_staleness_seconds="$(duration_seconds "${MAX_STALENESS}" --max-staleness)" || exit 1
+    if (( max_staleness_seconds <= refresh_interval_seconds + refresh_timeout_seconds )); then
+        log "ERROR: --max-staleness must exceed --refresh-interval plus --refresh-timeout." >&2
         exit 1
     fi
     if [[ "${CONFIGURE_INPUT}" == "true" && "${ENABLE_SSL}" == "true" && ( -z "${SERVER_CERT}" || -z "${SERVER_KEY}" ) ]]; then
@@ -339,7 +374,7 @@ json_plan() {
     RENDER_SENDER_CONFIG="${RENDER_SENDER_CONFIG}" RENDER_HEC_HANDOFF="${RENDER_HEC_HANDOFF}" \
     DO_VALIDATE="${DO_VALIDATE}" DO_DOCTOR="${DO_DOCTOR}" DO_REPAIR="${DO_REPAIR}" \
     APP_ID="${APP_ID}" APP_NAME="${APP_NAME}" APP_VERSION="${APP_VERSION}" \
-    INPUT_NAME="${INPUT_NAME}" GRPC_PORT="${GRPC_PORT}" HTTP_PORT="${HTTP_PORT}" \
+    INPUT_NAME="${INPUT_NAME}" REFRESH_INTERVAL="${REFRESH_INTERVAL}" REFRESH_TIMEOUT="${REFRESH_TIMEOUT}" MAX_STALENESS="${MAX_STALENESS}" GRPC_PORT="${GRPC_PORT}" HTTP_PORT="${HTTP_PORT}" \
     LISTEN_ADDRESS="${LISTEN_ADDRESS}" ENABLE_SSL="${ENABLE_SSL}" INDEX="${INDEX}" \
     SOURCE_VALUE="${SOURCE_VALUE}" SOURCETYPE_VALUE="${SOURCETYPE_VALUE}" \
     OUTPUT_DIR="${OUTPUT_DIR}" EXPECTED_INDEX="${EXPECTED_INDEX}" RECEIVER_HOST="${RECEIVER_HOST}" \
@@ -383,6 +418,9 @@ payload = {
         "index": os.environ["INDEX"],
         "source": os.environ["SOURCE_VALUE"],
         "sourcetype": os.environ["SOURCETYPE_VALUE"],
+        "refresh_interval": os.environ["REFRESH_INTERVAL"],
+        "refresh_timeout": os.environ["REFRESH_TIMEOUT"],
+        "max_staleness": os.environ["MAX_STALENESS"],
     },
     "sender": {
         "receiver_host": os.environ["RECEIVER_HOST"],
@@ -437,7 +475,7 @@ expected = sys.argv[2]
 actual = hashlib.sha256(path.read_bytes()).hexdigest()
 if actual != expected:
     raise SystemExit(
-        "ERROR: Local package SHA256 does not match audited splunk-connect-for-otlp 0.4.1 release."
+        "ERROR: Local package SHA256 does not match audited splunk-connect-for-otlp 0.167.0 release."
     )
 PY
 }
@@ -506,6 +544,9 @@ configure_input() {
     append_form_pair source "${SOURCE_VALUE}"
     append_form_pair sourcetype "${SOURCETYPE_VALUE}"
     append_form_pair interval "${INTERVAL}"
+    append_form_pair refresh_interval "${REFRESH_INTERVAL}"
+    append_form_pair refresh_timeout "${REFRESH_TIMEOUT}"
+    append_form_pair max_staleness "${MAX_STALENESS}"
     if [[ -n "${HOST_VALUE}" ]]; then
         append_form_pair host "${HOST_VALUE}"
     fi

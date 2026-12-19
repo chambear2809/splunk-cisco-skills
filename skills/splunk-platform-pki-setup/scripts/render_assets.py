@@ -171,7 +171,10 @@ def _supports_tls13(args: argparse.Namespace) -> bool:
 
 def _blocks_ssl_certificate_checker(args: argparse.Namespace) -> bool:
     """Return true when Splunkbase 3172 does not list the target train."""
-    return _splunk_version_tuple(args.splunk_version) >= (10, 0, 0)
+    major, minor, _ = _splunk_version_tuple(args.splunk_version)
+    registry = json.loads((_SHARED_LIB.parent / "app_registry.json").read_text())
+    checker = next((app for app in registry["apps"] if app.get("splunkbase_id") == "3172"), {})
+    return f"{major}.{minor}" not in checker.get("verified_platform_versions", [])
 
 
 def _effective_ssl_versions(args: argparse.Namespace) -> str:
@@ -498,10 +501,10 @@ def _sh(body: str) -> str:
 
 def render_readme(out: Path, args: argparse.Namespace, targets: set[str], mtls: set[str]) -> None:
     certificate_monitoring = (
-        "Splunkbase 3172 is blocked for this target because its listing stops at 9.4. Use the rendered "
+        "Splunkbase 3172 is blocked for this target because the selected release does not list this train. Use the rendered "
         "`pki/rotate/expire-watch.sh` and `inventory.sh` helpers."
         if _blocks_ssl_certificate_checker(args)
-        else "Use the rendered native expiry helpers by default; Splunkbase 3172 is an optional legacy handoff only after checking its listed target versions."
+        else "Use the rendered native expiry helpers by default; Splunkbase 3172 is an optional handoff only after checking its listed target versions."
     )
     body = f"""# Splunk Platform PKI Setup — Rendered Assets
 
@@ -2766,8 +2769,7 @@ echo "    Push the bundle and run a full searchable rolling restart."
 def _expire_watch_sh(args: argparse.Namespace) -> str:
     return _sh(f"""# Walk a directory of PEM files and report any cert expiring within
 # THRESHOLD days. Wraps `openssl x509 -enddate` and is the native monitoring
-# path for current 10.x runtimes, where SSL Certificate Checker (Splunkbase
-# 3172) must not be installed. Splunk Cloud 10.5 is not a self-managed runtime.
+# path for self-managed runtimes. Splunk Cloud is not a self-managed runtime.
 
 DIR="${{1:-{args.splunk_home}/etc/auth}}"
 THRESHOLD="${{2:-30}}"
@@ -3046,9 +3048,9 @@ See references/edge-processor-pki.md.
 
 def _handoff_post_install_monitoring(args: argparse.Namespace) -> str:
     certificate_monitoring_check = (
-        "- [ ] **Target-version block:** do not install SSL Certificate Checker (Splunkbase 3172); its listing stops at 9.4."
+        "- [ ] **Target-version block:** do not install SSL Certificate Checker (Splunkbase 3172); the selected release does not list this train."
         if _blocks_ssl_certificate_checker(args)
-        else "- [ ] Treat SSL Certificate Checker (Splunkbase 3172) as optional legacy coverage only after verifying the target version on Splunkbase."
+        else "- [ ] Treat SSL Certificate Checker (Splunkbase 3172) as optional coverage only after verifying the target version on Splunkbase."
     )
     return f"""# Handoff — Post-Install Monitoring
 
