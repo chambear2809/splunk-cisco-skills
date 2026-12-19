@@ -3957,6 +3957,9 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                 "1",
                 "--verify-interval",
                 "0",
+                # Hybrid profile resolution runs many short-lived subprocesses.
+                # Allow parallel CI and emulated lab workloads to share the host.
+                timeout=300,
                 env=env,
             )
 
