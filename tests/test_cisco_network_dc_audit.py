@@ -1,6 +1,8 @@
 from pathlib import Path
 import os
 import subprocess
+import tarfile
+import tempfile
 
 
 ROOT = Path(__file__).parents[1]
@@ -44,6 +46,61 @@ def test_review_records_preserved_pins_and_latest_contract_boundaries():
     assert "cisco_catalyst_app_index" in text
     assert "summariesonly=false allow_old_summaries=true" in text
     assert "43 modular-input stanzas" in text
+
+
+def test_netflow_fallback_accepts_the_current_vendor_archive_name_without_pin_drift():
+    setup = (
+        ROOT / "skills/cisco-catalyst-enhanced-netflow-setup/scripts/setup.sh"
+    ).read_text(encoding="utf-8")
+    reference = (
+        ROOT / "skills/cisco-catalyst-enhanced-netflow-setup/reference.md"
+    ).read_text(encoding="utf-8")
+    assert "cisco-enterprise-networking-netflow-add-on-for-splunk_*" in setup
+    assert "cisco-catalyst-enhanced-netflow-add-on-for-splunk_*" in setup
+    assert "94722579e0f120e0b5c93c9eac2873fb94f4749134b08652f578bb398803fc52" in reference
+    assert "do not substitute an unverified archive or change the `2.1.0` pin" in " ".join(reference.split())
+    assert '--app-id "${APP_ID}" --app-version "${VERIFIED_APP_VERSION}"' in setup
+    assert "`targetWorkloads` | `_forwarders`, `_search_heads`" in reference
+    assert "default/data/ui/views/home.xml" in reference
+    assert "does not declare `state_change_requires_restart`" in reference
+
+
+def test_local_netflow_install_rejects_current_unverified_archive_at_reviewed_pin():
+    installer = ROOT / "skills/splunk-app-install/scripts/install_app.sh"
+    with tempfile.TemporaryDirectory() as temp_dir:
+        root = Path(temp_dir) / "splunk_app_stream_ipfix_cisco_hsl"
+        default = root / "default"
+        default.mkdir(parents=True)
+        (default / "app.conf").write_text(
+            "[launcher]\nversion = 4.0.0\n"
+            "[package]\nid = splunk_app_stream_ipfix_cisco_hsl\n",
+            encoding="utf-8",
+        )
+        package = Path(temp_dir) / "netflow-400.tgz"
+        with tarfile.open(package, "w:gz") as archive:
+            archive.add(root, arcname=root.name)
+
+        result = subprocess.run(
+            [
+                "bash",
+                str(installer),
+                "--source",
+                "local",
+                "--file",
+                str(package),
+                "--app-id",
+                "6872",
+                "--app-version",
+                "2.1.0",
+                "--no-update",
+            ],
+            cwd=ROOT,
+            env={**os.environ, "SPLUNK_PLATFORM": "enterprise", "SPLUNK_TARGET_VERSION": "10.6"},
+            text=True,
+            capture_output=True,
+        )
+        assert result.returncode != 0
+        assert "does not match expected '2.1.0'" in result.stderr
 
 
 def test_dc_classinfo_dry_run_serializes_the_reviewed_input_contract():

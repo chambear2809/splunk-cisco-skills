@@ -315,3 +315,59 @@ The renderer and validator must never emit `unknown`.
 - DSDL components: https://help.splunk.com/en/splunk-enterprise/apply-machine-learning/use-splunk-app-for-data-science-and-deep-learning/5.2.0/about-the-splunk-app-for-data-science-and-deep-learning/splunk-app-for-data-science-and-deep-learning-components
 - Legacy Splunk App for Anomaly Detection: https://splunkbase.splunk.com/app/6843
 - Smart Alerts Assistant beta: https://splunkbase.splunk.com/app/6415
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Python for Scientific Computing (for Mac Intel) (2881)
+
+Reviewed pin `4.3.4` · Inspected listing `4.3.6` · `Splunk_SA_Scientific_Python_darwin_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the runtime matches the search host OS and architecture. Run a small approved toolkit example and check for interpreter or dependency errors.
+
+### Python for Scientific Computing (for Linux 64-bit) (2882)
+
+Reviewed pin `4.3.4` · Inspected listing `4.3.6` · `Splunk_SA_Scientific_Python_linux_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the runtime matches the search host OS and architecture. Run a small approved toolkit example and check for interpreter or dependency errors.
+
+### Python for Scientific Computing (for Windows 64-bit) (2883)
+
+Reviewed pin `4.3.4` · Inspected listing `4.3.6` · `Splunk_SA_Scientific_Python_windows_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the runtime matches the search host OS and architecture. Run a small approved toolkit example and check for interpreter or dependency errors.
+
+### Python for Scientific Computing (for Linux 32-bit) (2884)
+
+Reviewed pin `1.3` · Inspected listing `1.3` · `Splunk_SA_Scientific_Python_linux_x86`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the runtime matches the search host OS and architecture. Run a small approved toolkit example and check for interpreter or dependency errors.
+
+### Python for Scientific Computing (for Mac Apple Silicon) (6785)
+
+Reviewed pin `4.3.4` · Inspected listing `4.3.6` · `Splunk_SA_Scientific_Python_darwin_arm64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the runtime matches the search host OS and architecture. Run a small approved toolkit example and check for interpreter or dependency errors.

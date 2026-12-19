@@ -60,7 +60,9 @@ bash skills/cisco-intersight-setup/scripts/validate.sh --completion
 ```
 
 Expected output: account, input, index, source type, data, and dashboard checks
-report `[PASS]`; absent evidence exits nonzero.
+report their status. The current script checks that some index data and views
+exist. Review the selected input's recent events and run its shipped dashboard
+searches with the target index before recording completion.
 
 ## Troubleshooting
 
@@ -105,6 +107,17 @@ the network/data-center package review. The setup wrapper reads the actual
 installed version before any REST mutation and refuses an unverified selection unless
 `--accept-unsupported-platform` is backed by documented vendor approval for
 the exact package and stack; the override is not compatibility certification.
+
+The separately inspected 3.3.1 package adds physical disk metrics. After
+independent approval of that installed version, select
+`--input-type physical_disk_metrics` for its dedicated 1800-second input.
+See [reference.md](reference.md#platform-compatibility) for the package hash,
+dashboard checks, and remaining migration evidence. The `all` input type
+includes disk metrics for 3.3.1 and retains the 3.1.1 input set on 3.1.1.
+For disk collection run `scripts/validate.sh --completion --physical-disk-metrics --index intersight`
+with the actual selected index. This checks the disk views, recent
+`source=physical_disk` metrics and their dashboard data model node. Check
+per-account values and individual panels in Splunk Web.
 
 After installation, use this skill to configure the account, inputs, macros,
 and validation over search-tier REST. Any `splunk-ta/_unpacked/` tree is

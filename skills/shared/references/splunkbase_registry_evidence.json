@@ -8,6 +8,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -18,16 +19,16 @@
         "release_date": "December 14, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "fd3d6303e55c634bfc729edca82169d3bc51933bacee235712bcba0d84f19eba",
+      "registry_package_facts_sha256": "0954333da7d5ad4587d916f9ba38a3d440c21bc1405826e99235bef6e62f7279",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "f3af6c9cd6da53ed30801d97ee578d430b578f41f8faf25d9433858a5e36b46d",
+          "sha256": "5f93faddf3eb235868d0ca6c6ad43ff63f614dc19c4d90e01c15cd008ca21a96",
           "url": "https://splunkbase.splunk.com/app/263"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b9aa20f0a9a708d47c823e9a1590cf51d6362dbd60cbdf6d44f1ac459432d943",
+          "sha256": "64c662aa969123ffea4a90408fa493ac088e74e1f97dfa0329c127d16a1dc21d",
           "url": "https://splunkbase.splunk.com/api/v1/app/263/release/"
         }
       },
@@ -59,6 +60,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -74,16 +76,16 @@
         "release_date": "October 27, 2026",
         "version": "12.0.0"
       },
-      "registry_package_facts_sha256": "ea07cab29b3e086d4d83d00a1e0c5ce48fd31436b1ee1a5cd3c0e8796197fd14",
+      "registry_package_facts_sha256": "c9d44ab9c72ae4cca0026e5de6c6dcb1ef17a2e84fb590ff2743e3b96fcdfb91",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "466066fca37233c2be5da845dde6a499439818a3b94ec1080ca6d5e69e55ff01",
+          "sha256": "ed2712e6c750c914a53592f24285e512d81a39f2814c66504941390ec9be4dde",
           "url": "https://splunkbase.splunk.com/app/742"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "5511cdef1aa86ad95fce8d5c812dc198e43859d43be27f1ffade7758fd5a2550",
+          "sha256": "c094b8049b4022814cd2621ce8ed617faa82614c7a6019f53517097f6cfa15ab",
           "url": "https://splunkbase.splunk.com/api/v1/app/742/release/"
         }
       },
@@ -93,6 +95,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -117,6 +120,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -131,16 +135,16 @@
         "release_date": "December 14, 2026",
         "version": "10.4.0"
       },
-      "registry_package_facts_sha256": "bb6b12254bc6c91169899f48e041b9eed6b0b886b4cb11f9d1bce55359adc232",
+      "registry_package_facts_sha256": "1ccf50c3fa976fea45990f8c1ca0caa4566c63d01202c4e3e044509b5535829a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "335d87224b4df682384994b76e7747ca1bb09b779a0b631f44c762e0373ac0d2",
+          "sha256": "e92954d926fa7bdfc63083b13c79427f9f2feb94391ac9015e48f9c79185255e",
           "url": "https://splunkbase.splunk.com/app/833"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "84fa7f995fa99e8156b0cce3683d4d8dcaafa766c4cff23b7242c227bc86d7cc",
+          "sha256": "4e4b6b8fd5662be544d69bb277de6288f07a27b29901f0d9beda995deeed402b",
           "url": "https://splunkbase.splunk.com/api/v1/app/833/release/"
         }
       },
@@ -150,6 +154,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -173,6 +178,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -183,16 +189,16 @@
         "release_date": "December 14, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "a05739abd9c3187c372b898de07598832e8b95974800e5e1a73e6bb67be20d93",
+      "registry_package_facts_sha256": "1494be3d89ad91595e66a6c969a8e95e72183be396fa7ef3fc254d0b33350a40",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "617cd1103b1deaf1cbf69dac5d4294a06b0bb971f49277ca2062ee61f4ad3ea5",
+          "sha256": "ae47e07e88435c5dd12ef8c6881e5f0d08dca886bbe3ed2f8c36e3c5a88a60b0",
           "url": "https://splunkbase.splunk.com/app/1143"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9ce100ef455fbc8cfdf02bf89d79a5f3d614316772ffdc1fc9bbd62cfa5eb8c0",
+          "sha256": "f129a4ed85ee382f51e65e5a093320643b60fdd6f3a53bb81e162e9aeb2db09c",
           "url": "https://splunkbase.splunk.com/api/v1/app/1143/release/"
         }
       },
@@ -223,6 +229,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -238,16 +245,16 @@
         "release_date": "July 29, 2026",
         "version": "6.1.2"
       },
-      "registry_package_facts_sha256": "d36dec9cbfa4fde81b457465afc4ae1a65e09e8328af7107f146a23ce6faa281",
+      "registry_package_facts_sha256": "74b20ea8c4124babc0640be164e3dda9f00c167f6e4cfac86ff1a0b41e79ae47",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "9cc50374542a8f4cd82610d22f0491d7340d236ca99b5ef2299e168b28e94114",
+          "sha256": "f0aedb3c7c26dc96702938175185988951e2e078633abbf1481cb536456daed8",
           "url": "https://splunkbase.splunk.com/app/1620"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "39618495a9838958639c94bdad013a5c7b70854a722cbefb83622c1290b5f06c",
+          "sha256": "f7b183358cf4a31da85781d2159ecb791123c82d9094f3064cfd0c7032a01f1a",
           "url": "https://splunkbase.splunk.com/api/v1/app/1620/release/"
         }
       },
@@ -257,6 +264,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -281,6 +289,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -295,16 +304,16 @@
         "release_date": "December 8, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "ce7a13c26ea01e130b6cdaaf8bdb88f2510f5c8a4625a2fbd9f394c1e6f6a84f",
+      "registry_package_facts_sha256": "6296a7bd6c8003f4fa45c5c8d37f6a13a453c073ce21b60b691f2280b8009b9c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "99e089cb4cf644e646f672e50803238ef9b42527237a1eaaeda1e098c22214a4",
+          "sha256": "80081b684926f36cfb7f42f79e45da6464e94a10eda8595c6087269eb7024de8",
           "url": "https://splunkbase.splunk.com/app/1621"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "344996814b29a68160da7af588263949367dabbc68ef36c8f246d7adbbb8a77c",
+          "sha256": "d5ca4de94ca588683c3e68b221d8b8eef2d01389594034005674fcb48393d57c",
           "url": "https://splunkbase.splunk.com/api/v1/app/1621/release/"
         }
       },
@@ -314,6 +323,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -338,6 +348,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -348,22 +359,21 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2"
+          "9.3"
         ],
-        "release_date": "August 13, 2026",
-        "version": "4.0.8"
+        "release_date": "December 10, 2026",
+        "version": "4.0.9"
       },
-      "registry_package_facts_sha256": "da5f55f5187fce7385a21e6a02048aee62f1b1756e5d00ed76e0d6128061d5a2",
+      "registry_package_facts_sha256": "454e881d5feaabc546177002ec74b0d6f48ffaa4572b0f98645e9eb1483cae9b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "e17b2d2e217ce190147e04a311c116875478cb919c90d806e90762f1f8fa98bc",
+          "sha256": "1661a8b002807944a10b5e4f28150a77e120957ad2b1abbf0e5e39b86eefefe8",
           "url": "https://splunkbase.splunk.com/app/1724"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "f385de2cdeb2f8379c1f1a9f7dfe4426057dd20808ddc933cfad0fbdad7a2778",
+          "sha256": "ed92b29b5e7d0f0f45d9910a810dc79d8db85e1addc6057538495feea8870d0a",
           "url": "https://splunkbase.splunk.com/api/v1/app/1724/release/"
         }
       },
@@ -373,6 +383,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -398,6 +409,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -415,16 +427,16 @@
         "release_date": "December 13, 2024",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "b376d4902e6df16815224892b48079d2ef4c33b0ab9ce43326d4d62783c38ae1",
+      "registry_package_facts_sha256": "24c0819cc9c2f27eee5d6b3c9dd5adb302a1a191515564eeb4eb16d23009ebdf",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "6ec59a0f9af8b5e44492288dcd1679845b81ba0c9838a05f4f2b23acfb026f7a",
+          "sha256": "52bfd7a59959f88c9d9f3331dca06f248fc1e1631f18b7f35d0e7930430940b0",
           "url": "https://splunkbase.splunk.com/app/1747"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ce2471f13aec138615070279e71e42a6016fa114cf8af5bda76706ce8ea5bf9b",
+          "sha256": "1c3c75a29c7ff529cfe0454bcda5ef598c7623c68738b5613685085ed9a34c04",
           "url": "https://splunkbase.splunk.com/api/v1/app/1747/release/"
         }
       },
@@ -434,6 +446,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -460,6 +473,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -477,16 +491,16 @@
         "release_date": "October 12, 2026",
         "version": "1.8.0"
       },
-      "registry_package_facts_sha256": "460bb09c1f3300aee4910b188e5d28d8473876c6b67a0d5cc37a1cbbd8120cef",
+      "registry_package_facts_sha256": "627f1463960a8697794cba7cf37f99416bf7c1d645ca9f781ab6e7339818ccb5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "336f639aa01cab1b1a39f95d7272223fd579cbf32bf57dc82df4e1f711953aa6",
+          "sha256": "047ae17bbe4213d004f77ccc9f001b3f363add743783f7cbddd5bfdca17422ea",
           "url": "https://splunkbase.splunk.com/app/1761"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "92a3ebef7c66bbbe9fd9752236326526b56cbab0da2001e24686ebd65ed9ecc7",
+          "sha256": "8c69edd8153d33f741e4b98fc1f8f5546553aed8bb1b407701ac7caded04467c",
           "url": "https://splunkbase.splunk.com/api/v1/app/1761/release/"
         }
       },
@@ -496,6 +510,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -522,6 +537,8 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -534,24 +551,24 @@
         "release_date": "December 1, 2026",
         "version": "8.1.8"
       },
-      "registry_package_facts_sha256": "e3712ea6f40b367ac40d572c4d9f69276e4178e898d69978782e4e3584c3c49d",
+      "registry_package_facts_sha256": "e65fb7c07d3ff801055e6a056885f40ad9872909aba08d8af60aa94175797329",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c3d92b34bdaca3f550530b7873b45a6f8e80339d33ba1c1f07acb544576ca905",
+          "sha256": "9e37858eeb9ae89bfaf53817da494d750b861ec150208ccd6c4eba095f9d7ecc",
           "url": "https://splunkbase.splunk.com/app/1809"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "a63077ea72c4a42b82d130b06179c35fa76e108f60541ff0e31278fd49b0cddb",
+          "sha256": "eec92043ec30c46a731430a5f9e29ebf065be810a848e12accc7a3b392997ffa",
           "url": "https://splunkbase.splunk.com/api/v1/app/1809/release/"
         }
       },
       "splunkbase_id": "1809",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.6",
           "10.5",
@@ -575,6 +592,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -584,16 +602,16 @@
         "release_date": "October 28, 2026",
         "version": "5.0.3"
       },
-      "registry_package_facts_sha256": "b304638d927569bd427e44e6f3a9bf173c7d15f7936db6409d1ee6500b4ea514",
+      "registry_package_facts_sha256": "f85207f0cead96ce7dc18190ce28b8b0f6cf59fa7652777db7115153e4d67005",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5daac55b8bc41daf31deb7eebcda50c8dd2d3ca866d32fd6075bfe6b1be08045",
+          "sha256": "1ab0751ee662b20893d7122d3f4e69d1675f3b5c7e546bfdc94cb22b91de3600",
           "url": "https://splunkbase.splunk.com/app/1841"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "5212aab52c93fdf7e9d8e139ee66ed811da8edbdba708500faddedfdfe33ebea",
+          "sha256": "1f4711c8782f2087b22d266963eac12404cff1bc2292bc868d3a1a94ceb6595e",
           "url": "https://splunkbase.splunk.com/api/v1/app/1841/release/"
         }
       },
@@ -603,6 +621,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -621,6 +640,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -636,16 +656,16 @@
         "release_date": "October 21, 2026",
         "version": "8.3.1"
       },
-      "registry_package_facts_sha256": "65d6a3b8feb18ab3c95f13248e89fca87360c6ade9c958ee0b5d3888f0da31cf",
+      "registry_package_facts_sha256": "f8e1a0a2b077ccf92d871a2f0a304628dcb7f7ce0ebd3aeffd9c85d0952433cb",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "195c1bc9bcf4e5c19dc7c6ec511803782d7b744422c1074d1f40c14d03c5bd41",
+          "sha256": "515aeff5d4cbc1634f6b8e555b0728d6d3dcb26be44edc40102c9b6588b7a642",
           "url": "https://splunkbase.splunk.com/app/1876"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "1a27933147770759df92675b7931c34c4eae4dbe23b00254ceebe7d62bbefe79",
+          "sha256": "e489f344ae1ba36903c0f5e253524906bc4f8031d4625696641c16ca562b59f4",
           "url": "https://splunkbase.splunk.com/api/v1/app/1876/release/"
         }
       },
@@ -655,6 +675,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -679,6 +700,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -694,16 +716,16 @@
         "release_date": "October 22, 2026",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "deb760eae29c74539c073ad969d8d83ea8a616dc28970a02748041ab06c4f160",
+      "registry_package_facts_sha256": "1bd46ecf13cb51964926f2011bc16c2490f2099e24b4ae315bb9657642c5dc0b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "11682bc2ea5c489095382ddee41186c91b5c4283eaa8da4b9d61cd921a2541da",
+          "sha256": "cb94ef8840e521892056397a17127dbd2912b65c7e6d88795e21c9af6f685b74",
           "url": "https://splunkbase.splunk.com/app/1910"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b719a561cb1436a02908ee1d22bea5add8309b4550ea2f63486777e90732f5e8",
+          "sha256": "bcb3b07973b934564ba81a86515c7a8f3ff19e302d4102f56ff5e335fc2b674d",
           "url": "https://splunkbase.splunk.com/api/v1/app/1910/release/"
         }
       },
@@ -713,6 +735,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -739,6 +762,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -748,22 +772,21 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "October 30, 2026",
-        "version": "11.2.1"
+        "release_date": "December 17, 2026",
+        "version": "11.3.0"
       },
-      "registry_package_facts_sha256": "d1f869c13470122ac1aee535419c83e0ab6a8da47298b6c12c8376d05e4f255a",
+      "registry_package_facts_sha256": "70bcf100c9cf3aa211495778c3e855a8cfd1fbfd7778c53a3024defff2cc865f",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "8f3318e528bf48856546a44efedd9ab35a4da4a3e66c2e9f36cca05fd499cb71",
+          "sha256": "11f3d1da20884b9321d6d783c80350073cc1167ee5f83cb03a9500c39b0260a0",
           "url": "https://splunkbase.splunk.com/app/1928"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "c23761490bc76676825794b808061dda5af473b302dd5715ada8fd5d6e63839f",
+          "sha256": "2c133f36b807d476bfea62ece3bfa8574ee7c67d7e0b5f32f1812f5b9a931702",
           "url": "https://splunkbase.splunk.com/api/v1/app/1928/release/"
         }
       },
@@ -773,6 +796,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -812,11 +836,11 @@
         "release_date": "August 22, 2024",
         "version": "3.1.0"
       },
-      "registry_package_facts_sha256": "b61245e6ad893a3fff2ab7226115a1cfe70df55a4664f170efe07bcf24bd2615",
+      "registry_package_facts_sha256": "9a1e435c6a414370a1fea8862e6b5d1595230fd64909d2d7081c9195f69d1061",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c63e697a0ecf09615cedc1b2ef7b10dc7b75dd8156bb31435de131b09427708b",
+          "sha256": "2c565d4f72edd2b175e03b3af8c4ab159e001c366b90a334de87031a086de2ce",
           "url": "https://splunkbase.splunk.com/app/2648"
         },
         "release_api": {
@@ -855,6 +879,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -870,16 +895,16 @@
         "release_date": "September 24, 2026",
         "version": "5.0.1"
       },
-      "registry_package_facts_sha256": "05b38d9e7b617568f8b5b03bb118d73984c868d7ad244c547927c564c49e46c5",
+      "registry_package_facts_sha256": "5cb489aef37a1d18509d2b032eb5eece41eb1fdcc7b07aca14a83a60715ce884",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "ecaa0886578a38c37845806f3b15277da79077d00ec890a366a68beb8d497d9c",
+          "sha256": "2b988cb51719c7437e8707d3a89dae50ce9f1184e453660a6550a251a27b80a2",
           "url": "https://splunkbase.splunk.com/app/2679"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "7b97d79a5999b53bf2c7efbf87e055eae7d85d1caaad240d2381fa7377f9b631",
+          "sha256": "8492a93b4b16f57d6c32e2db3b89144b7324e3e21123caf75d69c2c90ea6186e",
           "url": "https://splunkbase.splunk.com/api/v1/app/2679/release/"
         }
       },
@@ -889,6 +914,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -913,6 +939,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -928,16 +955,16 @@
         "release_date": "September 2, 2026",
         "version": "7.0.1"
       },
-      "registry_package_facts_sha256": "9a60003e313cf95843f4909f284eb72b8f71d5a27af38cb47c06ce7f95d6cbc3",
+      "registry_package_facts_sha256": "b1cc5dec719d95424f9a0beca43fa8915f7b010d75c82bebf42a54bad911e74b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "f9ecdbe9992e743916beee02f1b62d8cfd85b44637d3b6f915f987750f49a6f1",
+          "sha256": "99fdbc60a3ccf50b4a9abd4134c101302ad8ed17e4456ab028a26e82fce28d75",
           "url": "https://splunkbase.splunk.com/app/2680"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "6d1bc0a260ef6739a386f3c10de044ef8685f15ff68c7e54d78bfd6fe16bb118",
+          "sha256": "543246c25cbab70f2988b85fa1db39da95cbf6a1e2d5ec8edf60cbe1e86f331b",
           "url": "https://splunkbase.splunk.com/api/v1/app/2680/release/"
         }
       },
@@ -969,6 +996,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -987,16 +1015,16 @@
         "release_date": "December 9, 2026",
         "version": "4.4.0"
       },
-      "registry_package_facts_sha256": "a4192ed3def7cb647ac33ecaf97d36f69ff89aa485778d9900820ed96f8e0abb",
+      "registry_package_facts_sha256": "c460cec91bcab1c1abfa9f93de0cf446d49eb104b499a75d9e603ddabe7caad2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "bd069f1ae2b5416da02f10ec9b0a0f7468d4ce19b77d5164d33d5226fb156c23",
+          "sha256": "fa35ea8af2cab805b4bd71a43d8c9a586614a3178e1f398c95cd18a0045c3e08",
           "url": "https://splunkbase.splunk.com/app/2686"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "4102f64abf694543216c535516a17dfbbea7ec4bc917f36ce82274df391fde31",
+          "sha256": "a9d06b700e831557df63ab316669f386cfeb5a19d7d3d3c3b00d0cdf51ccd802",
           "url": "https://splunkbase.splunk.com/api/v1/app/2686/release/"
         }
       },
@@ -1006,6 +1034,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1033,6 +1062,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1048,16 +1078,16 @@
         "release_date": "August 31, 2026",
         "version": "4.5.2"
       },
-      "registry_package_facts_sha256": "b77ddd4c7a9823ee5956d9ba66afe54430b34eeb463e69537a3956b9dfdc9edb",
+      "registry_package_facts_sha256": "c28244cbf422725b702c510ddc6e695e2d1cd49ade91198758d91788c0136499",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1503c9178ad247fed641b0a5e1fa359f720afa71bed0e03fb93acbfc6305a858",
+          "sha256": "9aa42f57f93e1cc790684183e17a39628a5e28d435d9bf7d0ff7169638b89753",
           "url": "https://splunkbase.splunk.com/app/2729"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "079445d3eb721eac37e6364d3da16c195048f367a901d4841a8ce71d9c67048a",
+          "sha256": "086490d72a2d4bef08a13983ed481e090b704d80492e5e0b01a1776682cde715",
           "url": "https://splunkbase.splunk.com/api/v1/app/2729/release/"
         }
       },
@@ -1067,6 +1097,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1091,6 +1122,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1108,16 +1140,16 @@
         "release_date": "October 21, 2026",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "09d6d11779540dc3dea9b253436b476887a2d76a26e0c8077762a129496a69d9",
+      "registry_package_facts_sha256": "d5bef431dd0e209e5eb30b8194c5be0ae9f33337b114c9c76e093d9558ab1f5e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "cc0d629cc3179714ef71f76ea18b4a23101b083d9783b3efb8c5947e9f476b57",
+          "sha256": "1d4651cb56c4f61bbca821c2214c330b6200a8c40f88b3ac236d2a94f236bcf1",
           "url": "https://splunkbase.splunk.com/app/2731"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "72289a9977533dd264f4d9f09ec4a66057f386d80d19346a1052fc3cc813187a",
+          "sha256": "59c48b487567e0886d782f0e9833f0665e91117782f6f994ff92237c8053ea10",
           "url": "https://splunkbase.splunk.com/api/v1/app/2731/release/"
         }
       },
@@ -1127,6 +1159,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1153,6 +1186,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1169,16 +1203,16 @@
         "release_date": "August 31, 2025",
         "version": "3.9.0"
       },
-      "registry_package_facts_sha256": "721cf9213e2568f30a9607082708c5cd33f66fc56e4b7f838de01d884c380008",
+      "registry_package_facts_sha256": "d79bf4765b0bd6b9a5748cc67c9152b86507fa15079a992d4faf4d229e8facc9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "94a3683290257888262077d496a4c0d0cd7e8805559c28843da6d38196fa9260",
+          "sha256": "e82f1ca7021f5ce6333f1e7428d1051440737bd214aa83c8bcdb123ab3f145b5",
           "url": "https://splunkbase.splunk.com/app/2758"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "c6a6d5d6d7bf4d49190df9b8ba974aa56dddaf11ddc1f73a8f91ea26f1e81565",
+          "sha256": "7a097d445a473bc29a97c3a926f1ed96294664736a7188c8017c9be4062942e5",
           "url": "https://splunkbase.splunk.com/api/v1/app/2758/release/"
         }
       },
@@ -1188,6 +1222,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1213,6 +1248,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1228,16 +1264,16 @@
         "release_date": "September 24, 2026",
         "version": "8.2.5"
       },
-      "registry_package_facts_sha256": "2591b1791270b4dbaa853b4df452dd1e8b2fcdefa8be49d41d7c7974f3caaf54",
+      "registry_package_facts_sha256": "1607cd144fac8de1b2f0d275b524b222523ac49f6974bb3e83eee8734a28927d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "3312894f9ee405306d229d61480d2236716618034fc4e1e24e5e193b8b789d38",
+          "sha256": "f79451ca98ddad3bf484fe31845ae7c9f220a29f101ef518d6a81a3b7a1212bb",
           "url": "https://splunkbase.splunk.com/app/2770"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "8a21306ed337c78886f5d8df987a0d4aae8ffab4433130fcea2895cb1fb44f01",
+          "sha256": "07d8eba825588f5363200182792baae1a1bb9f72b5a064fe35d6166e20d9b9b6",
           "url": "https://splunkbase.splunk.com/api/v1/app/2770/release/"
         }
       },
@@ -1247,6 +1283,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1271,6 +1308,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1286,16 +1324,16 @@
         "release_date": "December 9, 2026",
         "version": "4.1.0"
       },
-      "registry_package_facts_sha256": "20c985f5c43e1c28a903c1d4825f79d6b2d5f58f077f7047ecbdbd9a53685693",
+      "registry_package_facts_sha256": "f49b1f419575fbbdffd581faca5babef300e4463dfb8dc8bb8a746fc5ab4a247",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "780ba995cb66486c1f804dad30a3955db49bd4c35833dab251c0123665d26514",
+          "sha256": "7d9487946617a11b8dd783818a50f09fa5aed3e7b60ae119b9b25495a68d6bb1",
           "url": "https://splunkbase.splunk.com/app/2772"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "a8a16f46813f7946ef6b29c272ed379c9c076adb545f16d647bb1e488d5a2bdc",
+          "sha256": "bd98ff4d5466103786350f3ed7a3cb2e85bb39b55cbfeb1573e6239cbc783f81",
           "url": "https://splunkbase.splunk.com/api/v1/app/2772/release/"
         }
       },
@@ -1305,6 +1343,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1329,6 +1368,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1344,16 +1384,16 @@
         "release_date": "October 19, 2026",
         "version": "3.0.1"
       },
-      "registry_package_facts_sha256": "be344af888f0f6e74f3e57381ef0d3d7352a33ecd2ccde2addbfb97f9375996a",
+      "registry_package_facts_sha256": "0138ad194938c4c7313f4dc7594bd7d028f1a0c0f3013fa88a1775dedf2e2ee7",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "32931129a2837822a62052bbe9611ae616ef10ad4161581db19eed2bf2059047",
+          "sha256": "d08a4584adfe395283ab3b6b4b36a5319873d7716a30d928e04fec3b6c5c0114",
           "url": "https://splunkbase.splunk.com/app/2790"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "de2f3ea48d9e7b16ee36d8bfd2c21138c26cc8bb55135bc76776b2734546eaab",
+          "sha256": "13f25c6a26d50d2ad56705bece5e41423b0695475820f29f689b2cfe1749d395",
           "url": "https://splunkbase.splunk.com/api/v1/app/2790/release/"
         }
       },
@@ -1363,6 +1403,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1388,6 +1429,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1405,16 +1447,16 @@
         "release_date": "April 18, 2025",
         "version": "3.2.0"
       },
-      "registry_package_facts_sha256": "08b15cc87e8296aef9fdc2a68d1a27b742b31690c3325e50251451cb61acffec",
+      "registry_package_facts_sha256": "ff60279c5887a446b52d33217e73d828b559f2486a5210b1e5496157ddbb9012",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "ee31677a98e6e5d052b4de24bdcc3a13a751ff7d02f0d0e438bb177e81c184e7",
+          "sha256": "7241704f3b6c22055a69698c268cfd8a58b7d5e668527ee830fbde9188c0705b",
           "url": "https://splunkbase.splunk.com/app/2848"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "d9775064b15b7fe8b791fafb17e81ff4308e05a5035cde5ea8c9ca42f6c1cf76",
+          "sha256": "fafcfc5f710fe44ced032c46359d6691fbf36384f80413df85c95d245bf7d63f",
           "url": "https://splunkbase.splunk.com/api/v1/app/2848/release/"
         }
       },
@@ -1424,6 +1466,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1450,6 +1493,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1461,16 +1505,16 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "7c6cd1c37f1ec132887790fdde8a1a17df0ee9e3511c9c0204f0ec5dcfab47c2",
+      "registry_package_facts_sha256": "f58417df20f3d2aa63d039332f8c52bcc34def2f5ab8a56c7965bc89f2124a73",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "91262eabb4eb713c4db3de7bf812390dcdce912caea5177f2d73c1db2de8c8b7",
+          "sha256": "60564287e2043b2a148468fe2ae378d61504b92bbc5970486bc913291ecdc66b",
           "url": "https://splunkbase.splunk.com/app/2881"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "0f8cec623cd143c534718e0e33eecfb09193ec7543a02dbc012da7a78c4d45ec",
+          "sha256": "6a548946c577234ba469143da3da264d921144252f8daf605b42a6abad150aa6",
           "url": "https://splunkbase.splunk.com/api/v1/app/2881/release/"
         }
       },
@@ -1480,6 +1524,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1504,6 +1549,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1515,16 +1561,16 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "865030e6df50fefd6c0432eb2493969319fdc854c0b980dc57bb71ef3c478a5c",
+      "registry_package_facts_sha256": "c5b2c0297458a28a84525395019c95296e79da73cb2819fd278703a30805836e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "a680bff940e79218cfc1de9d204a617f1181f81436a3314fc3f48fd0ec295c39",
+          "sha256": "0a307d9200f0a2ccf2147f1032fd5391b43e2ed4b9429df955e7da831f345779",
           "url": "https://splunkbase.splunk.com/app/2882"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "815a77d9e9b92f692c457adceedf3beb1c8e0f67d8652a560f2172d97cfa4770",
+          "sha256": "ae256e3dcc8abacaf47f056a749f162765963fc305e447ab302ea355df5c08b7",
           "url": "https://splunkbase.splunk.com/api/v1/app/2882/release/"
         }
       },
@@ -1534,6 +1580,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1558,6 +1605,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1569,16 +1617,16 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "13f66cf5f2240aea5eb7e925ceab8080db5474dc193ecab467ade33a20ebf676",
+      "registry_package_facts_sha256": "50a5377ac95d921bb0540cdc3ff02a0560caaa87b38a13c5287a485679f0d019",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "34b4bd13e863d7031bb50016f5048dca81d58a1d36b77b8a1f01911a2b10b1d0",
+          "sha256": "a796f13f12ca2dcdb232f009ee221b36ac3cc45f7fb55b8c35b816c27f30567d",
           "url": "https://splunkbase.splunk.com/app/2883"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "64e22f6b1f6c5c54cb5780f65fdffb080234f5833df85a5cf498868a4050c1e9",
+          "sha256": "b1977325a6c344ab332d4cb0100b9041fb5c8adef1dcb0a3f2801d53cb2d301d",
           "url": "https://splunkbase.splunk.com/api/v1/app/2883/release/"
         }
       },
@@ -1588,6 +1636,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1615,11 +1664,11 @@
         "release_date": "July 27, 2018",
         "version": "1.3"
       },
-      "registry_package_facts_sha256": "e43d5cec889f01b49596ed8f6882a2e263de118ca9208bed4ff75127f533e062",
+      "registry_package_facts_sha256": "d3ad564bf53d284c41f2f2c5db27e66c77e20de63f6d5026a9a21aada2dcbe4b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "10ce3c784c617f544eb8602a4a95bba19f38d951c84128cbcf5eb2ee3bc06114",
+          "sha256": "83982812022ebdd3ef6e028bfba8a23d0b055635c405283783bb291a472bdf28",
           "url": "https://splunkbase.splunk.com/app/2884"
         },
         "release_api": {
@@ -1646,6 +1695,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1661,16 +1711,16 @@
         "release_date": "November 25, 2026",
         "version": "6.3.0"
       },
-      "registry_package_facts_sha256": "8ba6232a68e903b1fff91e5975432e5681156fbc87d8e2a54d68cfb6ef5e221a",
+      "registry_package_facts_sha256": "48ab9b51748acee6c549e1a21f69f8ce3095ebea78019934310f37aee811f994",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "7e0bc8c5f8a81c50faee74c78ec1c64f55c01745f8d73f0f1a0bf1d5b2c014d5",
+          "sha256": "ad72294ecc5dfa1e4cba8e4767d30167a0ef6ca978a85ccbc70d95013b61cb3b",
           "url": "https://splunkbase.splunk.com/app/2890"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b6ed3b681790a53417d87b189aaf1e3e20b2c98447c32a5ce09b2b1e2b6198ab",
+          "sha256": "7bb117393199e015f528b6dc61e23cfea13fb54d2279af3a70fa4f04e2e884ca",
           "url": "https://splunkbase.splunk.com/api/v1/app/2890/release/"
         }
       },
@@ -1680,6 +1730,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1704,6 +1755,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1719,16 +1771,16 @@
         "release_date": "October 2, 2026",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "90898b5113ab789b6c679c280cba72f6173fcc9812986cc616a82f7cdc8ebbf3",
+      "registry_package_facts_sha256": "4a9457214da899935f84a5d2b71f637bbf4ee454e414a54a161d425ee4c4f748",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "09e7af3a4a243f32bde6172d784fdafe8c06ea3ef6ce73a28e31dcb620a9a69d",
+          "sha256": "b2e6e044f8e27e32103fda58e33dc199844ad5de1c5318ebf02c2d72e8b8cc49",
           "url": "https://splunkbase.splunk.com/app/2891"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "e213b5d4239541257c98c14825478019b138b07fe82854db6cc4cba19cb467bd",
+          "sha256": "496f2c671452dae067e1ad27dac90fe94002dc38f41e3c6317b9180e03734059",
           "url": "https://splunkbase.splunk.com/api/v1/app/2891/release/"
         }
       },
@@ -1763,6 +1815,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1773,16 +1826,16 @@
         "release_date": "December 14, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "2afbd3f1c1b833cef6ed591a007c00a1a06d55a6e23f7624b41f629eb973f412",
+      "registry_package_facts_sha256": "ef5f8216bd26fc4d7df32f31f4d1862488d2d83ef60e49e7ea12a514911e4af1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "da64a95835f5040e4d710da8dcfab4e590fa45912c8623aedb920d9ec2599299",
+          "sha256": "c6ed1e57edc6f6f5838f82738ade8cafa9c004d43f56a9ef5508ee55ea23e426",
           "url": "https://splunkbase.splunk.com/app/2897"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "bb493ae3b59113379dcbe50706b42fa8e36f7c066950fc4bc622181a58ffa654",
+          "sha256": "6b7a7c49a072dee3853c6b4d03a653db8c7d6a44653a183db108b4470955eb93",
           "url": "https://splunkbase.splunk.com/api/v1/app/2897/release/"
         }
       },
@@ -1813,6 +1866,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1828,16 +1882,16 @@
         "release_date": "September 10, 2026",
         "version": "4.0.4"
       },
-      "registry_package_facts_sha256": "15ef287753e1672eee3f78cff5c30dc46443a0bc0828c56602816d8f69d332fa",
+      "registry_package_facts_sha256": "a40aabee794994337669fd25c61e825ec46c4a71e4a8db1ee8e6f2993aca430e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5203448bb54a0db27e845508d5c0a81e1e9521f8172f5ad9e37d4284f3712c51",
+          "sha256": "4aab633fe6f20dd6d1fa123f9eca3eb599352fab6cd7eec72f4d28a75b54f8b7",
           "url": "https://splunkbase.splunk.com/app/2911"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "3f9e5acfa9fd34a1845731aaa6680b230c7ba61e3e02cb757a48ca48d3d91787",
+          "sha256": "ba10e8c7a2bf8236fb651a883ab9574658a70eb71541ae9c69c1e62bb3d69faf",
           "url": "https://splunkbase.splunk.com/api/v1/app/2911/release/"
         }
       },
@@ -1847,6 +1901,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1871,6 +1926,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1885,16 +1941,16 @@
         "release_date": "October 29, 2026",
         "version": "2.2.1"
       },
-      "registry_package_facts_sha256": "3a68bfb51f17fc79ff2567bc5bad0b90c2182323d2d0d2d99d666658284198e5",
+      "registry_package_facts_sha256": "2918b483083f4cdf10d2171f81ec29fd4b7bf20d7053184d6fb3010f8aa3333c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "767f8b35c6d916357ee1b490ee927cdd777dafa92c1137fb82b1a759de627a2c",
+          "sha256": "064f85fd4422c13d72f082045849c3beb5167cae9e103532a176b38cc581f597",
           "url": "https://splunkbase.splunk.com/app/2934"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "bea74aa184b31846ff5503668189a5bbed71071a843d0c01db3c3d660e6876cc",
+          "sha256": "3b0870d8e6291dca760682f9175de70f834bbeaa45b941528b3fb31f5cfda6f8",
           "url": "https://splunkbase.splunk.com/api/v1/app/2934/release/"
         }
       },
@@ -1913,6 +1969,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1929,16 +1986,16 @@
         "release_date": "November 6, 2025",
         "version": "1.5.0"
       },
-      "registry_package_facts_sha256": "5cfc55ebd73661568d1721726e7b2dbfb1112c2f9a10fd48e1c8c8800e386cff",
+      "registry_package_facts_sha256": "0027dd3de7b1d987ea04436352b7b103b243bc382fec6a4969bb3690546366ba",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "02d0dc92f3ec53f36a0f8d4b4827e0099b8234c2e496145d3c61d17ecd6d57ee",
+          "sha256": "23251619632798dbdc83ebdfc875db7fb8d58c0110be32bb07d50677bc8bf4f6",
           "url": "https://splunkbase.splunk.com/app/2958"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9b09a96d86846e2e72c94963270f4b9a73f5bd2ce4e3f52eb9bf3eb4f4fa62ed",
+          "sha256": "b2af84be28081746df0685550ddf2ee73697d264ffba6e0febbf2ca5d35da3b2",
           "url": "https://splunkbase.splunk.com/api/v1/app/2958/release/"
         }
       },
@@ -1948,6 +2005,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -1989,11 +2047,11 @@
         "release_date": "December 1, 2023",
         "version": "2.1.0"
       },
-      "registry_package_facts_sha256": "f3b77558be603daa21d66f790a6c7964513ffd65c2c24f6a80628ed4e0e4aaec",
+      "registry_package_facts_sha256": "68fe2cb86e3e1a03bb2c95520f6115724e2ce8e1ff685c49848256865e2c020c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "a477ca66c8eb80f27deeb1ded4e8a4f06bacc0b7103d9f2285a533c8e9e8fe84",
+          "sha256": "83a70f57165a5a9147950107766f664282b39a1c116539437531b4bf878a1d05",
           "url": "https://splunkbase.splunk.com/app/2965"
         },
         "release_api": {
@@ -2049,11 +2107,11 @@
         "release_date": "December 11, 2018",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "23a0c1178e98ae1c2aa3c4f8a056018457ea178fd75477dd89ed73e75cfec6c7",
+      "registry_package_facts_sha256": "94f0490fe791721914708e96437aec31168cc10e8c71f04f4c8003b6c03d263c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "e52f722035aeb577dd3278a958ffa57f0e4b3b309ea36a02788a40682b708da7",
+          "sha256": "04e79137ce5165f17fbb6d1d6518a65424cfd4b6b07a964fd2650df510cfd6d4",
           "url": "https://splunkbase.splunk.com/app/2966"
         },
         "release_api": {
@@ -2093,6 +2151,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2107,16 +2166,16 @@
         "release_date": "September 23, 2026",
         "version": "5.2.0"
       },
-      "registry_package_facts_sha256": "c0c23f4e4d377b6637dece840366d8cf9f9b72f25dcb32f1e40bbb393fd95a9f",
+      "registry_package_facts_sha256": "94adb8f0d7f93822ab27bbf59137f8544065e37b2a7c8dafa388896819c64705",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "a24f1e3d00fb7b8c784bb974799096232eaebd09bcffd494cc18c00a95c4e3dd",
+          "sha256": "3358d581c7a6d65891868211a329a506d96070f8d1ac7224ea8416ed4700955e",
           "url": "https://splunkbase.splunk.com/app/3088"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "abcb201eb9f8881915a41975f4209500302f796d20c0712fcc4714a8d6115037",
+          "sha256": "27fbc0082e923433ee246216f14a6dca7c042298ccbed228674ab1e6c6f0865d",
           "url": "https://splunkbase.splunk.com/api/v1/app/3088/release/"
         }
       },
@@ -2135,31 +2194,27 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
-          "10.8",
-          "10.7",
-          "10.6",
           "10.5",
           "10.4",
           "10.3",
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "December 2, 2026",
-        "version": "6.3.4"
+        "release_date": "December 18, 2026",
+        "version": "6.3.5"
       },
-      "registry_package_facts_sha256": "9ee316215517711d38bd77c27f7b62aa0e29b29a60edcf2122b03f569c5c1b7f",
+      "registry_package_facts_sha256": "311cea9ec2b7a44a740e6d0744c0d5b7dff75991f6f5a74e4613ea3e3e27779d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "4caa6c81d65c564b6935a2cfe79e4ab1569dfdd7abe9b0307c4c01bdda874be3",
+          "sha256": "e20d88490f0612b52c05e640d9ae24c803e3c3d88cfebdb967b531f4c45e7fb9",
           "url": "https://splunkbase.splunk.com/app/3110"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "77ee88ef24ffabb88adf2c69680736382d82e29b59e39878704d55d097b860f2",
+          "sha256": "ef1a8b42bd5554957ff866dee06b49d14c78c0e53a621de2a589080072d28d89",
           "url": "https://splunkbase.splunk.com/api/v1/app/3110/release/"
         }
       },
@@ -2169,6 +2224,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2209,11 +2265,11 @@
         "release_date": "November 23, 2020",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "df06eaccc9fc748b093733ffcdb034e5010dfe3f2c2001448b8acf34e630158c",
+      "registry_package_facts_sha256": "3f5b0fd12a23a59812fdfdb092986b5885ec59983e7af2383819038f455da763",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c48d056adbde497ad45d3b9a314e1463ef785109aef30a1005060eb8db8ce092",
+          "sha256": "d9f1cb1369c7998db3c943b71b33fe0ee833f22a1fdbf23d3497a727ac92f1fe",
           "url": "https://splunkbase.splunk.com/app/3135"
         },
         "release_api": {
@@ -2249,29 +2305,38 @@
     {
       "app_name": "ssl_certificate_checker",
       "latest_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
           "9.4",
           "9.3",
           "9.2",
           "9.1",
           "9.0"
         ],
-        "release_date": "November 27, 2023",
-        "version": "4.2.0"
+        "release_date": "December 17, 2026",
+        "version": "4.3.0"
       },
-      "registry_package_facts_sha256": "eaf64bde643b9d99a0cb37ac760b896b9af8ed2436ccbc0042419fd7f78cf09d",
+      "registry_package_facts_sha256": "6fe313355acec9757a1ca44b10ceff20553bd878ec7387248b3d98b809a4e207",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1eb0f4ff559995c99c363e1e4f8eeb3d5f05e230f632f519d48b0447d7d2c5f4",
+          "sha256": "1d5447505d962120bee2897a4aea9192195f2d42e389d926d73b36b97259498c",
           "url": "https://splunkbase.splunk.com/app/3172"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "e4aa194808a0ad1a4e2d32d799af8bb73598c5519d874e7b525e8eb9248cc543",
+          "sha256": "f354b11c5509990ef38cf11131e2e63ab6373ae7f289d8d92aec41764cfd9de0",
           "url": "https://splunkbase.splunk.com/api/v1/app/3172/release/"
         }
       },
@@ -2299,6 +2364,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2316,16 +2382,16 @@
         "release_date": "April 9, 2025",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "24350024e86f67ce977c517319342a55b5ce9ea405a01c4358ceadca621b7ffe",
+      "registry_package_facts_sha256": "2398c65cdf2f0dd1479a61d85e9631911f9c0e8e4ddabe4316af30cc0e2d3ea8",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "111b3899899963cdbe64d558f388775e2f88bacbebf443cfc49db3706f5c80ef",
+          "sha256": "9ce676fdd520dbe5f5c6c9aa1295c0df73035625a1b78471361a855eaa4bf754",
           "url": "https://splunkbase.splunk.com/app/3185"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "823bd8067db40ab6296295641d716748e7075cd1d18693853ee62a291e2c8349",
+          "sha256": "4a42577ebd47c0769c883c340bb8ee2cfcef99470f4e0057c58abd70b7f7911e",
           "url": "https://splunkbase.splunk.com/api/v1/app/3185/release/"
         }
       },
@@ -2335,6 +2401,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2361,6 +2428,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2376,16 +2444,16 @@
         "release_date": "April 9, 2026",
         "version": "3.0.0"
       },
-      "registry_package_facts_sha256": "8ad88bae61b17dbf1209d5ad12123c35fa2f17c00cc28cf3d93551c5468f9e6f",
+      "registry_package_facts_sha256": "e00c21c803df61aa2a53a0a4c460c24d450bb7e11e43e1e418311f98ddbf2e8c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "ee96fcefc97ee9fee781d3b4c399c464f83d64c1527f469dea1bcad41e1d6dba",
+          "sha256": "ed530b767dad742a0d7a78d964f6519ca8bddc7c16b98e234183569a20d60022",
           "url": "https://splunkbase.splunk.com/app/3186"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "0b91d4fb20524f05d8fd7f59f8e6a22d64d7472b52d786da009b0ebe13546eb9",
+          "sha256": "558f1d5bd4b0c6ad7bdcb51d47b481aba926f88ee2490c40fbd77c92053307b1",
           "url": "https://splunkbase.splunk.com/api/v1/app/3186/release/"
         }
       },
@@ -2395,6 +2463,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2425,19 +2494,19 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "July 14, 2026",
-        "version": "4.2.1"
+        "release_date": "December 16, 2026",
+        "version": "4.2.2"
       },
-      "registry_package_facts_sha256": "2b19fa3d525f8df916d5814e032434c2510e51355cf4e63fa18fae39c4a0ac1c",
+      "registry_package_facts_sha256": "89dd2310cc470731d2110cdac72b1c64102f9de04e203e0f043f8e229f619338",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "dc7b5b037ed7b7c03ac8554727dcfc6138383ff0785f07b62ff9d75e1023d6fc",
+          "sha256": "5d186058c1d658f63727f562b4e86151c058a8e6f88e28fa87381608e9fdc233",
           "url": "https://splunkbase.splunk.com/app/3215"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "da6cf576142ee58dd2953d3ce7c56618e8ea6426663c01c7e72252774faf503b",
+          "sha256": "da0525ca47b25b418a4e26680d5dc3ef24d006b87944e8fa3ce1b98532c5b890",
           "url": "https://splunkbase.splunk.com/api/v1/app/3215/release/"
         }
       },
@@ -2461,10 +2530,11 @@
     {
       "app_name": "TA-Exchange-ClientAccess",
       "latest_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "assisted",
-        "install_method_single": "assisted",
+        "cloud_compatible": false,
+        "install_method_distributed": "unknown",
+        "install_method_single": "unknown",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2478,25 +2548,26 @@
         "release_date": "July 31, 2026",
         "version": "4.1.1"
       },
-      "registry_package_facts_sha256": "6fdfe23a9e84e72a597219031fafcb9da5ebe6b2ef0cd2dc400d695481ad5243",
+      "registry_package_facts_sha256": "961cc80faac9dee7e3616b82ee79078a5f0e2b6e1cfb7602dfbba6dc08eab4e8",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "9282f9ee6e7ac160722774d25286b19a47f9746c24eed47ef7de216893143c62",
+          "sha256": "a97a6401785ba66696266978900b1d6c8013291eeebdb47d6286e098281a8135",
           "url": "https://splunkbase.splunk.com/app/3225"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "3104dff26016ff7bed1db76a045d5a5e3eefd15356f019e9a8b87e64083964bc",
+          "sha256": "d163dea0c3a819488733fed32f6355a204411d5092b97ebe1da9a42d3d5aa962",
           "url": "https://splunkbase.splunk.com/api/v1/app/3225/release/"
         }
       },
       "splunkbase_id": "3225",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "assisted",
-        "install_method_single": "assisted",
+        "cloud_compatible": false,
+        "install_method_distributed": "unknown",
+        "install_method_single": "unknown",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2519,6 +2590,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2533,16 +2605,16 @@
         "release_date": "September 10, 2026",
         "version": "3.3.2"
       },
-      "registry_package_facts_sha256": "f6d412d4d72946ffeccfa8ad8aa10c1df4dd986f05dd9fc25d32d1ca692e404f",
+      "registry_package_facts_sha256": "675884849bd6dbe01312170d6b681da1f924555d2081de8639f81fea3bca82ce",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "f714a858492377a83cffdda72dad3da41fbe7d3c5da8b979ca246824bfed2dd3",
+          "sha256": "b7ca4f31855e4d6aad9eb601a66a3e8e50ab4cedd4c63fd8f6756e78aa5078a7",
           "url": "https://splunkbase.splunk.com/app/3258"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ca389df4ffe00dae0d42894892c0f6feaa2c3633ed6a8f34b8cd2c79fb5a4386",
+          "sha256": "dffffc33f0560fc3b52576be70625e7b872974dfd1b20ad81fd392ee6d3c9c3f",
           "url": "https://splunkbase.splunk.com/api/v1/app/3258/release/"
         }
       },
@@ -2552,6 +2624,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2575,36 +2648,34 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
-          "10.6",
-          "10.5",
-          "10.4",
-          "10.3",
-          "10.2"
+          "10.6"
         ],
-        "release_date": "November 19, 2026",
-        "version": "8.8.1"
+        "release_date": "December 16, 2026",
+        "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "08e1d8bb3ec21218cb9deef1a0d54cba322a815092f723b5e18a8d870b67e7eb",
+      "registry_package_facts_sha256": "549817625286da8732ba49f6bf71ea9a8ae455493ebe349bcf86315f90d5ddc9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "d747cfeef1d93e2fcce8aaf8b910f4673b5db7b29b39c0f47422e4bd315efd0c",
+          "sha256": "c1bc40d121c2efef7cfe0d35f57e6b6a041b53f897a426fd6859585639a3c036",
           "url": "https://splunkbase.splunk.com/app/3411"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "87c17d09dbaf63037070249b63568541d326624d58c50f654ff611156e80ac01",
+          "sha256": "e114d1a5f4a59f92952ce9ad11e436083324f4f6e5c8772f3e2d9532abb0658c",
           "url": "https://splunkbase.splunk.com/api/v1/app/3411/release/"
         }
       },
       "splunkbase_id": "3411",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2625,6 +2696,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2640,16 +2712,16 @@
         "release_date": "March 30, 2026",
         "version": "2.1.1"
       },
-      "registry_package_facts_sha256": "461d870b2f53229ae275a6e246b1d66470221f5df400b1c7534dcd1d5833314c",
+      "registry_package_facts_sha256": "a6133d3e69079f0a6fdb85af658135238cba12017987218a71cc3b146a984ca9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "b71573111f3930004e7b57084e36464788538919faaf1d0e98897c5d0d9c95ef",
+          "sha256": "9d433d61aa63cdb6e1ae35f9d79b8dbb7296c760ec35de29edaf869a90ee5d8a",
           "url": "https://splunkbase.splunk.com/app/3412"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "baee2cf3640f8aac85d4afe246736702ca67836d3d0f21fbf38d749a7d33546f",
+          "sha256": "29e95fa424ef05320894754a65fbb50ff3b94e3200dc095d9071d85ec4ab52ca",
           "url": "https://splunkbase.splunk.com/api/v1/app/3412/release/"
         }
       },
@@ -2659,6 +2731,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2683,6 +2756,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2694,16 +2768,16 @@
         "release_date": "July 14, 2026",
         "version": "3.2.1"
       },
-      "registry_package_facts_sha256": "aa1ed03ebf9ec4966e40b4fb1794be2150e5c6acf5ef4e386cfcb225bb90ad35",
+      "registry_package_facts_sha256": "e112987b82acb181ec1ec5b5eae1158c5620494eb4f78429ced90d8a38ba3711",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "e9bbd6140b62bc14bc011b1ce3099c10bf14f3fe88c7cd8931f3619e92b6f801",
+          "sha256": "eac8605f90e94151533709fd13c43090ba7e6f9c68668f6afab65da2b9672307",
           "url": "https://splunkbase.splunk.com/app/3418"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9a4b12d3174d3728d9e15fa7a8a368872993d75045dc63fafa5baa6642c5f798",
+          "sha256": "a86b2500888d21f4c086b461e774943d69bf68c0dd30d65bb408a6c9bb6680b6",
           "url": "https://splunkbase.splunk.com/api/v1/app/3418/release/"
         }
       },
@@ -2713,6 +2787,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2733,6 +2808,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2747,24 +2823,24 @@
         "release_date": "October 28, 2026",
         "version": "3.8.4"
       },
-      "registry_package_facts_sha256": "5e72b4293574ec7eb9236bd98c356bb5ef5ab5255b8eec9f06268242c6f6d444",
+      "registry_package_facts_sha256": "f8aabbb8226c21f55d49e35a20d457962f1ea24d8cb9adcda8c179b6a2729eb0",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "072b66c770eda94b48d3eac0f35056eea4209296ba46ba1631bad866cb8ead15",
+          "sha256": "d9e3b9e175cfdf1fc42fb2bf0650693040cc8861aa7b33cb5a82b4e74f8a2dd9",
           "url": "https://splunkbase.splunk.com/app/3435"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "56cd2e5d7ef0cf3bbde7c8a45fe731a8f85ca436b04b17930f79b646901a94b8",
+          "sha256": "c9a37307c7430e3816754986dd8f7d662e02bfac5ac5aed12f2928380622cae3",
           "url": "https://splunkbase.splunk.com/api/v1/app/3435/release/"
         }
       },
       "splunkbase_id": "3435",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.6",
           "10.5",
@@ -2791,6 +2867,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2798,22 +2875,21 @@
           "10.4",
           "10.3",
           "10.2",
-          "10.0",
-          "9.4"
+          "10.0"
         ],
-        "release_date": "December 2, 2026",
-        "version": "6.12.0"
+        "release_date": "December 17, 2026",
+        "version": "6.13.0"
       },
-      "registry_package_facts_sha256": "fc76dbc8e14cd2319f71d7789c1aa33cf0c113cbf2fffa6ee4c316086ba90d87",
+      "registry_package_facts_sha256": "eb3c1d11ad8dba70ca34ed70c00aa83ba7f31ee6f010bfb268a45bb411e6e0a9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "d664937de1745f2d543626f614166a8a88169e8420a85138e36dbb17e8fe8217",
+          "sha256": "1134ee04eda716d7c6860d15053b8969ca93f2cbd3dc2ab1b6ee7d753b3b315f",
           "url": "https://splunkbase.splunk.com/app/3449"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "fbdff57a807d81bee852532e5a801f4f3ca65e9330589d21c874f1dd4b502cbf",
+          "sha256": "7c6bedcc2eae552f40bc288327ede9c24d65d93fa1a74d338fb7b6616b677c02",
           "url": "https://splunkbase.splunk.com/api/v1/app/3449/release/"
         }
       },
@@ -2845,16 +2921,16 @@
         "release_date": "December 2, 2026",
         "version": "3.3.1"
       },
-      "registry_package_facts_sha256": "febd048e352836c074350bba81d30b4146f2b6ff87b27fe23d84f5bc0eab365d",
+      "registry_package_facts_sha256": "0d4a0e53bbda09f02a8ff548375f75cf88203f1cc432d468f46de7bb31b2aca8",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "2a0202a98dbc76daccdccd5c3c5037cdda33ba35de5a6fdfa6a9aeb70c63c05b",
+          "sha256": "bd5aeb3562e9476b770fff80cfe7bd6ca30f95893974b4a887053a211e9eac43",
           "url": "https://splunkbase.splunk.com/app/3471"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "5f01a6bbef22347913f5356873bd365e81d38b88e13ea4ebddea14fb30921e2f",
+          "sha256": "8bc40c759682fc76422e1a1c434826ebd13791385393d31f0ea042f0641cd4f0",
           "url": "https://splunkbase.splunk.com/api/v1/app/3471/release/"
         }
       },
@@ -2864,6 +2940,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2886,6 +2963,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2904,25 +2982,26 @@
         "release_date": "November 16, 2026",
         "version": "1.0.44"
       },
-      "registry_package_facts_sha256": "332c97925ee2489982c7dbff9209e0dba3c8c3bd6004f3d04421a5a38fa177f4",
+      "registry_package_facts_sha256": "dd7b50fd4f40f0af620e2c1bf504fa8a9a8dbd2a283b6eb56d6126f1a2c6c40c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5977cf9947f3a03462ce0f0a11a584d78ff35756b5282bcf0512baaccb863bc7",
+          "sha256": "f300ae864503c7af5f5b0060319347890d750b5bf859eb0b8d05650a78b278fa",
           "url": "https://splunkbase.splunk.com/app/3546"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ccde688e945d3fb9c96c5009cf19f1b5e8983392372565ff0d74b126d5c28dda",
+          "sha256": "d1d55b35d85c6c3f85079042717aa8afe3e87348093c3337fb0ac4c41af3af2e",
           "url": "https://splunkbase.splunk.com/api/v1/app/3546/release/"
         }
       },
       "splunkbase_id": "3546",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2950,6 +3029,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2965,16 +3045,16 @@
         "release_date": "October 21, 2026",
         "version": "7.0.2"
       },
-      "registry_package_facts_sha256": "3242de8b21e81c02b85e576670620082a5b3fd94c1530efe0818769daa63331b",
+      "registry_package_facts_sha256": "a744beb4420e89e954e3835bd81dce475a58f3d59eb53ae126bcd42385631f62",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "4c45783d05f49cb585ea998dd36c1e487509355f0daad7ef0e4c686233da0d05",
+          "sha256": "6a4cf48262e233521755b8d31093765ff8a80b63bad5624c06ed83c1f8f0d301",
           "url": "https://splunkbase.splunk.com/app/3549"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "3212cfb75c526ddc934a5dc05818e68d933c445008f29558f0386d0f21fbe26c",
+          "sha256": "0368134ef10542d821f226a79319e618835248b0040cd6ac26c49bbef8609cbb",
           "url": "https://splunkbase.splunk.com/api/v1/app/3549/release/"
         }
       },
@@ -2984,6 +3064,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3008,6 +3089,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3023,16 +3105,16 @@
         "release_date": "November 24, 2026",
         "version": "6.1.2"
       },
-      "registry_package_facts_sha256": "2d393be16691e47dbc7cef5dd1c03dd7adb528df01ff339bc8e81bc1b0ba54cf",
+      "registry_package_facts_sha256": "0bebd27c05c743c2ca295f5ef247cd7f4d45d9eadd06a62ea3993afbd8b80fac",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "ab7decf92648568cb3a21c7055867014ad025fc344c8e003bbfba332bb74a6c1",
+          "sha256": "2175480ba5b38154d93e5c6f4d05f5018569f4e630a696929dbaf3f831d8ae93",
           "url": "https://splunkbase.splunk.com/app/4055"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "76a0cba4cbbd7a3a2f4b320f795003574bef1c13eb917ecaf4ea1168ff86a7b6",
+          "sha256": "95160608e5ae1198c337dace90ff4e210ea3d0ecc9d1412450923504da05fb51",
           "url": "https://splunkbase.splunk.com/api/v1/app/4055/release/"
         }
       },
@@ -3042,6 +3124,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3066,6 +3149,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3082,24 +3166,24 @@
         "release_date": "September 16, 2026",
         "version": "1.4.7"
       },
-      "registry_package_facts_sha256": "e4536becbd06823aa7c91db4590781b288a5c6c35e808ff36aa07e7963f45430",
+      "registry_package_facts_sha256": "4f78ffaf0f5313c7f386c21d39b9c54fe17406b142edb8b24f4f2999cd583caf",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "06b72fa8095533fee3c27b06e5fd6b88e6797484a84c3ab1904ca20fffcc9a9e",
+          "sha256": "0e279c0687264fb0ab7a58034d3dedb5440b9809e9e2b29b807cd43fc120f27d",
           "url": "https://splunkbase.splunk.com/app/4147"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "67f905c3b107e2783ee96c421137cdc2cd4bb2bcc3d95f89b7b3628fc923739e",
+          "sha256": "76afa646ee8ce1dbdc91651aaf5243ee428e09226a8856bcae1b47e3a9b028b2",
           "url": "https://splunkbase.splunk.com/api/v1/app/4147/release/"
         }
       },
       "splunkbase_id": "4147",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.3",
           "10.2",
@@ -3120,6 +3204,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3135,16 +3220,16 @@
         "release_date": "June 26, 2026",
         "version": "1.7.2"
       },
-      "registry_package_facts_sha256": "683157eb0f96ec91b4cc6e712af6363be88b650b208cdf3844d5754a3c821368",
+      "registry_package_facts_sha256": "db8e1c4d0053350d29fe7e64e64f820f6998e3d02026900e7cf792565acbb57c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "9a3c7a6ff0b58d4239125327db3d926b01fc385f706547d4c7e74d1d25ebc92f",
+          "sha256": "0f0d76a4c85c955341a91da5b16ec5de6d7540e0a5d604df84802528693ce1a7",
           "url": "https://splunkbase.splunk.com/app/4240"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b3048f0b99f20ac32cfc81759cb38747cfd1a545f445bb81d428eb783efc84c8",
+          "sha256": "caa25bee36b9a600d972835f40b2a7a1af76336d7eee61be8c5f2b2df7d18452",
           "url": "https://splunkbase.splunk.com/api/v1/app/4240/release/"
         }
       },
@@ -3154,6 +3239,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3178,6 +3264,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3192,16 +3279,16 @@
         "release_date": "November 2, 2026",
         "version": "2026.11.2"
       },
-      "registry_package_facts_sha256": "ef96626652629c3c45676bdf8550bba815becc3c2f0c36d7f53fcc0250659ae7",
+      "registry_package_facts_sha256": "29ec4b6015bdf5af67a8622ba012c2cae0a246d7c31cdad4ebcb8f9c91c772f5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "f36d9c2f8c9829b95bbeaca620389e0e36c278788cd3432a4ee92ac147f51593",
+          "sha256": "6bf046ef56aa718607ff9855c1e93b77a8b5f5cfafbc23740f840b04a5639409",
           "url": "https://splunkbase.splunk.com/app/4603"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "3179091c3bd9f3653fd74600f195a4d9c52757f2d68c12ee3c933606140672c9",
+          "sha256": "e91ca20d4b0e765e963876944deafeb8058c85ce0664288f33b465cb92073963",
           "url": "https://splunkbase.splunk.com/api/v1/app/4603/release/"
         }
       },
@@ -3232,6 +3319,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3250,16 +3338,16 @@
         "release_date": "November 23, 2026",
         "version": "5.2.5"
       },
-      "registry_package_facts_sha256": "e1a8be5c30c8c093e0b71ca32ba0dcc384de6a2fe22c43d095b228e9c203ba2b",
+      "registry_package_facts_sha256": "a199c0dc513a69165001619b786f3ea6039ccfad97426ec54ece524565de9c69",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "bc6b36a632d3694d3bba819405a02aeb5cfa8cae9f2077a5767b8a2cfeec3ccd",
+          "sha256": "ab49516366c8d753081ab215f43add22ea33f23936ef0f8f6614d74fab152d01",
           "url": "https://splunkbase.splunk.com/app/4607"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "be4d645e4295572eb056552e209551d5a5569692751ce6b2b028a8a01262e38a",
+          "sha256": "3af4e698ed877d6800667cb2fe756d9c1b04ff35ac0cb730305c453e706da1ab",
           "url": "https://splunkbase.splunk.com/api/v1/app/4607/release/"
         }
       },
@@ -3269,6 +3357,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3296,6 +3385,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3313,16 +3403,16 @@
         "release_date": "December 11, 2024",
         "version": "2.1.1"
       },
-      "registry_package_facts_sha256": "a99b9e0b195839ec182aedc00c175ff467568f4a24ad98d24fc9bd2c6898c1bf",
+      "registry_package_facts_sha256": "193f153ad555240eca4c04d268cef6530e62c5e69ae56502ee5015f2d5efe767",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "6440a7b41721ed52e794ba431bc846d029a5d3888d656836ecca06e93345b555",
+          "sha256": "b826072ca804b79376eec5891054c2210c2c82cf47922e5e23adb2f8b81ba57d",
           "url": "https://splunkbase.splunk.com/app/4882"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "449514ccc1be1d0b076a3094c35b417fb30f775e4b93cced147d3b6f218c0f4b",
+          "sha256": "cf77b640cf682934c55299bc5899d1a45d925b66bf4253aaec553e771849af01",
           "url": "https://splunkbase.splunk.com/api/v1/app/4882/release/"
         }
       },
@@ -3332,6 +3422,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3358,6 +3449,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3376,16 +3468,16 @@
         "release_date": "June 30, 2026",
         "version": "2.1.0"
       },
-      "registry_package_facts_sha256": "738b823cf8d53755c555b17fd0779609bcbe99a25aa41b0e74e95aa42e16d6e6",
+      "registry_package_facts_sha256": "462e0775dfab5bd54d2d6a1c8ff5471fa763377afe5a79244782c387bbfd3a2b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "89a07a0d7ee19a6c93c34fe6a5a09c57263190f8631796a73343cfea9c8f49bc",
+          "sha256": "197c81bdb578d0398854294d1e37e9c4d8add56cab431f2465dfbbdf098026c4",
           "url": "https://splunkbase.splunk.com/app/4886"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "d6b4bc53159620b7dec67bbecd6efd6f428d8a852a01b2cecc9375a7aa9f09ea",
+          "sha256": "7a65f25dfb6b7348254063579d5dcaa4a9e9658923f4948796739635b0ee669d",
           "url": "https://splunkbase.splunk.com/api/v1/app/4886/release/"
         }
       },
@@ -3395,6 +3487,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3422,6 +3515,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3440,16 +3534,16 @@
         "release_date": "April 30, 2026",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "114f497d82bf18077c4ba9d57b5d7d9c0e7837c7b02c66d8ced7095bd9a4c0b7",
+      "registry_package_facts_sha256": "d3cca6726197039cd5db8531bfb8efc457fe2a8e1e572b9234570dfca9276988",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "69873979a96d6fc1ae11f489fd5c7ed0cb721c95bfef6661e3c0ed1f27b66ede",
+          "sha256": "b46e76d2f3b99706eccc4cae52a5e6f57280fab6000c929448962406674cdc8e",
           "url": "https://splunkbase.splunk.com/app/4992"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "da6897f9d5e9d1249ca0fdf6344ca4b423772ea4fe9bc678b258ddb1d2c9c4b7",
+          "sha256": "a90637170441e13718f07132c1fb8b307d614d8d88061538229a0cc4b59f9fae",
           "url": "https://splunkbase.splunk.com/api/v1/app/4992/release/"
         }
       },
@@ -3459,6 +3553,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3486,6 +3581,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3494,19 +3590,19 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "July 14, 2026",
-        "version": "5.0.1"
+        "release_date": "December 16, 2026",
+        "version": "5.0.2"
       },
-      "registry_package_facts_sha256": "86aa2cb2088c59442ddfebb79a434f3d6037feed07f96b9269c6e3508fe907f5",
+      "registry_package_facts_sha256": "1cad632e95355d93ce2f6efa750b5166d4bc8e4a73ffe32e6b69c87ee90389db",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1fbdc4f282621d856c3d76f6d7f57f00bb71f8f771cc9571bdec0cc9a9be936f",
+          "sha256": "78c543a45f43ce2b710f101817e22865fcdfdd80d7c663b8f630cb2e8565dbec",
           "url": "https://splunkbase.splunk.com/app/5089"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "0a6b55d9f0fb9318ef82f4e04c73a2660681ccca9768a8bd3af819bb2c4f71ca",
+          "sha256": "c45180844dceb3b79f6924f399baaa4ca45b4a77f62332355f24ab549bc7270e",
           "url": "https://splunkbase.splunk.com/api/v1/app/5089/release/"
         }
       },
@@ -3516,6 +3612,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3536,6 +3633,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3551,16 +3649,16 @@
         "release_date": "September 7, 2026",
         "version": "5.0.1"
       },
-      "registry_package_facts_sha256": "2e06c907eee52e53b30571e39f58114e6a81d2b403e9be84921c5f2e9258ee3a",
+      "registry_package_facts_sha256": "24bb563fabe6c1bae0a1598e89f5338d0c07225339244745a0b6ec86f3befc42",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "769e830500ca7221dae0cfe9feed0ba13b827fd2f611a8422dc1fbe48e17e4d9",
+          "sha256": "72f788bf0088fce3de991195ebcaae233e30b84f42ccb290e87c555dd16d4384",
           "url": "https://splunkbase.splunk.com/app/5160"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "2d70962a145fcd6f3621d3f25a37e16cb687211bd7a96132650b7ba44fb14184",
+          "sha256": "f48081e19e3bf31a692889a84e19bb3d916c57e50c28c5a2fe9455c1cee5f820",
           "url": "https://splunkbase.splunk.com/api/v1/app/5160/release/"
         }
       },
@@ -3579,6 +3677,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3594,16 +3693,16 @@
         "release_date": "August 12, 2026",
         "version": "1.2.3"
       },
-      "registry_package_facts_sha256": "a4dae7fb563ebf8c6d4c83c0451aeee10344c9e8c5b273077349ef14900f891f",
+      "registry_package_facts_sha256": "422467b03948c32d49af75947fe19f071fa913f17472e8d967f961a3c6d06a42",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "db82cfda438ae270bf55e6e37b97d22975984d46a8d90b358ee9ff49e405badf",
+          "sha256": "1a14a5250266d627710786c2da4f1bb970e86e9abf8f30c4bacedfe032f644e5",
           "url": "https://splunkbase.splunk.com/app/5210"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "c5ff8facce94b22cb1922f6f1de5ceb7e032cf8acb1e05332af654e65a03c3ec",
+          "sha256": "c92cd37fda3b9841a0b90f3e6481135dbac91477f85e80f3e46d4c9ee40b72ba",
           "url": "https://splunkbase.splunk.com/api/v1/app/5210/release/"
         }
       },
@@ -3613,6 +3712,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3637,6 +3737,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3651,16 +3752,16 @@
         "release_date": "October 12, 2026",
         "version": "8.1.7"
       },
-      "registry_package_facts_sha256": "0774c3deab17466a9113e728474f7f867f7f0b149fcb93214fef78e0475b3133",
+      "registry_package_facts_sha256": "7139c61735e549ada2869a9c085884b74a5b6f5e0372b7ee431cb98d5df50918",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "25ecb3b98ff9a87059b89bff4d32e2f8c31ce14d865e44aebefecaae7ffdb713",
+          "sha256": "5e75cb70b5f88d8923f85fd322851914a1f812d5b18d165394cbf76203cbd087",
           "url": "https://splunkbase.splunk.com/app/5234"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ae4021f3c830693878f3b731ca213d34bedddc8fe82897d6156746652ca7abc2",
+          "sha256": "be6c4ac308aef26e8385b1b4238fda19f08d274ba2f080cf10eac36089b320d5",
           "url": "https://splunkbase.splunk.com/api/v1/app/5234/release/"
         }
       },
@@ -3670,6 +3771,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3697,6 +3799,8 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -3709,16 +3813,16 @@
         "release_date": "December 1, 2026",
         "version": "8.1.8"
       },
-      "registry_package_facts_sha256": "b72589205c10a872b1705d9497a64c5ae136bdf80a6ca09937750699500773f9",
+      "registry_package_facts_sha256": "ea7aa85f3297fd11701b057f7d9e9026a9f26af0adf5abb91e97fd3272705075",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "166b0d0da84ef0d9ae2a7068da945f1cec8e203657c920de06c7d06e030eb6aa",
+          "sha256": "875bb55b6c712cb8b21e1c861efb37190c0b523da87c9df72a2463e26080f15d",
           "url": "https://splunkbase.splunk.com/app/5238"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "611d2f1632f3832adf7e6fe1d711e8feb1434e2117ea19834847c03317a11d5e",
+          "sha256": "4d652cece16f988af38aab82d68e60cbb94f119b5bfe9dec00f6e6df464df2e0",
           "url": "https://splunkbase.splunk.com/api/v1/app/5238/release/"
         }
       },
@@ -3765,12 +3869,12 @@
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "a1100a9317023fce86220d8891b7fbb60b934b2fc7debba606c17b6d095a857b",
+          "sha256": "67c4dcfc7c3339727cc421a3da9ad34b0ec3aeb71e52848c8d2f61636bc6cff8",
           "url": "https://splunkbase.splunk.com/app/5247"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "0f7431cd9ac7cd2a227a011cb860c21c928edaaf3fddd8bfa4fcd1c7fc8453de",
+          "sha256": "64b1b899c782dc33cf1791ee84c4c2baa2d9d328b78479e85d693ed1f4af78e4",
           "url": "https://splunkbase.splunk.com/api/v1/app/5247/release/"
         }
       },
@@ -3800,6 +3904,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3811,16 +3916,16 @@
         "release_date": "July 2, 2026",
         "version": "2.5.1"
       },
-      "registry_package_facts_sha256": "17f02fb6a2f7a215344ea256722d5b5452c850451b51f896ff4d9caca14e1d7a",
+      "registry_package_facts_sha256": "4334c35b16fd6c39c6e137087d25c9d934429bc4707ab83294fa6374eaa14626",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "3a15b5681167dfb7d8821c440d2337e22e018aa61e829b5bfca50d50c90ad7bc",
+          "sha256": "c57c8a61f8e488f2e59e16d24277357d7ee94b5503fce8fec7ca14ad86b3b84b",
           "url": "https://splunkbase.splunk.com/app/5391"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "bc764c344f181f2527aeb81513ae2f5a9fb41773a71bfe54ecca85b8bc0a2daa",
+          "sha256": "d964ac270b34746360eb2fa3438f52ce955448d61a9c5a00ec5a34afcc08ea1e",
           "url": "https://splunkbase.splunk.com/api/v1/app/5391/release/"
         }
       },
@@ -3830,6 +3935,7 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3850,6 +3956,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -3867,16 +3974,16 @@
         "release_date": "November 17, 2026",
         "version": "1.2.1"
       },
-      "registry_package_facts_sha256": "000b4e5f6f316ffbd02ea19cf67df50eb6c2c111ff15be2b14941c6744bae25f",
+      "registry_package_facts_sha256": "e790ed05608b05e14940775ec41a508f2b8f33e2a801ecc52faf9c89e511e1f6",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "2d347a1e7c28fdd85ab66e3213946e082e022ad64203d71d769fa90e466e7da6",
+          "sha256": "18e9ab6ac61740e38366e5bd1da9f6d45c2d84df73cee7b5f107ad0f65afd681",
           "url": "https://splunkbase.splunk.com/app/5478"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "733d0707d11abc62e30ced1ddf9a80f927dab015fe447923a983cb2539869ba9",
+          "sha256": "27361b5fd50e45027eb0a879dcc1bf93711ab72595638bce34e40c32f1f868bf",
           "url": "https://splunkbase.splunk.com/api/v1/app/5478/release/"
         }
       },
@@ -3909,24 +4016,24 @@
         "release_date": "November 2, 2026",
         "version": "5.1.0"
       },
-      "registry_package_facts_sha256": "8e40228d37edf426f06d6d4a3764aaabf65d758fe5f718bbb2fb4a1239d10e08",
+      "registry_package_facts_sha256": "a8bcaec90c0a5f8eb51f346c65fcac88601e9de8f303cb4d656e257b0e496533",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "45497b146754baf0acbc2fe12ea6f8d55a2f7430940b658efe00932cba80d027",
+          "sha256": "8c0002b543c8cb65236af60b44a520bcbe5be8fe133be7b18db515b3d78ab3b4",
           "url": "https://splunkbase.splunk.com/app/5556"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "14211c9d24e1d2988478a29f6a8657b5d4a330c58c711088e49e71a1e0f5fe80",
+          "sha256": "e78b31721a4da8108dfa24285a4991590e0fac53e5a0d3f56a46207d296e9b29",
           "url": "https://splunkbase.splunk.com/api/v1/app/5556/release/"
         }
       },
       "splunkbase_id": "5556",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.6",
           "10.5",
@@ -3968,7 +4075,7 @@
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "59651aade25baf1e8ebf08441c60d1100af8fc3634a940f5a3cbecdea20cbe5f",
+          "sha256": "b8307ad19ca6f33f2c76e9b97194986d42aebd66cac06f60c510bc9ea90820c7",
           "url": "https://splunkbase.splunk.com/app/5558"
         },
         "release_api": {
@@ -3992,6 +4099,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4003,16 +4111,16 @@
         "release_date": "November 23, 2026",
         "version": "3.5.10"
       },
-      "registry_package_facts_sha256": "bd3e98e3875cea7b9793ada9776347774d4bab3a35956b945f27da111e3ec123",
+      "registry_package_facts_sha256": "d6f22195ec2ca57cf084284e782b907dfead8ca660cbaffe42df14fb0f3ea1dd",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "b22b624323f31c75d9e0c985db3e258c8539c57fbf4d64658f327fc15a958112",
+          "sha256": "17fc401b3cdecf64e89ee69ed856c08164811d96835393e682e5eab2d18fd16f",
           "url": "https://splunkbase.splunk.com/app/5580"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "5bc63136324db9036112cc1342f068dc4e2d1cd6680e74281c7db93e97b59d42",
+          "sha256": "c909927f33f61076f673129a44491a8a318ee0f2cf129e774ed9371872366d25",
           "url": "https://splunkbase.splunk.com/api/v1/app/5580/release/"
         }
       },
@@ -4022,6 +4130,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4051,11 +4160,11 @@
         "release_date": "May 18, 2022",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "7b619f3e54bdab9365a1329dcccd88aceb91e18425cb72e75e1231f3edde4c17",
+      "registry_package_facts_sha256": "9056e0fee181e4613e6e552cafc8f591619fdc6ce85a539ddf4baef9d0e34111",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "468736a252d21d6cbd328fc263d85cbd3113879a214c5bc56d9fe1d069cbd760",
+          "sha256": "a67f6ba9f41886beb463d18ec3490cc46aa68e5eb6ef0d2848d47e2096228e8f",
           "url": "https://splunkbase.splunk.com/app/5608"
         },
         "release_api": {
@@ -4088,6 +4197,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4106,16 +4216,16 @@
         "release_date": "August 8, 2025",
         "version": "3.0.3"
       },
-      "registry_package_facts_sha256": "6708edbdcd374a77663636d75135cf8bf06df8c6b695442f4b9742855f03d9b0",
+      "registry_package_facts_sha256": "a660461c6e3c3f4424739c5dd76214c00047d4c12e426b2ebafada4760810761",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "434a935a9d270b6f9379cdfde16c1d57301f93c032e29b9fd51c9de3da67a0f7",
+          "sha256": "8d2bb066f0dd0429d33c86a217af680717c0106a87e03818ae6558df2822dbdd",
           "url": "https://splunkbase.splunk.com/app/5615"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "98ce63cc313e87a0d8384c49265d78325b414b39743beab8d93ac6d22540a06f",
+          "sha256": "f68c089a8e2fe83a49d7ff220bdff00d6d604dd1296917fcf8fbd9d7ae1abb10",
           "url": "https://splunkbase.splunk.com/api/v1/app/5615/release/"
         }
       },
@@ -4125,6 +4235,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4152,6 +4263,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4170,16 +4282,16 @@
         "release_date": "August 8, 2025",
         "version": "3.0.3"
       },
-      "registry_package_facts_sha256": "5b475f0cfe508d9ab70ada572e1c11c88f7f4bf74c6f64d8eb5d15a57fed0f14",
+      "registry_package_facts_sha256": "9e644ea8f01179b41a7bf3f8e3b60e3c0435c53001f0bdeacd3674aacafe9135",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "dabe710eb669c0ec58ba05bc6ef28a67f6215a44d35bad755088166d4cfb6a5e",
+          "sha256": "e6beda076d98cd1317480116298e3a0b7fe2623b86a5a00d8be5a753c23821e8",
           "url": "https://splunkbase.splunk.com/app/5616"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "5184f0ebfad29feca2e724a43b4c31a00dcfa7e851b20b8b337fedc139302257",
+          "sha256": "dd14ea27a6fbd377d29810f3f4e4e28ddf60e94429c04810b070c39515b5b9c0",
           "url": "https://splunkbase.splunk.com/api/v1/app/5616/release/"
         }
       },
@@ -4189,6 +4301,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4216,6 +4329,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4234,16 +4348,16 @@
         "release_date": "August 8, 2025",
         "version": "4.0.4"
       },
-      "registry_package_facts_sha256": "e9613b0d2e1622d10007343aaa944a7e3133ce9f5390550ac011648aa36f1ad0",
+      "registry_package_facts_sha256": "1e5db3f295029be9128b1f6b6b344b04df5d27edba4defa72dc560c7f490d8ae",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5d4400ced45d5765aaae56029107c2005cca9fb15fd79fe0695f99a5d930bcfc",
+          "sha256": "09a24c6b6f892b9c5e921dd4d5b6fbe3261af20239ad50515e8f366aec560414",
           "url": "https://splunkbase.splunk.com/app/5663"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ed675b60ac8d693e43d89a74fa1868f09c9e3a2b18db6b0b89ec293174c0162d",
+          "sha256": "c67220abbe299656887b42051d3a12c47c134ed2be022f73c6a77585734beef7",
           "url": "https://splunkbase.splunk.com/api/v1/app/5663/release/"
         }
       },
@@ -4253,6 +4367,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4280,6 +4395,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4296,16 +4412,16 @@
         "release_date": "December 3, 2026",
         "version": "5.0.2"
       },
-      "registry_package_facts_sha256": "6cd3b31860d84044569948d945e7b6b2822946a5e430bea78b647a4d7a16754f",
+      "registry_package_facts_sha256": "24f162270fac602de4e5067ead45501cff24414dc6179018eafe9aa143f93d2c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "20c94a26c72aec18fbc5ac7d1b1f0a18d6e03eb8c6e82dd23d40076a94640278",
+          "sha256": "c6c2d61516d51f8ccbb541776531cf51f474cf2086c1b9697350ad867ab3c05a",
           "url": "https://splunkbase.splunk.com/app/5709"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "17df248b5839eebb0a70bfb25785a009c36e63493cc8c5a05c31c95c68160111",
+          "sha256": "76059414b5aa54563e39aee63c03419d4ceeefb3ca78bf852b60081cc9e70ad5",
           "url": "https://splunkbase.splunk.com/api/v1/app/5709/release/"
         }
       },
@@ -4315,6 +4431,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4364,11 +4481,11 @@
         "release_date": "August 7, 2026",
         "version": "3.0.0"
       },
-      "registry_package_facts_sha256": "216e24ed9f1439de33ac383c5afb12a19eb7903bfd55cb0b78c8f05d71bf20da",
+      "registry_package_facts_sha256": "65fbbbaafdeb872feb241b97089edc2facc763c89b9b3d85eab45dba326afcd1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1939750badb8864aa30614c1d4adfa60ce0fe7ab7024824727ed0a26c35fc3df",
+          "sha256": "5c525784c0f2d4488ade1526a1cb375fceaac39472a4289fcd0dc7daecb57c50",
           "url": "https://splunkbase.splunk.com/app/5863"
         },
         "release_api": {
@@ -4416,6 +4533,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4431,16 +4549,16 @@
         "release_date": "September 16, 2026",
         "version": "1.2.3"
       },
-      "registry_package_facts_sha256": "b5ce74ecb802892307b9d4cb502f62276c1397aea2d3aa1f590d779dead89e33",
+      "registry_package_facts_sha256": "fe22f832ff3b641797559c234743b63594d4dd539b2c320148782d8db2b4a9a5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1de2faf9b775df4c87adaca97967858d1e7884d41089d7ce16d55e65121b8c9d",
+          "sha256": "4f977163e8cc4f768a56c2c32efb33aec231e58f15d225b27516fe2e9b79518b",
           "url": "https://splunkbase.splunk.com/app/6149"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "2d43847202bcefdd59ff7f9cb06f383f3af2d86bb4163a9d7dc5b3096049886f",
+          "sha256": "b1576d10e7fcf227dd0a729c50b17afe050e1360fde28d241f69207bd6a515b9",
           "url": "https://splunkbase.splunk.com/api/v1/app/6149/release/"
         }
       },
@@ -4450,6 +4568,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4474,6 +4593,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4492,16 +4612,16 @@
         "release_date": "August 8, 2025",
         "version": "1.3.2"
       },
-      "registry_package_facts_sha256": "deab22c3ac511294a5c47f0636bc033f060ed5c52fadcaf96890f111236d1644",
+      "registry_package_facts_sha256": "b3d31a4fac8801a8881187f12afd16a27696b4f187773b71cab9943c483a1e85",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c061db79206fd7741fbd9013c03d364da663a14e37616f69f12209fa112cba82",
+          "sha256": "acbb4bc7954302688c0c04f624864370eea71ce4e4548ad18d9d4acd63a03442",
           "url": "https://splunkbase.splunk.com/app/6150"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "a4ed43772d2dc90ace3212ac65618c68b952d99be062d8f7a984164ef2d2c366",
+          "sha256": "9fc4ef33880af29cd16d1ecb3425bad02f02fb06c9a73cd344572f92487d1cb8",
           "url": "https://splunkbase.splunk.com/api/v1/app/6150/release/"
         }
       },
@@ -4511,6 +4631,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4538,6 +4659,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4556,16 +4678,16 @@
         "release_date": "September 3, 2025",
         "version": "2.2.2"
       },
-      "registry_package_facts_sha256": "b894dbfcbc90c9f01f5e8aae33c0fda7210300fdd578c67e0cac7b7ddb24ee0c",
+      "registry_package_facts_sha256": "a8c5caafb0e9b0e71b9284b9b0d681b08eb2e32ab76dbd7e7b95dcb1e34b6440",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5a14a03a6dde8355514f03d87458fc9932143937b1446556eac9795f3ac5d28c",
+          "sha256": "b1f187ad0e4b9fcafa0e1b6aad06a36fa6cfeac778bfe30cfaa6f5db71f46230",
           "url": "https://splunkbase.splunk.com/app/6151"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "73ec4c19661959a61194336361ddc4f2f930ac9d6c61b16614d1c98c409696b2",
+          "sha256": "2ac46ac6b72c11d873575b8a69806ee4851fb35dadd97384432630685f336415",
           "url": "https://splunkbase.splunk.com/api/v1/app/6151/release/"
         }
       },
@@ -4575,6 +4697,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4602,6 +4725,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4617,16 +4741,16 @@
         "release_date": "September 3, 2025",
         "version": "1.2.2"
       },
-      "registry_package_facts_sha256": "6712e712c95f7540095de567390bd1d277070d2de62f820e328971bc03821625",
+      "registry_package_facts_sha256": "fa58beac082f2e274c06d592a961390ede185d269d50fdc8b55397ccd95fc088",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "31d26c8605c7205c0991417ac16aabb5d40b8c4ceb08b6286243e1d30373a793",
+          "sha256": "101658549cacf8b5fb1b3d9139c2ff6b0131b1a2adc9882103e562e2b08f0a7d",
           "url": "https://splunkbase.splunk.com/app/6152"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "80df4cc33874d163f8528dda7a7e7d11bae8a875eecf14a2ee382e2d61e1962f",
+          "sha256": "4b31b6c75156ae8bee454a18360dad35a08080798fffc583ddf53a3a787498e9",
           "url": "https://splunkbase.splunk.com/api/v1/app/6152/release/"
         }
       },
@@ -4636,6 +4760,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4660,6 +4785,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4678,16 +4804,16 @@
         "release_date": "March 19, 2026",
         "version": "1.2.4"
       },
-      "registry_package_facts_sha256": "531f8b1f731529f14ca9e612a82ac18ee80241133e62f18e474686b54c115100",
+      "registry_package_facts_sha256": "8d161bbb07c387141eee6d0435a8f77c07ccd251dad531d4273fc965f89e2213",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "134a21d49916397d9bea8c617d5e4a22616d3f0c7c639cd71b30f7fe2e030b1a",
+          "sha256": "ed70ede8b559337ac0224483009dc1b5e76bf73cb6ce1077061316695dfc919e",
           "url": "https://splunkbase.splunk.com/app/6153"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "876ff33d79db7a6bf5412346b76cb93d5fd6045d5d81e9edfcbe35391338ac64",
+          "sha256": "2df04391958142b2f36dec2a3f518bd38ff25de8c3827f74eda4f97f52545a91",
           "url": "https://splunkbase.splunk.com/api/v1/app/6153/release/"
         }
       },
@@ -4697,6 +4823,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4724,6 +4851,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4741,16 +4869,16 @@
         "release_date": "September 3, 2025",
         "version": "1.1.3"
       },
-      "registry_package_facts_sha256": "f85285df652fef458c03775e5c6061a3d4bd99c80e7f6b8f393412cafdf120f8",
+      "registry_package_facts_sha256": "d5e635e715094079dc8b5a905a712eb2536b760690c7d6d78a8798243b1da5cc",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "0cc543a62d65b93185d86b3b7a5a155e592b6a45790f1a9c39da17c2e886db9d",
+          "sha256": "4690a8f4d6af611162207d5a4ae17136a0836048e4bc24e3de51585f2721a6ca",
           "url": "https://splunkbase.splunk.com/app/6154"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9ec200352c1ae20cd57ad86f9fd38f722bd91dacdb35bdea839ede5cdf1ec2a4",
+          "sha256": "1a85c7cde7ed4d307ae2ed7eee76e0480b75e051de4dda98fc3045c5ac722745",
           "url": "https://splunkbase.splunk.com/api/v1/app/6154/release/"
         }
       },
@@ -4760,6 +4888,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4795,31 +4924,31 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "November 5, 2026",
-        "version": "5.0.0"
+        "release_date": "December 16, 2026",
+        "version": "5.1.0"
       },
-      "registry_package_facts_sha256": "2b1c05eaf9c74673c2862f8f6b2263a7bf8d602e34a9bca1ff5ecbd1fe290569",
+      "registry_package_facts_sha256": "a8e919da8e71a997d645c08d42fb67de8eb944270084b86d35c4621df69e0369",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "99efe5400d0c2edc16f07ec064c29fd05f123594a1524eea9129d56f84141f7a",
+          "sha256": "b1c7cceed52095596b5ac8e74ed43dfe0c706b796c74204032ed63d05d444ee8",
           "url": "https://splunkbase.splunk.com/app/6207"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "88c6cfe127cb1b9599072802d4e4277423d04e845f2a60254b047c1c9100b32f",
+          "sha256": "0c0326f31c6d8faa033f9649abc71cad9228cfb7b099401a19e0ee9e68f8eace",
           "url": "https://splunkbase.splunk.com/api/v1/app/6207/release/"
         }
       },
       "splunkbase_id": "6207",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4845,6 +4974,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4860,16 +4990,16 @@
         "release_date": "December 7, 2026",
         "version": "4.0.2"
       },
-      "registry_package_facts_sha256": "ab80dcf48b296ac33f451ec94ed9865494c8cf5fa68c4f454543affc00901aa1",
+      "registry_package_facts_sha256": "39cfe207a419b8f17cda219a0aab7957ea4a8c6a595bca61ddc3217984e105f2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "cfaacbd0a35a56cecf8fbbd3f221a7aaf1d7b9f677ddb94ac69be4e224992caa",
+          "sha256": "aa1b351e9f98e3f388eabd4e3a97c9279e25d015174379e1f06dd1e1d3fb972c",
           "url": "https://splunkbase.splunk.com/app/6254"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "a2f1cb673e2142981c37c6c2e8fd5a550c2d3a5379a30db40c405355467ef3c6",
+          "sha256": "a3b14cc9ab8911fbc81b6a0db0309db3b3ca1ced63241aef4a97299f7ecdf44f",
           "url": "https://splunkbase.splunk.com/api/v1/app/6254/release/"
         }
       },
@@ -4888,6 +5018,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4903,16 +5034,16 @@
         "release_date": "September 22, 2025",
         "version": "1.1.1"
       },
-      "registry_package_facts_sha256": "42eac67835b2200159c40a57be14957194a75752f8a5645961288267bffc8801",
+      "registry_package_facts_sha256": "3e2454fde9e4a8ada759d38609224584a09e742acc21eeb0f3bc4fbf0869a67d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "102fac365d05c19ea9a5c33b4d071b1a4d6078f444125ce92f8e00e681f201be",
+          "sha256": "fe8cdd5d3b6f3dbdfd4bb05e6650eadb01e485c0601d86b5d9cfccc388411cde",
           "url": "https://splunkbase.splunk.com/app/6332"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "d0c6eead072d8119c755e776581919b1b705ed42b41fc6dc2b96d6394bd8a573",
+          "sha256": "bdc49cb8b8d7e9370832f6826369d85a641b4a8296047d5598189fad612474dd",
           "url": "https://splunkbase.splunk.com/api/v1/app/6332/release/"
         }
       },
@@ -4922,6 +5053,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4946,36 +5078,34 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
-          "10.6",
-          "10.5",
-          "10.4",
-          "10.3",
-          "10.2"
+          "10.6"
         ],
-        "release_date": "November 3, 2026",
-        "version": "8.8.0"
+        "release_date": "December 16, 2026",
+        "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "ae1de7947c2556a3afddd52eab4b3c7f052942b83b38c57092a936396dca1772",
+      "registry_package_facts_sha256": "126b4a8ca8e8a8b46b1467b9795b3707977b7039b6d6812cd1ece8f44f3ad028",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "577c333ee8dafd33f4c3974214344a8f11cf2f20ceec8d7cf887398c3f93fe48",
+          "sha256": "583aeaed9cb37dc4878c6eb959f8e97f81b00ea2f0f15986e278f05f3bc0f78c",
           "url": "https://splunkbase.splunk.com/app/6361"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b7a7da8f3421e3caf77a5795573cc0c2446c97eb7278af5725207238045da77f",
+          "sha256": "572d61b98b69390e77d4888666e07a2e7366b0f36190c7ec656f943789189120",
           "url": "https://splunkbase.splunk.com/api/v1/app/6361/release/"
         }
       },
       "splunkbase_id": "6361",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5005,11 +5135,11 @@
         "release_date": "June 14, 2022",
         "version": "0.1.20"
       },
-      "registry_package_facts_sha256": "730824c9b59ab0c0747e5675f3fe3570ba9bfb5ba1edba7890f21c306e5a44f0",
+      "registry_package_facts_sha256": "1059c6085ed0a56b06c2b0e98fc43eaed57932df151487059996bd531440432e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "2263db4a5779bd6694bd0e3b3c9efc23a1b99162de24903e7fb826be9e7cf1ba",
+          "sha256": "8d6658a2ef5474cbf5f7bb9d3ee577e45a55cbf88db96b976773843e76c26ba9",
           "url": "https://splunkbase.splunk.com/app/6415"
         },
         "release_api": {
@@ -5042,6 +5172,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5057,16 +5188,16 @@
         "release_date": "December 1, 2026",
         "version": "5.1.1"
       },
-      "registry_package_facts_sha256": "e9273c4ba3896ef2998a2050834b8c266166c13e0d1d7cb89b39fa31b14016d4",
+      "registry_package_facts_sha256": "244fad8b095b1b79e0a88324aef081243d23c4dbf006544b69178b7e31cb0d2e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c816c53f9e2850d4d32a9f97538502f4d37029735d0c8c5ad9145a40d33b7182",
+          "sha256": "85f3e0c1e8725656ac3997834d898ca95def609aa3df4e314ba3ec846b3ea895",
           "url": "https://splunkbase.splunk.com/app/6553"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "bac35429baf475f21119223b003b8f02ae1c0bc6aacca707aac1b5e53f8bb0a6",
+          "sha256": "67c5fa87b2b47778549e7c55a627585758b398741d275d72c649e94d9d79e51a",
           "url": "https://splunkbase.splunk.com/api/v1/app/6553/release/"
         }
       },
@@ -5076,6 +5207,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5100,6 +5232,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5111,16 +5244,16 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "14ac6b559241f8dae42ab42efbba1e636538fd049c476285cea1d4c0399f61c7",
+      "registry_package_facts_sha256": "6d8b3dd4ba8d684a728919c58fdbce445d6c9182d852472a16f28b307019c307",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1c1f8fe41607202913004b3c1323da4114a586f5f370db1b3b7e8b43bd5e4bef",
+          "sha256": "47ae94c194250e7245cfa56f9f5fd12d1abf9f1bea9f42abc3fa13cded3f22b8",
           "url": "https://splunkbase.splunk.com/app/6785"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "ab8b45e1533f525aeefd619a190efd711c3014d6028dd6c45728ac0c00180f78",
+          "sha256": "ccc5182fba119590e3e452c52c9e37bfcc19f8c8d8b022c1329914b1bcfdb212",
           "url": "https://splunkbase.splunk.com/api/v1/app/6785/release/"
         }
       },
@@ -5130,6 +5263,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5154,6 +5288,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5171,16 +5306,16 @@
         "release_date": "July 30, 2026",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "c7a262ed990d56fee864d344c626d28cab68537ff554a1699afbc352f685c226",
+      "registry_package_facts_sha256": "055b3a757d617ec4369ac1a848a001d93c048e6022fe882e831ce17dc88e3e3a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "838edefe154d8408a0809969c0c27813571a02c38db8eafc500f851b5d2bacb5",
+          "sha256": "e58509b66eadc9323b445d6d79da127b67b2a96ba226dcac100b1cc790d66579",
           "url": "https://splunkbase.splunk.com/app/6841"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "e6ac33b45db1ca7cd447843b6fbad7e8f742187e0e13e7c78dda1e4c8a950699",
+          "sha256": "2a5cbf675404993065dcf96006286aee6a9264a3c7983735a5172a245f17ef16",
           "url": "https://splunkbase.splunk.com/api/v1/app/6841/release/"
         }
       },
@@ -5190,6 +5325,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5225,11 +5361,11 @@
         "release_date": "November 15, 2023",
         "version": "1.1.2"
       },
-      "registry_package_facts_sha256": "bd80084cf3475f0509f63af922ca5c1b3764375cba12146c7bf6eb6e57eefcfa",
+      "registry_package_facts_sha256": "01f6b0e662a607e38042b7794a4fdd4331c61f6b8859bde910b2c2b8e76016c1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "b313204fb40c7804016c3658352ef6c2928ce05e1047a8b122ebdbbd44461740",
+          "sha256": "ac43fb1502e47879e3c1cbfd6a978b04843118eb52d5fabaa9fc4bd1d720cf34",
           "url": "https://splunkbase.splunk.com/app/6843"
         },
         "release_api": {
@@ -5262,6 +5398,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5273,25 +5410,26 @@
         "release_date": "August 26, 2026",
         "version": "4.0.0"
       },
-      "registry_package_facts_sha256": "fd2bb73cb6e05dddfb03dbdc6ab686f422e7290174f316547893c479557c178c",
+      "registry_package_facts_sha256": "4739d70ae79beb24e1f337a9228c7d17aa25c12375469078c6955803c2eff125",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "44d456210c2ba4393229c0e616f016d3ffa7684a692ad77c177d2aeabb3d532a",
+          "sha256": "29930c7c8e7ab43968d34451c6640620f909044a390d5fe433e04e088a5d9ea3",
           "url": "https://splunkbase.splunk.com/app/6872"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b0ba28e863a7ceaeddb107e2fe03b310d1439cf33542b243e969076be2adc63b",
+          "sha256": "80c4e2b89752e9c53dec09553054708a270c154f031e3d99f1a6773c19a1a996",
           "url": "https://splunkbase.splunk.com/api/v1/app/6872/release/"
         }
       },
       "splunkbase_id": "6872",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5317,6 +5455,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5331,16 +5470,16 @@
         "release_date": "November 5, 2026",
         "version": "1.3.2"
       },
-      "registry_package_facts_sha256": "5eb2c22a0d320eb1468dd8eca2108f63f30130197bc48d280f54d1189fe6666f",
+      "registry_package_facts_sha256": "d8f4e4feafd9f3e9266883dfce08887760858a636ba90398ab20bac88e7975a2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "f877b71ea9183c1f73cc188bf0c11f46aeb445d48c795923845b725a98900d98",
+          "sha256": "b96ddda35c227ee0640ffbbf9126782881a79ac19e3111975d88ee435e020ba7",
           "url": "https://splunkbase.splunk.com/app/6999"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "31414045b74282bf91f294cb5e23e7422619389a5c7fe8fc10946b8f79c13ec5",
+          "sha256": "d711e1d38f6b1f874df55073b57a23dfce7dca6ce68913703807a99c771a3614",
           "url": "https://splunkbase.splunk.com/api/v1/app/6999/release/"
         }
       },
@@ -5350,6 +5489,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5373,6 +5513,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5387,16 +5528,16 @@
         "release_date": "July 3, 2026",
         "version": "1.3.0"
       },
-      "registry_package_facts_sha256": "54b2f37ecfcd7ad7e4ab75b532fa9b82490c922dfd5d17f1b72c15db9ae50079",
+      "registry_package_facts_sha256": "9d62dc313e2a704e63f2672bc8b7cd14a88d73138e8a41494d419e098b1ffb22",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "100680f0822b35f14b491569fb73d910f064044aa7370783e589b5db3167003a",
+          "sha256": "5ab386e9f0589d85fe73a1c8aca10097a825572dd3b327e549f6594a8562f97e",
           "url": "https://splunkbase.splunk.com/app/7000"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "77a0459d6a85bd53caeed7c711cc9daee4f4fbd1b441390b56c1f4e17366f029",
+          "sha256": "2c9dc3df0840481da1e40e67b3dd3c7b3c5230b736550b479cc9b5581288085d",
           "url": "https://splunkbase.splunk.com/api/v1/app/7000/release/"
         }
       },
@@ -5406,6 +5547,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5429,6 +5571,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5447,16 +5590,16 @@
         "release_date": "September 3, 2025",
         "version": "1.3.0"
       },
-      "registry_package_facts_sha256": "094dcbef713291e026a19aa1a8899e511e6e164927a9b61b957067e6cb934aae",
+      "registry_package_facts_sha256": "c932e22d405b7eedc70c8c8ec877f4581fd5da85d387c9925665bbdef34009ed",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "655e2c7eb1f32a7afea98d334f9583ad061526a3a2b301abc566cb1d0a92bcf7",
+          "sha256": "78243152223d3e01c8a73e9e48a4839f9eb7539887242e0be3e03ef9fd05ecf9",
           "url": "https://splunkbase.splunk.com/app/7095"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9a69a87554f37d55b2a303eb07f31fc66474a991be7a0e2c135373d858fe2760",
+          "sha256": "80e25dff493a71ff6e133f362feb8420507140f55a448b34f138e256a378bfaf",
           "url": "https://splunkbase.splunk.com/api/v1/app/7095/release/"
         }
       },
@@ -5466,6 +5609,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5493,6 +5637,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5508,19 +5653,19 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "December 4, 2026",
-        "version": "0.166.0"
+        "release_date": "December 18, 2026",
+        "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "ea8d42eb4c8ede8ed83f402e077d7acc75852390ad922950a33d149e2a024604",
+      "registry_package_facts_sha256": "ae98eba5648ec6d21bd6e51a9d0036d4a41c859a31ba464e8604de68acb8e772",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "025a7d07cf6bc174a199032111241edd96359dbf40c86cfeb0efb19d0ee42cfd",
+          "sha256": "5c4fb9f239dd9f4ec8cdb0da3086e1c219e329df529b428564d3bcc0b02a0e95",
           "url": "https://splunkbase.splunk.com/app/7125"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "27ba418ea7400b86a0f06bd492da9c3e6d9e6fe381ce829d86d454adc0ba6889",
+          "sha256": "7f3a7059d1c10505efd3c1111d0281c9a10ff3e28b83cbb21836d0674fe531d9",
           "url": "https://splunkbase.splunk.com/api/v1/app/7125/release/"
         }
       },
@@ -5530,6 +5675,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5557,6 +5703,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5568,16 +5715,16 @@
         "release_date": "November 11, 2026",
         "version": "1.2.3"
       },
-      "registry_package_facts_sha256": "a489c9b2ae8e653f162e6d9443603bbb05a9cf13d3463d80c5a062f29cf61bc4",
+      "registry_package_facts_sha256": "30ca89f079ac3ffcc8d7548b99dc17ad4e035f15954f19f405a0dbd3a015103d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "cc02824ee717f533782f83f8b8185651c0a790e48e85275245a4b4e8cacd06cb",
+          "sha256": "a16ec9bb1e7dce33bf7cb75e0707b14590c934f2e87b654b582e4d6599a5c5c9",
           "url": "https://splunkbase.splunk.com/app/7180"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "9d7f55440256f7bb9cdcb282132619a8be94a51d0dcbbcce5b877bab147a8f3a",
+          "sha256": "9c9c627ab6b9ef244244255403676e884d71e16c03db3c330cf7e5b753a4a73b",
           "url": "https://splunkbase.splunk.com/api/v1/app/7180/release/"
         }
       },
@@ -5596,6 +5743,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5614,16 +5762,16 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "e8abbeef80cd14672fe0be8cd219a7f51ebd5a7ddaf9981572a0b1321edcfa65",
+      "registry_package_facts_sha256": "aa9f985ee5b55880ce39fd74875b9cde0c55ffe8333c64a8f08a3eaa593aa7e7",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "09873fcf91700e7e97aaa8a6b0d517d0b370ab9b3b7db6347e9d96a13d31644c",
+          "sha256": "bb1b90fb1f5c01ecdd7274a6231cb453740412430cd9bd481010a6004533e1b5",
           "url": "https://splunkbase.splunk.com/app/7214"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "26714a50f7a8f5493f2ac6b2ef777d8f1e260f1fbeee082047b5fe2566d48cbe",
+          "sha256": "b5b0909a192693a98e9876bc06672886b1451d2282ef850aceab16069e477dac",
           "url": "https://splunkbase.splunk.com/api/v1/app/7214/release/"
         }
       },
@@ -5633,6 +5781,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5660,25 +5809,32 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
           "10.5",
-          "10.4"
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4",
+          "9.3"
         ],
         "release_date": "December 11, 2026",
         "version": "2.4.1"
       },
-      "registry_package_facts_sha256": "ffb5da9fbb63045a5226ff919ceb29522f28ac92cd7b2466c6828eaca14ca01e",
+      "registry_package_facts_sha256": "7572d0758ff1bc7d265d0d8c5a68aa863905024cd41135ee930ec9ff1b5ecc9c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "4690a0b89f83244dfbf11d7a67d7588a763899f66f89833ec1de9f7469203db6",
+          "sha256": "c5374d287c02102e556f38baa3eb2e2b031d2f7a80a551bf8e38f95fbea5afbd",
           "url": "https://splunkbase.splunk.com/app/7245"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "2477bffea761e5fb17819f5be4f884149f618c33f2adcdaeae0fba09766267e9",
+          "sha256": "6b51dc394fb5464874d4f04206d701a1d0ce590001e6d38e202bf0d09ada2dc5",
           "url": "https://splunkbase.splunk.com/api/v1/app/7245/release/"
         }
       },
@@ -5714,16 +5870,16 @@
         "release_date": "November 25, 2026",
         "version": "4.2.0"
       },
-      "registry_package_facts_sha256": "080ed5d37c20efe3fd1af5780c229697baafcea77e8e88b85d81581acbca4d1c",
+      "registry_package_facts_sha256": "81afd4924e7e5bcda5e2f09e3c9ffb2a9cbaff0bd8973caf522b435a317fc1d1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "9ec361d09067fe5fa28d72109dd9dfc34e55cf6fb7dfec234fd6f2b3717044c6",
+          "sha256": "ab095eb0332870890490697bfb26d95efc313881bdf1d6554a040f14921dcce1",
           "url": "https://splunkbase.splunk.com/app/7404"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "3fdfccb4abf0a82deafc4c97b5acaf6f7c74e587e5656f46cdd240c142e4fa65",
+          "sha256": "798664160a74516623445ac6400f2d312e6ddbd1d82143fbd73c4a706382d3a4",
           "url": "https://splunkbase.splunk.com/api/v1/app/7404/release/"
         }
       },
@@ -5733,6 +5889,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5759,6 +5916,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5777,16 +5935,16 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "1cc63df4f45a21b38a5393387b440dc3d6e3a54c76f77e0f9a13ef08c2dff1ac",
+      "registry_package_facts_sha256": "c0e3e317913fabf29079fa221516b4a84a4a9d10563495965eb45c8ad1b3f3c1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "256225c535c029dadc3caab433a9d0dd25f9a05b48440cc18a956a20e50dc22d",
+          "sha256": "7a1ce3a3cd82cdc87cafe4fda129300ee00e8a6e45c9a282bc4bae38bf9a5836",
           "url": "https://splunkbase.splunk.com/app/7416"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "38581903d9cb147f0a00af0b3fd5c0c862e7d0eb3d79e7f4178b92a7482853ad",
+          "sha256": "b3cdb009e38fe30ab2e1b87500a208fb166c4e6af9dc0d777a33f61ce6264558",
           "url": "https://splunkbase.splunk.com/api/v1/app/7416/release/"
         }
       },
@@ -5796,6 +5954,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5823,6 +5982,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5841,16 +6001,16 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "9c7269f9c394106a15fba0bdd357bafa66401f9072c5072324e75d6359b5a2e5",
+      "registry_package_facts_sha256": "9543e57e685ca040e3e2091aaaedb5846846fd8941317ff3889b3224e3c414f4",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "288a37f7dd4d9c37e3a69d61e1e5b4659a426a49be48ebabad88f6fb571f1e7d",
+          "sha256": "9ff9156e5a5766aabc00aed2eb701d8cab3ce4f44452dd39b763d24491cdc25f",
           "url": "https://splunkbase.splunk.com/app/7417"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "75ce62b5294def6fa9b797464fa3fce340cb97c5f36b1ee1e933827f5f8b7075",
+          "sha256": "9fa0393bb0590b9e0ee556af93fce9950014eefcecd348e5bcd2274c17b62517",
           "url": "https://splunkbase.splunk.com/api/v1/app/7417/release/"
         }
       },
@@ -5860,6 +6020,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5887,6 +6048,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5901,16 +6063,16 @@
         "release_date": "December 8, 2026",
         "version": "4.0.80"
       },
-      "registry_package_facts_sha256": "0d5457e8ebaa5932b91bb2f9482081566ca7f101eea80f1d770e792864590700",
+      "registry_package_facts_sha256": "e525f7fdfd819fec52276a128179321e09bb76ffdd21d920e6b2cb801e5ca5fc",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "b2850201378964c777f843b005f8a75c92a75e46242d8a670f9c09b5f205feec",
+          "sha256": "945e83c8b99669de3ef2abaf361e7c581e550664e47db785369d58298e2c933a",
           "url": "https://splunkbase.splunk.com/app/7538"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "c054f9fd302aef610c81e844f4c55be89a00a16e32a550ee421659fd3d1b896c",
+          "sha256": "6b03f22e2603823a1e30fe000934dceeaf38ace10207f519c2b49c3e6bbb5fe5",
           "url": "https://splunkbase.splunk.com/api/v1/app/7538/release/"
         }
       },
@@ -5920,6 +6082,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5940,6 +6103,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5951,16 +6115,16 @@
         "release_date": "October 8, 2026",
         "version": "4.0.20"
       },
-      "registry_package_facts_sha256": "78099ef541c0ff7553b4caaedf5b6d180325fef71e506f4c7e7ce9bbce16d318",
+      "registry_package_facts_sha256": "21e6b86c0c3fb42366f3d4d194836664c8cbd3ca432690da324a3e925d992c79",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "fdc6a08c0a1b5b3a79b2e6742dba129c1a252f87dfea70d2e83ceb8834885444",
+          "sha256": "621f6b1aa25d30519c6974278f158a94e3ab9bd247c9754b5c81ea1768964137",
           "url": "https://splunkbase.splunk.com/app/7539"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "069e805c04483ac00c0ddbf300bf86abf3df5bd980e6e9bebedb8e18703b6d2d",
+          "sha256": "e3f25e24b0cc4ca386979c47ff83dd85e363c4d9f36d410d157a1858bce957b6",
           "url": "https://splunkbase.splunk.com/api/v1/app/7539/release/"
         }
       },
@@ -5970,6 +6134,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5990,6 +6155,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6008,16 +6174,16 @@
         "release_date": "December 8, 2026",
         "version": "1.0.4"
       },
-      "registry_package_facts_sha256": "5791e629b81e2257bdfb33c5900840b13c59afaa20d69e355ef3d2a1159c93fb",
+      "registry_package_facts_sha256": "7f64eab47296d34638b058d674b0f0a6c2b2b8474e6a1c3ca5bb24da99dcbb1d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "4ec7889602d00f2b1fb22d29022b54921dff789b1d13a9c7eb5db3eaea864780",
+          "sha256": "9cccad243aeb9084d58a07cad6ebc5d5ce8df48a55bc88a9acd7729d2e62bc7a",
           "url": "https://splunkbase.splunk.com/app/7557"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "8619aaeb609c974843f0b4dd5cfbf522792277481cc605e41ca153b32abfb273",
+          "sha256": "695a294ba8002eb776e0b0a27ba6b8942c33c96c51db637bbf53334316cff0ed",
           "url": "https://splunkbase.splunk.com/api/v1/app/7557/release/"
         }
       },
@@ -6054,7 +6220,7 @@
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "c3cb1117f1f546ff7268573d90f68dd671f6403bea7ec86ef616cd4f864e9a6c",
+          "sha256": "b6c16c8c1b5ed4ea273d5e5369b0b03540222ad0679c2ebd702f2ce40a87fa12",
           "url": "https://splunkbase.splunk.com/app/7569"
         },
         "release_api": {
@@ -6102,23 +6268,21 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2",
-          "9.1"
+          "9.3"
         ],
         "release_date": "August 24, 2026",
         "version": "0.9.0"
       },
-      "registry_package_facts_sha256": "f5f8e9644b5cf171a1296026082d26a13b26ec1469ba4e01d7f6665a958856e3",
+      "registry_package_facts_sha256": "7b252e246e80c8735bd942ef1b83a7309149ae2706ea8519c0e9091e81bba58b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "119c1be80f04326546579c35e089bc52e2c7ff5add77abf55c0782cd70ab207d",
+          "sha256": "8aa40afe00f18278fb52183ca0fec813cd53cb26325310e0c9176b0fdc6b5137",
           "url": "https://splunkbase.splunk.com/app/7719"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "8984a2eb21504b078db318d89db6dd6828f34555bed695165534c6136577b9fd",
+          "sha256": "ef2a21175923426114b35791e429c233a1ed0f8d8e2b3a13d28b1bb346fa4c60",
           "url": "https://splunkbase.splunk.com/api/v1/app/7719/release/"
         }
       },
@@ -6138,9 +6302,7 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2",
-          "9.1"
+          "9.3"
         ],
         "release_date": "August 24, 2026",
         "source_status": "source-verified-current-release-api",
@@ -6168,24 +6330,24 @@
         "release_date": "November 18, 2026",
         "version": "2.0.10"
       },
-      "registry_package_facts_sha256": "88ba851c003f5960d7dd3b14f41967aea957c9ac65e6aacdb32f2020eedb7e1f",
+      "registry_package_facts_sha256": "eaf2ff4492bdebd7d6dd8033cfa3dd38f83f809c8b4bdaac8289b30815de7dcd",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "457dd8c7f7d8c0888071477e4784045a4ab8a521a75b2cad5bb0e447379830b3",
+          "sha256": "11bd8bacd91cb0dab9d704cf620be4a6deeaa1eec2c27093e4c761ba1b02788b",
           "url": "https://splunkbase.splunk.com/app/7777"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "018043055c486086b3746517cee653f37110813a6a7be765322845f98236c98f",
+          "sha256": "6b257261c3984f63c417d8d619d7759f5a24d50332e35a4f2d9f6d216ae74cdc",
           "url": "https://splunkbase.splunk.com/api/v1/app/7777/release/"
         }
       },
       "splunkbase_id": "7777",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.6",
           "10.5",
@@ -6212,6 +6374,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6226,24 +6389,24 @@
         "release_date": "November 16, 2026",
         "version": "3.3.1"
       },
-      "registry_package_facts_sha256": "4cab1121ef60e0485bcd15af25ccf61faba1ec6d5a520a5fd7d34aa842ecbbb5",
+      "registry_package_facts_sha256": "469f601671fd2671d3c407b68d5ec50763ec1066ac703ad362adbcb56423c15f",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "0ed2cd05aa7ea0b28be94d5a2884faca1d3cf08581d0285fe855ff006ec2fd63",
+          "sha256": "73b12bab9c43e2db96e5f4ff1a3038b792d0f4bab048ff949d68d5de00e83a1b",
           "url": "https://splunkbase.splunk.com/app/7828"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b2539870beb68f70d36901f6aac50fb68779d1a774ce880035460e762689ff26",
+          "sha256": "d26140efb2d86a36abdf8d12a111b4835f6a4afb9e4fb8645696b277a4cd64ca",
           "url": "https://splunkbase.splunk.com/api/v1/app/7828/release/"
         }
       },
       "splunkbase_id": "7828",
       "verified_release": {
-        "cloud_compatible": true,
-        "install_method_distributed": "appmgmt_phase",
-        "install_method_single": "simple",
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
         "platform_versions": [
           "10.6",
           "10.5",
@@ -6267,6 +6430,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6282,16 +6446,16 @@
         "release_date": "November 25, 2026",
         "version": "2.2.0"
       },
-      "registry_package_facts_sha256": "89bfb66ceae5a8b4a64b437b09d763a2a14aa0ec01e6bae2a06833edb4838ff1",
+      "registry_package_facts_sha256": "ae42ecc3445dccea2700e0463d6c368df3be2bf80e52520141b33c4cf5f9cdd9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "868fb37f3c692015f8b6ec5c2090bc516a364fc2b7a279a01f528f9e57b51824",
+          "sha256": "2d08dd4d658b16b443321fc9fc0b10a96b6d2ffdec502d8e20191d22a4cdae98",
           "url": "https://splunkbase.splunk.com/app/7931"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "e0752c3721fd6d8e10c5d13b9c8dd4eb81c0b575d597d9a03dec0c98f4a9538b",
+          "sha256": "b312b37c2839e67f34d0d5425b7eb889ea289645c88b986e0c142b25f733ff3a",
           "url": "https://splunkbase.splunk.com/api/v1/app/7931/release/"
         }
       },
@@ -6301,6 +6465,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6325,6 +6490,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6343,16 +6509,16 @@
         "release_date": "September 23, 2026",
         "version": "1.0.2"
       },
-      "registry_package_facts_sha256": "c87c1e8f68a6050ecaa192607a41ca6501df9f5766a41cd8ea8a82b197630b7a",
+      "registry_package_facts_sha256": "889ba0ef0d3e7bb4320e0318f05f05d5fbf7fc98af0b36b072df63e98b9a0d5e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1c3e643dc8c3a2b555e68f93193695e9919c333cdfef05e31a151472f9e63c40",
+          "sha256": "b23694ea31979bbd55ec061df148a6d6770fdddc098f9e1b3d5915402e175401",
           "url": "https://splunkbase.splunk.com/app/8133"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "b9419bef25ab2c658a83ccecb8e0b2e6771dc40793e01ed4d3a04ef419bc48b4",
+          "sha256": "4c771f09435341e71aa7607e37533d8c326bef0eca7e17f48a4adc6ff3267512",
           "url": "https://splunkbase.splunk.com/api/v1/app/8133/release/"
         }
       },
@@ -6362,6 +6528,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6406,7 +6573,7 @@
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "1dfd020496ca5e42efa2eab5f7b6b8a57e3fd90fb931f93d3c1b4dddaa6c8124",
+          "sha256": "7c4aa11e9372ba3c2805fee96fb91956017e396d406bdbe23f3fb7fcfdd3d72b",
           "url": "https://splunkbase.splunk.com/app/8365"
         },
         "release_api": {
@@ -6443,6 +6610,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6454,16 +6622,16 @@
         "release_date": "September 21, 2026",
         "version": "2.0.20"
       },
-      "registry_package_facts_sha256": "66f8bd85ad5ac09b17057e3631979a6dd1ae04337100b7fcc750c85999e2cf9d",
+      "registry_package_facts_sha256": "0db35dbf8eb694364d482e7e85379eb3b55b866bb6db75b4200cc6c84b9e2f28",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "5c2ca28b235287638e6956b32256f03a99eb36ba0c88fb3fa58504b75a26edac",
+          "sha256": "5742d0a767ca5dd36ba23c6dddd39a6a6b185b1fd9bc472ac7254bf9902ea4b4",
           "url": "https://splunkbase.splunk.com/app/8485"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "db98604b66f27e075998f58ae262c5602f3ad009f8ac90ed917980a8494edf2a",
+          "sha256": "bbd0b42db92f19b33f1989a814461159e6150e531393a6ce62ba1fb21ae97092",
           "url": "https://splunkbase.splunk.com/api/v1/app/8485/release/"
         }
       },
@@ -6473,6 +6641,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6493,6 +6662,7 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6504,16 +6674,16 @@
         "release_date": "November 16, 2026",
         "version": "1.0.60"
       },
-      "registry_package_facts_sha256": "c3573d0b4d7c9b88197e1f1da5f295f1d6c70d4ff2e02f6564f9cfabcc6ffff2",
+      "registry_package_facts_sha256": "c8abd9d0ececec266b8946b071e24b13d9ad481c0e92e4dfbd9b3d947805cb28",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "610e24e95098105aaca61d96d19591f225aabb733d768a32ed2be3f04179d8df",
+          "sha256": "4b25cb9c43a747ac7eb931f9141cf2ce72a3890a28dab7f005a87d19224f23b0",
           "url": "https://splunkbase.splunk.com/app/8566"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "f0dbdf13796acc6b3bc4e4afef6e32ea9bd5b33d4bd72e7eb84d49008ff34c72",
+          "sha256": "6f704c334eb92e4ee185544126ac2b00862070738800195a510ca8c68c3c8c3b",
           "url": "https://splunkbase.splunk.com/api/v1/app/8566/release/"
         }
       },
@@ -6532,6 +6702,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6547,19 +6718,19 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "December 4, 2026",
-        "version": "0.166.0"
+        "release_date": "December 18, 2026",
+        "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "5c73c00cba9e5d5c28689cd26cf71408313be90f23cfb3e2ad0f3ee14401a3a4",
+      "registry_package_facts_sha256": "8fbfc34c68463694bc2d36425bc43b90a8809b86e0b05530659dce976141ab9a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "affaed5ec23127828cd9992ceca1c27051d96986a3ff5f022e6d993957444193",
+          "sha256": "7e553d9ef5cdfcaabc39a8e10f74b47f3db29e9ff48195337fa9578e4c1d3d8e",
           "url": "https://splunkbase.splunk.com/app/8698"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "704997ff130a1672e895032808577caa23d15078b61022e6f34dddea40a32c14",
+          "sha256": "62eeb1ba63b22cd7fb8b7a5ae0f91f86fdbaf4d88e311fd8d69805b013109791",
           "url": "https://splunkbase.splunk.com/api/v1/app/8698/release/"
         }
       },
@@ -6594,6 +6765,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6609,19 +6781,19 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "December 4, 2026",
-        "version": "0.166.0"
+        "release_date": "December 18, 2026",
+        "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "196a2aa2c4b5f2ccb913da1c4567f686ad56809b7cb87914e19a98dae4f74b7d",
+      "registry_package_facts_sha256": "b73d8c2cd1c5ea6009a4fc16fcc60d48d300ff12aceaf82929072b4678ca3b20",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "ddc942d086b758246a3ff77d2a3d534fbcc623e2ce22fbce4b9b9201a1717e1b",
+          "sha256": "02fc759ddd1bb770d78635a4d990cdbd91ac8a25037a0c55f9eea6565bba1f3b",
           "url": "https://splunkbase.splunk.com/app/8699"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "197e5a240519ace68368858e3ff2b2ad5bccf4f8e960df80fb01e83ea567f558",
+          "sha256": "1596b4e65a30ff7bdf1ec142294e182c3a0d676ee74788478c61d8ac2ee2f734",
           "url": "https://splunkbase.splunk.com/api/v1/app/8699/release/"
         }
       },
@@ -6656,6 +6828,7 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -6671,19 +6844,19 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "December 4, 2026",
-        "version": "0.166.0"
+        "release_date": "December 18, 2026",
+        "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "0bf0737fa7764a006c09c22e6e5e09697f4ff1a539c336fceb4c77f8c6dc0880",
+      "registry_package_facts_sha256": "cc23ae599aaa83ca6f3269aa4ea0707f30cae9941e4f8e12c284a6a04783737f",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
-          "sha256": "8b795e6a11de7c37ad93eea137a392c1782a5119cc8e24922a22d30676b36a2c",
+          "sha256": "6e19cc26ff113142a47e974546cfd37c6d31e3ddd7d7276308f134bfe6fe9b20",
           "url": "https://splunkbase.splunk.com/app/8704"
         },
         "release_api": {
           "hash_input": "raw-fetched-payload",
-          "sha256": "fe16a1a19fbd05ac0d997812a6e5411f026a1d6618b248ab6cf9fd7e8797d935",
+          "sha256": "108dee76a69da2f885b5e3acbff9a3bf478f67f105fe8354ceae142d12807df7",
           "url": "https://splunkbase.splunk.com/api/v1/app/8704/release/"
         }
       },
@@ -6698,7 +6871,7 @@
   ],
   "compatibility_target": "10.5",
   "evidence_type": "splunkbase-public-metadata-release-provenance",
-  "generated_date": "2026-12-15",
+  "generated_date": "2026-12-18",
   "max_evidence_age_days": 90,
   "registry_package_fact_fields": [
     "skill",
@@ -6731,7 +6904,7 @@
     "verified_install_method_single",
     "verified_install_method_distributed"
   ],
-  "registry_package_facts_sha256": "38f6c48b7586ee1eaa98166767e6ea72288291dd0a371f20c6c60fefee91c299",
+  "registry_package_facts_sha256": "d54abc5cd8ca68c78d002b5e8c40d7f018b98c31d88fb596a929c80b0d246d62",
   "schema_version": 1,
   "scope": "Public Splunkbase listing and release API metadata/release provenance only; does not verify downloadable package binaries or package checksums."
 }

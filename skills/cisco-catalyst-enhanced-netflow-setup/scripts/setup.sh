@@ -7,7 +7,11 @@ source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"
 APP_NAME="splunk_app_stream_ipfix_cisco_hsl"
 APP_LABEL="Cisco Catalyst Enhanced Netflow Add-on for Splunk"
 APP_ID="6872"
-PACKAGE_PATTERN="cisco-catalyst-enhanced-netflow-add-on-for-splunk_*"
+VERIFIED_APP_VERSION="2.1.0"
+PACKAGE_PATTERNS=(
+    "cisco-catalyst-enhanced-netflow-add-on-for-splunk_*"
+    "cisco-enterprise-networking-netflow-add-on-for-splunk_*"
+)
 STREAM_FWD_APP="Splunk_TA_stream"
 STREAM_SEARCH_APP="splunk_app_stream"
 CATALYST_TA_APP="TA_cisco_catalyst"
@@ -103,9 +107,10 @@ import fnmatch
 import sys
 from pathlib import Path
 
-pattern = sys.argv[1].lower()
+patterns = [value.lower() for value in sys.argv[1:3]]
+directories = sys.argv[3:]
 seen = set()
-for raw_dir in sys.argv[2:]:
+for raw_dir in directories:
     directory = Path(raw_dir)
     if not directory.is_dir():
         continue
@@ -119,33 +124,10 @@ for raw_dir in sys.argv[2:]:
         if resolved in seen:
             continue
         seen.add(resolved)
-        if fnmatch.fnmatch(name, pattern):
+        if any(fnmatch.fnmatch(name, pattern) for pattern in patterns):
             print(resolved, end='')
             raise SystemExit(0)
-" "${PACKAGE_PATTERN}" "${PROJECT_TA_DIR}" "${TA_CACHE}" 2>/dev/null || true
-}
-
-resolve_latest_version() {
-    if ! _set_splunkbase_curl_tls_args; then
-        log "ERROR: Could not configure Splunkbase TLS settings for version resolution."
-        log "Check SPLUNKBASE_CA_CERT (must be a readable file) or unset it to use system roots."
-        return 1
-    fi
-    # shellcheck disable=SC2154  # _tls_verify_args is populated by _set_splunkbase_curl_tls_args.
-    curl -q -s --connect-timeout 15 --max-time 60 \
-        ${_tls_verify_args[@]+"${_tls_verify_args[@]}"} \
-        "https://splunkbase.splunk.com/api/v1/app/${APP_ID}/release/" \
-        --proto '=https' --proto-redir '=https' --max-redirs 0 --globoff 2>/dev/null \
-        | python3 -c "
-import json
-import sys
-try:
-    releases = json.load(sys.stdin)
-    if isinstance(releases, list) and releases:
-        print(releases[0].get('name', ''), end='')
-except Exception:
-    pass
-" 2>/dev/null || true
+" "${PACKAGE_PATTERNS[0]}" "${PACKAGE_PATTERNS[1]}" "${PROJECT_TA_DIR}" "${TA_CACHE}" 2>/dev/null || true
 }
 
 ensure_session() {
@@ -155,7 +137,7 @@ ensure_session() {
 }
 
 install_addon() {
-    local version package_path
+    local package_path
 
     ensure_session
     if rest_check_app "$SK" "$SPLUNK_URI" "$APP_NAME"; then
@@ -163,35 +145,22 @@ install_addon() {
         return 0
     fi
 
-    version="$(resolve_latest_version)"
-    if [[ -n "${version}" ]]; then
-        log "Trying Splunkbase install for ${APP_LABEL} (app ID ${APP_ID}, version ${version})..."
-        if [[ "${RESTART_SPLUNK}" == "true" ]]; then
-            if bash "${APP_INSTALL_SCRIPT}" --source splunkbase --app-id "${APP_ID}" --app-version "${version}" --no-update; then
-                return 0
-            fi
-        else
-            if bash "${APP_INSTALL_SCRIPT}" --source splunkbase --app-id "${APP_ID}" --app-version "${version}" --no-update --no-restart; then
-                return 0
-            fi
-        fi
-        log "Splunkbase install failed for ${APP_LABEL}; falling back to local package."
-    else
-        log "WARNING: Could not resolve the latest Splunkbase version for app ID ${APP_ID}; using local fallback if available."
+    local install_args=(--app-id "${APP_ID}" --app-version "${VERIFIED_APP_VERSION}" --no-update)
+    if [[ "${RESTART_SPLUNK}" != "true" ]]; then
+        install_args+=(--no-restart)
     fi
-
+    if bash "${APP_INSTALL_SCRIPT}" --source splunkbase "${install_args[@]}"; then
+        return 0
+    fi
+    log "Reviewed Splunkbase install failed. Checking the local cache for the same release."
     package_path="$(find_local_package)"
     if [[ -z "${package_path}" ]]; then
-        log "ERROR: No local package matching ${PACKAGE_PATTERN} found in ${PROJECT_TA_DIR} or ${TA_CACHE}."
+        log "ERROR: No local NetFlow package matching the supported Cisco filenames found in ${PROJECT_TA_DIR} or ${TA_CACHE}."
         exit 1
     fi
 
     log "Installing ${APP_LABEL} from ${package_path}..."
-    if [[ "${RESTART_SPLUNK}" == "true" ]]; then
-        bash "${APP_INSTALL_SCRIPT}" --source local --file "${package_path}" --no-update
-    else
-        bash "${APP_INSTALL_SCRIPT}" --source local --file "${package_path}" --no-update --no-restart
-    fi
+    bash "${APP_INSTALL_SCRIPT}" --source local --file "${package_path}" "${install_args[@]}"
 }
 
 report_stream_receiver_context() {

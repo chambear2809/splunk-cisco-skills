@@ -1793,6 +1793,37 @@ rest_create_input() { printf '%s\t%s\n' "$4" "$6" >> "$CURL_LOG"; }
                 if name in ("cisco_meraki_airmarshal", "cisco_meraki_audit"):
                     self.assertEqual(fields["start_from_days_ago"], ["7"])
 
+    def test_meraki_current_package_only_inputs_are_documented(self):
+        skill = (REPO_ROOT / "skills/cisco-meraki-ta-setup/SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        reference = (
+            REPO_ROOT / "skills/cisco-meraki-ta-setup/reference.md"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("49 input stanzas and 48 shipped views", skill)
+        self.assertIn("851652e2bc6bb730e553bacb5837393317182414adaafd4cdaede4fbc498c5bf", skill)
+        for input_name in (
+            "cisco_meraki_switch_xcvr_readings_history",
+            "cisco_meraki_wlc_avail_change_history",
+            "cisco_meraki_wlc_iface_usage_history",
+            "cisco_meraki_wlc_iface_pkts_overview",
+            "cisco_meraki_wireless_devices_by_wlc",
+            "cisco_meraki_custom_api",
+        ):
+            self.assertIn(f"`{input_name}://<name>`", reference)
+
+    def test_spaces_health_validation_is_version_bound(self):
+        source = (
+            REPO_ROOT / "skills/cisco-spaces-setup/scripts/validate.sh"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn('health_expected=false', source)
+        self.assertIn('>= (2, 0, 1)', source)
+        self.assertIn("installed TA ${version} ships this sourcetype", source)
+        self.assertIn("predates the documented health sourcetype", source)
+        self.assertIn("version is unavailable or unrecognized", source)
+
     def _build_configure_account_env(self, tmp_path: Path) -> tuple[dict, Path]:
         """Build a mock environment for configure_account.sh integration tests."""
         bin_dir = tmp_path / "bin"

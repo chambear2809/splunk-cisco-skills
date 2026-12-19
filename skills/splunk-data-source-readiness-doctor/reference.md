@@ -428,3 +428,17 @@ Do not change `apply` to execute Splunk REST calls, searches, app installs,
 data model rebuilds, ARI source activation, ES writes, ITSI imports, or any
 other live mutation unless the mutation is separately designed, safety-gated,
 tested, and documented in this reference.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### OCSF-CIM Add-On for Splunk (6841)
+
+Reviewed pin `1.1.0` · Inspected listing `1.1.0` · `ocsf_cim_addon_for_splunk`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+Shipped views and panels, including setup screens: `configuration`.
+
+Compare a known OCSF event class with the expected CIM dataset, tags and normalized fields.

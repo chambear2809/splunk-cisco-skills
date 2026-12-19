@@ -33,9 +33,44 @@ class CiscoSecurityAuditTests(unittest.TestCase):
         text = (ROOT / "skills/cisco-security-cloud-setup/reference.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("4.1.3", text)
+        self.assertIn("4.2.0", text)
+        self.assertIn("125822", text)
+        self.assertIn(
+            "cf6cb041830c232644927cc8bc1e8053ebd4610eba8f9701def78cf3b19b28c2",
+            text,
+        )
         self.assertIn("granular", text)
         self.assertIn("cisco:ftd:syslog", text)
+
+    def test_reviewed_release_metadata_is_recorded_without_advancing_pins(self) -> None:
+        security = (
+            ROOT / "skills/cisco-security-cloud-setup/reference.md"
+        ).read_text(encoding="utf-8")
+        access = (
+            ROOT / "skills/cisco-secure-access-setup/reference.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("release API `125822`", security)
+        self.assertIn("AI Agents dashboard tab", security)
+        self.assertIn("FTD 10.5", security)
+        self.assertIn("release API `124894`", access)
+        self.assertIn("v17/v16 log-version support", access)
+        self.assertIn("updated CIM mapping", access)
+        self.assertIn("3.6.10", security)
+        self.assertIn("1.0.57", access)
+
+    def test_talos_dashboard_evidence_is_version_gated_without_advancing_pin(self) -> None:
+        reference = (
+            ROOT / "skills/cisco-talos-intelligence-setup/reference.md"
+        ).read_text(encoding="utf-8")
+        validator = (
+            ROOT / "skills/cisco-talos-intelligence-setup/scripts/validate.sh"
+        ).read_text(encoding="utf-8")
+        self.assertIn("remains `1.0.3`", reference)
+        self.assertIn("talos_logs.xml", reference)
+        self.assertIn("cim_modactions", reference)
+        self.assertIn('version_at_least "${version}" "1.0.4"', validator)
+        self.assertIn("talos_logs?output_mode=json", validator)
+        self.assertIn("predates the inspected 1.0.4", validator)
 
     def test_security_cloud_setup_blocks_unreviewed_contract_without_rest_mutation(
         self,

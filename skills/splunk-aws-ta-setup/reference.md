@@ -70,3 +70,21 @@ one onboarding path per source to avoid duplicate ingestion.
 
 - https://splunkbase.splunk.com/app/1876
 - https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/amazon-web-services
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Amazon Web Services (AWS) (1876)
+
+Reviewed pin `8.2.2` · Inspected listing `8.3.1` · `Splunk_TA_aws`
+
+Related workflow: [splunk-observability-aws-integration](../splunk-observability-aws-integration/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `aws_billing`, `aws_billing_cur`, `aws_cloudtrail`, `aws_cloudtrail_lake`, `aws_cloudwatch`, `aws_cloudwatch_logs`, `aws_config`, `aws_config_rule`, `aws_description`, `aws_inspector`, `aws_inspector_v2`, `aws_kinesis`, `aws_metadata`, `aws_s3`, `aws_sqs_based_s3`, `splunk_ta_aws_logs`, `splunk_ta_aws_sqs`.
+
+Shipped views and panels, including setup screens: `configuration`, `error_details`, `health_overview`, `inputs`, `kvstore_utilization`, `resource_utilization`, `s3_health_details`, `warning_details`.
+
+Reconcile each selected account, region and input with a known source record. For queue-driven inputs, check backlog and duplicate object processing.

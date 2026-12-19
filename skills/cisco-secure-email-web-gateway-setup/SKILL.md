@@ -145,5 +145,7 @@ snippets.
 
 Run `scripts/validate.sh` for diagnostics. Use `--completion` (alias `--strict`)
 to require the selected parser TA, index, macro, and matching event data. The
-ESA/WSA parser packages do not provide standalone dashboards, so the explicit
-SC4S/file-monitor transport handoff plus data evidence is the completion gate.
+selected package must expose its troubleshooting dashboard. The validator
+checks the view and runs a macro-scoped event count for the selected index
+over the last four hours. Confirm the remaining panels in Splunk Web and
+record the SC4S or file-monitor transport handoff.

@@ -597,13 +597,13 @@ def audit_offline(apps: list[dict[str, Any]], target: str) -> list[dict[str, Any
                             "message": "must be a non-empty install method",
                         }
                     )
-                elif compatible is False and value != "rejected":
+                elif compatible is False and value not in {"rejected", "unknown"}:
                     findings.append(
                         {
                             "id": app_id,
                             "severity": "error",
                             "field": field,
-                            "message": "must be rejected when Cloud placement is false",
+                            "message": "must be rejected or unknown when Cloud placement is false",
                         }
                     )
         if (

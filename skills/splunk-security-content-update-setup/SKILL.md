@@ -86,9 +86,10 @@ enablement and content mutation remain outside this skill.
 
 ## Package Verification Boundary
 
-The reviewed ESCU baseline is `6.4.0`, the current public release, which
-advertises Splunk 10.5. The package was downloaded, unpacked, and inspected
-here, so the shared installer's default pin needs no review override. ESCU
+The reviewed ESCU baseline and pin are `6.4.0`, which advertises Splunk 10.5.
+The December 18, 2026 Splunkbase inventory lists `6.13.0`; that newer listing
+is not promoted to the reviewed pin. The reviewed package was downloaded,
+unpacked, and inspected here. ESCU
 ships new detections on every release, so always inventory the shipped
 analytic stories and repeat the correlation-search activation review after an
 upgrade — nothing here enables content for you.

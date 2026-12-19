@@ -14,6 +14,13 @@ event add-on.
 | Local package in repo | `splunk-ta/cisco-secure-access-app-for-splunk_1060.tar.gz`, `splunk-ta/cisco-secure-access-add-on-for-splunk_1057.tar.gz` |
 | Packaged versions inspected | app `1.0.60` (18 views; SHA-256 `45c6e683f41659552f70f3d49692d67b978a71b362a6ed9374d805a71052d803`); add-on `1.0.57` (4 views; SHA-256 `1c7811dd49976f4a923321f3c02a0dfd04dca1411d66f4c846750f5dffdf13f9`) |
 
+The inspected add-on release `1.0.57` (Splunkbase release API `124894`, published
+2026-10-21) adds v17/v16 log-version support, S3 log-rotation proxy support,
+updated CIM mapping, and bug fixes. The release advertises Splunk 9.4 through
+10.8 and is Cloud-compatible. The companion app archive remains the reviewed
+1.0.60 pin; its listing default is newer and must not be treated as inspected
+until that archive is available for static review.
+
 ## Important Note
 
 The Secure Access workflow needs both package types. The app provides
@@ -124,6 +131,16 @@ The add-on package supplies the event-log ingestion inputs and index settings
 that are not created by the app-only package. Keep `TA-cisco-cloud-security-addon`
 installed before validating production event-log coverage.
 
+The inspected add-on release `1.0.57` defines
+`cisco_cloud_security_addon://<name>` for S3 event-log collection and
+`granular_event_processing://<name>` for a bounded historical S3 window. The
+latter checks job state on its interval and stops processing after the window
+is complete. Its specification also defines `migration` and `s3_auto_cronjob`
+inputs; do not create or duplicate those internal maintenance jobs as ordinary
+event collectors. Select and configure supported inputs through the vendor
+workflow, protect AWS credentials, and validate the selected event families.
+The local app settings script does not configure these add-on inputs.
+
 ## SCAN Sourcetype Contract
 
 The pinned SCAN catalog version `2026_11_08_0352` identifies these current
@@ -190,3 +207,17 @@ Secure Access but is no longer classified as an Umbrella sourcetype;
 shipped views, nonzero data flow in a configured index, and current Secure
 Access sourcetype-family evidence. The no-flag form is warning-oriented
 diagnostics; `--skip-data-flow` is incompatible with strict completion.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### Cisco Secure Access Add-on for Splunk (7569)
+
+Reviewed pin `1.0.57` · Inspected listing `1.0.57` · `TA-cisco-cloud-security-addon`
+
+Input stanzas observed in defaults or specs, including internal tasks: `cisco_cloud_security_addon`, `granular_event_processing`, `migration`, `s3_auto_cronjob`.
+
+Shipped views and panels, including setup screens: `app_linker`, `configuration`, `inputs`, `ta_app_settings`.
+
+Confirm S3 queue ownership and object checkpoints. Distinguish ongoing collection from historical processing and maintenance.

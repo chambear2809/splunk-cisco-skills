@@ -194,3 +194,21 @@ cannot mistake rendered guidance for a completed repair.
 - `_internal` has no recent bind, auth, ExecProcessor, ModularInputs, or
   index-denied errors for the app.
 - A smoke search sees events routed to the expected index.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Connect for OTLP (8704)
+
+Reviewed pin `0.4.1` · Inspected listing `0.167.0` · `splunk-connect-for-otlp`
+
+The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+
+Input stanzas observed in defaults or specs, including internal tasks: `splunk-connect-for-otlp`.
+
+No view or panel files were found in the inspected archive.
+
+Send an approved test signal through the configured OTLP path and verify its resource identity and timestamp at the destination.

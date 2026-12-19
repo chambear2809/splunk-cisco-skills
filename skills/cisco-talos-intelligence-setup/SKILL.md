@@ -101,9 +101,9 @@ This is not a normal polling input add-on. The package provides:
 ## Package Verification Boundary
 
 This skill's package-derived capability, REST-handler, and alert-action model
-was verified against `1.0.3`, the current public release, which advertises
-Splunk 10.5. The package was downloaded, unpacked, and inspected here, so the
-shared installer's default pin needs no review override. Still repeat the
+was verified against the repo-pinned `1.0.3` package, which advertises Splunk
+10.5. A later `1.0.4` archive was inspected for dashboard evidence but does not
+advance the pin. Still repeat the
 capability, action, configuration-stanza, and threatlist-state checks against
 the live stack before declaring readiness.
 
@@ -146,5 +146,8 @@ The IP blacklist threatlist stays disabled unless the user explicitly enables it
 Run `scripts/validate.sh` for readiness diagnostics. Use `--completion` (alias
 `--strict`) to require the provisioned Talos service-account stanza and
 fingerprint in addition to the required ES app, capabilities, and alert
-actions. Talos provides ES enrichment actions rather than standalone
-dashboards or a continuously enabled event input.
+actions. The repo-pinned 1.0.3 inspection did not establish a standalone
+dashboard or continuously enabled event input. A separately
+inspected 1.0.4 archive adds the `talos_logs` dashboard with `cim_modactions`
+searches for both Talos actions; the validator checks that view only for
+installed 1.0.4+ packages. This inspection does not advance the repo pin.

@@ -6,7 +6,7 @@ Research date: 2026-12-04.
 
 This skill covers the first supported-addons router domain:
 
-| Profile | Add-on | App folder | Splunkbase | Latest researched |
+| Profile | Add-on | App folder | Splunkbase | Reviewed pin |
 | --- | --- | --- | --- | --- |
 | `unix-linux-os-scripts` | Splunk Add-on for Unix and Linux | `Splunk_TA_nix` | `833` | `10.3.3`, August 11, 2026 |
 | `linux-collectd-auditd` | Splunk Add-on for Linux | `Splunk_TA_Linux` | `3412` | `2.1.1`, March 30, 2026 |
@@ -28,10 +28,15 @@ first-class renderer inside this skill:
   package-verified database add-ons, Microsoft Exchange, Microsoft SCOM, NetApp
   ONTAP, Carbon Black, Symantec Endpoint Protection, and Asset and Risk
   Intelligence
-- `install_only_handoff`: official entries that can safely route package
-  delivery to `splunk-app-install` while configuration remains documentation- or
-  product-specific. Entries without a more specific local skill use this generic
-  handoff instead of failing as gaps.
+- `install_only_handoff` covers 21 inspected packages with product-specific
+  input, view and validation guidance. Fourteen historical listings provide
+  assessment only. The other seven need separate installation approval.
+
+Use a numeric Splunkbase ID with `--phase resolve` or `--phase render` for
+a registered add-on. The two Unix/Linux profiles retain their full renderer.
+Other registry IDs return the owning reference, reviewed pin and listing
+version without guessing installation flags. The nine separately inspected
+VMware and alternate packages link to their existing product handoffs.
 
 Use `bash skills/splunk-supported-addons-setup/scripts/setup.sh --phase coverage
 --json` to audit this classification before expanding another domain profile.
@@ -56,11 +61,11 @@ to first-class setup skills when the workflow is larger than package delivery:
 | NetApp Data ONTAP, ONTAP Extractions, ONTAP Indexes | `splunk-netapp-ontap-ta-setup` | `netapp_ontap` |
 | Carbon Black, Symantec Endpoint Protection | `splunk-security-appliance-ta-setup` | `carbon_black`, `symantec_endpoint_protection` |
 
-CyberArk EPV/PTA remains explicitly archived/not-supported and parser-only. RSA
-DLP remains a generic install-only handoff because it is not covered by the
-verified RSA SecurID package set. Imperva, McAfee/Trellix, Sophos, DLP,
-Websense DLP, and OSSEC remain generic install-only until exact packages are
-extracted and verified.
+CyberArk EPV/PTA remains explicitly archived/not-supported and parser-only.
+Websense DLP, Imperva, McAfee, Sophos, RSA DLP, Symantec DLP and OSSEC remain
+install-only, and their historical package evidence is recorded in
+`docs/splunkbase-catalog-only-package-review-2026-12-18.md`. Those listings are
+unsupported; the legacy McAfee package is marked `do_not_reinstate`.
 
 ## Current Research Notes
 
@@ -77,7 +82,7 @@ extracted and verified.
 - The Unix and Linux supported-addons page points to Splunk Add-on for Unix and
   Linux and says it can collect data from Unix and Linux hosts through a
   forwarder, and can feed ITSI and Enterprise Security.
-- The Splunkbase listing for Splunk Add-on for Unix and Linux shows version
+- The earlier Splunkbase review for Unix and Linux covered version
   `10.3.3`, released August 11, 2026, with Splunk Enterprise/Splunk Cloud,
   platform versions `10.5`, `10.4`, `10.3`, `10.2`, `10.1`, `10.0`, and `9.4`,
   and CIM `6.x`. The `10.3.x` line dropped the `9.3` and `9.2` platform entries
@@ -85,7 +90,7 @@ extracted and verified.
 - The Unix and Linux release notes reviewed for the earlier `10.2.0` pin list
   its compatibility as Splunk platform `9.3.x`, `9.4.x`, and `10.x`, CIM
   `6.2.0`, and supported Unix operating systems. Re-read the release notes for
-  the current `10.3.3` listing before relying on version-specific behavior.
+  the selected release (reviewed `10.3.3`, listing `10.4.0`) before relying on version-specific behavior.
 - The Unix and Linux docs require inputs to be enabled after install. The setup
   page is available only on heavy forwarders and full Splunk Enterprise
   instances. Universal Forwarders require configuration files.
@@ -148,3 +153,29 @@ extracted and verified.
 - Install supported add-ons in distributed Splunk Enterprise: https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/about-the-splunk-supported-add-ons/installing-splunk-add-ons/install-an-add-on-in-a-distributed-splunk-enterprise-deployment
 - Install supported add-ons in Splunk Cloud Platform: https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/about-the-splunk-supported-add-ons/installing-splunk-add-ons/install-an-add-on-in-splunk-cloud-platform
 - Supported add-ons troubleshooting: https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/about-the-splunk-supported-add-ons/troubleshooting
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Unix and Linux (833)
+
+Reviewed pin `10.3.3` · Inspected listing `10.4.0` · `Splunk_TA_nix`
+
+Input stanzas observed in defaults or specs, including internal tasks: `monitor`, `script`.
+
+Shipped views and panels, including setup screens: `ta_nix_configuration.env_cloud`, `ta_nix_configuration`.
+
+Check enabled scripts and file monitors per host. For metric inputs, verify measurements in the metrics index separately from log events.
+
+### Splunk Add-on for Linux (3412)
+
+Reviewed pin `2.1.1` · Inspected listing `2.1.1` · `Splunk_TA_linux`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+No view or panel files were found in the inspected archive.
+
+Verify collectd measurements in the chosen metrics index and auditd events in the event index. Confirm host identity across both.

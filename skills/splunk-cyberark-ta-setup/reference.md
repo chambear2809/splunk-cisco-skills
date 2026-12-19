@@ -48,3 +48,31 @@ or a reviewed file/HEC pipeline and stamp the exact package source type.
 - Store EPM API credentials only through the add-on account handler.
 - Avoid generic `cef`/`syslog` readiness matching; require the exact CyberArk
   package source type or a constrained source/source-type pair.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for CyberArk (2891)
+
+Reviewed pin `1.2.0` · Inspected listing `2.0.0` · `Splunk_TA_cyberark`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+No view or panel files were found in the inspected archive.
+
+Match a Vault audit record to its forwarded copy, including user, action and target. Keep EPM collection separate.
+
+### Splunk Add-on for CyberArk EPM (5160)
+
+Reviewed pin `5.0.0` · Inspected listing `5.0.1` · `Splunk_TA_cyberark_epm`
+
+The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+
+Input stanzas observed in defaults or specs, including internal tasks: `account_admin_audit_logs`, `admin_audit_logs`, `inbox_events`, `policies_and_computers`, `policy_audit_events`.
+
+Shipped views and panels, including setup screens: `configuration`, `dashboard`, `inputs`.
+
+Check selected EPM audit, event and policy feeds independently against the tenant. Verify pagination on the next poll.

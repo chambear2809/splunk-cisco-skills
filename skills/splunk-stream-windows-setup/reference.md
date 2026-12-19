@@ -58,3 +58,33 @@ reviewed Systems Manager Distributor package) to establish Npcap. Then publish
 the unchanged `Splunk_TA_stream` payload plus reviewed `local` configuration
 through `splunk-agent-management-setup`, backed by
 `splunk-deployment-server-setup`. Canary one server class before broad rollout.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Stream Wire Data (5234)
+
+Reviewed pin `8.1.6` · Inspected listing `8.1.7` · `Splunk_TA_stream_wire_data`
+
+Related workflow: [splunk-stream-setup](../splunk-stream-setup/SKILL.md).
+
+No input stanza types were identified in the scanned defaults or specs.
+
+No view or panel files were found in the inspected archive.
+
+Verify wire-data parsing on the receiving tier with a known protocol event and confirm its fields in the Stream app.
+
+### Splunk Add-on for Stream Forwarders (5238)
+
+Reviewed pin `8.1.6` · Inspected listing `8.1.8` · `Splunk_TA_stream`
+
+Related workflow: [splunk-stream-setup](../splunk-stream-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `streamfwd`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm the intended capture interface and enabled stream definitions. Verify protocol events reach the target index without duplicate capture.

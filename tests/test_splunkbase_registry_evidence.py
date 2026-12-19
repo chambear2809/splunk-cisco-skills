@@ -150,6 +150,18 @@ def test_verified_cloud_placement_is_release_specific_and_bound() -> None:
                for item in findings)
 
 
+def test_cloud_false_unknown_install_methods_are_valid_source_metadata() -> None:
+    module = load_module()
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    app = next(item for item in module.registry_apps(registry) if item["splunkbase_id"] == "3225")
+
+    assert app["cloud_compatible"] is False
+    assert app["install_method_single"] == "unknown"
+    assert app["install_method_distributed"] == "unknown"
+    findings = module.audit_offline(module.registry_apps(registry), "10.5")
+    assert not any(item["id"] == "3225" for item in findings)
+
+
 def test_production_block_is_part_of_the_package_evidence() -> None:
     module = load_module()
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))

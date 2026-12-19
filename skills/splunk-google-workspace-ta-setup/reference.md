@@ -36,3 +36,19 @@ and all six input handlers.
   account.
 - Use package-shipped knowledge objects and documented companion apps only; this
   skill does not invent dashboards.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Google Workspace (5556)
+
+Reviewed pin `4.0.0` · Inspected listing `5.1.0` · `Splunk_TA_Google_Workspace`
+
+Input stanzas observed in defaults or specs, including internal tasks: `activity_report`, `gws_alert_center`, `gws_gmail_logs`, `gws_gmail_logs_migrated`, `gws_usage_report`, `gws_user_identity`.
+
+Shipped views and panels, including setup screens: `configuration`, `dashboard`, `inputs`.
+
+Check each authorized Workspace service separately against an activity or alert ID. Verify delegated scopes and collection lag.

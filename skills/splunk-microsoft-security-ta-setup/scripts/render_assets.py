@@ -42,6 +42,11 @@ SOURCETYPES = [
     "ms:defender:ti:articles",
     "m365:defender:incident:advanced_hunting",
     "ms365:defender:incident:alerts",
+    # Present in the inspected 5.1.0 package's legacy ATP/stash inputs. These
+    # are validation-only until the reviewed 4.0.0 pin is separately qualified.
+    "ms:defender:atp",
+    "stash_ms_advance_hunt",
+    "stash_ms_update_incident",
 ]
 
 ALERT_ACTIONS = [
@@ -274,6 +279,11 @@ def render_validation_spl(args: argparse.Namespace) -> str:
 index={args.index} sourcetype IN ({sourcetypes})
 | stats count min(_time) as first_seen max(_time) as last_seen by sourcetype
 | convert ctime(first_seen) ctime(last_seen)
+
+# Legacy ATP and Advanced Hunting stash sourcetypes are package-observed but
+# remain validation-only until the reviewed pin is qualified for them.
+index={args.index} sourcetype IN ("ms:defender:atp","stash_ms_advance_hunt","stash_ms_update_incident")
+| stats count by sourcetype
 
 index={args.index} sourcetype=ms:defender:eventhub
 | stats count by category ActionType DeviceName AccountName

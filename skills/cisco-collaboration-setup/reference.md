@@ -126,9 +126,14 @@ Splunk-owned official TAs and this router emits no installation command.
 | 8592 | 0.5.0 | Expressway CDR index-time add-on | Indexer, or heavy forwarder when it produces cooked data |
 | 8593 | 0.5.3 | Expressway CDR search-side app | Search tier; require 8592 and 669 evidence |
 
-Package names and active CDR/CMR source types must be confirmed from reviewed
-package contents. App 8592's listing mentions CSV/JSON source types as under
-development, so this skill does not promote either to an active source type.
+The [December 19 package inspection](../../docs/splunkbase-supplemental-package-review-2026-12-19.md)
+found newer candidates for 669 (9.2.0), 4434 (8.5.0), 4640 (1.2.13),
+8413 (0.7.0) and 8593 (0.5.4). Preserve the planning pins and licensing,
+Canary, receiver and tier checks above. For 4434 confirm `cucm_cdr`,
+`cucm_cmr` and `cucm_audit` parsing using the selected forwarder and
+verify results in app 669. For 8592 (0.5.0), confirm the actual transport
+and format before enabling searches in 8593. CSV and JSON props alone
+do not prove an active source. Neither index-time TA ships views.
 
 ## CIM Boundary
 

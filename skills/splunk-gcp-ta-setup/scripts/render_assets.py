@@ -20,6 +20,9 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-gcp-ta-rendered"
 APP_NAME = "Splunk_TA_google-cloudplatform"
 SPLUNKBASE_ID = "3088"
 LATEST_VERIFIED_VERSION = "5.1.1"
+# Public release observed during the package audit; the reviewed pin remains
+# unchanged until a separate qualification pass approves the upgrade.
+LATEST_RELEASE_VERSION = "5.2.0"
 
 # Audit log source types the add-on auto-assigns to Pub/Sub messages via props.
 AUDIT_SOURCETYPES = [
@@ -65,6 +68,18 @@ google_project = {args.project}
 google_subscriptions = {args.subscription}
 index = {args.index}
 sourcetype = google:gcp:pubsub:message
+
+# Package 5.2.0 options for dedicated endpoints (leave unset for the public
+# global endpoint). Review endpoint maps before enabling private/regional use.
+# google_api_endpoint_overrides = {{}}
+# pubsub_region = global
+
+# Additional package inputs (disabled until their source and index are
+# explicitly reviewed): google_cloud_monitor, google_cloud_billing,
+# google_cloud_bucket_metadata, google_cloud_resource_metadata (including
+# cloud_storage, vpc_access, and kubernetes), google_cloud_pubsub_lite, and
+# google_cloud_pubsub_based_bucket. Configure these through the add-on UCC UI
+# or create an exact local stanza from README/inputs.conf.spec.
 """
 
 
@@ -149,7 +164,8 @@ def render_plan_md(args: argparse.Namespace) -> str:
     audit_rows = "\n".join(f"| `{s}` | Change / Authentication |" for s in AUDIT_SOURCETYPES)
     return f"""# {APP_NAME} Setup Plan
 
-Add-on: `{APP_NAME}` (Splunkbase `{SPLUNKBASE_ID}`, verified `{LATEST_VERIFIED_VERSION}`)
+Add-on: `{APP_NAME}` (Splunkbase `{SPLUNKBASE_ID}`, reviewed pin `{LATEST_VERIFIED_VERSION}`;
+latest public release observed `{LATEST_RELEASE_VERSION}`)
 Event index: `{args.index}`
 Credential: `{args.credential_name}`
 Project: `{args.project}` | Subscription: `{args.subscription}`
@@ -177,7 +193,13 @@ Project: `{args.project}` | Subscription: `{args.subscription}`
 `google_cloud_pubsub_based_bucket`, `google_cloud_bucket_metadata`,
 `google_cloud_resource_metadata*`, `google_cloud_pubsub_lite`. These use the
 add-on's UCC configuration UI; this skill renders the fully-specified Pub/Sub
-log path and documents the rest.
+log path and documents the rest. Package 5.2.0 also supports regional Pub/Sub
+endpoints, endpoint override maps, and `ensure_ascii` on Pub/Sub input specs.
+
+The inspected package ships only `configuration.xml` and `inputs.xml` views;
+these are setup screens, not operational dashboards. Dashboard validation is
+therefore not applicable to this package, while event/source-type validation
+remains required.
 
 ## Account Model
 
@@ -219,6 +241,7 @@ def render_assets(args: argparse.Namespace) -> dict[str, Any]:
         "app_name": APP_NAME,
         "splunkbase_id": SPLUNKBASE_ID,
         "latest_verified_version": LATEST_VERIFIED_VERSION,
+        "latest_release_version": LATEST_RELEASE_VERSION,
         "index": args.index,
         "credential_name": args.credential_name,
         "project": args.project,

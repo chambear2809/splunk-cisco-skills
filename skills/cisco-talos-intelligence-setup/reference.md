@@ -1,7 +1,9 @@
 # Cisco Talos Intelligence Package Reference
 
 Source: Cisco Talos Intelligence for Enterprise Security Cloud `1.0.3` package
-inspection and Splunk Enterprise Security Cloud docs.
+inspection and Splunk Enterprise Security Cloud docs. A later `1.0.4`
+archive was also inspected for release-specific dashboard coverage; the
+repo-reviewed/pinned package remains `1.0.3`.
 
 ## App
 
@@ -49,5 +51,12 @@ Enable only when the user explicitly wants the blacklist feed.
 
 `validate.sh --completion`/`--strict` fails when service-account provisioning or
 its fingerprint is missing. The no-flag validator keeps provisioning-latency
-findings as warnings. No standalone dashboard/event-flow gate applies to this
-ES enrichment package.
+findings as warnings. The pinned 1.0.3 package inspection did not establish a
+standalone Talos logs dashboard. The inspected 1.0.4 package adds
+`default/data/ui/views/talos_logs.xml` with searches for both
+`intelligence_collection_from_talos` and `intelligence_enrichment_with_talos`
+in `index=cim_modactions`; for installed 1.0.4+ packages the validator checks
+that the `talos_logs` view is visible. Strict validation also requires a
+matching action in the last 24 hours. Review both action panels for the
+enabled workflows. Do not advance the 1.0.3 pin based on
+the 1.0.4 inspection alone.

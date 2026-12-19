@@ -77,7 +77,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `181`. Newly ver
 | `splunk-enterprise-security-config` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-security-portfolio-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
 | `splunk-security-essentials-setup` | supported | 2026-10-07 | 3435 `Splunk_Security_Essentials` selected `3.8.3` explicitly lists Enterprise 10.6 |
-| `splunk-security-content-update-setup` | conditional | 2026-11-16 | 3449 `DA-ESS-ContentUpdate` selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.12.0` lists 10.6 but is not the selected verified pin |
+| `splunk-security-content-update-setup` | conditional | 2026-11-16 | 3449 `DA-ESS-ContentUpdate` selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.13.0` lists 10.6 but is not the selected verified pin |
 | `splunk-lookup-file-editing-setup` | supported | 2026-10-05 | 1724 `lookup_editor` selected `4.0.8` explicitly lists Enterprise 10.6 |
 | `splunk-infosec-app-setup` | supported | 2026-10-05 | 4240 `infosec_app_for_splunk` selected `1.7.2` explicitly lists Enterprise 10.6 |
 | `splunk-pci-compliance-setup` | supported | 2026-10-05 | 1143 `SplunkPCIComplianceSuite` selected `8.6.1` explicitly lists Enterprise 10.6; 2897 `SplunkPCIComplianceSuite_ES` selected `8.6.1` explicitly lists Enterprise 10.6 |
@@ -124,7 +124,7 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `181`. Newly ver
 | `splunk-workload-management-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-hec-service-setup` | supported | 2026-10-05 | No direct package evidence recorded |
 | `splunk-platform-restart-orchestrator` | conditional | 2026-10-05 | No direct package evidence recorded |
-| `splunk-connect-for-otlp-setup` | conditional | 2026-10-05 | 8704 `splunk-connect-for-otlp` selected `0.4.1` has no explicit Enterprise 10.6 evidence; newer public `0.166.0` lists 10.6 but is not the selected verified pin |
+| `splunk-connect-for-otlp-setup` | conditional | 2026-10-05 | 8704 `splunk-connect-for-otlp` selected `0.4.1` has no explicit Enterprise 10.6 evidence; newer public `0.167.0` lists 10.6 but is not the selected verified pin |
 | `splunk-federated-search-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-index-lifecycle-smartstore-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-kvstore-admin-setup` | supported | 2026-10-05 | No direct package evidence recorded |
@@ -201,4 +201,4 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `181`. Newly ver
 | `splunk-cloud-acs-admin-setup` | not-applicable | 2026-10-08 | No direct package evidence recorded |
 | `splunk-cloud-acs-allowlist-setup` | not-applicable | 2026-10-08 | No direct package evidence recorded |
 | `splunk-enterprise-public-exposure-hardening` | conditional | 2026-10-05 | No direct package evidence recorded |
-| `splunk-platform-pki-setup` | conditional | 2026-10-05 | 3172 `ssl_certificate_checker` selected `4.2.0` has no explicit Enterprise 10.6 evidence; 4603 `splunk_health_assistant_addon` selected `2026.5.23` explicitly lists Enterprise 10.6 |
+| `splunk-platform-pki-setup` | conditional | 2026-10-05 | 3172 `ssl_certificate_checker` selected `4.2.0` has no explicit Enterprise 10.6 evidence; newer public `4.3.0` lists 10.6 but is not the selected verified pin; 4603 `splunk_health_assistant_addon` selected `2026.5.23` explicitly lists Enterprise 10.6 |

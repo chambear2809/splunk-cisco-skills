@@ -218,9 +218,28 @@ class SplunkSupportedAddonsSetupTests(unittest.TestCase):
             commands = (handoff_dir / "install-commands.sh").read_text(encoding="utf-8")
 
             self.assertIn("BMC Remedy Supported Add-on Handoff", plan)
+            self.assertIn("Splunkbase ID `3087`, inspected release `5.7.2`", plan)
+            self.assertIn("remedy_input", plan)
+            self.assertIn("not a reviewed installer pin", plan)
             self.assertIn("ADDON_PACKAGE", commands)
             self.assertIn("ADDON_URL", commands)
             self.assertIn("SPLUNKBASE_APP_ID", commands)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archived = self.run_setup("--phase", "render", "--profile", "OSSEC", "--output-dir", tmpdir, "--json")
+            self.assertEqual(archived.returncode, 0, msg=archived.stdout + archived.stderr)
+            plan = (Path(tmpdir) / "ossec" / "handoff-plan.md").read_text(encoding="utf-8")
+            self.assertIn("archived and unsupported", plan)
+            self.assertIn("separately configured syslog", plan)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archived = self.run_setup("--phase", "render", "--profile", "Websense DLP", "--output-dir", tmpdir, "--json")
+            self.assertEqual(archived.returncode, 0, msg=archived.stdout + archived.stderr)
+            plan = (Path(tmpdir) / "websense-dlp" / "handoff-plan.md").read_text(encoding="utf-8")
+            self.assertIn("Splunkbase ID `2955`, inspected release `1.0.0`", plan)
+            self.assertIn("archived and unsupported", plan)
+            self.assertIn("websense:dlp:system:cef", plan)
+            self.assertIn("Four shipped panels", plan)
 
         install = self.run_setup("--phase", "install-command", "--profile", "BMC Remedy", "--json")
         self.assertNotEqual(install.returncode, 0)
@@ -231,6 +250,33 @@ class SplunkSupportedAddonsSetupTests(unittest.TestCase):
         self.assertEqual(readiness.returncode, 0, msg=readiness.stdout + readiness.stderr)
         readiness_payload = json.loads(readiness.stdout)
         self.assertIn("windows_security", readiness_payload["command"])
+
+    def test_catalog_only_package_ids_and_historical_install_blocks(self) -> None:
+        routes = json.loads(CATALOG.read_text())["official_glossary"]["routes"]
+        historical = 0
+        with tempfile.TemporaryDirectory() as tmpdir:
+            for key, route in routes.items():
+                if not (package := route.get("inspected_package")):
+                    continue
+                with self.subTest(key=key):
+                    rendered = self.run_setup("--phase", "render", "--profile", package["splunkbase_id"],
+                                              "--output-dir", tmpdir, "--json")
+                    self.assertEqual(rendered.returncode, 0, rendered.stdout + rendered.stderr)
+                    coverage = json.loads(rendered.stdout)["coverage"]
+                    self.assertEqual(coverage["key"], key)
+                    plan = (Path(tmpdir) / key / "handoff-plan.md").read_text()
+                    self.assertIn(package["validation"], plan)
+                    script = Path(tmpdir) / key / "install-commands.sh"
+                    if package.get("historical_only"):
+                        historical += 1
+                        self.assertFalse(coverage["commands"])
+                        self.assertNotIn("install_app.sh", script.read_text())
+                        result = subprocess.run(["bash", str(script)], capture_output=True, check=False)
+                        self.assertEqual(result.returncode, 2)
+                    else:
+                        self.assertIn("--expected-sha256", script.read_text())
+                        self.assertIn("--app-version", script.read_text())
+        self.assertEqual(historical, 14)
 
     def test_every_official_glossary_entry_resolves_and_renders(self) -> None:
         catalog = json.loads(CATALOG.read_text(encoding="utf-8"))

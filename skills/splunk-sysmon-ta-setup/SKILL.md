@@ -86,7 +86,8 @@ hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
 Render-first automation for `Splunk_TA_microsoft_sysmon` (Splunkbase `5709`,
-verified `5.0.1`). The renderer emits one collection mode at a time:
+reviewed pin `5.0.1`). The December 18, 2026 Splunkbase inventory lists
+`5.0.2`; that newer listing is not promoted to the reviewed pin. The renderer emits one collection mode at a time:
 endpoint direct collection or Windows Event Collector. It does not install
 Sysmon on endpoints.
 

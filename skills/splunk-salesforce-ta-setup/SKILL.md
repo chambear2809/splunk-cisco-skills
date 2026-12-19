@@ -90,12 +90,11 @@ It never handles Salesforce secret values.
 
 ## Package Verification Boundary
 
-The package-derived baseline is `7.0.0`, the current public release, which
-advertises Splunk 10.5. Both `6.0.2` and `7.0.0` were unpacked and diffed here,
-and the rendered templates follow `7.0.0`, so the shared installer's default pin
-needs no review override. When Splunkbase publishes a newer release, re-check
-its input schema, REST handlers, source types, and shipped views before
-advancing the pin.
+The package-derived baseline and reviewed pin are `7.0.0`, which advertises
+Splunk 10.5. Both `6.0.2` and `7.0.0` were unpacked and diffed here. The
+December 18, 2026 Splunkbase inventory lists `7.0.2`; that newer listing is not
+promoted to the reviewed pin. Re-check its input schema, REST handlers, source
+types, and shipped views before advancing the pin.
 
 ## Workflow
 

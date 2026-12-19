@@ -145,6 +145,90 @@ pytest -q tests/test_agent_mcp_core.py tests/test_agent_mcp_discovery.py tests/t
 If the SCAN package is not present in your local `splunk-ta/` cache, the catalog
 freshness check may not be meaningful. In that case, say so in the pull request.
 
+## Local TA validation
+
+The default suite checks the gateway fixtures, Enterprise validator list,
+archive selection and readiness search plan offline. The Docker and archive
+checks are opt-in. Neither needs project credentials or an existing server.
+
+To verify the reviewed archives, use the ignored review caches under
+`splunk-ta/_unpacked/` on the machine where the packages were downloaded.
+Missing archives fail this check. It does not download or run package code.
+
+```bash
+SPLUNK_LOCAL_ARCHIVE_TEST=1 python -m pytest -q tests/test_local_addon_archive_cache.py
+```
+
+To exercise the gateway completion validator with real indexing and search,
+use a local Docker Unix socket with 4 CPUs and 6 GiB available. The pinned
+Linux amd64 image is Splunk Enterprise 10.6.2.5. Pull it once before testing.
+Set `SPLUNK_LOCAL_ACCEPT_TERMS=1` only if authorized to accept the Splunk
+license and General Terms for the test instance.
+
+```bash
+docker pull --platform linux/amd64 splunk/splunk@sha256:e26840dfe69ec9ff305c10681664900168849c3ff346a9cf49322b5351841f3f
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 \
+  python -m pytest -q tests/test_local_splunk_gateways.py
+```
+
+Add `SPLUNK_LOCAL_ARCHIVE_TEST=1` to the second command to substitute the
+reviewed ESA and WSA app metadata, macros and dashboard XML for the synthetic
+fixtures. The test starts a disposable container with networking disabled,
+no published ports and no host mounts. It generates private credentials
+inside the container and removes the container on teardown. Allow several
+minutes on hosts running amd64 emulation.
+
+The test checks that completion fails with only an email event and passes
+after a web proxy event arrives. It checks dashboard visibility via REST,
+the index macros and scoped event counts. It does not exercise vendor
+collectors, parsing, browser rendering or every dashboard panel.
+
+To run the isolated server and archive tests, use the following command in a Git
+checkout with the review caches and image available. Run serially to
+limit Docker resource use. Each live test starts a fresh server.
+
+```bash
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_ARCHIVE_TEST=1 \
+  python -m pytest -q -s tests/test_local_splunk_*.py tests/test_local_addon_archive_cache.py
+```
+
+Omit `SPLUNK_LOCAL_ARCHIVE_TEST` to run without downloaded packages. This
+keeps the platform checks, readiness searches, synthetic gateways and
+validator help checks. The package and parser checks require the archives.
+The readiness test uses JSON fixtures with lab-only field extraction.
+The package test loads app metadata and XML views from the primary app
+root. The parser test also loads seven CIM model definitions. No vendor
+scripts, inputs or scheduled searches are installed. See the
+[10.6.2.5 results](docs/enterprise-10.6.2.5-local-validation.md) for scope.
+
+The app-development smoke script launches Docker itself. Run it from the
+host with the [authoring toolchain](skills/splunk-app-development/SKILL.md#prerequisites)
+on `PATH` alongside pytest. The UCC build can download dependencies on
+the host. The four starter containers still run with networking disabled.
+
+```bash
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_AUTHOR_TEST=1 \
+  python -m pytest -q tests/test_local_splunk_entrypoints.py -k starters
+```
+
+Run these additional checks separately. The first command verifies seven
+candidate archives in a fresh instance. The second executes the reviewed
+GitHub candidate collector code as an unprivileged user with networking
+disabled, a mock API and a simulated checkpoint store. Inspect the pinned
+archive before opting into execution. The third requires a local Docker
+engine supporting isolated internal bridges and up to four concurrent
+3 GiB nodes. It creates a temporary network for each topology without
+published ports or external connectivity. Run serially without xdist.
+
+```bash
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_ARCHIVE_TEST=1 \
+  python -m pytest -q tests/test_seven_pin_upgrades.py
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_ARCHIVE_TEST=1 \
+  SPLUNK_LOCAL_COLLECTOR_TEST=1 python -m pytest -q tests/test_local_splunk_collector.py
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_TOPOLOGY_TEST=1 \
+  python -m pytest -q tests/test_local_splunk_topology.py
+```
+
 ## New Or Changed Skills
 
 When adding a skill under `skills/<skill-name>/`, include:

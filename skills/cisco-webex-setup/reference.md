@@ -62,3 +62,19 @@ package inspection, plus the upstream README.
 `validate.sh --completion`/`--strict` exits nonzero for missing account, enabled
 input, event, macro, or shipped dashboard-view evidence. Direct no-flag
 validation remains diagnostic.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Webex Add-on for Splunk (8365)
+
+Reviewed pin `1.4.3` · Inspected listing `1.6.1` · `ta_cisco_webex_add_on_for_splunk`
+
+Input stanzas observed in defaults or specs, including internal tasks: `webex_admin_audit_events`, `webex_contact_center_search`, `webex_detailed_call_history`, `webex_generic_endpoint`, `webex_meeting_qualities`, `webex_meetings`, `webex_meetings_summary_report`, `webex_security_audit_events`.
+
+Shipped views and panels, including setup screens: `configuration`, `inputs`, `ta_cisco_webex_add_on_for_splunk_redirect`.
+
+Verify organization identity and permissions for each enabled Webex feed. Compare a meeting or audit record with the source and confirm collector progress.

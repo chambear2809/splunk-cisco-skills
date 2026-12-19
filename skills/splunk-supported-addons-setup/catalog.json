@@ -14,7 +14,10 @@
     "entries": [
       {
         "key": "amazon-kinesis-firehose",
-        "name": "Amazon Kinesis Firehose"
+        "name": "Amazon Kinesis Firehose",
+        "aliases": [
+          "3719"
+        ]
       },
       {
         "key": "amazon-web-services",
@@ -58,11 +61,17 @@
       },
       {
         "key": "cisco-firesight",
-        "name": "Cisco FireSIGHT"
+        "name": "Cisco FireSIGHT",
+        "aliases": [
+          "1808"
+        ]
       },
       {
         "key": "cisco-ise",
-        "name": "Cisco ISE"
+        "name": "Cisco ISE",
+        "aliases": [
+          "1915"
+        ]
       },
       {
         "key": "cisco-meraki",
@@ -82,7 +91,10 @@
       },
       {
         "key": "crowdstrike-fdr",
-        "name": "CrowdStrike FDR"
+        "name": "CrowdStrike FDR",
+        "aliases": [
+          "5579"
+        ]
       },
       {
         "key": "cyberark",
@@ -317,7 +329,10 @@
       },
       {
         "key": "vcenter-logs",
-        "name": "vCenter Logs"
+        "name": "vCenter Logs",
+        "aliases": [
+          "5601"
+        ]
       },
       {
         "key": "vmware",
@@ -329,15 +344,24 @@
       },
       {
         "key": "vmware-extractions",
-        "name": "VMware Extractions"
+        "name": "VMware Extractions",
+        "aliases": [
+          "5641"
+        ]
       },
       {
         "key": "vmware-esxi-logs",
-        "name": "VMware ESXi Logs"
+        "name": "VMware ESXi Logs",
+        "aliases": [
+          "5603"
+        ]
       },
       {
         "key": "vmware-indexes",
-        "name": "VMware Indexes"
+        "name": "VMware Indexes",
+        "aliases": [
+          "5640"
+        ]
       },
       {
         "key": "vmware-metrics",
@@ -345,7 +369,10 @@
       },
       {
         "key": "vmware-metrics-indexes",
-        "name": "VMware Metrics Indexes"
+        "name": "VMware Metrics Indexes",
+        "aliases": [
+          "5602"
+        ]
       },
       {
         "key": "websense-dlp",
@@ -371,6 +398,11 @@
             "--source-pack",
             "amazon_kinesis_firehose"
           ]
+        },
+        "package_review": {
+          "splunkbase_id": "3719",
+          "version": "1.3.2",
+          "validation": "Legacy parser with rejected install methods. Use the AWS add-on for parsing and validate Firehose delivery through HEC."
         }
       },
       "amazon-web-services": {
@@ -434,7 +466,12 @@
       },
       "cisco-firesight": {
         "status": "handoff_profile",
-        "handoff_skill": "cisco-security-cloud-setup"
+        "handoff_skill": "cisco-security-cloud-setup",
+        "package_review": {
+          "splunkbase_id": "1808",
+          "version": "3.3.2",
+          "validation": "Legacy parser with rejected install methods. Verify eStreamer collection and the modern Secure Firewall mapping separately."
+        }
       },
       "cisco-ise": {
         "status": "handoff_profile",
@@ -449,6 +486,11 @@
             "--source-pack",
             "cisco_ise"
           ]
+        },
+        "package_review": {
+          "splunkbase_id": "1915",
+          "version": "5.0.1",
+          "validation": "Separate ISE parser. Verify transport, Cisco_ISE_Index and cisco_ise_dashboard before accepting ISE data."
         }
       },
       "cisco-meraki": {
@@ -509,6 +551,11 @@
             "--source-pack",
             "crowdstrike_falcon"
           ]
+        },
+        "package_review": {
+          "splunkbase_id": "5579",
+          "version": "3.2.0",
+          "validation": "Select either the FDR TA or the Data Manager collection route per feed. Check consumer progress, event freshness and dashboard results."
         }
       },
       "google-cloud-platform": {
@@ -592,7 +639,12 @@
             "vmware"
           ]
         },
-        "readiness_source_pack": "vmware"
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5601",
+          "version": "4.2.2",
+          "validation": "Review both disabled monitors against the actual vCenter paths and check vmware:vclog events."
+        }
       },
       "vmware": {
         "status": "handoff_profile",
@@ -632,7 +684,12 @@
             "vmware"
           ]
         },
-        "readiness_source_pack": "vmware"
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5641",
+          "version": "4.0.4",
+          "validation": "Validate search-time fields on inventory, performance, task and event data and check the two packaged views."
+        }
       },
       "vmware-esxi-logs": {
         "status": "handoff_profile",
@@ -652,7 +709,12 @@
             "vmware_esxi"
           ]
         },
-        "readiness_source_pack": "vmware_esxi"
+        "readiness_source_pack": "vmware_esxi",
+        "package_review": {
+          "splunkbase_id": "5603",
+          "version": "4.2.2",
+          "validation": "Verify ESXi syslog delivery, vmw-syslog parsing and vmware:esxlog source types."
+        }
       },
       "vmware-indexes": {
         "status": "handoff_profile",
@@ -672,7 +734,12 @@
             "vmware"
           ]
         },
-        "readiness_source_pack": "vmware"
+        "readiness_source_pack": "vmware",
+        "package_review": {
+          "splunkbase_id": "5640",
+          "version": "4.0.4",
+          "validation": "Check event index placement and reconcile forwarded VMware events with the source."
+        }
       },
       "vmware-metrics": {
         "status": "handoff_profile",
@@ -712,7 +779,12 @@
             "vmware_metrics"
           ]
         },
-        "readiness_source_pack": "vmware_metrics"
+        "readiness_source_pack": "vmware_metrics",
+        "package_review": {
+          "splunkbase_id": "5602",
+          "version": "4.2.2",
+          "validation": "Confirm metric and event index types and verify recent measurements from the collector."
+        }
       },
       "microsoft-security": {
         "status": "handoff_profile",
@@ -1192,25 +1264,16 @@
       "microsoft-hyper-v": {
         "status": "handoff_profile",
         "handoff_skill": "splunk-windows-ta-setup",
-        "readiness_source_pack": "windows_security",
         "product_selector": "hyper_v",
         "commands": {
           "install_help": [
             "bash",
             "skills/splunk-windows-ta-setup/scripts/setup.sh",
             "--help"
-          ],
-          "readiness_collect": [
-            "bash",
-            "skills/splunk-data-source-readiness-doctor/scripts/setup.sh",
-            "--phase",
-            "collect",
-            "--source-pack",
-            "windows_security"
           ]
         },
         "notes": [
-          "No extracted standalone supported Hyper-V package was verified; route through Windows TA Perfmon/readiness until package extraction proves otherwise."
+          "No standalone Hyper-V listing was verified. Confirm host and guest identity, selected Hyper-V counters, management events and inventory. Windows Security events alone do not prove Hyper-V collection."
         ]
       },
       "microsoft-scom": {
@@ -1337,6 +1400,265 @@
             "--source-pack",
             "symantec_endpoint_protection"
           ]
+        }
+      },
+      "bmc-remedy": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3087",
+          "version": "5.7.2",
+          "inputs": "remedy_input uses a named account, form selection, filters, time field and checkpoint.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a recent record ID and update time from each selected Remedy form with indexed events. Check that the next poll advances the checkpoint without duplicates."
+        }
+      },
+      "ibm-websphere-application-server": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2789",
+          "version": "6.0.0",
+          "inputs": "ibm_was input and monitored WebSphere logs. Select only paths and log families present on the server.",
+          "views": "No shipped views in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Check each configured WebSphere server for fresh JVM observations and a matching application log event. Verify that rotated files are read once."
+        }
+      },
+      "java-management-extensions": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2647",
+          "version": "6.0.5",
+          "inputs": "jmx and ibm_was_jmx inputs use reviewed JMX connection and configuration files.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare each selected MBean attribute with its value at the JMX endpoint. Confirm the JVM identity and polling interval."
+        }
+      },
+      "jboss": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2954",
+          "version": "4.0.3",
+          "inputs": "jboss modular input requires a named account and a reviewed JMX operation and parameters.",
+          "views": "Two setup views. No operational dashboard in inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Verify the configured JBoss operation returns the expected MBean attributes for the selected server. Check collection errors after the next poll."
+        }
+      },
+      "jira-cloud": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6211",
+          "version": "2.6.0",
+          "inputs": "jira_cloud_input, jira_cloud_issues_input and jira_cloud_users_input require an API-token account and selected project scopes.",
+          "views": "dashboard, inputs and configuration views ship in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match one authorized issue update to its project and issue key. Verify each selected issue, user or audit feed independently and check API rate limits."
+        }
+      },
+      "nagios-core": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2703",
+          "version": "1.2.1",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It ships database input templates and Nagios Core sourcetypes; review DB Connect and NDOUtils prerequisites.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a host or service transition against its NDOUtils row and DB Connect checkpoint. Check the event time and service identity.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-web-gateway": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3009",
+          "version": "2.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure source collection separately and review the mcafee:wg:kv sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a proxy request with its URL, action and client address in mcafee:wg:kv events.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-nsp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1819",
+          "version": "2.2.1",
+          "inputs": "Splunkbase marks this legacy McAfee package do_not_reinstate and unsupported. It contains mcafee:ids parsing for NSP, but must not be treated as a current supported installation choice.",
+          "views": "Eight shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "For an existing deployment only, compare a historical NSP alert ID, sensor and severity with mcafee:ids events. Do not reinstate the package.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "mcafee-epo-syslog": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "5085",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog separately and review the mcafee:epo:syslog sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match an ePO audit event to its originating server and event ID after syslog forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "isc-dhcp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3010",
+          "version": "2.0.0Rb0fefae",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure DHCP log collection separately using the inspected isc:dhcp sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a DHCP lease assignment to its client MAC address, assigned IP and lease timestamp.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "isc-bind": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2876",
+          "version": "2.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure BIND log collection separately; props include isc:bind:query, queryerror, lameserver, network and transfer.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a DNS query and response code with the BIND server log. Check each enabled query and error family separately.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "imperva-securesphere-waf": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2874",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog separately and review imperva:waf and CEF sourcetypes.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match the WAF policy, client address and action to a source violation. Check that CEF fields survive forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "emc-vnx": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1836",
+          "version": "1.2.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Its vnx_data_loader modular input covers VNX performance and inventory; review source credentials and collection placement.",
+          "views": "Nine shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare the array identifier and object counts to the inventory, then check timestamps and units for each selected performance series.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "network-intelligence-application": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "9913",
+          "version": "26.11.0",
+          "inputs": "This application processes indexed events from configured Meraki, Catalyst Center, ThousandEyes and Splunk Connect for SNMP sources; it does not replace their collection inputs. Configure observation and source indexes in the application.",
+          "views": "The inspected app ships home, sites, configuration, alerts and unified inventory views.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Verify fresh data from each selected upstream integration separately. Confirm device identifiers agree across sources before testing network dashboards."
+        }
+      },
+      "sysmon-for-linux": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6652",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It ships journald://sysmon input and sysmon:linux props; verify the journal source and prerequisites before any deployment.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a journal record with its indexed Sysmon event ID, host and process fields. Check the journal cursor after restart.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "symantec-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "3029",
+          "version": "1.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Configure syslog collection separately and review the symantec:dlp:syslog sourcetype.",
+          "views": "No shipped views or panels in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a DLP incident number, policy and severity to the original syslog message without exposing sensitive payloads.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "rsa-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2956",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. The listing describes UDP collection; the inspected archive includes rsa:dlp props. Review source collection and transport before deployment.",
+          "views": "Four shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare an RSA DLP incident to the received datagram and indexed event. Check timestamp parsing and sender identity.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "websense-dlp": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2955",
+          "version": "1.0.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. The archive has no inputs.conf; configure Websense DLP syslog collection separately and use the observed websense:dlp:system:cef sourcetype.",
+          "views": "Four shipped panels; no dashboard view in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare a Websense DLP incident to the original CEF header, action and severity. Check the source format before applying field extractions.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "ossec": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "2808",
+          "version": "4.1.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. It has no default input; OSSEC alerts require a separately configured syslog source using sourcetype ossec. Daemon, agent and active response logs are outside the listing's stated coverage.",
+          "views": "No shipped views in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match a known alert to its agent, rule ID and level after syslog forwarding.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "sophos": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "1854",
+          "version": "3.4.0",
+          "inputs": "Splunkbase marks this historical package archived and unsupported. Its disabled examples cover Sophos Patch Windows events and selected Endpoint Security log files. Review actual source paths and sourcetype spelling before use.",
+          "views": "No shipped views in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Compare selected Patch events and Endpoint Security file events to their original host and timestamps. Check each enabled source separately.",
+          "historical_only": true
+        },
+        "notes": "Historical evidence only. Review existing deployments without installing this package."
+      },
+      "jira-data-center": {
+        "status": "install_only_handoff",
+        "inspected_package": {
+          "splunkbase_id": "6371",
+          "version": "1.1.0",
+          "inputs": "Six file monitors cover Jira application, security and audit logs. Review actual paths and selected collection tier.",
+          "views": "The overview dashboard ships in the inspected archive.",
+          "evidence": "docs/splunkbase-catalog-only-package-review-2026-12-18.md",
+          "validation": "Match recent application, security and audit entries to their original log paths and Jira node. Check for duplicate reads after rotation."
         }
       }
     }

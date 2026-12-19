@@ -1851,7 +1851,14 @@ class InstallRegressionTests(ShellScriptRegressionBase):
         with tempfile.TemporaryDirectory() as tmpdir:
             env, acs_log = self.build_selected_release_cloud_env(Path(tmpdir))
             # Latest accepts Cloud, but the reviewed release rejects it.
-            for app_id in ("2891", "8365"):
+            for app_id, methods in (
+                ("2891", "single=rejected, distributed=rejected"),
+                ("8365", "single=rejected, distributed=rejected"),
+                # Splunkbase reports false Cloud compatibility but does not
+                # publish placement methods for this package. Both installers
+                # must still fail closed on cloud_compatible=false.
+                ("3225", "single=unknown, distributed=unknown"),
+            ):
                 for script, args in (
                     ("skills/splunk-app-install/scripts/install_app.sh",
                      ("--source", "splunkbase", "--app-id", app_id, "--no-update")),
@@ -1862,7 +1869,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                         output = result.stdout + result.stderr
                         self.assertEqual(result.returncode, 1, msg=output)
                         self.assertIn("explicitly cloud_compatible=false", output)
-                        self.assertIn("single=rejected, distributed=rejected", output)
+                        self.assertIn(methods, output)
                         self.assertFalse(acs_log.exists())
 
     def test_cloud_installers_block_unreproducible_platform_before_mutation(self):
@@ -3685,6 +3692,7 @@ class InstallRegressionTests(ShellScriptRegressionBase):
                 "--yes",
                 "example_app",
                 env=env,
+                timeout=300,
             )
 
             self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)

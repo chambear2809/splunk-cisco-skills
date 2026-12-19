@@ -227,16 +227,20 @@ PY
                 dashboard_body=$(form_urlencode_pairs \
                     search "${dashboard_search}" exec_mode oneshot output_mode json \
                     earliest_time "-24h" latest_time "now") || return 1
-                splunk_curl_post "${SK}" "${dashboard_body}" \
+                splunk_curl_post "${SK}" "${dashboard_body}" --fail \
                     "${SPLUNK_URI%/}/servicesNS/nobody/Splunk_TA_cisco-asa/search/jobs" 2>/dev/null \
                     | python3 -c 'import json,sys
 import math
 try:
     payload=json.load(sys.stdin)
-    if payload.get("messages") and any(str(m.get("type", "")).lower() == "error" for m in payload["messages"] if isinstance(m, dict)):
+    if not isinstance(payload, dict) or not isinstance(payload.get("messages", []), list):
+        raise ValueError
+    if any(not isinstance(m, dict) or str(m.get("type", "")).upper() in {"ERROR", "FATAL"} for m in payload.get("messages", [])):
         print("ERR:search response error")
         raise SystemExit
-    results=payload.get("results", [])
+    results=payload["results"]
+    if not isinstance(results, list) or not all(isinstance(row, dict) for row in results):
+        raise ValueError
     field=sys.argv[1]
     if field == "rows":
         print(len(results))

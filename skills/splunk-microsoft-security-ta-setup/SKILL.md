@@ -86,7 +86,8 @@ hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
 Render-first automation for `Splunk_TA_MS_Security` (Splunkbase `6207`,
-verified `4.0.0`). The renderer emits reviewable inputs, macro overlays for
+reviewed pin `4.0.0`). The December 18, 2026 Splunkbase inventory lists
+`5.1.0`; that newer listing is not promoted to the reviewed pin. The renderer emits reviewable inputs, macro overlays for
 package-shipped searches, an Entra app/client-secret account runbook, and
 validation SPL. It never handles Microsoft client secrets.
 

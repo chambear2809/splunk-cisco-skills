@@ -8,6 +8,22 @@ On December 15, 2026, [Splunkbase](https://splunkbase.splunk.com/app/7828) lists
 `3.3.1` as the default with Enterprise 10.6 support. Keep `3.1.1` until the
 physical-disk input, checkpoints, migration and dashboards are qualified.
 
+The 3.3.1 archive was downloaded and extracted again on December 18, 2026.
+Its SHA-256 is `e09739a0aae624b8fc7563badf35f67e8dfa3de171df5c35634e9ee0228b7e12`.
+Its account handler creates a separate `physical_disk_metrics` input with
+`metrics=physical_disk`, `physical_disk_metrics=All`, and a 1800-second interval.
+After package and platform approval, the explicit setup input type
+`physical_disk_metrics` creates that input for an installed 3.3.1 package.
+The `all` selection includes the disk input for 3.3.1 and retains the reviewed
+3.1.1 input set for that version.
+For disk collection run `scripts/validate.sh --completion --physical-disk-metrics --index intersight`
+with the actual selected index. This checks the disk views, recent
+`source=physical_disk` metrics and their dashboard data model node. Check
+per-account values and individual panels in Splunk Web.
+Validate recent disk events and the `disk_health_overview` and
+`server_disk_troubleshooting` views. The archive inspection does not establish
+checkpoint migration or live dashboard results.
+
 - Selected package: `3.1.1`; newly inspected candidate: `3.2.2` (2026-11-16).
 - Splunkbase default observed November 16, 2026: [`3.2.2`](https://splunkbase.splunk.com/app/7828).
 - The candidate release advertises Enterprise 10.5 and Cloud compatibility,
@@ -264,3 +280,19 @@ The TA uses extensive KVStore collections for inventory data used by dashboards:
 `validate.sh --completion`/`--strict` exits nonzero for missing account, enabled
 input, event, index, macro-alignment, or shipped-view evidence. No-flag
 validation retains diagnostic warnings.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Cisco Intersight Add-on for Splunk (7828)
+
+Reviewed pin `3.1.1` · Inspected listing `3.3.1` · `Splunk_TA_Cisco_Intersight`
+
+Input stanzas observed in defaults or specs, including internal tasks: `audit_alarms`, `custom_input`, `inventory`, `metrics`.
+
+Shipped views and panels, including setup screens: `activity_monitor`, `advisory_insights`, `alarms_overview`, `chassis_network_troubleshooting`, `configuration`, `disk_health_overview`, `domain_network_troubleshooting`, `error_insights`, `inputs`, `pool_insights`, `reports`, `selection_view`, `server_disk_troubleshooting`, `server_network_troubleshooting`, `server_profile_health_monitoring`, `slots_and_cpu_insights`, `tree_view_browsing`.
+
+Check the selected account and device identity across inventory, alarms and metrics. Verify disk measurements against the disk health view when enabled.

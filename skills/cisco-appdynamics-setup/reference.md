@@ -215,6 +215,27 @@ Default values:
 - `interval=3600`
 - `duration=1440`
 
+### Application Topology
+
+Input type: `appdynamics_topology` (inspected package releases 3.3.0 and 3.3.1)
+
+Exact package fields:
+
+- `type=Topology`
+- `global_account` — Controller account name
+- `index` — Defaults to `appdynamics`
+- `interval=3600`
+- `application_list` — Blank collects all active APM applications
+
+Both extracted releases ship the same topology input specification and
+collector script. Their REST handlers differ in index validation: 3.3.0
+requires a letter or digit followed by at most 79 letters, digits, underscores
+or hyphens. The setup wrapper checks that narrower rule for 3.3.0 and refuses
+unrecognized installed releases. The `all` mode keeps the reviewed 3.3.0
+behavior and skips topology unless the exact 3.3.1 package is installed; select
+topology explicitly for 3.3.0. Validate topology events and the
+`appdynamics_topology` sourcetype after enabling it.
+
 ## Sourcetypes
 
 Built-in sourcetypes defined by the package:
@@ -230,6 +251,7 @@ Built-in sourcetypes defined by the package:
 | `appdynamics_events` | AppDynamics events |
 | `appdynamics_audit` | Controller audit logs |
 | `appdynamics_licenses` | License usage data |
+| `appdynamics_topology` | Application topology changes |
 | `appdynamics_custom_data` | Default custom metrics sourcetype |
 
 ## Eventtypes
@@ -292,3 +314,21 @@ skill and depends on ITSI/ITE Work plus the Splunk App for Content Packs.
 `validate.sh` is diagnostic by default. `--completion` and `--strict` promote
 missing connection, enabled-input, event, index, dashboard-alignment, and view
 evidence to a nonzero result.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Cisco Splunk Add-on for AppDynamics (3471)
+
+Reviewed pin `3.3.0` · Inspected listing `3.3.1` · `Splunk_TA_AppDynamics`
+
+Related workflow: [splunk-appdynamics-setup](../splunk-appdynamics-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `appdynamics_analytics_api`, `appdynamics_application_snapshots`, `appdynamics_audit`, `appdynamics_custom_metrics`, `appdynamics_database_metrics`, `appdynamics_events_policy`, `appdynamics_hardware_metrics`, `appdynamics_licenses`, `appdynamics_security`, `appdynamics_status`, `appdynamics_topology`.
+
+Shipped views and panels, including setup screens: `audit_log`, `configuration`, `dashboard`, `events`, `home`, `ingestion_statistics`, `inputs`, `license_usage`, `status`, `troubleshooting`.
+
+Validate controller and application identity for each selected input. Check topology records independently of application metrics.

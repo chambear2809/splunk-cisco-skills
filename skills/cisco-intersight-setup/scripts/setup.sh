@@ -8,7 +8,7 @@ source "${SCRIPT_DIR}/../../shared/lib/platform_version_helpers.sh"
 APP_NAME="Splunk_TA_Cisco_Intersight"
 APP_ID="7828"
 VERIFIED_APP_VERSION="3.1.1"
-PUBLIC_APP_VERSION="3.2.2"
+INSPECTED_OLD_APP_VERSION="3.2.2"
 
 INDEXES_ONLY=false
 MACROS_ONLY=false
@@ -19,6 +19,7 @@ INPUT_TYPE=""
 APP_VERSION="${SPLUNK_APP_VERSION:-}"
 TARGET_SPLUNK_VERSION="${SPLUNK_TARGET_VERSION:-}"
 ACCEPT_UNSUPPORTED_PLATFORM="${SPLUNK_ACCEPT_UNSUPPORTED_PLATFORM:-false}"
+INSTALLED_APP_VERSION=""
 
 resolve_configuration_target_version() {
     local raw="${TARGET_SPLUNK_VERSION:-}"
@@ -52,8 +53,8 @@ require_configuration_version_compatible() {
     fi
 
     log "ERROR: ${version_source} ${APP_NAME} ${selected_version:-unknown} is not the repo-reviewed package contract (${VERIFIED_APP_VERSION})."
-    if [[ "${selected_version}" == "${PUBLIC_APP_VERSION}" ]]; then
-        log "The listing-default ${PUBLIC_APP_VERSION} advertises Splunk 10.5 but not Enterprise 10.6; package inspection alone does not advance the shared pin."
+    if [[ "${selected_version}" == "${INSPECTED_OLD_APP_VERSION}" ]]; then
+        log "The inspected ${INSPECTED_OLD_APP_VERSION} release advertises Splunk 10.5 but not Enterprise 10.6; package inspection alone does not advance the shared pin."
     fi
     log "Refusing configuration before any REST mutation. Pass --accept-unsupported-platform only with documented vendor approval for this exact package and stack."
     return 1
@@ -69,9 +70,8 @@ preflight_configuration_platform() {
 }
 
 verify_installed_package_before_mutation() {
-    local installed_version
-    installed_version="$(rest_get_app_version "$SK" "$SPLUNK_URI" "$APP_NAME" 2>/dev/null || true)"
-    require_configuration_version_compatible "${installed_version}" "installed"
+    INSTALLED_APP_VERSION="$(rest_get_app_version "$SK" "$SPLUNK_URI" "$APP_NAME" 2>/dev/null || true)"
+    require_configuration_version_compatible "${INSTALLED_APP_VERSION}" "installed"
 }
 
 usage() {
@@ -86,7 +86,8 @@ Options:
   --enable-inputs         Enable data inputs
   --account NAME          Account name for input enablement
   --index INDEX           Target index for inputs
-  --input-type TYPE       Input type: audit_alarms, inventory, metrics, all
+  --input-type TYPE       Input type: audit_alarms, inventory, metrics,
+                          physical_disk_metrics, all
   --app-version VERSION   Installed package version being configured
                           (default contract: repo-verified ${VERIFIED_APP_VERSION})
   --target-splunk-version V
@@ -332,6 +333,18 @@ enable_metrics_inputs() {
     log "Metrics inputs enabled (2 inputs)."
 }
 
+enable_disk_metrics_input() {
+    local account="$1" index="$2" body
+    if [[ "${INSTALLED_APP_VERSION}" != "3.3.1" ]]; then
+        log "ERROR: Physical disk metrics require the inspected Intersight 3.3.1 package."
+        return 1
+    fi
+    body=$(form_urlencode_pairs global_account "${account}" index "${index}" \
+        interval "1800" disabled "0" metrics "physical_disk" physical_disk_metrics "All")
+    rest_create_input "$SK" "$SPLUNK_URI" "$APP_NAME" "metrics" \
+        "${account}_physical_disk_metrics" "${body}"
+}
+
 main() {
     preflight_configuration_platform || exit 1
     warn_if_current_skill_role_unsupported
@@ -346,12 +359,16 @@ main() {
             audit_alarms) enable_audit_alarms_inputs "${ACCOUNT}" "${INDEX}" ;;
             inventory) enable_inventory_inputs "${ACCOUNT}" "${INDEX}" ;;
             metrics) enable_metrics_inputs "${ACCOUNT}" "${INDEX}" ;;
+            physical_disk_metrics) enable_disk_metrics_input "${ACCOUNT}" "${INDEX}" ;;
             all)
                 enable_audit_alarms_inputs "${ACCOUNT}" "${INDEX}"
                 enable_inventory_inputs "${ACCOUNT}" "${INDEX}"
                 enable_metrics_inputs "${ACCOUNT}" "${INDEX}"
+                if [[ "${INSTALLED_APP_VERSION}" == "3.3.1" ]]; then
+                    enable_disk_metrics_input "${ACCOUNT}" "${INDEX}"
+                fi
                 ;;
-            *) log "ERROR: Unknown input type '${INPUT_TYPE}'. Use: audit_alarms, inventory, metrics, all"; exit 1 ;;
+            *) log "ERROR: Unknown input type '${INPUT_TYPE}'. Use: audit_alarms, inventory, metrics, physical_disk_metrics, all"; exit 1 ;;
         esac
         log_live_input_summary
         log "$(log_platform_restart_guidance "input changes")"

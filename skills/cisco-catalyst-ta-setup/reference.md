@@ -3,6 +3,40 @@
 Complete catalog of all 29 modular input types, default arguments, and
 recommended index mapping from the inspected TA `3.2.44` source contract.
 
+## 4.0.80 Package Inventory (Upgrade Boundary)
+
+The locally inspected `TA_cisco_catalyst` `4.0.80` archive (SHA-256
+`06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41`) ships
+44 disabled input stanzas. This is an inventory for upgrade qualification,
+not an instruction to move the installer off its verified `3.2.44` pin.
+
+The 4.x-only or newly surfaced handlers are:
+
+```text
+cisco_catalyst_dnac_sitehealth
+cisco_catalyst_dnac_ap_positions
+cisco_catalyst_dnac_interface_stats
+cisco_catalyst_dnac_events
+cisco_catalyst_sdwan_security_advisory
+cisco_catalyst_sdwan_insecure_config
+cisco_catalyst_sdwan_realtime
+cisco_catalyst_sdwan_interface_mappings
+cisco_catalyst_ise_endpoint_context
+cisco_catalyst_ise_guest
+cisco_catalyst_ise_vulnerability
+cisco_catalyst_ise_threat
+cisco_catalyst_ise_ers
+cisco_catalyst_ise_monitoring
+cisco_catalyst_ise_pxgrid
+cisco_catalyst_ise_data_connect
+```
+
+The archive also packages `application_setup`, `add_input`,
+`data_collection_health`, and `user_guide` views, and declares Splunk 9.4+
+with Python 3.9/3.13. These 4.x handlers need account-field, sourcetype,
+dashboard, and live Splunk 10.6 validation before they can be enabled by the
+setup scripts. Do not infer their REST contract from the 3.2.44 forms.
+
 > Note: The "Default Interval" columns below reflect the TA package's shipped
 > per-input defaults. `setup.sh` preserves these defaults for every
 > parameter-complete dedicated input it creates.
@@ -421,3 +455,30 @@ Then run `validate.sh --completion`: require recent events from the enabled
 account/input, usable Data Collection Health, and visible package-shipped
 dashboard results with the correct index macro. A catalog hit alone is not
 ingest or dashboard evidence; record absent exact tokens as discovery-only.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Cisco Enterprise Networking Add-on for Splunk (7538)
+
+Reviewed pin `3.2.44` · Inspected listing `4.0.80` · `TA_cisco_catalyst`
+
+Related workflow: [cisco-enterprise-networking-setup](../cisco-enterprise-networking-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `cisco_catalyst_center_reports`, `cisco_catalyst_cybervision_activities`, `cisco_catalyst_cybervision_api`, `cisco_catalyst_cybervision_components`, `cisco_catalyst_cybervision_devices`, `cisco_catalyst_cybervision_events`, `cisco_catalyst_cybervision_flows`, `cisco_catalyst_cybervision_vulnerabilities`, `cisco_catalyst_dnac_ap_positions`, `cisco_catalyst_dnac_api`, `cisco_catalyst_dnac_application_traffic`, `cisco_catalyst_dnac_audit_logs`, `cisco_catalyst_dnac_client`, `cisco_catalyst_dnac_clienthealth`, `cisco_catalyst_dnac_compliance`, `cisco_catalyst_dnac_devicehealth`, `cisco_catalyst_dnac_events`, `cisco_catalyst_dnac_interface_stats`, `cisco_catalyst_dnac_issue`, `cisco_catalyst_dnac_networkhealth`, `cisco_catalyst_dnac_securityadvisory`, `cisco_catalyst_dnac_site_topology`, `cisco_catalyst_dnac_sitehealth`, `cisco_catalyst_dnac_swim`, `cisco_catalyst_ise_administrative_input`, `cisco_catalyst_ise_analytics_reports`, `cisco_catalyst_ise_api`, `cisco_catalyst_ise_data_connect`, `cisco_catalyst_ise_endpoint_context`, `cisco_catalyst_ise_ers`, `cisco_catalyst_ise_guest`, `cisco_catalyst_ise_monitoring`, `cisco_catalyst_ise_pxgrid`, `cisco_catalyst_ise_threat`, `cisco_catalyst_ise_vulnerability`, `cisco_catalyst_sdwan_api`, `cisco_catalyst_sdwan_audit_logs`, `cisco_catalyst_sdwan_energy_stats`, `cisco_catalyst_sdwan_health`, `cisco_catalyst_sdwan_insecure_config`, `cisco_catalyst_sdwan_interface_mappings`, `cisco_catalyst_sdwan_realtime`, `cisco_catalyst_sdwan_security_advisory`, `cisco_catalyst_sdwan_site_and_tunnel_health`.
+
+Shipped views and panels, including setup screens: `add_input`, `application_setup`, `data_collection_health`, `user_guide`.
+
+Verify the selected controller and product inputs against the exact installed release. Check collection health and downstream dashboard indexes separately.
+
+## Cisco ISE parser alternative
+
+The [ISE add-on](../../docs/splunkbase-alternate-handoffs-2026-12-19.md)
+1915 version 5.0.1 ships parsing knowledge and `cisco_ise_dashboard` without
+collection inputs. Verify syslog transport separately. Check representative
+authentication outcomes and identity fields, align `Cisco_ISE_Index` with the
+actual index and test the dashboard. Avoid overlapping parsing rules with
+the Enterprise Networking add-on.

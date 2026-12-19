@@ -49,6 +49,19 @@ class SplunkVmwareAndO11yWrapperTests(unittest.TestCase):
             indexes = Path(tmpdir, "indexes.conf.template").read_text(encoding="utf-8")
             self.assertIn("[vmware_metrics]", indexes)
             self.assertIn("datatype = metric", indexes)
+            validation_spl = Path(tmpdir, "validation-searches.spl").read_text(encoding="utf-8")
+            for package in (
+                "Splunk_TA_vcenter",
+                "Splunk_TA_esxilogs",
+                "Splunk_TA_vmware_inframon",
+                "SA-VMWIndex",
+                "SA-VMWIndex-inframon",
+                "TA-VMW-FieldExtractions",
+            ):
+                self.assertIn(package, validation_spl)
+            self.assertIn("sourcetype=vmw-syslog", validation_spl)
+            self.assertIn("sourcetype=vmware:esxlog:*", validation_spl)
+            self.assertNotIn("| eventcount summarize=false index=vmware index=vmware_esxi", validation_spl)
             itsi = Path(tmpdir, "itsi-readiness.md").read_text(encoding="utf-8")
             self.assertIn("--phase source-packs", itsi)
             self.assertIn("--phase synthesize --targets itsi", itsi)

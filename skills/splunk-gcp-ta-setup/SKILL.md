@@ -92,6 +92,10 @@ Render-first automation for the **Splunk Add-on for Google Cloud Platform**
 and documents the other inputs (Monitoring, Billing, buckets, resource
 metadata).
 
+The December 18, 2026 Splunkbase inventory lists package version `5.2.0`; the
+repository-reviewed pin remains `5.1.1` until the newer input and account model
+is inspected and the completion gate is rerun.
+
 The add-on runs on the search tier or a heavy forwarder. Run a given Pub/Sub
 subscription on a single node to avoid duplicate acknowledgement.
 

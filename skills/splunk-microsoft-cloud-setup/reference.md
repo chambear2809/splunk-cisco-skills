@@ -3,7 +3,8 @@
 Grounded in two real packages:
 
 - `splunk_ta_o365` (Splunkbase `4055`, verified `6.1.0`)
-- `Splunk_TA_microsoft-cloudservices` (Splunkbase `3110`, verified `6.3.1`)
+- `Splunk_TA_microsoft-cloudservices` (Splunkbase `3110`, reviewed pin `6.3.1`;
+  public release `6.3.5` inspected but not promoted to the reviewed pin)
 
 Note the exact app folder names: the Office 365 add-on installs as the
 lowercase `splunk_ta_o365`, and the Microsoft Cloud Services add-on installs as
@@ -35,6 +36,19 @@ Modular inputs: `mscs_storage_table`, `mscs_storage_blob`, `mscs_azure_resource`
 
 `mscs_azure_audit` fields: `account`, `subscription_id`, `start_time`,
 `interval`, `index`. Source type `mscs:azure:audit`.
+
+The inspected 6.3.5 package additionally exposes storage table/blob, Azure
+resource, Event Hub, KQL, metrics, and consumption inputs. The renderer emits
+disabled starter stanzas for each; enable only after reviewing the required
+account, source, index, and cloud-resource values.
+
+Input-specific sourcetypes are intentionally placeholders unless the package
+defines a stable value: storage/blob/table, KQL, metrics, and consumption
+outputs vary by selected data and use the add-on's props mappings (for example
+`mscs:storage:blob:json`, `mscs:kql`, `mscs:metrics`, and the consumption
+reservation/billing types). Event Hub uses the shipped `mscs:azure:eventhub`
+value, and its checkpointing requires a separately configured storage account,
+container, and the checkpoint-enabled flag.
 
 Azure app account endpoint:
 `/servicesNS/nobody/Splunk_TA_microsoft-cloudservices/splunk_ta_mscs_azureaccount`
@@ -84,6 +98,10 @@ Both add-ons authenticate with an Entra ID app registration (service principal):
 - Run on the search tier or a dedicated heavy forwarder; both add-ons need the
   full Splunk Python runtime and are not Universal-Forwarder safe.
 - Store the client secret only via the add-on account, never in conf or argv.
+- The package ships `health_overview`, `error_details`, `warning_details`, and
+  `resource_utilization` views. These search `_internal` MSCS logs and must be
+  checked for visibility and data after install; they are not equivalent to
+  source-event ingest validation.
 
 ## Handoffs
 
@@ -99,3 +117,31 @@ Both add-ons authenticate with an Entra ID app registration (service principal):
 - https://splunkbase.splunk.com/app/3110
 - https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/microsoft-office-365
 - https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/microsoft-cloud-services
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Microsoft Cloud Services (3110)
+
+Reviewed pin `6.3.1` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
+
+Related workflow: [splunk-observability-azure-integration](../splunk-observability-azure-integration/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `mscs_azure_audit`, `mscs_azure_consumption`, `mscs_azure_event_hub`, `mscs_azure_kql`, `mscs_azure_metrics`, `mscs_azure_resource`, `mscs_storage_blob`, `mscs_storage_table`.
+
+Shipped views and panels, including setup screens: `configuration`, `error_details`, `health_overview`, `inputs`, `resource_utilization`, `warning_details`.
+
+Check each selected tenant and subscription. Confirm Event Hub consumer group ownership and checkpoint progress independently of storage and API feeds.
+
+### Splunk Add-on for Microsoft Office 365 (4055)
+
+Reviewed pin `6.1.0` · Inspected listing `6.1.2` · `splunk_ta_o365`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`, `splunk_ta_o365_cloud_app_security`, `splunk_ta_o365_graph_api`, `splunk_ta_o365_management_activity`, `splunk_ta_o365_message_trace`, `splunk_ta_o365_microsoft_entra_id_metadata`, `splunk_ta_o365_service_message`, `splunk_ta_o365_service_status`.
+
+Shipped views and panels, including setup screens: `configuration`, `inputs`.
+
+Check each selected Microsoft 365 workload and tenant independently. Confirm consent and compare event IDs against the upstream feed.

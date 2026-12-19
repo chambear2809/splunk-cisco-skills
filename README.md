@@ -23,6 +23,10 @@ and self-managed Enterprise compatibility are separate contracts. Splunkbase
 package compatibility is evaluated per exact release; a selected release with
 no explicit Enterprise 10.6 evidence remains conditional or blocked and cannot
 inherit support from Cloud 10.5 or another package release.
+The [validation ledger](SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md) records
+[local 10.6.2.5 tests](docs/enterprise-10.6.2.5-local-validation.md) separately
+from the deployment baseline and historical evidence.
+
 The numeric app registry is also bound to a tracked public-listing/release-API
 [metadata provenance snapshot](skills/shared/references/splunkbase_registry_evidence.md).
 That evidence covers release metadata, not downloadable package binaries or

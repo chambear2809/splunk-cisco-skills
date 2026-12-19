@@ -107,6 +107,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 args = sys.argv[1:]
 log_path = Path(os.environ["CURL_LOG"])
@@ -114,6 +115,7 @@ with log_path.open("a", encoding="utf-8") as handle:
     handle.write(json.dumps(args) + "\\n")
 
 url = next((arg for arg in args if arg.startswith(("http://", "https://"))), "")
+app_name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
 output_target = None
 write_code = any("%{http_code}" in arg for arg in args)
 for index, arg in enumerate(args[:-1]):
@@ -127,13 +129,13 @@ elif "/services/apps/local/" in url and write_code:
     else:
         print(
             json.dumps(
-                {"entry": [{"content": {"version": os.environ["INSTALLED_APP_VERSION"]}}]}
+                {"entry": [{"name": app_name, "content": {"version": os.environ["TEST_INSTALLED_APP_VERSION"]}}]}
             ),
             end="",
         )
         print("\\n200", end="")
 elif "/services/apps/local/" in url:
-    print(json.dumps({"entry": [{"content": {"version": os.environ["INSTALLED_APP_VERSION"]}}]}), end="")
+    print(json.dumps({"entry": [{"name": app_name, "content": {"version": os.environ["TEST_INSTALLED_APP_VERSION"]}}]}), end="")
 else:
     print("unexpected REST call", file=sys.stderr)
     raise SystemExit(91)
@@ -160,7 +162,7 @@ def _wrapper_env(tmp_path: Path, installed_version: str) -> tuple[dict[str, str]
         {
             "PATH": f"{bin_dir}:{env['PATH']}",
             "CURL_LOG": str(curl_log),
-            "INSTALLED_APP_VERSION": installed_version,
+            "TEST_INSTALLED_APP_VERSION": installed_version,
             "SPLUNK_CREDENTIALS_FILE": str(credentials),
             "SPLUNK_PLATFORM": "enterprise",
         }

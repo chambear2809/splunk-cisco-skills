@@ -172,6 +172,25 @@ def test_docs_record_current_ta_source_contract_without_overstating_package_evid
     assert "stop the Beta CLI workflow when they are absent" in text
 
 
+def test_reference_records_the_inspected_4x_input_inventory_and_upgrade_hold() -> None:
+    reference = (SKILL_ROOT / "reference.md").read_text(encoding="utf-8")
+    for input_name in (
+        "cisco_catalyst_dnac_sitehealth",
+        "cisco_catalyst_dnac_interface_stats",
+        "cisco_catalyst_sdwan_insecure_config",
+        "cisco_catalyst_sdwan_realtime",
+        "cisco_catalyst_ise_endpoint_context",
+        "cisco_catalyst_ise_pxgrid",
+        "cisco_catalyst_ise_data_connect",
+    ):
+        assert input_name in reference
+    assert "44 disabled input stanzas" in reference
+    assert "06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41" in reference
+    assert "not an instruction to move the installer off its verified `3.2.44` pin" in reference
+    assert "account-field, sourcetype," in reference
+    assert "live Splunk 10.6 validation" in reference
+
+
 def test_docs_cover_sdwan_device_scope_and_bfd_example() -> None:
     skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
     reference = (SKILL_ROOT / "reference.md").read_text(encoding="utf-8")

@@ -544,3 +544,39 @@ Use `validate.sh --check-upstream` for the networked artifact contract and
 
 See `references/sources.md` for the audited primary-source ledger and
 `references/coverage.md` for the complete classification matrix.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-On for OpenTelemetry Collector (7125)
+
+Reviewed pin `0.158.0` · Inspected listing `0.167.0` · `Splunk_TA_otel`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.
+
+### Splunk Add-On for OpenTelemetry Collector (for Linux x86_64) (8698)
+
+Reviewed pin `0.158.0` · Inspected listing `0.167.0` · `Splunk_TA_otel_linux_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.
+
+### Splunk Add-On for OpenTelemetry Collector (for Windows x86_64) (8699)
+
+Reviewed pin `0.158.0` · Inspected listing `0.167.0` · `Splunk_TA_otel_windows_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.

@@ -91,12 +91,11 @@ token values.
 
 ## Package Verification Boundary
 
-The package-derived baseline is `4.0.0`, the current public release, which
-advertises Splunk 10.5. Both `3.3.0` and `4.0.0` were unpacked and diffed here,
-and the rendered templates follow `4.0.0`, so the shared installer's default pin
-needs no review override. When Splunkbase publishes a newer release, re-check
-its modular-input/account schema, source types, and shipped views before
-advancing the pin.
+The package-derived baseline and reviewed pin are `4.0.0`, which advertises
+Splunk 10.5. Both `3.3.0` and `4.0.0` were unpacked and diffed here. The
+December 18, 2026 Splunkbase inventory lists `4.0.2`; that newer listing is not
+promoted to the reviewed pin. Re-check its modular-input/account schema, source
+types, and shipped views before advancing the pin.
 
 ## Workflow
 

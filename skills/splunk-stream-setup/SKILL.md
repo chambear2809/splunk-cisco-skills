@@ -101,10 +101,13 @@ Automates installation and configuration of the **Splunk Stream** stack:
 
 ## Package Model
 
-The selected three-component baseline remains `8.1.6`. Listing defaults for
-1809/5238/5234 are `8.1.7` as of 2026-11-16; those exact archives were
-downloaded, safely extracted and statically inspected during the Cisco NetFlow
-dependency audit. The 8.1.7 forwarder specification requires management
+The selected three-component baseline remains `8.1.6`. The December review
+found `8.1.8` for app 1809 and forwarder 5238, and `8.1.7` for wire data
+5234. Check each package separately. The app contains 19 views and four
+scripted inputs for knowledge objects, independent Stream setup, vendor
+mappings and KV Store status. Verify `streamfwd_status` and a protocol
+dashboard against recent captures. The earlier November inspection of all
+three 8.1.7 packages found that the forwarder specification requires management
 credential bootstrap and encrypted local credential state, while the app
 enables Python 3.13 startup/maintenance scripts. Do not advance the collector
 contract until management authentication, native-host permissions, hybrid
