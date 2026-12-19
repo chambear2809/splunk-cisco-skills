@@ -174,9 +174,10 @@ SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 \
 Add `SPLUNK_LOCAL_ARCHIVE_TEST=1` to the second command to substitute the
 reviewed ESA and WSA app metadata, macros and dashboard XML for the synthetic
 fixtures. The test starts a disposable container with networking disabled,
-no published ports and no host mounts. It generates private credentials
-inside the container and removes the container on teardown. Allow several
-minutes on hosts running amd64 emulation.
+no published ports and no host mounts. The lab writes only a hash to the Splunk
+startup seed. Temporary validator credentials require a container-local
+`tmpfs` and mode 0600. Teardown removes the container and its temporary
+mount. Allow several minutes on hosts running amd64 emulation.
 
 The test checks that completion fails with only an email event and passes
 after a web proxy event arrives. It checks dashboard visibility via REST,

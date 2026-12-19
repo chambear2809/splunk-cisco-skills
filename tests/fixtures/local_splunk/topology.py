@@ -12,19 +12,13 @@ import urllib.error
 import urllib.parse
 
 from apps import get
-from lab import configure, post, CREDENTIALS, LAB
+from lab import configure, post, LAB
 
 
 def run(action, *args):
     if action == "configure":
         config = json.load(sys.stdin)
-        configure()
-        password = next(
-            line.split("=", 1)[1]
-            for line in CREDENTIALS.read_text().splitlines()
-            if line.startswith("SPLUNK_PASS=")
-        )
-        (LAB / "admin.secret").write_text(password)
+        configure(topology=True)
         for name, content in config["files"].items():
             path = Path("/opt/splunk/etc") / name
             path.parent.mkdir(parents=True, exist_ok=True)

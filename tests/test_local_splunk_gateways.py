@@ -123,3 +123,15 @@ def test_live_gateway_completion_rejects_missing_then_accepts_both(local_splunk)
             f"Dashboard cisco_{product}_dashboard macro resolves to recent data in {index}".encode()
             in complete.stdout
         )
+
+
+def test_lab_rejects_disk_backed_credentials(tmp_path, monkeypatch):
+    from tests.fixtures.local_splunk import lab
+
+    mounts = tmp_path / "mounts"
+    mounts.write_text("overlay / overlay rw 0 0\ntmpfs /dev/shm tmpfs rw 0 0\n")
+    monkeypatch.setattr(lab, "Path", lambda _: mounts)
+    monkeypatch.setattr(lab, "LAB", tmp_path)
+    with pytest.raises(RuntimeError, match="private tmpfs"):
+        lab.private_tmpfs_file("credentials", "synthetic")
+    assert not (tmp_path / "credentials").exists()

@@ -79,6 +79,8 @@ def topology(nodes):
             "--network-alias",
             node,
             "--user=splunk",
+            "--tmpfs",
+            "/tmp:rw,nosuid,nodev,mode=1777,size=512m",
             "--no-healthcheck",
             "--memory=3g",
             "--cpus=3",

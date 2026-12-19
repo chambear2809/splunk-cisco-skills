@@ -86,6 +86,8 @@ def enterprise(app_files=(), extra_files=()):
                 "--platform=linux/amd64",
                 "--network=none",
                 "--user=splunk",
+                "--tmpfs",
+                "/tmp:rw,nosuid,nodev,mode=1777,size=512m",
                 "--no-healthcheck",
                 "--memory=6g",
                 "--cpus=4",

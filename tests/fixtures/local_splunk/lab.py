@@ -6,6 +6,7 @@ import json
 import os
 import secrets
 import ssl
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -21,16 +22,52 @@ EVENTS = {
 }
 
 
-def configure():
+def private_tmpfs_file(name, content):
+    # Refuse to put temporary authentication material on the writable layer.
+    mounts = [
+        line.split() for line in Path("/proc/self/mounts").read_text().splitlines()
+    ]
+    if (
+        not any(row[1:3] == ["/tmp", "tmpfs"] for row in mounts)
+        or LAB.is_mount()
+        or LAB.is_symlink()
+    ):
+        raise RuntimeError("Lab credentials require a private tmpfs")
+    fd = os.open(
+        LAB / name, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600
+    )
+    try:
+        data = content.encode()
+        if os.write(fd, data) != len(data):
+            raise OSError("Incomplete temporary credential file")
+    finally:
+        os.close(fd)
+
+
+def configure(*, topology=False):
     os.umask(0o077)
     password = secrets.token_hex(24) + "Aa1!"
+    digest = subprocess.run(
+        ["/opt/splunk/bin/openssl", "passwd", "-6", "-stdin"],
+        input=password + "\n",
+        text=True,
+        capture_output=True,
+        check=True,
+        env={"LD_LIBRARY_PATH": "/opt/splunk/lib"},
+        timeout=15,
+    ).stdout.strip()
+    if not digest.startswith("$6$") or "\n" in digest:
+        raise RuntimeError("Invalid local password hash")
     (LOCAL / "user-seed.conf").write_text(
-        f"[user_info]\nUSERNAME = admin\nPASSWORD = {password}\n"
+        f"[user_info]\nUSERNAME = admin\nHASHED_PASSWORD = {digest}\n"
     )
-    CREDENTIALS.write_text(
+    if topology:
+        private_tmpfs_file("admin.secret", password)
+    private_tmpfs_file(
+        "credentials",
         "SPLUNK_HOST=127.0.0.1\nSPLUNK_URI=https://127.0.0.1:8089\n"
         f"SPLUNK_USER=admin\nSPLUNK_PASS={password}\n"
-        "SPLUNK_VERIFY_SSL=false\nSPLUNK_PLATFORM=enterprise\n"
+        "SPLUNK_VERIFY_SSL=false\nSPLUNK_PLATFORM=enterprise\n",
     )
     (LOCAL / "web.conf").write_text("[settings]\nstartwebserver = 0\n")
     (LOCAL / "indexes.conf").write_text(
