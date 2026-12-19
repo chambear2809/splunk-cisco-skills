@@ -41,10 +41,9 @@ MIN_TMP_GB="${ES_MIN_TMP_GB:-3}"
 SHC_MIN_MAX_UPLOAD_SIZE="${ES_SHC_MIN_MAX_UPLOAD_SIZE:-2048}"
 SHC_MIN_MAX_CONTENT_LENGTH="${ES_SHC_MIN_MAX_CONTENT_LENGTH:-5000000000}"
 SHC_MIN_SPLUNKD_TIMEOUT="${ES_SHC_MIN_SPLUNKD_TIMEOUT:-300}"
-# ES 8.5.x is supported on Splunk Enterprise 9.3+ and 10.x (per the 8.5.1
-# Splunkbase listing). Override via ES_MIN_PLATFORM_VERSION if the shipped
-# package advertises a different floor.
-MIN_PLATFORM_VERSION="${ES_MIN_PLATFORM_VERSION:-9.3}"
+# ES 8.9.0 has a gap at 10.3. A minimum version alone cannot qualify a train.
+MIN_PLATFORM_VERSION="${ES_MIN_PLATFORM_VERSION:-10.2}"
+SUPPORTED_PLATFORM_VERSIONS="10.9,10.8,10.7,10.6,10.5,10.4,10.2"
 BACKUP_KVSTORE=false
 UNINSTALL=false
 
@@ -100,7 +99,7 @@ Examples:
   $(basename "$0")
   $(basename "$0") --preflight-only
   $(basename "$0") --deployment-type shc_deployer --set-shc-limits
-  $(basename "$0") --source local --file splunk-ta/splunk-enterprise-security_851.spl
+  $(basename "$0") --source local --file splunk-ta/splunk-enterprise-security_890.spl
   $(basename "$0") --confirm-upgrade --backup-notice /var/backups/es_upgrade.md
   $(basename "$0") --post-install --dry-run
   $(basename "$0") --validate
@@ -419,6 +418,11 @@ preflight_platform_version() {
     fi
     major="${BASH_REMATCH[1]}"
     minor="${BASH_REMATCH[2]}"
+    # A different explicit version gets its own release check in install_app.sh.
+    if [[ "${APP_VERSION:-8.9.0}" == "8.9.0" && ",${SUPPORTED_PLATFORM_VERSIONS}," != *",${major}.${minor},"* ]]; then
+        preflight_fail "Splunk platform version ${version} is not listed for ES 8.9.0 (supported trains: ${SUPPORTED_PLATFORM_VERSIONS})"
+        return 0
+    fi
     local min_major min_minor
     if ! [[ "${MIN_PLATFORM_VERSION}" =~ ^([0-9]+)\.([0-9]+) ]]; then
         preflight_warn "ES_MIN_PLATFORM_VERSION='${MIN_PLATFORM_VERSION}' is malformed; skipping platform-version check"

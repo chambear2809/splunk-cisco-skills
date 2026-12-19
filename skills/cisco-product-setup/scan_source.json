@@ -2,16 +2,16 @@
   "fixture": {
     "normalization": "Parsed SCAN product fields consumed by build_catalog.py; comments, disabled stanzas, and unused vendor package files are excluded.",
     "path": "scan_products.fixture.json",
-    "product_count": 83,
-    "sha256": "fc78f41e41892cdded95a871a0b4f9749354e0131cd3f5508bb9cc96d73d06cd"
+    "product_count": 84,
+    "sha256": "2009e675a730dd119f28fd12357ed16b81611dce18c6e351f2b4ee378f3726b0"
   },
   "schema_version": 1,
   "source": {
-    "catalog_version": "2026_08_01_2130",
+    "catalog_version": "2026_11_08_0352",
     "kind": "scan_public_catalog",
-    "minimum_scan_version": "1.0.29",
-    "retrieved_date": "2026-08-20",
-    "sha256": "a5b95860d65736f51c7d9f388e0717b5bf45a80e8f51fa2956597ba4f43a9a71",
+    "minimum_scan_version": "1.0.26",
+    "retrieved_date": "2026-12-15",
+    "sha256": "ab7b1f687d0427a6b30e9771cd3a8495a47e7649061cfbf9ec4100efe3e2e136",
     "url": "https://is4s.s3.amazonaws.com/scan/products.conf"
   }
 }

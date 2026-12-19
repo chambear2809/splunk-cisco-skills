@@ -14,7 +14,7 @@ source hash must never be described as a package checksum.
 
 ## Current snapshot
 
-The tracked snapshot is dated `2026-11-16` and covers 120 numeric apps. The
+The tracked snapshot is dated `2026-12-19` and covers 120 numeric apps. The
 registry and JSON snapshot are authoritative for current selected releases;
 the notes below preserve earlier review history. See the
 [Cisco package audit](../../../docs/cisco-splunkbase-audit-2026-11-16/README.md)
@@ -23,20 +23,27 @@ The shared snapshot requires a clean live comparison for every numeric entry;
 its refresh therefore updates public metadata for all 120 apps. This does not
 advance unrelated package pins or establish package/runtime inspection for them.
 
-- ITSI (`1841`) now selects checksum-verified `5.0.2`; the earlier `4.21.2`
-  entitlement hold is resolved. Its Enterprise 10.6 workflow still requires
-  postponing cohosted KV Store migration for ITSI 5.0.x.
-- Enterprise Security (`263`) retains reviewed `8.5.1`; public version facts
-  are refreshed separately from the selected pin.
-- Google Workspace (`5556`) retains `4.0.0`. Cisco package-specific adoption
-  decisions and outstanding holds are recorded in the dated audit.
-- Seven selected pins now carry historical-only provenance: Connect for OTLP
-  (`8704`, `0.4.1`), GCP
-  (`3088`, `5.1.1`), GitHub (`6254`, `4.0.0`), and CyberArk EPM
-  (`5160`, `5.0.0`), Infoblox (`2934`, `2.2.0`), Security Content Update
-  (`3449`, `6.4.0`), and Asset and Risk Intelligence (`7180`, `1.2.2`).
-  They require the historical-pin acknowledgement and
-  separate platform evidence gates described below.
+- ITSI (`1841`) selects 5.0.3 build 121206. Its 19-app bundle requires
+  the ITSI installation procedure. Defer cohosted KV Store migration for ITSI 5.0.x.
+- Enterprise Security (`263`) selects 8.9.0 build 316325. Both premium
+  archives matched publisher SHA-256 checksums on December 19. See the
+  [local validation report](../../../docs/enterprise-10.6.2.5-local-validation.md)
+  for the limits of these checks.
+- All 90 registered add-ons select the listing default. Each has a
+  [publisher-matched archive](../../../docs/splunkbase-addon-archive-inventory-2026-12-18.json).
+  The dated inventory's `reviewed_pin` field describes the previous selection.
+  Use `listing_version` to identify the archive and its current selection.
+- Five other packages retain historical-only pins. These are Secure Access
+  (5558), Asset and Risk Intelligence (7180), AI Assistant (7245), Talos
+  (7557) and SCAN (8566). They are outside the registered add-on inventory.
+
+The unprefixed Cloud fields describe
+the listing default. For a different, reproducible reviewed release, both
+installers use `verified_cloud_compatible`, `verified_install_method_single`
+and `verified_install_method_distributed`. Historical pins have no current
+Cloud placement facts and carry an empty platform list. The evidence binds
+these fields and `production_status`. A production block stops the entire
+Cloud batch, including expanded dependencies, before ACS is called.
 
 ## Audit and refresh
 
@@ -120,11 +127,11 @@ some apps, so a previously reviewed pin can stop being reproducible from that
 API. Such pins are explicitly classified
 `historical-review-only-not-currently-reproducible`.
 
-As of the 2026-08-20 snapshot no registry entry carries this classification.
+The August 20, 2026 snapshot had no historical entries. The table below records that earlier review only.
 Every previously historical pin was advanced to a release that the current
 public API returns and whose package was downloaded, unpacked, and inspected:
 
-| App | Old historical pin | Verified now |
+| App | Old historical pin | Verified in August |
 | --- | --- | --- |
 | `1620` `Splunk_TA_cisco-asa` | `6.0.1` | `6.1.2` |
 | `1761` `Splunk_TA_cisco-esa` | `1.7.0` | `1.7.1` |
@@ -149,7 +156,7 @@ may also require `--accept-unsupported-platform`. Choosing
 `--accept-unverified-release` selects public latest for review instead of the
 historical pin.
 
-## Reviewed pins held behind public latest
+## Historical holds in the August 2026 snapshot
 
 Some entries deliberately keep a reviewed pin that is older than public latest.
 They are recorded as split entries: `latest_release_version` tracks the current

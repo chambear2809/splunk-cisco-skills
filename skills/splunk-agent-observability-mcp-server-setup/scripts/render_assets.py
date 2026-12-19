@@ -230,6 +230,21 @@ PRODUCT_GAP_MATRIX: list[dict[str, str]] = [
         "handoff": "splunk-agent-observability-platform-setup for model availability; console theme is an operator preference",
     },
     {
+        "area": "Alert history and evaluation windows",
+        "mcp_coverage": "guidance_only",
+        "handoff": "In the Agent Stream console, select a past alert and inspect the traces in its evaluation window.",
+    },
+    {
+        "area": "Dashboard sharing and editor permissions",
+        "mcp_coverage": "guidance_only",
+        "handoff": "Verify dashboard ownership, organization role and editor grants in the console.",
+    },
+    {
+        "area": "Distributed tracing GA",
+        "mcp_coverage": "guidance_only",
+        "handoff": "Use the SDK or OpenTelemetry to verify parent and child spans across services in one trace.",
+    },
+    {
         "area": "Global dashboards across projects and log streams",
         "mcp_coverage": "docs_search_only_trends_api_remains_log_stream_scoped",
         "handoff": "splunk-agent-observability-platform-setup for global-dashboard UI readiness and evidence",

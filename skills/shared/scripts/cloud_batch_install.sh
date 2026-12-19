@@ -265,6 +265,7 @@ for app in registry.get("apps", []):
     verified = str(app.get("latest_verified_version", ""))
     release = str(app.get("latest_release_version", ""))
     selected = requested_version or release
+    cloud_prefix = "verified_" if selected == verified and verified != release else ""
     if selected == verified:
         if "verified_platform_versions" in app:
             platforms = [str(item) for item in app["verified_platform_versions"]]
@@ -292,9 +293,10 @@ for app in registry.get("apps", []):
         release,
         selected,
         evidence,
-        str(app.get("cloud_compatible", "")).lower(),
-        str(app.get("install_method_single", "")),
-        str(app.get("install_method_distributed", "")),
+        str(app.get(cloud_prefix + "cloud_compatible", "")).lower(),
+        str(app.get(cloud_prefix + "install_method_single", "")),
+        str(app.get(cloud_prefix + "install_method_distributed", "")),
+        str(app.get("production_status", "")),
         str(app.get("verified_release_evidence_status", "source-verified-current-release-api")),
     )
     print("|".join(fields), end="")
@@ -304,7 +306,7 @@ PY
 
 preflight_app_compatibility() {
     local app_id="$1"
-    local metadata status app_name platforms verified release
+    local metadata status app_name platforms verified release production_status
     local selected_version evidence
     local cloud_compatible install_method_single install_method_distributed
     local verified_evidence_status
@@ -335,7 +337,12 @@ preflight_app_compatibility() {
     fi
 
     IFS='|' read -r status app_name platforms verified release selected_version evidence cloud_compatible \
-        install_method_single install_method_distributed verified_evidence_status <<< "${metadata}"
+        install_method_single install_method_distributed production_status verified_evidence_status <<< "${metadata}"
+    if [[ "${production_status}" == "blocked" ]]; then
+        log "ERROR: ${app_name:-App ID ${app_id}} version ${selected_version:-unknown} is production_status=blocked."
+        log "Refusing the entire batch before ACS mutation, including dependencies; evaluate this app only through the approved single-app workflow."
+        return 1
+    fi
     if [[ "${selected_version}" == "${verified}" && "${verified_evidence_status}" == "historical-review-only-not-currently-reproducible" ]]; then
         if [[ "${ACCEPT_HISTORICAL_REVIEW_ONLY_PIN}" == "true" ]]; then
             log "WARNING: Explicit historical-review-only pin override accepted for ${app_name:-app ID ${app_id}} version ${selected_version}."

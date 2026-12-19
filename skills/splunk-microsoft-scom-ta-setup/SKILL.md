@@ -82,7 +82,7 @@ data. If the package ships no dashboards, record that evidence explicitly and
 hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
-Render-first workflow for `Splunk_TA_microsoft-scom` `4.5.1`, Splunkbase
+Render-first workflow for `Splunk_TA_microsoft-scom` `4.5.2`, Splunkbase
 `2729`.
 
 ## Workflow

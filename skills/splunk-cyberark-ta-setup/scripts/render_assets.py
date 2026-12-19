@@ -14,10 +14,10 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-cyberark-ta-rendered"
 PRODUCTS = ["epm", "epv_pta"]
 EPM_APP = "Splunk_TA_cyberark_epm"
 EPM_ID = "5160"
-EPM_VERSION = "5.0.0"
+EPM_VERSION = "5.0.1"
 LEGACY_APP = "Splunk_TA_cyberark"
 LEGACY_ID = "2891"
-LEGACY_VERSION = "1.2.0"
+LEGACY_VERSION = "2.0.0"
 # 5.0.0 removed the application_events, policy_audit, and threat_detection
 # modular inputs. Rendering them produces REST failures on 5.0.0 and later.
 EPM_INPUTS = [
@@ -126,7 +126,7 @@ def render_transport(args: argparse.Namespace, products: list[str]) -> str:
         return "# EPV/PTA transport not selected.\n"
     return f"""# CyberArk EPV/PTA Transport Handoff
 
-`{LEGACY_APP}` (Splunkbase `{LEGACY_ID}`, verified `{LEGACY_VERSION}`) is archived/not-supported and parser-only.
+`{LEGACY_APP}` (Splunkbase `{LEGACY_ID}`, verified `{LEGACY_VERSION}`) is Splunk-supported and parser-only.
 It does not define modular inputs. Own transport outside the app:
 
 - Preferred: SC4S/syslog receiver on UDP/TCP `{args.syslog_port}` with app-context routing.
@@ -142,7 +142,7 @@ def render_account_setup(args: argparse.Namespace, products: list[str]) -> str:
     if "epm" not in products:
         return (
             "# CyberArk EPM account not selected.\n\n"
-            "EPV/PTA is parser-only and has no account handler in the archived package.\n"
+            "EPV/PTA is parser-only and has no account handler in this package.\n"
         )
     return f"""# {EPM_APP} Account Runbook
 
@@ -208,11 +208,11 @@ Selected products: `{", ".join(products)}`
 Index: `{args.index}`
 EPM account: `{args.account_name}`
 EPM add-on: `{EPM_APP}` Splunkbase `{EPM_ID}` verified `{EPM_VERSION}`
-EPV/PTA add-on: `{LEGACY_APP}` Splunkbase `{LEGACY_ID}` verified `{LEGACY_VERSION}` archived/not-supported
+EPV/PTA add-on: `{LEGACY_APP}` Splunkbase `{LEGACY_ID}` verified `{LEGACY_VERSION}` parser-only
 
 ## Support Boundary
 
-CyberArk EPM is the supported API collection path. CyberArk EPV/PTA is an archived parser-only package; use it only with explicit acceptance of that status and own transport through SC4S/syslog or another reviewed ingestion path.
+CyberArk EPM is the supported API collection path. CyberArk EPV/PTA is a Splunk-supported parser-only package. Configure transport through SC4S/syslog or another reviewed ingestion path.
 
 ## Rendered Inputs
 
@@ -257,7 +257,7 @@ def render_assets(
                 "app_name": LEGACY_APP,
                 "splunkbase_id": LEGACY_ID,
                 "latest_verified_version": LEGACY_VERSION,
-                "archived_not_supported": True,
+                "archived_not_supported": False,
                 "sourcetypes": LEGACY_SOURCETYPES,
                 "source_package": f"splunk-ta/_unpacked/{LEGACY_APP}-{LEGACY_VERSION}/{LEGACY_APP}",
             },

@@ -1,8 +1,18 @@
 # Splunk Add-on for Microsoft Windows Reference
 
 Grounded in the `Splunk_TA_windows` package (Splunkbase app `742`, verified
-version `11.0.2`). The add-on is input-only on Windows forwarders; it ships
+version `12.0.0`). Collection runs on Windows forwarders. The package ships
 `[ui] is_visible = false` and has no account or custom REST configuration.
+The 12.0.0 package ships the `microsoft_windows_dashboard` view. Its archive SHA-256 is
+`685971810d9e5dfa0db2b9737feb6aaee07957b79fdd3aef62329c7fdcb49723`.
+Select the intended event index in the dashboard and confirm the configured
+host, sourcetype and source filters return data. The validator checks the exact
+`microsoft_windows_dashboard` view, its enabled state, and a recent event count
+for the selected event-channel source types. It does not claim that every
+dashboard panel has been exercised; review other panels separately.
+Strict validation requires at least one selected event channel or Perfmon
+object. A Perfmon-only selection validates only the Perfmon index and does not
+require event-index data or the event dashboard.
 
 ## Package Model
 
@@ -14,6 +24,10 @@ version `11.0.2`). The add-on is input-only on Windows forwarders; it ships
   scripted/PowerShell inputs.
 - No modular-input accounts and no `admin_external` REST handlers; all inputs
   are classic `inputs.conf` stanzas enabled on Windows forwarders.
+- The optional `MonitorNoHandle://$WINDIR\System32\Dns\dns.log` stanza ships
+  disabled with sourcetype `MSAD:NT6:DNS`. The renderer preserves that disabled
+  state. Verify the DNS server's actual log path before enabling it and select
+  `--event-channels DNS` when validating that collection path.
 
 ## Index Model
 
@@ -67,3 +81,30 @@ on the `WinEventLog://` stanza; the source type becomes `XmlWinEventLog:<channel
 
 - https://splunkbase.splunk.com/app/742
 - https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/microsoft-windows
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Microsoft Windows (742)
+
+Reviewed pin `12.0.0` · Inspected listing `12.0.0` · `Splunk_TA_windows`
+
+Input stanzas observed in defaults or specs, including internal tasks: `admon`, `monitor`, `MonitorNoHandle`, `perfmon`, `powershell`, `script`, `WinEventLog`, `WinHostMon`, `WinNetMon`, `WinPrintMon`, `WinRegMon`.
+
+Shipped views and panels, including setup screens: `microsoft_windows_dashboard`.
+
+Compare the selected event channels, DNS logs and Perfmon objects separately. Check the Windows dashboard against the configured event index.
+
+## Microsoft Hyper-V handoff
+
+No standalone [Hyper-V release](../../docs/splunkbase-supplemental-package-review-2026-12-19.md)
+was available for inspection. Record the host, expected guests, enabled
+Hyper-V management event channels, performance counters and PowerShell
+inventory scope. Verify the host and guest IDs in recent events, compare
+sample counter values with the host and reconcile inventory with the
+hypervisor. The general Windows overlay and Security event checks do not
+configure or validate these additional sources. Record the consuming
+dashboard and its search results separately.

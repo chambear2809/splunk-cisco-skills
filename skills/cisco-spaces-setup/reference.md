@@ -61,12 +61,15 @@ connection drops — it is **not** a polling interval.
 | `cisco:spaces:firehose:health` | Firehose connection and collector-health events |
 | `cisco:spaces:log` | Add-on internal collector logs |
 
-Package `2.0.1` is the first release to ship `props.conf`, and it defines all
-three source types. The `1.0.7` package shipped no `props.conf` at all, so
-health events are absent there. Treat health-event presence as version-bound
-evidence; do not fail an otherwise complete `1.0.7` onboarding solely because it
-is missing. The single `cisco_spaces_firehose` modular input is unchanged
-between `1.0.7` and `2.0.1`.
+The reviewed `2.0.20` package (authenticated archive SHA-256
+`b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e`) ships
+`props.conf` and defines all three source
+types. Historical package `2.0.1` was the first release to ship `props.conf`;
+the `1.0.7` package shipped no `props.conf` at all, so health events are absent
+there. Treat health-event presence as version-bound evidence; do not fail an
+otherwise complete pre-`2.0.1` onboarding solely because it is missing. The
+single `cisco_spaces_firehose` modular input is unchanged between `1.0.7` and
+the reviewed `2.0.20` contract.
 
 ## REST API Endpoints
 
@@ -100,7 +103,7 @@ members automatically.
 
 ## Dashboard Notes
 
-This TA does not ship its own dashboards. Use the data in `cisco_spaces` with
+The packaged troubleshooting view covers diagnostics. Use `cisco_spaces` with
 ad-hoc search or with a companion visualization app. Use
 `cisco:spaces:firehose` plus `event_type` for product events. Keep
 `cisco:spaces:firehose:health` separate when a current package emits collector
@@ -122,4 +125,19 @@ after installation completes.
 `validate.sh --completion`/`--strict` exits nonzero for missing stream, enabled
 input, index, event, or primary `cisco:spaces:firehose` evidence. It reports
 the version-bound health sourcetype separately. No-flag validation is
-diagnostic. This TA ships no pre-built dashboards.
+diagnostic. This TA ships setup/troubleshooting views (`about`, `configuration`,
+`inputs`, and `troubleshooting`) but no operational data dashboard.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### Spaces Add-On for Splunk (8485)
+
+Reviewed pin `2.0.20` · Inspected listing `2.0.20` · `ta_cisco_spaces`
+
+Input stanzas observed in defaults or specs, including internal tasks: `cisco_spaces_firehose`.
+
+Shipped views and panels, including setup screens: `about`, `configuration`, `inputs`, `troubleshooting`.
+
+Match a Firehose event to its location and timestamp and check the troubleshooting view for delivery gaps.

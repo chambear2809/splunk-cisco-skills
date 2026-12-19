@@ -16,6 +16,7 @@ RENDER=false
 INDEX="google_workspace"
 ACCOUNT_NAME="gws_prod"
 INPUTS="activity_report,gws_gmail_logs,gws_gmail_logs_migrated,gws_user_identity,gws_alert_center,gws_usage_report"
+GMAIL_LOOKBACK_OFFSET=600
 APPLICATIONS="admin,login,token,drive,calendar,groups_enterprise"
 OUTPUT_DIR=""
 SK=""
@@ -34,6 +35,7 @@ Options:
   --index INDEX            Event index (default: google_workspace)
   --account-name NAME      Account stanza name referenced by inputs (default: gws_prod)
   --inputs LIST            Input families to render
+  --gmail-lookback-offset N  Gmail migrated delay in seconds (600-216000, default 600)
   --applications LIST      activity_report applications to render
   --output-dir DIR         Render output directory
   --help                   Show this help
@@ -53,6 +55,7 @@ while [[ $# -gt 0 ]]; do
         --index) require_arg "$1" $# || exit 1; INDEX="$2"; shift 2 ;;
         --account-name) require_arg "$1" $# || exit 1; ACCOUNT_NAME="$2"; shift 2 ;;
         --inputs) require_arg "$1" $# || exit 1; INPUTS="$2"; shift 2 ;;
+        --gmail-lookback-offset) require_arg "$1" $# || exit 1; GMAIL_LOOKBACK_OFFSET="$2"; shift 2 ;;
         --applications) require_arg "$1" $# || exit 1; APPLICATIONS="$2"; shift 2 ;;
         --output-dir) require_arg "$1" $# || exit 1; OUTPUT_DIR="$2"; shift 2 ;;
         --help|-h) usage ;;
@@ -73,7 +76,7 @@ ensure_session() {
 }
 
 run_render() {
-    local cmd=(python3 "${RENDER_SCRIPT}" --phase render --index "${INDEX}" --account-name "${ACCOUNT_NAME}" --inputs "${INPUTS}" --applications "${APPLICATIONS}")
+    local cmd=(python3 "${RENDER_SCRIPT}" --phase render --index "${INDEX}" --account-name "${ACCOUNT_NAME}" --inputs "${INPUTS}" --applications "${APPLICATIONS}" --gmail-lookback-offset "${GMAIL_LOOKBACK_OFFSET}")
     [[ -n "${OUTPUT_DIR}" ]] && cmd+=(--output-dir "${OUTPUT_DIR}")
     "${cmd[@]}"
 }

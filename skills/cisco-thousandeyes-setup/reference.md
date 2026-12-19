@@ -1,7 +1,12 @@
 # Cisco ThousandEyes App — Reference
 
 Detailed technical reference for the Cisco ThousandEyes App for Splunk
-(`ta_cisco_thousandeyes` v0.6.0).
+(`ta_cisco_thousandeyes` v0.9.0, Splunkbase 7719). The December 19 static
+review matched the [previous archive digest](../../docs/cisco-package-review-security-2026-11-16.md).
+Check metrics, traces, events, activity logs and alerts independently of token
+refresh. The ten shipped views include configuration, inputs, configuration
+status, application, network, voice, traces, events, activity logs and alerts.
+Confirm each selected operational view returns data for the correct account group.
 
 ## OAuth 2.0 Device Code Flow
 
@@ -154,10 +159,10 @@ Base URL: `https://api.thousandeyes.com/v7`
 | `/connectors/generic` | Webhook connectors CRUD |
 | `/tags` | Get tags |
 
-The pinned SCAN `2026_08_01_2130` catalog and the repo-inspected `0.6.0`
+The pinned SCAN `2026_11_08_0352` catalog and the repo-inspected `0.9.0`
 package both identify `cisco:thousandeyes:account-group`. Package code writes
 it from the metrics and event collectors, and the scheduled
-`thousandeyes_account_group_lookup` search materializes it into the
+`thousandeyes_account_groups_update` search materializes it into the
 `thousandeyes_account_group` KV Store collection.
 
 ## CEA Test Types

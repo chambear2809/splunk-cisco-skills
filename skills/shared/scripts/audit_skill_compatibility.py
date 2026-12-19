@@ -346,7 +346,11 @@ def audit() -> dict[str, Any]:
                                 )
                             )
                         ),
-                        "cloud_compatible": app.get("cloud_compatible"),
+                        "cloud_compatible": app.get(
+                            "verified_cloud_compatible"
+                            if app.get("latest_verified_version") != app.get("latest_release_version")
+                            else "cloud_compatible"
+                        ),
                     }
                     for app in apps
                 ],

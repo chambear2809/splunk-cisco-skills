@@ -88,6 +88,9 @@ Splunkbase `8365`) and the companion Webex App dashboards
 
 ## Package Model
 
+The latest Webex add-on is `1.6.1`. Cloud installation placement is release
+specific, so verify the target Cloud stack and package workflow before install.
+
 Install public Splunkbase packages through `splunk-app-install` first. The
 normal workflow installs both the add-on and app, then this skill creates the
 dashboard indexes/macros and configures Webex REST accounts/inputs over Splunk

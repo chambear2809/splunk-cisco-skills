@@ -92,6 +92,8 @@ Render-first automation for the **Splunk Add-on for Google Cloud Platform**
 and documents the other inputs (Monitoring, Billing, buckets, resource
 metadata).
 
+The selected release is `5.2.0`. Verify its input and account settings and rerun the completion gate after installation.
+
 The add-on runs on the search tier or a heavy forwarder. Run a given Pub/Sub
 subscription on a single node to avoid duplicate acknowledgement.
 

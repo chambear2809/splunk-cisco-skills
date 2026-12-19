@@ -10,7 +10,8 @@ Usage: bash skills/cisco-spaces-setup/scripts/validate.sh [--strict|--completion
 Validates the deployed Cisco Spaces TA using configured Splunk credentials.
 Diagnostic mode reports incomplete onboarding as warnings. --strict and its
 alias --completion make completion-critical findings exit nonzero. This TA
-ships no dashboards; completion is based on configuration and event evidence.
+ships setup/troubleshooting views but no operational data dashboard; completion
+is based on configuration and event evidence.
 EOF
     exit 0
 fi
@@ -26,6 +27,7 @@ APP_NAME="ta_cisco_spaces"
 DEFAULT_INDEX="cisco_spaces"
 PRIMARY_SOURCETYPE="cisco:spaces:firehose"
 HEALTH_SOURCETYPE="cisco:spaces:firehose:health"
+version=""
 
 PASS=0
 FAIL=0
@@ -142,10 +144,25 @@ fi
 health_count=$(rest_oneshot_search "${SK}" "${SPLUNK_URI}" \
     "| tstats count where index=${DEFAULT_INDEX} sourcetype=\"${HEALTH_SOURCETYPE}\"" \
     "count" 2>/dev/null || echo "0")
+health_expected=false
+if [[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-].*)?$ ]]; then
+    health_expected=$(python3 - "${version}" <<'PY'
+import re
+import sys
+
+match = re.match(r"^(\d+)\.(\d+)\.(\d+)", sys.argv[1])
+print("true" if match and tuple(map(int, match.groups())) >= (2, 0, 1) else "false")
+PY
+)
+fi
 if [[ "${health_count}" =~ ^[0-9]+$ ]] && [[ "${health_count}" -gt 0 ]]; then
     pass "Health sourcetype '${HEALTH_SOURCETYPE}' has ${health_count} events"
+elif [[ "${health_expected}" == true ]]; then
+    warn "No '${HEALTH_SOURCETYPE}' events found; installed TA ${version} ships this sourcetype, so check collector health and firehose connectivity"
+elif [[ -n "${version}" && "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-].*)?$ ]]; then
+    log "  INFO: Installed TA ${version} predates the documented health sourcetype"
 else
-    warn "No '${HEALTH_SOURCETYPE}' events found; 2.0.20 ships this sourcetype, so check collector health and firehose connectivity"
+    warn "Installed TA version is unavailable or unrecognized; check health sourcetype support against the installed package"
 fi
 
 log ""

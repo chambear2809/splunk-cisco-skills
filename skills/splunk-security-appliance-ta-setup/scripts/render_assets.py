@@ -18,7 +18,7 @@ PRODUCTS: dict[str, dict[str, Any]] = {
         "label": "Carbon Black",
         "app": "Splunk_TA_bit9-carbonblack",
         "id": "2790",
-        "version": "3.0.0",
+        "version": "3.0.1",
         "source_pack": "carbon_black",
         "transport": "json_file_monitor",
         "sourcetypes": ["bit9:carbonblack:json"],
@@ -34,7 +34,7 @@ PRODUCTS: dict[str, dict[str, Any]] = {
         "label": "Symantec Endpoint Protection",
         "app": "Splunk_TA_symantec-ep",
         "id": "2772",
-        "version": "4.0.0",
+        "version": "4.1.0",
         "source_pack": "symantec_endpoint_protection",
         "transport": "file_monitor_or_sc4s_syslog",
         "sourcetypes": [

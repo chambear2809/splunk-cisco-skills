@@ -95,7 +95,7 @@ import sys
 profiles = {
     "mssql": ("2648", "3.1.0", "Splunk_TA_microsoft-sqlserver"),
     "mysql": ("2848", "3.2.0", "Splunk_TA_mysql"),
-    "oracle": ("1910", "4.2.0", "Splunk_TA_oracle"),
+    "oracle": ("1910", "5.0.0", "Splunk_TA_oracle"),
 }
 for item in [part.strip().lower() for part in sys.argv[1].split(",") if part.strip()]:
     if item not in profiles:

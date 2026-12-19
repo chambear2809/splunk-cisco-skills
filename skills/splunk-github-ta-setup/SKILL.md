@@ -8,8 +8,8 @@ description: "Use when the user asks to onboard, configure, render, or validate 
   GHES audit, GitHub security scanning alerts, or Splunk_TA_github onboarding."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
-  splunk_enterprise_10_6: "conditional"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "supported"
+  enterprise_compatibility_verified: "2026-12-19"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -91,12 +91,7 @@ token values.
 
 ## Package Verification Boundary
 
-The package-derived baseline is `4.0.0`, the current public release, which
-advertises Splunk 10.5. Both `3.3.0` and `4.0.0` were unpacked and diffed here,
-and the rendered templates follow `4.0.0`, so the shared installer's default pin
-needs no review override. When Splunkbase publishes a newer release, re-check
-its modular-input/account schema, source types, and shipped views before
-advancing the pin.
+The selected package is `4.0.2`, which advertises Splunk 10.5. The archive was inspected for its modular-input and account schema, source types, and shipped views. Revalidate those surfaces after installation.
 
 ## Workflow
 

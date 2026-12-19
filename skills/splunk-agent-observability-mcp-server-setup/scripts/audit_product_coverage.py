@@ -15,10 +15,28 @@ DEFAULT_DOCS_INDEX_URL = "https://docs.galileo.ai/llms-full.txt"
 DEFAULT_NEW_ERA_DOCS_INDEX_URL = (
     "https://agent-observability-docs.splunk.com/llms-full.txt"
 )
-LATEST_REVIEWED_RELEASE = "2026-11-11"
+LATEST_REVIEWED_RELEASE = "2026-11-24"
 RELEASE_LABEL_RE = re.compile(r'<Update\s+label=["\'](\d{4}-\d{2}-\d{2})["\']')
+# Current documentation indexes use H1 page titles and standalone bold dates.
+RELEASE_NOTES_HEADING_RE = re.compile(r"# Release Notes(?: \([^\n]+\))?")
+RELEASE_DATE_MARKDOWN_RE = re.compile(r"\*\*(\d{4}-\d{2}-\d{2})\*\*")
 
 PRODUCT_RULES: list[dict[str, Any]] = [
+    {
+        "id": "alert_history",
+        "docs_markers": ["Alert history"],
+        "matrix_markers": ["Alert history and evaluation windows"],
+    },
+    {
+        "id": "dashboard_access",
+        "docs_markers": ["Access control for dashboards"],
+        "matrix_markers": ["Dashboard sharing and editor permissions"],
+    },
+    {
+        "id": "distributed_tracing_ga",
+        "docs_markers": ["Distributed tracing in GA", "Distributed tracing GA"],
+        "matrix_markers": ["Distributed tracing GA"],
+    },
     {
         "id": "mcp_client_setup",
         "docs_markers": ["Galileo MCP Server"],
@@ -388,6 +406,20 @@ FALLBACK_DOCS_INDEX = "\n".join(
 )
 
 
+def extract_release_dates(docs_index: str) -> list[str]:
+    """Read legacy labels and Markdown dates inside release-note pages only."""
+    dates = RELEASE_LABEL_RE.findall(docs_index)
+    in_release_notes = False
+    for line in docs_index.splitlines():
+        if line.startswith("# "):
+            in_release_notes = bool(RELEASE_NOTES_HEADING_RE.fullmatch(line.rstrip()))
+        elif in_release_notes:
+            match = RELEASE_DATE_MARKDOWN_RE.fullmatch(line.strip())
+            if match:
+                dates.append(match.group(1))
+    return dates
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -501,7 +533,7 @@ def missing_coverage(
     docs_lower = docs_index.lower()
     matrix_lower = matrix.lower()
     missing: list[dict[str, Any]] = []
-    release_dates = RELEASE_LABEL_RE.findall(docs_index)
+    release_dates = extract_release_dates(docs_index)
     latest_release = max(release_dates, default="")
     if check_release and not release_dates:
         missing.append(
@@ -555,12 +587,12 @@ def build_report(args: argparse.Namespace) -> dict[str, Any]:
     docs_index = "\n".join(index for index, _source in docs_indices.values())
     matrix_path = Path(args.matrix)
     matrix = matrix_path.read_text(encoding="utf-8")
-    release_dates = RELEASE_LABEL_RE.findall(docs_index)
+    release_dates = extract_release_dates(docs_index)
     source_evidence = {
         epoch: {
             "source": source,
             "latest_documented_release": max(
-                RELEASE_LABEL_RE.findall(index),
+                extract_release_dates(index),
                 default=None,
             ),
         }

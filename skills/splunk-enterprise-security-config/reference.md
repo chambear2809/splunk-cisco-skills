@@ -8,19 +8,19 @@ post-installed ES.
 - Configure and deploy indexes:
   `https://help.splunk.com/?resourceId=ES_Install_ConfigureIndexes`
 - Deploy technology add-ons:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/deploy-technology-add-ons-to-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/deploy-technology-add-ons-to-splunk-enterprise-security`
 - Users and roles:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/users-and-roles-for-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/users-and-roles-for-splunk-enterprise-security`
 - Add custom roles and manage capabilities:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/add-custom-roles-and-manage-capabilities-in-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/add-custom-roles-and-manage-capabilities-in-splunk-enterprise-security`
 - Configure data models:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/configure-data-models-for-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/configure-data-models-for-splunk-enterprise-security`
 - Asset and identity management:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.5/asset-and-identity-management/add-asset-and-identity-data-to-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/asset-and-identity-management/add-asset-and-identity-data-to-splunk-enterprise-security`
 - Threat intelligence overview:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.5/threat-intelligence/overview-of-threat-intelligence-in-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/threat-intelligence/overview-of-threat-intelligence-in-splunk-enterprise-security`
 - Finding-based detections:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.5/detections/create-finding-based-detections-in-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/administer/8.9/detections/create-finding-based-detections-in-splunk-enterprise-security`
 
 ## Declarative Configuration Coverage
 
@@ -76,7 +76,7 @@ Top-level spec sections map to the documented coverage areas:
 | `kv_collections` | Custom KV Store collections with typed fields, accelerated indexes, replicate/enforceTypes flags | `/servicesNS/nobody/<app>/storage/collections/config/<name>` |
 | `findings` | `findings.conf [intermediate_findings]` settings (e.g. `use_current_time`) | `SA-ThreatIntelligence/configs/conf-findings/intermediate_findings` |
 | `intelligence_management` | TIM Cloud subscription (`subscribed`, `enclave_ids`, `im_scs_url`, `is_talos_query_enabled`) plus handoff for tenant pairing | `missioncontrol/configs/conf-intelligence_management/im` |
-| `es_ai_settings` | ES 8.5 AI assistant / triage settings (`settings`, `ai_triage_detections`, `triage_agent_dispatch_settings` stanzas) | `missioncontrol/configs/conf-es_ai_settings/<stanza>` |
+| `es_ai_settings` | ES 8.9 AI assistant / triage settings (`settings`, `ai_triage_detections`, `triage_agent_dispatch_settings` stanzas) | `missioncontrol/configs/conf-es_ai_settings/<stanza>` |
 | `dlx_settings` | Detection lifecycle tuning (`api_config`, `scheduler`, `worker`, `detection_sync`, `search`) | `dlx-app/configs/conf-dlx_settings/<stanza>` |
 | `exposure_analytics` | Entity-discovery processing searches, A&I population saved searches/macros, source/enrichment inventory, and create-only guarded source/enrichment applies | `exposure-analytics/saved/searches/<name>`, `exposure-analytics/admin/macros/<name>`, documented `exposure-analytics` REST endpoints supplied in the spec |
 | `content_library` | Enterprise apply can install `DA-ESS-ContentUpdate` from Splunkbase app `3449`; `SA-ContentLibrary` is bundled/presence-checked unless an explicit app id override is supplied; supports ESCU subscription, story/detection enablement, and content-pack toggles | `install_app.sh --source splunkbase --app-id 3449 --update`, `conf-escu_subscription/subscription`, `/saved/searches/<story\|detection>`, `conf-content_packs/<pack>` |
@@ -181,7 +181,7 @@ Exposure analytics:
 - `ea_analytics` with recommended retention of at least 1 year
 
 Note: the current Splunk documentation lists `es_discovery`, while the local
-ES 8.5.1 package under `splunk-ta/` defines `ea_discovery`. Follow the shipped
+ES 8.9.0 package under `splunk-ta/` defines `ea_discovery`. Follow the shipped
 package for this repository unless your deployed package differs.
 
 Exposure Analytics can populate ES Asset and Identity lookups through the
@@ -260,7 +260,7 @@ Detection lifecycle and confidence indexes:
 
 ### Threat Intelligence
 
-ES 8.5 supports native threat intelligence and Threat Intelligence Management
+ES 8.9 supports native threat intelligence and Threat Intelligence Management
 (Cloud). The configuration differs:
 
 - Native threat intelligence stores data in ES KV Store collections and can use

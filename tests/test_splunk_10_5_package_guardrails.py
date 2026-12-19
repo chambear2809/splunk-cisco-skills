@@ -42,26 +42,24 @@ def test_release_specific_registry_entries_explain_their_product_boundary() -> N
 
 def test_release_specific_skill_docs_match_the_fail_closed_contract() -> None:
     version_pairs = {
-        "cisco-intersight-setup": ("3.1.1", "3.2.2"),
+        "cisco-intersight-setup": ("3.3.1", "3.3.1"),
     }
     for skill, (verified, public) in version_pairs.items():
         text = (REPO_ROOT / "skills" / skill / "reference.md").read_text(
             encoding="utf-8"
         )
         normalized = " ".join(text.split())
-        assert verified in normalized, skill
-        assert public in normalized, skill
+        assert f"Reviewed pin `{verified}`" in normalized, skill
+        assert f"Inspected listing `{public}`" in normalized, skill
         assert "--accept-unsupported-platform" in normalized, skill
         assert "vendor approval" in normalized, skill
 
-    # Google Workspace holds 4.0.0 for the same reason but has no platform-gated
-    # setup wrapper, so its reference must document the hold without claiming an
-    # override flag the skill does not implement.
+    # Google Workspace now selects the current 10.5-compatible release.
     gws = (REPO_ROOT / "skills/splunk-google-workspace-ta-setup/reference.md").read_text(
         encoding="utf-8"
     )
     normalized_gws = " ".join(gws.split())
-    assert "4.0.0" in normalized_gws
+    assert "Reviewed pin `5.1.0`" in normalized_gws
     assert "5.1.0" in normalized_gws
     assert "10.5" in normalized_gws
 
@@ -86,14 +84,14 @@ WRAPPER_CASES = (
     (
         "skills/cisco-security-cloud-setup/scripts/setup.sh",
         "CiscoSecurityCloud",
-        "3.6.10",
+        "4.2.0",
         "4.1.3",
         ("--set-log-level", "INFO"),
     ),
     (
         "skills/cisco-intersight-setup/scripts/setup.sh",
         "Splunk_TA_Cisco_Intersight",
-        "3.1.1",
+        "3.3.1",
         "3.2.2",
         (),
     ),
@@ -107,6 +105,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 args = sys.argv[1:]
 log_path = Path(os.environ["CURL_LOG"])
@@ -114,6 +113,7 @@ with log_path.open("a", encoding="utf-8") as handle:
     handle.write(json.dumps(args) + "\\n")
 
 url = next((arg for arg in args if arg.startswith(("http://", "https://"))), "")
+app_name = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
 output_target = None
 write_code = any("%{http_code}" in arg for arg in args)
 for index, arg in enumerate(args[:-1]):
@@ -127,13 +127,13 @@ elif "/services/apps/local/" in url and write_code:
     else:
         print(
             json.dumps(
-                {"entry": [{"content": {"version": os.environ["INSTALLED_APP_VERSION"]}}]}
+                {"entry": [{"name": app_name, "content": {"version": os.environ["TEST_INSTALLED_APP_VERSION"]}}]}
             ),
             end="",
         )
         print("\\n200", end="")
 elif "/services/apps/local/" in url:
-    print(json.dumps({"entry": [{"content": {"version": os.environ["INSTALLED_APP_VERSION"]}}]}), end="")
+    print(json.dumps({"entry": [{"name": app_name, "content": {"version": os.environ["TEST_INSTALLED_APP_VERSION"]}}]}), end="")
 else:
     print("unexpected REST call", file=sys.stderr)
     raise SystemExit(91)
@@ -160,7 +160,7 @@ def _wrapper_env(tmp_path: Path, installed_version: str) -> tuple[dict[str, str]
         {
             "PATH": f"{bin_dir}:{env['PATH']}",
             "CURL_LOG": str(curl_log),
-            "INSTALLED_APP_VERSION": installed_version,
+            "TEST_INSTALLED_APP_VERSION": installed_version,
             "SPLUNK_CREDENTIALS_FILE": str(credentials),
             "SPLUNK_PLATFORM": "enterprise",
         }
@@ -373,5 +373,9 @@ def test_pki_uses_native_expiry_monitoring_and_correct_legacy_app_identity() -> 
     assert "`ssl_certificate_checker`" in reference
     assert "--app-id 3172" in reference
     assert "--app splunk_ssl_certificate_checker" not in reference
-    assert "Do not install\nit on Splunk 10.5" in reference
+    assert "10.5 and 10.6" in reference and "installs as `ssl_checker`" in reference
     assert "expire-watch.sh" in reference
+    assert "script://./bin/ssl_checker3.py" in reference
+    assert "sourcetype=ssl_certs" in reference
+    assert "latest(expires) as expires by host cert" in reference
+    assert "certificate_expiration_overview" in reference

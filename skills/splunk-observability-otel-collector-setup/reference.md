@@ -10,7 +10,7 @@
 | Linux installer | `v0.158.0` tagged script | HTTPS plus SHA-256 `cea51eefdf12a906e45db06ea0943931903df1328d9779a4dbfa7d17c0bb4b1b` |
 | Kubernetes Helm chart | `0.158.0` | Exact release archive SHA-256; one verified local cache is reused by preflight and install |
 | Kubernetes chart images | chart `0.158.0` image set | Helm post-renderer rewrites the audited image map to manifest digests; unknown custom images must already use `@sha256` |
-| Splunkbase apps `7125`, `8698`, and `8699` | `0.158.0` | Artifact-specific filename, app root, SHA-256, OS, and Cloud-compatibility audit |
+| Splunkbase apps `7125`, `8698`, and `8699` | `0.167.0` | Artifact-specific filename, app root, SHA-256, OS, and Cloud-compatibility audit |
 
 The Splunkbase TA family and the collector runtime are two separate artifact
 chains and do not have to share a version. The TA rows are pinned from
@@ -383,16 +383,16 @@ that rerunning `install-local.sh` or `install-ssh.sh` performs an upgrade.
 
 ## TA `7125` / `8698` / `8699` contract
 
-Current audited metadata, rechecked August 20, 2026:
+Splunkbase metadata checked December 19, 2026
 
-- Version `0.158.0`, August 7, 2026. All three packages were downloaded,
-  unpacked, and inspected at this version. The prior reviewed pin was `0.154.2`.
-- Exact listed Splunk versions `9.0` through `10.5`. `--splunk-version 10.5` is
+- Version `0.167.0`, December 18, 2026. All three packages were downloaded,
+  unpacked, and inspected at this version.
+- Listed Splunk versions include `9.0–9.4` and `10.0–10.9`. `--splunk-version 10.6.2.5` is
   therefore accepted. A version outside the listed trains is still rejected, and
   when `--splunk-version` is omitted the renderer does not run the optional
   platform compatibility assertion at all; successful package audit/rendering is
   not by itself evidence of support for any particular train.
-- Package inspection at `0.158.0` confirms the modular input surface is
+- Package inspection at `0.167.0` confirms the modular input surface is
   unchanged from `0.154.2`: one `[Splunk_TA_otel]` stanza with
   `splunk_access_token`, `splunk_realm`, `splunk_config`,
   `splunk_collector_log_level`, `splunk_collector_env_vars`, and
@@ -544,3 +544,39 @@ Use `validate.sh --check-upstream` for the networked artifact contract and
 
 See `references/sources.md` for the audited primary-source ledger and
 `references/coverage.md` for the complete classification matrix.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-On for OpenTelemetry Collector (7125)
+
+Reviewed pin `0.167.0` · Inspected listing `0.167.0` · `Splunk_TA_otel`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.
+
+### Splunk Add-On for OpenTelemetry Collector (for Linux x86_64) (8698)
+
+Reviewed pin `0.167.0` · Inspected listing `0.167.0` · `Splunk_TA_otel_linux_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.
+
+### Splunk Add-On for OpenTelemetry Collector (for Windows x86_64) (8699)
+
+Reviewed pin `0.167.0` · Inspected listing `0.167.0` · `Splunk_TA_otel_windows_x86_64`
+
+Input stanzas observed in defaults or specs, including internal tasks: `Splunk_TA_otel`.
+
+No view or panel files were found in the inspected archive.
+
+Confirm platform and architecture before deployment. Check collector health and verify every enabled telemetry signal at the intended destination.

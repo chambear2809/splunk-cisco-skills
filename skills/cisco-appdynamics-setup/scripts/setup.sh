@@ -12,6 +12,7 @@ HARDWARE_METRICS="cpu~disk~memory~network~system"
 SNAPSHOT_TYPES="SLOW~VERY_SLOW~STALL~ERROR~NORMAL"
 SECURITY_METRICS="attack_counts~business_risk~vulnerabilities"
 DEFAULT_EVENT_FILTERS="POLICY_OPEN_WARNING~POLICY_OPEN_CRITICAL~ANOMALY_OPEN_WARNING~ANOMALY_OPEN_CRITICAL~SLOW~VERY_SLOW~STALL~BUSINESS_ERROR"
+TOPOLOGY_MIN_VERSION="3.3.1"
 
 INDEXES_ONLY=false
 SETTINGS_ONLY=false
@@ -27,6 +28,7 @@ METRIC_PATHS=""
 APPLICATION_LIST=""
 EVENT_FILTERS=""
 INPUT_NAME=""
+APP_VERSION=""
 
 usage() {
     cat >&2 <<EOF
@@ -42,7 +44,7 @@ Options:
   --index INDEX             Target index (default: appdynamics)
   --input-type TYPE         Input type: recommended, all, status, database,
                             hardware, snapshots, security, events, audit,
-                            licenses, analytics, custom
+                            licenses, topology, analytics, custom
   --analytics-account NAME  Analytics connection name (required for analytics)
   --query QUERY             Analytics ADQL query (required for analytics)
   --metric-paths LIST       Comma-separated custom metric paths (required for custom)
@@ -118,6 +120,26 @@ check_prereqs() {
     if ! rest_check_app "${SK}" "${SPLUNK_URI}" "${APP_NAME}"; then
         log "ERROR: ${APP_NAME} not installed. Install the add-on first."
         exit 1
+    fi
+    APP_VERSION=$(rest_get_app_version "${SK}" "${SPLUNK_URI}" "${APP_NAME}" 2>/dev/null || true)
+}
+
+version_equals() {
+    if [[ "$1" == "$2" ]]; then printf 'yes\n'; else printf 'no\n'; fi
+}
+
+ensure_topology_supported() {
+    if [[ -z "${APP_VERSION}" ]]; then
+        APP_VERSION=$(rest_get_app_version "${SK}" "${SPLUNK_URI}" "${APP_NAME}" 2>/dev/null || true)
+    fi
+    if [[ "${APP_VERSION}" != "3.3.0" && "${APP_VERSION}" != "${TOPOLOGY_MIN_VERSION}" ]]; then
+        log "ERROR: appdynamics_topology is qualified only for exact releases 3.3.0 and ${TOPOLOGY_MIN_VERSION}; installed ${APP_VERSION:-unknown} is not qualified."
+        return 1
+    fi
+    if [[ "${APP_VERSION}" == "3.3.0" ]] &&
+       { [[ ! "${INDEX}" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || (( ${#INDEX} > 80 )); }; then
+        log "ERROR: AppDynamics 3.3.0 topology requires an index starting with a letter or digit, containing only letters, digits, underscores or hyphens, and at most 80 characters."
+        return 1
     fi
 }
 
@@ -386,6 +408,24 @@ enable_custom_input() {
     create_named_input "appdynamics_custom_metrics" "${input_name}" "${body}"
 }
 
+enable_topology_input() {
+    local account="$1"
+    local index_name="$2"
+    local input_name="${INPUT_NAME:-${account}_topology}"
+    local body
+
+    ensure_topology_supported || return 1
+    log "Enabling Topology input for account='${account}' index='${index_name}'..."
+    body=$(form_urlencode_pairs \
+        type "Topology" \
+        global_account "${account}" \
+        index "${index_name}" \
+        interval "3600" \
+        disabled "0") || return 1
+    body=$(append_form_pair "${body}" "application_list" "${APPLICATION_LIST}") || return 1
+    create_named_input "appdynamics_topology" "${input_name}" "${body}"
+}
+
 enable_recommended_inputs() {
     local account="$1"
     local index_name="$2"
@@ -412,7 +452,13 @@ enable_all_inputs() {
     enable_hardware_input "${account}" "${index_name}"
     enable_snapshots_input "${account}" "${index_name}"
     INPUT_NAME="${saved_input_name}"
-    log "All standard controller inputs enabled (8 inputs; analytics and custom excluded)."
+    if [[ "$(version_equals "${APP_VERSION}" "${TOPOLOGY_MIN_VERSION}")" == "yes" ]]; then
+        enable_topology_input "${account}" "${index_name}"
+        log "All standard controller inputs enabled (9 inputs including qualified topology; analytics and custom excluded)."
+    else
+        log "Topology input skipped: all mode automatically includes it only for exact release ${TOPOLOGY_MIN_VERSION}; on 3.3.0 select topology explicitly."
+        log "All standard controller inputs enabled (8 inputs; analytics, custom, and unqualified topology excluded)."
+    fi
 }
 
 show_dashboard_index_note() {
@@ -433,7 +479,7 @@ main() {
         fi
 
         case "${INPUT_TYPE}" in
-            recommended|all|status|database|hardware|snapshots|security|events|audit|licenses|custom)
+            recommended|all|status|database|hardware|snapshots|security|events|audit|licenses|topology|custom)
                 if [[ -z "${ACCOUNT}" ]]; then
                     log "ERROR: --enable-inputs with '${INPUT_TYPE}' requires --account"
                     exit 1
@@ -443,7 +489,7 @@ main() {
                 ;;
             *)
                 log "ERROR: Unknown input type '${INPUT_TYPE}'."
-                log "Use: recommended, all, status, database, hardware, snapshots, security, events, audit, licenses, analytics, custom"
+                log "Use: recommended, all, status, database, hardware, snapshots, security, events, audit, licenses, topology, analytics, custom"
                 exit 1
                 ;;
         esac
@@ -459,6 +505,7 @@ main() {
             events) enable_events_input "${ACCOUNT}" "${INDEX}" ;;
             audit) enable_audit_input "${ACCOUNT}" "${INDEX}" ;;
             licenses) enable_licenses_input "${ACCOUNT}" "${INDEX}" ;;
+            topology) enable_topology_input "${ACCOUNT}" "${INDEX}" ;;
             analytics) enable_analytics_input "${INDEX}" ;;
             custom) enable_custom_input "${ACCOUNT}" "${INDEX}" ;;
         esac

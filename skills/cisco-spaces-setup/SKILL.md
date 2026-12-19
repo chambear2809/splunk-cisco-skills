@@ -86,12 +86,12 @@ Automates the **Cisco Spaces Add-on for Splunk** (`ta_cisco_spaces`).
 
 ## Package Model
 
-**Pull from Splunkbase first (latest version), fall back to `splunk-ta/`.**
-Use `splunk-app-install` with `--source splunkbase --app-id 8485` to get the
-latest release. If Splunkbase is unavailable, fall back to the local package
+**Use the repo-reviewed package pin by default; inspect newer Splunkbase releases separately.**
+Use `splunk-app-install` with `--source splunkbase --app-id 8485` and the
+reviewed package contract recorded in `reference.md`. If Splunkbase is unavailable, fall back to the local package
 in `splunk-ta/`. This applies to both Splunk Cloud (ACS) and Splunk Enterprise.
 
-Splunkbase listed `2.0.20` as its default on November 16, 2026 ([listing](https://splunkbase.splunk.com/app/8485)). The exact archive was downloaded and inspected on that date (4 shipped views and `cisco_spaces_firehose` with 300-second polling, checkpoint, and health settings). Source-type guidance remains subject to the completion gate.
+Splunkbase lists `2.0.20` as its default ([listing](https://splunkbase.splunk.com/app/8485)). An authenticated inspection on December 18, 2026 of the exact archive (SHA-256 `b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e`) confirmed 4 shipped views and the `cisco_spaces_firehose` input with 300-second polling, checkpoint, dedupe, and health settings. Source-type guidance remains subject to the completion gate.
 
 After installation, use this skill to configure the meta stream, inputs, and
 validation over search-tier REST. Any `splunk-ta/_unpacked/` tree is
@@ -264,10 +264,12 @@ Checks: app installation, index, stream configuration, inputs, data flow, settin
 | `cisco:spaces:firehose:health` | Firehose connection and collector-health events |
 | `cisco:spaces:log` | Add-on internal collector logs |
 
-Package `2.0.1` defines all three source types; `1.0.7` shipped no `props.conf`
-and therefore no health sourcetype. Validation requires primary firehose data
-and reports health data separately rather than claiming that every installed
-package must emit it.
+The reviewed `2.0.20` package defines all three source types and ships the
+firehose health/checkpoint controls. Historical package `2.0.1` also defined
+the three source types, while `1.0.7` shipped no `props.conf` and therefore no
+health sourcetype. Validation requires primary firehose data and reports
+health data separately; it only expects health events for releases that ship
+that contract rather than claiming that every installed package must emit it.
 
 ## Key Learnings / Known Issues
 
@@ -298,5 +300,6 @@ Run `scripts/validate.sh` for diagnostics. Use `--completion` (alias `--strict`)
 to require a stream stanza, enabled input, index, events, and the primary
 `cisco:spaces:firehose` sourcetype. The validator also reports the version-bound
 `cisco:spaces:firehose:health` sourcetype independently. The Cisco Spaces TA
-ships no dashboards; the consuming dashboard/content handoff is therefore
-explicit rather than inferred.
+ships setup/troubleshooting views (`about`, `configuration`, `inputs`, and
+`troubleshooting`), but no operational data dashboard; the consuming
+dashboard/content handoff is therefore explicit rather than inferred.

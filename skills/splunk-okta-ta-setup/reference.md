@@ -1,7 +1,7 @@
 # Splunk Add-on for Okta Identity Cloud Reference
 
 Grounded in the `Splunk_TA_okta_identity_cloud` package (Splunkbase app `6553`,
-verified version `5.1.0`).
+verified version `5.1.1`).
 
 ## Package Model
 
@@ -73,3 +73,19 @@ the add-on Configuration tab; this skill never transmits secrets.
 
 - https://splunkbase.splunk.com/app/6553
 - https://splunk.github.io/splunk-add-on-for-okta-identity-cloud/
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Okta Identity Cloud (6553)
+
+Reviewed pin `5.1.1` · Inspected listing `5.1.1` · `Splunk_TA_okta_identity_cloud`
+
+Input stanzas observed in defaults or specs, including internal tasks: `okta_identity_cloud`.
+
+Shipped views and panels, including setup screens: `configuration`, `dashboard`, `inputs`, `okta_dashboard`, `splunk_ta_okta_identity_cloud_redirect`.
+
+Compare an Okta System Log event UUID with the indexed event. Check cursor progress, tenant identity and rate limits.

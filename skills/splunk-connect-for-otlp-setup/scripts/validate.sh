@@ -5,9 +5,9 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"
 
 APP_NAME="splunk-connect-for-otlp"
-APP_VERSION="0.4.1"
+APP_VERSION="0.167.0"
 INPUT_TYPE="splunk-connect-for-otlp"
-KNOWN_SHA256="fde0d93532703e04ab5aa544815d52232ef62afae2c0a55e374dc74d2d58f9d1"
+KNOWN_SHA256="b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e"
 
 INPUT_NAME="default"
 EXPECTED_INDEX="otlp_events"
@@ -206,7 +206,7 @@ checks = Path(sys.argv[2])
 def write(name, status, detail):
     with checks.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps({"name": name, "status": status, "detail": detail}, sort_keys=True) + "\n")
-write("package-sha256", "ok" if info["sha256_matches"] else "fail", "SHA256 matches audited 0.4.1 package." if info["sha256_matches"] else "SHA256 does not match audited 0.4.1 package.")
+write("package-sha256", "ok" if info["sha256_matches"] else "fail", "SHA256 matches audited 0.167.0 package." if info["sha256_matches"] else "SHA256 does not match audited 0.167.0 package.")
 write("package-file-list", "ok" if not info["missing"] else "fail", "Package file list matches audited contents." if not info["missing"] else "Package is missing expected files: " + ", ".join(info["missing"]))
 PY
     rm -f "${CHECKS_FILE}.package"
