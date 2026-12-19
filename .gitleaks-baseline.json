@@ -102,7 +102,7 @@
     },
     {
       "path": "skills/splunk-enterprise-security-config/scripts/es_config_engine.py",
-      "line": 1655,
+      "line": 1669,
       "rule_id": "generic-api-key",
       "line_sha256": "afe9e4e2b671437fa86f1bc7056b5109214d7974f4ee9f2fe6b8b1260cd452ff",
       "category": "literal-guardrail-or-renderer-syntax"
