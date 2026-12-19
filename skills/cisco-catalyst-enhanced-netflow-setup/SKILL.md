@@ -87,13 +87,13 @@ Add-on for Splunk** (`splunk_app_stream_ipfix_cisco_hsl`).
 
 ## Package Model
 
-**Pull from Splunkbase first (latest version), fall back to `splunk-ta/`.**
+**Use the repo-reviewed package pin by default; inspect newer Splunkbase releases separately.**
 Use `skills/cisco-catalyst-enhanced-netflow-setup/scripts/setup.sh --install`
-to install the add-on through the shared app installer. The script resolves the
-latest Splunkbase release for app ID `6872` and falls back to the local package
-cache when needed.
+to install the reviewed `4.0.0` add-on through the shared app installer. The
+newer `4.0.0` listing is inspection evidence only; do not substitute it without
+release approval. The script falls back to the local package cache when needed.
 
-Splunkbase listed `4.0.0` as its default on November 16, 2026 ([listing](https://splunkbase.splunk.com/app/6872)). The package was downloaded and inspected on 2026-11-16: it contains HSL/IPFIX mapping files and a single `home` view, but no modular inputs or indexes. Verify receiver and companion-dashboard behavior against the installed package; the package itself does not collect flow data.
+Splunkbase listed `4.0.0` as its default on November 16, 2026 ([listing](https://splunkbase.splunk.com/app/6872)). The package was downloaded and inspected: it contains HSL/IPFIX mapping files and a single `home` view, but no modular inputs or indexes. Its manifest targets forwarders and search heads; use the search-head placement only for Stream knowledge or the packaged guidance view. Verify receiver and companion-dashboard behavior against the installed package; the package itself does not collect flow data.
 
 This add-on is **optional**. It adds Cisco HSL/IPFIX element mappings for extra
 NetFlow-focused dashboards in Cisco Enterprise Networking. It does **not**
@@ -119,7 +119,7 @@ The agent may ask non-secret questions such as:
 ## Environment
 
 This add-on targets **forwarder-side or standalone Splunk deployments**. The
-package manifest declares `_forwarders` as the target workload.
+package manifest declares `_forwarders` and `_search_heads` as target workloads.
 
 Run this skill against the Splunk instance that parses or receives the
 NetFlow/IPFIX data. In a hybrid environment that also has Splunk Cloud
@@ -187,7 +187,7 @@ and optional consumer apps.
 
 - Ships static IPFIX mappings in `default/ipfixmap.conf`
 - Ships Cisco HSL field metadata in `default/cisco.hsl.json` and `default/cisco.hsl.xml`
-- Requires a Splunk restart after install
+- Does not declare `state_change_requires_restart`; follow the target's normal Stream reload/restart procedure after install or mapping changes
 - Does not expose custom REST handlers, account stanzas, or input stanzas
 
 ## Key Learnings / Known Issues
@@ -195,8 +195,10 @@ and optional consumer apps.
 1. **No app-local setup surface**: There are no accounts or inputs to configure
    inside this add-on. Installation plus receiver-path planning/validation is
    the real workflow.
-2. **Forwarder-side target**: The package manifest targets `_forwarders`, so do
-   not treat this like a Cloud search-tier app.
+2. **Forwarder-side target**: The package manifest targets `_forwarders` and
+   `_search_heads`; forwarders own collection, while search heads may need the
+   package for Stream knowledge or its guidance view. Do not treat this like a
+   Cloud search-tier data collector.
 3. **Existing NetFlow path required**: This add-on only contributes field
    mappings. Receiver creation is delegated to the generated
    `splunk-stream-setup` handoff.

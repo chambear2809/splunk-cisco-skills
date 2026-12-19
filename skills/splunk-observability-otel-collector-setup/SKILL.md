@@ -85,13 +85,13 @@ This workflow is pinned and tested against:
 - Chart-selected Collector and auxiliary images are rewritten to the audited
   manifest digests recorded in `references/sources.md`; unknown custom images
   are accepted only when already pinned with `@sha256:<64 lowercase hex>`.
-- Splunkbase apps `7125`, `8698`, and `8699`, version `0.158.0`, published
-  August 7, 2026 and inspected August 20, 2026. App `7125` is the multi-OS/root
+- Splunkbase apps `7125`, `8698`, and `8699`, version `0.167.0`, published
+  December 18, 2026. App `7125` is the multi-OS/root
   artifact; `8698` and `8699` are the Linux and Windows x86_64 split artifacts.
   These Splunkbase pins are a separate artifact chain from the Linux collector,
   auto-instrumentation, and Helm chart pins above and do not move together.
 - Splunk Platform versions explicitly listed for this TA release: `9.0`
-  through `10.5`, so `--splunk-version 10.5` is accepted. A value outside the
+  through `10.9`, so `--splunk-version 10.6.2.5` is accepted. A value outside the
   listed trains is still rejected. Omitting `--splunk-version` skips that
   optional compatibility assertion entirely; package audit/rendering on its own
   does not certify the package for any specific train.

@@ -6,8 +6,8 @@ description: "Use when the user asks to deploy the OTLP modular input, expose OT
   Connect for OTLP (`splunk-connect-for-otlp`, Splunkbase app 8704)."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
-  splunk_enterprise_10_6: "conditional"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "supported"
+  enterprise_compatibility_verified: "2026-12-19"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -99,8 +99,7 @@ bash skills/shared/scripts/write_secret_file.sh /tmp/splunk_otlp_hec_token
 ## Known Package Facts
 
 The audited release is Splunkbase app `8704`, package/app ID
-`splunk-connect-for-otlp`, version `0.4.1`, compatible with Splunk `9.4` through
-`10.5`.
+`splunk-connect-for-otlp`, version `0.167.0`, listed for Splunk `9.0–9.4` and `10.0–10.9`.
 
 That platform-version list is not Cloud install approval. The public release
 API reports `cloud_compatible=false`, `install_method_single=rejected`, and
@@ -135,13 +134,18 @@ bash skills/splunk-connect-for-otlp-setup/scripts/setup.sh --install
 2. Prepare or verify a HEC token with `splunk-hec-service-setup`; keep the token
    value in a local file.
 
-3. Configure the modular input:
+3. Configure the modular input. Set the HEC token snapshot refresh interval,
+   timeout and maximum age in whole seconds, minutes or hours. The maximum
+   age must exceed the interval plus the timeout.
 
 ```bash
 bash skills/splunk-connect-for-otlp-setup/scripts/setup.sh \
   --configure-input \
   --input-name otlp-main \
   --index otlp_events \
+  --refresh-interval 3m \
+  --refresh-timeout 30s \
+  --max-staleness 10m \
   --grpc-port 4317 \
   --http-port 4318 \
   --listen-address 0.0.0.0 \
@@ -219,7 +223,7 @@ header option would expose the HEC token in process arguments. Use the rendered
 Collector or SDK profile for an actionable, file-backed sender path.
 
 Render explicit `com.splunk.index` sender configuration and smoke-test routing
-before claiming default-index behavior. The inspected `0.4.1` binary validates
+before claiming default-index behavior. The package specification documents
 token allowed indexes but does not pass the HEC token default index into the
 exporter path.
 

@@ -86,7 +86,7 @@ hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
 Render-first automation for `Splunk_TA_Google_Workspace` (Splunkbase `5556`,
-verified `4.0.0`). The renderer emits reviewable `inputs.conf` and settings
+selected release `5.1.0`). The December 18, 2026 Splunkbase inventory confirms this current listing. The renderer emits reviewable `inputs.conf` and settings
 overlays for the six package input families and a service-account/certificate
 runbook. It never handles certificate material.
 

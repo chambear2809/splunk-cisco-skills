@@ -84,14 +84,14 @@ done
 
 # filterType must be explicit in any .conf file — skip .md documentation files
 if grep -rn "filterType" "${OUTPUT_DIR}" --include="*.conf" 2>/dev/null | \
-    grep -v "filterType = whitelist\|filterType = blacklist" | grep -q "filterType"; then
+    grep -v "filterType = whitelist\|filterType = blacklist" | grep "filterType" >/dev/null; then
     echo "WARN: filterType found in .conf without explicit whitelist/blacklist value."
     WARNINGS=$((WARNINGS + 1))
 fi
 
 # No inline password values in rendered files (allow file-path references)
 if grep -rn "SPLUNK_PASS\|splunk_pass\|admin_password" "${OUTPUT_DIR}" 2>/dev/null | \
-    grep -v "password_file\|PASSWORD_FILE\|admin-password-file\|splunk_admin_password\|ADMIN_PASS_FILE" | grep -q .; then
+    grep -v "password_file\|PASSWORD_FILE\|admin-password-file\|splunk_admin_password\|ADMIN_PASS_FILE" >/dev/null; then
     echo "FAIL: Potential inline password value found in rendered files." >&2
     ERRORS=$((ERRORS + 1))
 fi
@@ -99,7 +99,8 @@ fi
 # Live checks
 if [[ "${LIVE}" == "true" ]]; then
     if [[ -z "${DS_URI}" ]]; then
-        echo "WARN: --live specified but --ds-uri not provided; skipping live checks." >&2
+        echo "FAIL: --live requires --ds-uri." >&2
+        ERRORS=$((ERRORS + 1))
     else
         if [[ ! -s "${ADMIN_PASSWORD_FILE}" ]]; then
             echo "FAIL: --live requires a non-empty --admin-password-file." >&2
@@ -107,7 +108,7 @@ if [[ "${LIVE}" == "true" ]]; then
         else
             echo "Live check: ${DS_URI}/services/deployment/server/clients"
             if SK="$(get_session_key_from_password_file "${DS_URI}" "${ADMIN_PASSWORD_FILE}" "${SPLUNK_AUTH_USER:-admin}")" && \
-               splunk_curl "${SK}" --fail-with-body --show-error \
+               splunk_curl "${SK}" --fail --show-error \
                  -o /dev/null "${DS_URI}/services/deployment/server/clients?count=1&output_mode=json"; then
             echo "OK: Deployment server clients endpoint reachable"
             else
@@ -130,3 +131,6 @@ else
         exit 1
     fi
 fi
+
+# Output formatting must not turn a failed check into a successful exit.
+[[ "${ERRORS}" -eq 0 ]]

@@ -135,7 +135,7 @@
       "tags": ["cisco", "sdwan", "bfd", "sessions", "api"],
       "time_range": true,
       "row_limiter": true,
-      "spl": "index=sdwan sourcetype IN (\"cisco:sdwan:custom:device_bfd_summary\",\"cisco:sdwan:custom:device_bfd_synced_sessions\",\"cisco:sdwan:custom:device_bfd_history\") | stats count latest(_time) as last_event_epoch values(endpoint_path) as endpoint_path by sourcetype target_device_id | eval last_event=strftime(last_event_epoch, \"%Y-%m-%d %H:%M:%S %Z\"), age_seconds=now()-last_event_epoch | sort sourcetype target_device_id | fields sourcetype target_device_id endpoint_path count last_event age_seconds",
+      "spl": "index=sdwan ((sourcetype=\"cisco:sdwan:custom\" endpoint_path IN (\"/dataservice/device/bfd/summary\",\"/dataservice/device/bfd/synced/sessions\",\"/dataservice/device/bfd/history\")) OR sourcetype IN (\"cisco:sdwan:custom:device_bfd_summary\",\"cisco:sdwan:custom:device_bfd_synced_sessions\",\"cisco:sdwan:custom:device_bfd_history\")) | eval endpoint_path=coalesce(endpoint_path,sourcetype) | stats count latest(_time) as last_event_epoch by sourcetype target_device_id endpoint_path | eval last_event=strftime(last_event_epoch, \"%Y-%m-%d %H:%M:%S %Z\"), age_seconds=now()-last_event_epoch | sort sourcetype target_device_id | fields sourcetype target_device_id endpoint_path count last_event age_seconds",
       "arguments": [],
       "examples": [
         "Show SD-WAN BFD data",

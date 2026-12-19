@@ -180,6 +180,20 @@ def validate_catalog(catalog: dict[str, Any]) -> list[str]:
             status = str(route.get("status", "")).strip()
             if status not in supported_statuses:
                 errors.append(f"official_glossary route for {key} has unsupported status: {status}")
+            if "inspected_package" in route:
+                package = route["inspected_package"]
+                fields = ("splunkbase_id", "version", "inputs", "views", "evidence", "validation")
+                if not isinstance(package, dict) or not all(
+                    isinstance(package.get(field), str) and package[field].strip() for field in fields
+                ):
+                    errors.append(f"{key}: incomplete inspected package")
+                    continue
+                app_id = package["splunkbase_id"]
+                if not re.fullmatch(r"[1-9][0-9]*", app_id) or app_id in seen_ids:
+                    errors.append(f"{key}: invalid or duplicate inspected package ID {app_id}")
+                seen_ids.add(app_id)
+                if not isinstance(package.get("historical_only", False), bool):
+                    errors.append(f"{key}: historical_only must be a boolean")
             profile_key = str(route.get("profile", "")).strip()
             if profile_key and profile_key not in profile_keys:
                 errors.append(f"official_glossary route for {key} points to unknown profile: {profile_key}")
@@ -272,7 +286,10 @@ def glossary_entry_payload(catalog: dict[str, Any], entry: dict[str, Any]) -> di
             "splunk-app-install using a Splunkbase, remote, or local package source, "
             "then follow the official add-on documentation for input configuration."
         )
-    if status == "install_only_handoff" and "commands" not in route:
+    if route.get("inspected_package", {}).get("historical_only"):
+        route["notes"] = "Historical evidence only. Review existing deployments without installing this package."
+        route["commands"] = {}
+    elif status == "install_only_handoff" and "commands" not in route:
         route["commands"] = generic_install_commands()
     if entry.get("aliases"):
         payload["aliases"] = entry["aliases"]
@@ -298,6 +315,8 @@ def generic_install_commands() -> dict[str, list[str]]:
             "remote",
             "--url",
             "${ADDON_URL}",
+            "--expected-sha256",
+            "${ADDON_SHA256}",
         ],
         "install_splunkbase_template": [
             "bash",
@@ -306,6 +325,8 @@ def generic_install_commands() -> dict[str, list[str]]:
             "splunkbase",
             "--app-id",
             "${SPLUNKBASE_APP_ID}",
+            "--app-version",
+            "${SPLUNKBASE_APP_VERSION}",
         ],
     }
 
@@ -355,6 +376,41 @@ def coverage_payload(catalog: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def registered_addon(query: str) -> dict[str, Any] | None:
+    """Resolve numeric package IDs without inferring installation or product flags."""
+    app_id = query.strip()
+    if not re.fullmatch(r"[1-9][0-9]*", app_id):
+        return None
+    types = REPO_ROOT / "docs/splunkbase-package-types-2026-12-18.json"
+    if not types.is_file() or not any(
+        row["splunkbase_id"] == app_id and row["app_type"] == "addon"
+        for row in load_catalog(types)["entries"]
+    ):
+        return None
+    registry = load_catalog(REPO_ROOT / "skills/shared/app_registry.json")
+    for app in registry["apps"]:
+        if str(app["splunkbase_id"]) != app_id:
+            continue
+        owner = app["skill"]
+        reference = REPO_ROOT / "skills" / owner / "reference.md"
+        if not reference.is_file():
+            return None
+        return {
+            "key": f"addon-{app_id}",
+            "name": app["label"],
+            "status": "handoff_profile",
+            "handoff_skill": owner,
+            "doc_url": f"https://splunkbase.splunk.com/app/{app_id}",
+            "registered_package": {
+                "splunkbase_id": app_id,
+                "reviewed_pin": app["latest_verified_version"],
+                "listing_version": app["latest_release_version"],
+                "reference": f"skills/{owner}/reference.md",
+            },
+        }
+    return None
+
+
 def resolve_glossary_entry(catalog: dict[str, Any], query: str) -> dict[str, Any] | None:
     normalized_query = normalize(query or "")
     if not normalized_query:
@@ -364,6 +420,9 @@ def resolve_glossary_entry(catalog: dict[str, Any], query: str) -> dict[str, Any
     query_tokens = set(normalized_query.split())
     for entry in glossary.get("entries", []):
         terms = glossary_terms(entry)
+        inspected = glossary.get("routes", {}).get(entry["key"], {}).get("inspected_package")
+        if inspected and inspected["splunkbase_id"] == normalized_query:
+            return glossary_entry_payload(catalog, entry)
         score = 0
         if normalized_query in terms:
             score = max(score, 100)
@@ -384,6 +443,8 @@ def coverage_exact_query(coverage: dict[str, Any], query: str) -> bool:
     normalized_query = normalize(query or "")
     terms = {normalize(str(coverage.get("key", ""))), normalize(str(coverage.get("name", "")))}
     terms.update(normalize(str(alias)) for alias in coverage.get("aliases", []))
+    if package := coverage.get("inspected_package"):
+        terms.add(package["splunkbase_id"])
     return bool(normalized_query and normalized_query in terms)
 
 
@@ -746,6 +807,10 @@ def render_assets(profile: dict[str, Any], args: argparse.Namespace) -> dict[str
 
 
 def render_coverage_install_commands(coverage: dict[str, Any]) -> str:
+    if coverage.get("registered_package") or coverage.get("package_review") or coverage["key"] == "microsoft-hyper-v":
+        return "#!/usr/bin/env bash\necho 'Review the package with the owning skill before installation.' >&2\nexit 2\n"
+    if coverage.get("inspected_package", {}).get("historical_only"):
+        return "#!/usr/bin/env bash\necho 'Historical package. No installation route.' >&2\nexit 2\n"
     lines = [
         "#!/usr/bin/env bash",
         "set -euo pipefail",
@@ -758,9 +823,9 @@ def render_coverage_install_commands(coverage: dict[str, Any]) -> str:
         "if [[ -n \"${ADDON_PACKAGE:-}\" ]]; then",
         "  bash skills/splunk-app-install/scripts/install_app.sh --source local --file \"${ADDON_PACKAGE}\"",
         "elif [[ -n \"${ADDON_URL:-}\" ]]; then",
-        "  bash skills/splunk-app-install/scripts/install_app.sh --source remote --url \"${ADDON_URL}\"",
+        "  bash skills/splunk-app-install/scripts/install_app.sh --source remote --url \"${ADDON_URL}\" --expected-sha256 \"${ADDON_SHA256:?Set the reviewed SHA-256}\"",
         "elif [[ -n \"${SPLUNKBASE_APP_ID:-}\" ]]; then",
-        "  bash skills/splunk-app-install/scripts/install_app.sh --source splunkbase --app-id \"${SPLUNKBASE_APP_ID}\"",
+        "  bash skills/splunk-app-install/scripts/install_app.sh --source splunkbase --app-id \"${SPLUNKBASE_APP_ID}\" --app-version \"${SPLUNKBASE_APP_VERSION:?Set the reviewed version}\"",
         "else",
         "  echo \"Set ADDON_PACKAGE, ADDON_URL, or SPLUNKBASE_APP_ID before running.\" >&2",
         "  exit 2",
@@ -771,6 +836,24 @@ def render_coverage_install_commands(coverage: dict[str, Any]) -> str:
 
 def render_coverage_plan_md(coverage: dict[str, Any]) -> str:
     readiness = ""
+    inspected = coverage.get("inspected_package")
+    package_note = ""
+    if inspected:
+        package_note = (
+            "\n## Inspected Package\n\n"
+            f"Splunkbase ID `{inspected['splunkbase_id']}`, inspected release "
+            f"`{inspected['version']}`. This package is not a reviewed installer pin. "
+            "Verify availability, compatibility, and approval before installation.\n\n"
+            f"{inspected['inputs']}\n\n"
+            f"{inspected['views']}\n\n"
+            "## Validation\n\n"
+            f"{inspected['validation']}\n\n"
+            "Check collection errors and prove the selected sources return recent data. "
+            "Verify access, index macros and results for each operational dashboard, "
+            "or document the absence of shipped dashboards and identify the consuming app. "
+            "Follow `skills/shared/ta_completion_gate.md`.\n\n"
+            f"See `{inspected['evidence']}` for package evidence.\n"
+        )
     if coverage.get("readiness_source_pack"):
         readiness = (
             "\n## Readiness Handoff\n\n"
@@ -799,6 +882,36 @@ def render_coverage_plan_md(coverage: dict[str, Any]) -> str:
             "Follow the official add-on documentation for source types, index placement, "
             "input ownership, credential storage, and deployment role placement."
         )
+    install_note = """Use `install-commands.sh` with one of these environment variables:
+
+- `ADDON_PACKAGE`: local `.tgz`, `.tar.gz`, or `.spl` package path
+- `ADDON_URL` and `ADDON_SHA256` for a remote package with a reviewed digest
+- `SPLUNKBASE_APP_ID` and `SPLUNKBASE_APP_VERSION` for a specific release
+
+Unregistered IDs require independent release and platform approval. The template
+does not grant either approval. Review the installer preflight before proceeding."""
+    if registered := coverage.get("registered_package"):
+        coverage_note = f"Package-specific handoff to `{coverage['handoff_skill']}`."
+        install_note = (
+            f"Splunkbase ID `{registered['splunkbase_id']}`, reviewed pin `{registered['reviewed_pin']}`, "
+            f"listing `{registered['listing_version']}`. Use the owning skill for installation and approval checks."
+        )
+        config_note = (
+            f"Read the package checks for ID {registered['splunkbase_id']} in `{registered['reference']}`. "
+            "Validate each selected input and operational dashboard under `skills/shared/ta_completion_gate.md`."
+        )
+    if review := coverage.get("package_review"):
+        install_note = (
+            f"Related package `{review['splunkbase_id']}` release `{review['version']}` was inspected separately. "
+            "This is a workflow handoff only. Review the package choice with the owning skill."
+        )
+        config_note += "\n\n" + review["validation"]
+    if coverage["key"] == "microsoft-hyper-v":
+        install_note = coverage["notes"][0]
+    if inspected and inspected.get("historical_only"):
+        coverage_note = coverage["notes"]
+        install_note = "Installation is disabled for this unsupported historical listing."
+        config_note = "Use the following checks to assess an existing deployment or plan migration."
     return f"""# {coverage['name']} Supported Add-on Handoff
 
 Coverage key: `{coverage['key']}`
@@ -809,17 +922,13 @@ Handoff skill: `{coverage.get('handoff_skill', 'splunk-app-install')}`
 
 ## Install Path
 
-Use `install-commands.sh` with one of these environment variables:
-
-- `ADDON_PACKAGE`: local `.tgz`, `.tar.gz`, or `.spl` package path
-- `ADDON_URL`: remote package URL
-- `SPLUNKBASE_APP_ID`: Splunkbase app ID when known
+{install_note}
 
 ## Configuration Path
 
 {config_note}
 
-{readiness}
+{readiness}{package_note}
 ## Sources
 
 - {coverage['doc_url']}
@@ -922,6 +1031,8 @@ def main() -> int:
 
     coverage = resolve_glossary_entry(catalog, args.profile)
     profile = find_profile(catalog, args.profile)
+    if profile is None and coverage is None:
+        coverage = registered_addon(args.profile)
     if (
         coverage is not None
         and coverage.get("status") != "first_class_profile"
@@ -937,9 +1048,14 @@ def main() -> int:
             return 0
         die(f"No supported add-on profile or glossary entry matched {args.profile!r}.")
     if profile is None:
-        coverage = resolve_glossary_entry(catalog, args.profile)
         if coverage is not None:
+            if coverage.get("registered_package") and args.phase != "render":
+                die(f"Use {coverage['handoff_skill']} for package-specific commands.")
             if args.phase == "install-command":
+                if coverage.get("package_review") or coverage["key"] == "microsoft-hyper-v":
+                    die(f"Use {coverage['handoff_skill']} to select the appropriate package and collection path.")
+                if coverage.get("inspected_package", {}).get("historical_only"):
+                    die("Historical package. No installation route.")
                 command = handoff_install_command(coverage)
                 if not command:
                     die(

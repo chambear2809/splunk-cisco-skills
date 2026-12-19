@@ -9,7 +9,8 @@ flow exposed by [`SKILL.md`](SKILL.md).
 |---|---|
 | Product name | Splunk AI Assistant (formerly: Splunk AI Assistant for SPL / AI Assistant in Splunk) |
 | Splunkbase listing | [App ID 7245](https://splunkbase.splunk.com/app/7245) |
-| Verified release | `2.2.0` (July 22, 2026; also current public, lists Splunk 10.5) |
+| Historical reviewed pin | `2.2.0` (July 22, 2026) |
+| Public listing on December 15, 2026 | `2.4.1` (separate package review required) |
 | Prior reviewed pin | `2.0.0` (April 9, 2026; withdrawn from the public release API) |
 | Internal app name | `Splunk_AI_Assistant_Cloud` |
 | Package family | `splunk-ai-assistant-for-splunk_*.tgz` |
@@ -24,10 +25,9 @@ Refer to Splunk Docs for canonical references:
 
 ## Verified 2.2.0 Release Notes
 
-- The repository-reviewed app ID `7245` baseline is `2.2.0`, which is also the
-  current public release, with compatibility for Splunk Cloud and Splunk
-  Enterprise `9.3+`. The prior reviewed pin `2.0.0` (April 9, 2026) is no longer
-  published in the release API.
+- The [release API](https://splunkbase.splunk.com/api/v1/app/7245/release/)
+  no longer lists the reviewed `2.2.0` or earlier `2.0.0` packages.
+  Confirm current availability and compatibility for the exact target.
 - The product name is now **Splunk AI Assistant**. Older docs and customer
   language may still say **Splunk AI Assistant for SPL**.
 - Agent Mode arrived in `2.0.0` for Splunk Cloud Platform in supported AWS
@@ -48,8 +48,7 @@ Refer to Splunk Docs for canonical references:
 
 ## Verified 2.2.0 Package
 
-`2.2.0` is the current public release, advertises Splunk 10.5, and is the
-verified pin. Its package was downloaded, unpacked, and inspected here. The
+The historical `2.2.0` package was downloaded, unpacked and inspected here. The
 collection and REST surface this skill drives is identical to `2.0.0`:
 
 - Modular inputs: `saia_field_summary`, `saia_knowledge_object_summary`,
@@ -135,10 +134,9 @@ not_started ──submit-onboarding-form──▶ submitted ──complete-onboa
 2. **Public Splunkbase only on Cloud.** Do not perform a private upload of a
    downloaded archive. Splunk Cloud installs must come from the public
    Splunkbase listing, served through ACS.
-3. **Verified baseline is the public release.** Default installs pin verified
-   `2.2.0`, which is the current public release, so no unverified-release
-   override is required. The withdrawn `2.0.0` pin cannot be reinstalled from
-   Splunkbase.
+3. **Preserve the historical pin.** The default preflight blocks `2.2.0`.
+   Review the exact public release and platform, then specify an approved
+   available version with `--app-version`.
 4. **Agent Mode constraints.** Agent Mode requires a supported AWS commercial
    region and Splunk platform `10.1+`. It reached Splunk Enterprise through
    Cloud Connected in `2.1.0`, so confirm the region rather than ruling

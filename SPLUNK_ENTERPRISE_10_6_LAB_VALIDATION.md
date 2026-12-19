@@ -2,6 +2,10 @@
 
 Validation date: `2026-10-05`
 
+For the later container-based checks, see the
+[Enterprise 10.6.2.5 local validation report](docs/enterprise-10.6.2.5-local-validation.md).
+The checks below retain their original versions and scope.
+
 ## Related Splunk Cloud validation — 2026-10-21
 
 A separate read-only Splunk Cloud Platform assessment and local correction pass

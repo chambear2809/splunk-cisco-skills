@@ -27,10 +27,37 @@ SOURCETYPES = [
     "MSExchange:2013:AdminAudit",
     "MSExchange:2013:RPCClientAccess",
     "MSExchange:2013:Topology",
+    "MSExchange:2013:ThrottlingPolicy",
+    "MSExchange:2013:Database-Stats",
     "MSExchange:Reputation",
     "WinEventLog:Exchange",
+    "MSWindows:2003:IIS",
+    "MSWindows:2008R2:IIS",
+    "MSWindows:2010EWS:IIS",
+    "MSWindows:2012:IIS",
     "MSWindows:2013EWS:IIS",
 ]
+
+# Package-derived Exchange Perfmon input names. They remain disabled in the
+# renderer; operators must review Windows counters and collection ownership
+# before enabling them on the reviewed 4.1.1 package.
+PERFMON_INPUTS = (
+    ("Total_Processor_Time", "Processor"),
+    ("Processor", "Processor"),
+    ("System", "System"),
+    ("Available_Memory", "Memory"),
+    ("Memory", "Memory"),
+    ("DotNET_CLR_Memory", ".NET CLR Memory"),
+    ("Network_Utilization", "Network Interface"),
+    ("TCPv4", "TCPv4"),
+    ("TCPv6", "TCPv6"),
+    ("MSExchange_Control_Panel", "MSExchange Control Panel"),
+    ("ASP_NET", "ASP.NET"),
+    ("ASP_NET_Applications", "ASP.NET Applications"),
+    ("RPC_HTTP_Proxy", "RPC/HTTP Proxy"),
+    ("MSExchange_RpcClientAccess", "MSExchange RpcClientAccess"),
+    ("MSExchangeAB", "MSExchangeAB"),
+)
 
 COMPONENTS: dict[str, dict[str, Any]] = {
     "client_access": {
@@ -134,13 +161,18 @@ def render_inputs(args: argparse.Namespace) -> str:
                 f"host = {args.server_name}",
                 "",
             ]
-    lines += [
-        "# Package perfmon stanzas retain their component defaults; map them to the perfmon index when enabled.",
-        "[perfmon://MSExchange_Throttling_2013]",
-        "disabled = 1",
-        f"index = {args.perfmon_index}",
-        "",
-    ]
+    lines += ["# Package-derived Exchange Perfmon stanzas. Counters remain package-owned; review and enable deliberately."]
+    for name, obj in PERFMON_INPUTS:
+        lines += [
+            f"[perfmon://{name}]",
+            "disabled = 1",
+            f"object = {obj}",
+            "interval = 10",
+            "useEnglishOnly = true",
+            f"index = {args.perfmon_index}",
+            "# Copy the package counter list for this stanza before enabling.",
+            "",
+        ]
     return "\n".join(lines).rstrip() + "\n"
 
 

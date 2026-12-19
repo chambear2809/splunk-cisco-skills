@@ -5,7 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"
 
 APP_NAME="Splunk_TA_Cisco_Intersight"
-VERIFIED_APP_VERSION="3.1.1"
+VERIFIED_APP_VERSION="3.3.1"
 SETUP_SCRIPT="${SCRIPT_DIR}/setup.sh"
 
 ACCT_NAME=""

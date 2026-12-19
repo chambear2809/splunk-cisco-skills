@@ -170,3 +170,37 @@ ARI Echo:
 - https://help.splunk.com/en/security-offerings/splunk-asset-and-risk-intelligence/administer/1.2/troubleshooting/troubleshoot-splunk-asset-and-risk-intelligence
 - https://help.splunk.com/en/security-offerings/splunk-asset-and-risk-intelligence/administer/1.2/api-reference/splunk-rest-api-reference-for-splunk-asset-and-risk-intelligence
 - https://help.splunk.com/en/security-offerings/splunk-asset-and-risk-intelligence/release-notes
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### Splunk Asset and Risk Intelligence Technical Add-on For Windows (7214)
+
+Reviewed pin `1.2.0` · Inspected listing `1.2.0` · `Splunk_TA_ari_win`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Verify the endpoint OS and script schedule. Match an asset identifier and collection time to the corresponding record in Asset and Risk Intelligence.
+
+### Splunk Asset and Risk Intelligence Technical Add-on For Linux (7416)
+
+Reviewed pin `1.2.0` · Inspected listing `1.2.0` · `Splunk_TA_ari_linux`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Verify the endpoint OS and script schedule. Match an asset identifier and collection time to the corresponding record in Asset and Risk Intelligence.
+
+### Splunk Asset and Risk Intelligence Technical Add-on For macOS (7417)
+
+Reviewed pin `1.2.0` · Inspected listing `1.2.0` · `Splunk_TA_ari_mac`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+No view or panel files were found in the inspected archive.
+
+Verify the endpoint OS and script schedule. Match an asset identifier and collection time to the corresponding record in Asset and Risk Intelligence.

@@ -10,8 +10,8 @@ description: "Use when the user asks to build Splunk PKI, mint certs, prepare th
   cert refusal, SAN-aware leaf certs, mTLS, replication-port TLS, and delegated rotation runbooks."
 compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
 metadata:
-  splunk_enterprise_10_6: "conditional"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "supported"
+  enterprise_compatibility_verified: "2026-12-19"
   splunk_cloud_10_5: "self-managed-10.4"
   compatibility_verified: "2026-08-20"
 ---
@@ -373,14 +373,15 @@ Under the project root in `splunk-platform-pki-rendered/`:
   expire-watch.sh}` — rotation helpers with the delegated
   rolling-restart runbook.
 - `handoff/` — CA, Cloud, FIPS, Edge Processor, native expiry monitoring,
-  optional legacy Splunkbase 3172, health, CIM, and operator checklists.
+  optional Splunkbase 3172, health, CIM, and operator checklists.
 - `preflight.sh`, `validate.sh`, `inventory.sh`, `README.md`, `metadata.json`.
 
 ## Certificate-Monitoring Guardrail
 
-SSL Certificate Checker (`3172`, app `ssl_certificate_checker`) stops at 9.4
-and must not be installed on Cloud 10.5. Use `expire-watch.sh` plus
-`inventory.sh`; see [post-install monitoring](references/post-install-monitoring.md).
+SSL Certificate Checker 4.3.0 (3172) lists 10.5 and 10.6. Keep native
+`expire-watch.sh` and `inventory.sh` as the default. The optional package
+requires filesystem access on the monitored host. See
+[post-install monitoring](references/post-install-monitoring.md).
 
 ## Phases
 

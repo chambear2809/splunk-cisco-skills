@@ -63,13 +63,28 @@ def test_ai_assistant_cloud_onboarding_plan_keeps_cloud_ui_gate_explicit() -> No
     payload = json.loads(result.stdout)
     assert payload["workflow"] == "splunk-ai-assistant-cloud-onboarding"
     assert payload["platform"] == "cloud"
-    # 2.2.0 was downloaded, unpacked, and inspected, so the verified pin is now the
-    # current public release. 2.0.0 is retained only as the withdrawn prior pin.
     assert payload["latest_verified_version"] == "2.2.0"
     assert payload["prior_reviewed_version"] == "2.0.0"
-    assert payload["package_verification_status"] == "verified_pin_is_current_public_release"
+    assert payload["package_verification_status"] == "historical-review-only-not-currently-reproducible"
+    assert payload["steps"][0]["automation"] == "operator-check"
+    assert "command" not in payload["steps"][0]
     assert any(step["automation"] == "manual-gate" for step in payload["steps"])
     assert any("app ID 7245" in detail for step in payload["steps"] for detail in step.get("details", []))
+
+
+def test_ai_assistant_plans_distinguish_explicit_release_from_historical_pin() -> None:
+    script = "skills/splunk-ai-assistant-setup/scripts/cloud_onboarding_plan.py"
+    for platform in ("cloud", "enterprise"):
+        default = json.loads(run_python_script(script, "--platform", platform, "--json").stdout)
+        assert default["selected_version"] == "2.2.0"
+        assert "command" not in default["steps"][0]
+        version = default["latest_release_version"]
+        plan = json.loads(run_python_script(
+            script, "--platform", platform, "--app-version", version, "--json"
+        ).stdout)
+        assert plan["selected_version"] == version
+        assert plan["steps"][0]["automation"] == "operator-check"
+        assert plan["steps"][0]["command"].endswith(f"--app-version {version}")
 
 
 def test_enhanced_netflow_setup_renders_stream_receiver_handoff_json() -> None:

@@ -7,8 +7,8 @@ description: "Use when the user asks about splunk-ai-assistant, Splunk AI Assist
   Enterprise cloud-connected onboarding, activation, and proxy configuration."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
-  splunk_enterprise_10_6: "supported"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "conditional"
+  enterprise_compatibility_verified: "2026-12-15"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -16,6 +16,11 @@ metadata:
 # Splunk AI Assistant Setup
 
 ## Prerequisites
+
+The December 15, 2026 [Splunkbase release API](https://splunkbase.splunk.com/api/v1/app/7245/release/) no longer lists
+`Splunk_AI_Assistant_Cloud` 2.2.0. This reviewed pin is historical.
+Confirm package availability and independent approval for the exact platform
+before installation. The listing default 2.4.1 requires separate review.
 
 | Tool or access | Purpose | Verify |
 |---|---|---|
@@ -102,16 +107,12 @@ this app.
 
 - Primary path: Splunkbase app ID `7245`
 - Internal app name: `Splunk_AI_Assistant_Cloud`
-- Verified Splunkbase release: `2.2.0` (July 22, 2026), which is also the
-  current public release and advertises Splunk 10.5 support
-- The earlier `2.0.0` pin (April 9, 2026) is no longer published in the public
-  release API, so it can no longer be fetched from Splunkbase at all
-- Install on search heads only
-- The shared installer defaults to verified `2.2.0`, so the default path needs
-  no review override
-- Do not model this as a private-app upload on Splunk Cloud
-- Splunkbase lists compatibility with Splunk Enterprise `9.3+` and Splunk Cloud.
-  Agent Mode requires Splunk platform `10.1+`.
+- Reviewed baseline `2.2.0` (July 22, 2026). The release API no longer lists
+  that package. The earlier `2.0.0` pin is also no longer published.
+- Install on search heads only. Cloud requires the public Splunkbase path.
+- The installer preserves the historical baseline and blocks its default
+  installation. Review the selected package and platform before using an
+  explicit version. Verify Agent Mode eligibility separately.
 
 Package inspection of `2.2.0` confirms the collection and REST surface this
 skill drives is unchanged from `2.0.0`: the same five `saia_*` modular inputs
@@ -167,11 +168,8 @@ export SPLUNK_SEARCH_API_URI="https://splunk-host:8089"
 
 ### Step 1: Install Or Update The App
 
-```bash
-bash skills/splunk-ai-assistant-setup/scripts/setup.sh --install
-```
-
-To pin a specific release:
+After independent review of the exact available release and target, supply
+the approved version in place of `X.Y.Z`:
 
 ```bash
 bash skills/splunk-ai-assistant-setup/scripts/setup.sh \
@@ -179,7 +177,7 @@ bash skills/splunk-ai-assistant-setup/scripts/setup.sh \
   --app-version X.Y.Z
 ```
 
-When no flags are passed, the setup script performs install plus validation.
+Omitting the version selects the historical pin and stops at preflight.
 
 ### Step 2: Complete Platform-Specific Onboarding
 
@@ -205,17 +203,16 @@ python3 skills/splunk-ai-assistant-setup/scripts/cloud_onboarding_plan.py \
   --stack my-stack
 ```
 
-- The generated plan includes the supported ACS install/update command,
-  validation checks, and the manual Cloud onboarding gates to complete in
+- The generated plan flags the historical pin for review. With an explicit
+  listing version, it shows the command for operator review. Complete the
+  validation checks and the manual Cloud onboarding gates in
   Splunk Web or a Splunk Support / Cloud App Request.
 
 **Splunk Enterprise (cloud connected)**
 
 - The search head must be able to reach `*.scs.splunk.com` on `443`
-- The shared installer defaults to verified `2.2.0`, which is also public latest,
-  so no release override is needed. The Enterprise `9.3+` compatibility
-  statement comes from the Splunkbase listing; confirm it against the release
-  documentation for the exact version you install.
+- Check the selected version against its own Enterprise compatibility
+  evidence before installing or updating the search tier.
 - Optional: configure the outbound proxy first if the search head needs one:
 
 ```bash

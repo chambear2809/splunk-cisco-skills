@@ -99,24 +99,21 @@ For Splunk Cloud Platform, do not self-service install ES unless the customer
 has an explicitly supported ACS/support process. Splunk Cloud customers usually
 coordinate ES search-head access and installation with Splunk Support.
 
-The public ES `8.5.1` listing includes platform `10.5`. In this repository,
-`10.5` is the current Splunk Cloud target and does not change the self-managed
-Enterprise default from `10.4.1`. Confirm the target-specific ES compatibility
-matrix and supported Cloud installation process rather than presenting the
-cross-product listing as self-managed Enterprise `10.5` validation.
+The reviewed ES `8.9.0` archive includes the Enterprise 10.6 package contract.
+Splunk Cloud placement and entitlement remain separate checks. Confirm the
+target-specific ES compatibility matrix and supported Cloud installation
+process before applying the package.
 
 ### Package Verification Boundary
 
-The reviewed pin is `8.5.1`; the current public release is `8.6.1`, which also
-advertises `10.5`. The pin stays on `8.5.1` because the Splunkbase download for
-`263` is entitlement-gated and returns HTTP 403 without an Enterprise Security
-entitlement, so `8.6.1` could not be downloaded, unpacked, or inspected here.
-Nothing about that hold blocks the default install path, which still resolves a
-`10.5`-capable release. To install `8.6.1`, supply it explicitly with
-`--app-version` (or a local package under `splunk-ta/`) after reviewing the
-`8.6.1` release notes and app contents yourself; the app names, indexes, and
-post-install steps in this skill are derived from the `8.5.1` package and have
-not been re-derived against `8.6.1`.
+The reviewed package is `8.9.0`, downloaded and inspected locally. Its
+top-level app, framework bundle, Exposure Analytics package and
+`Splunk_TA_ForIndexers` handoff were re-derived from the archive. Use the
+current package contract for Enterprise 10.6 validation and retain the
+entitlement and Cloud placement gates.
+
+The package lists Enterprise trains `10.2`, `10.4` through `10.9`. The
+installer rejects an unlisted train such as `10.3` during preflight.
 
 ## Environment
 
@@ -125,7 +122,7 @@ not been re-derived against `8.6.1`.
 | Search-tier API | `SPLUNK_SEARCH_API_URI` env var (legacy alias: `SPLUNK_URI`) |
 | App name | `SplunkEnterpriseSecuritySuite` |
 | Splunkbase ID | `263` |
-| Local fallback | `splunk-ta/splunk-enterprise-security_851.spl` |
+| Local fallback | `splunk-ta/splunk-enterprise-security_890.spl` |
 | Credentials | Project-root `credentials` file (falls back to `~/.splunk/credentials`) |
 | Skill scripts | `skills/splunk-enterprise-security-install/scripts/` |
 

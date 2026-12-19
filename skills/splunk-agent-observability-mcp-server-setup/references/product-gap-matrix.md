@@ -2,6 +2,9 @@
 
 | Product area | MCP coverage | Handoff |
 | --- | --- | --- |
+| Alert history and evaluation windows | Console handoff | In the Agent Stream, match a past alert to its evaluation window and inspect the traces for that interval. |
+| Dashboard sharing and editor permissions | Console handoff | Verify owner, organization role and editor grants. Shared editors can edit, but cannot delete the dashboard or manage editors. |
+| Distributed tracing GA | SDK or OpenTelemetry handoff | Confirm trace continuity across services and verify parent and child spans in a single trace. |
 | MCP client setup | First-class in `splunk-agent-observability-mcp-server-setup` | None |
 | Tool inventory and drift | First-class no-secret probe | None |
 | Dataset creation/status | Partial MCP coverage | `splunk-agent-observability-platform-setup` for complete dataset lifecycle |
@@ -46,3 +49,6 @@
 
 The skill must make these boundaries explicit in generated README files so an
 operator does not mistake MCP registration for complete Galileo onboarding.
+
+
+These three handoffs reflect the November 24, 2026 [on-premises release notes](https://agent-observability-docs.splunk.com/release-notes) and [SaaS release notes](https://agent-observability-docs.splunk.com/release-notes-saas). Confirm the deployed version and organization permissions before use. The reviewed legacy MCP tool list remains unchanged.

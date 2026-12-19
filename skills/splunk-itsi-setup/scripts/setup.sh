@@ -8,8 +8,9 @@ source "${PROJECT_ROOT}/skills/shared/lib/credential_helpers.sh"
 INSTALL_APP_SCRIPT="${PROJECT_ROOT}/skills/splunk-app-install/scripts/install_app.sh"
 VALIDATE_SCRIPT="${SCRIPT_DIR}/validate.sh"
 ITSI_APP_ID="1841"
-VERIFIED_ITSI_VERSION="5.0.2"
-CURRENT_PUBLIC_ITSI_VERSION="5.0.2"
+VERIFIED_ITSI_VERSION="5.0.3"
+CURRENT_PUBLIC_ITSI_VERSION="5.0.3"
+VERIFIED_ITSI_SHA256="87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219"
 
 SOURCE="splunkbase"
 APP_VERSION=""
@@ -32,7 +33,7 @@ Splunk ITSI Setup
 Usage: $(basename "$0") [OPTIONS]
 
 Modes:
-  --install             Install ITSI only
+  --install             Prepare ITSI installation (19-app bundles require manual installation)
   --validate            Validate ITSI only
   --dry-run             Show the install/validate plan without changing Splunk
   --json                Emit JSON with --dry-run
@@ -75,25 +76,25 @@ case "${SOURCE}" in
 esac
 
 build_install_command() {
-    INSTALL_CMD=(bash "${INSTALL_APP_SCRIPT}" --source "${SOURCE}" --no-update)
-    if [[ "${SOURCE}" == "splunkbase" ]]; then
-        INSTALL_CMD+=(--app-id "${ITSI_APP_ID}")
-        [[ -n "${APP_VERSION}" ]] && INSTALL_CMD+=(--app-version "${APP_VERSION}")
-    else
+    PACKAGE_ARGS=(--no-update
+        --app-id "${ITSI_APP_ID}" --app-version "${APP_VERSION:-${VERIFIED_ITSI_VERSION}}")
+    if [[ "${APP_VERSION:-${VERIFIED_ITSI_VERSION}}" == "${VERIFIED_ITSI_VERSION}" ]]; then
+        PACKAGE_ARGS+=(--expected-sha256 "${VERIFIED_ITSI_SHA256}")
+    fi
+    [[ "${NO_RESTART}" == "true" ]] && PACKAGE_ARGS+=(--no-restart)
+    INSTALL_CMD=(bash "${INSTALL_APP_SCRIPT}" --source "${SOURCE}" "${PACKAGE_ARGS[@]}")
+    if [[ "${SOURCE}" == "local" ]]; then
         [[ -n "${LOCAL_FILE}" ]] || { echo "ERROR: --file is required with --source local." >&2; exit 1; }
         INSTALL_CMD+=(--file "${LOCAL_FILE}")
     fi
-    [[ "${NO_RESTART}" == "true" ]] && INSTALL_CMD+=(--no-restart)
     return 0
 }
 
 build_fallback_command() {
     FALLBACK_CMD=()
     if [[ "${SOURCE}" == "splunkbase" && -n "${LOCAL_FILE}" ]]; then
-        FALLBACK_CMD=(bash "${INSTALL_APP_SCRIPT}" --source local --file "${LOCAL_FILE}" --no-update)
-        [[ "${NO_RESTART}" == "true" ]] && FALLBACK_CMD+=(--no-restart)
+        FALLBACK_CMD=(bash "${INSTALL_APP_SCRIPT}" --source local "${PACKAGE_ARGS[@]}" --file "${LOCAL_FILE}")
     fi
-    return 0
 }
 
 render_shell_command() {
@@ -126,7 +127,7 @@ payload = {
     "latest_verified_version": os.environ["VERIFIED_ITSI_VERSION"],
     "current_public_version": os.environ["CURRENT_PUBLIC_ITSI_VERSION"],
     "package_verification_warning": (
-        "ITSI 5.0.2 package is checksum-verified; native-object contract changes still require review."
+        "ITSI 5.0.3 is a 19-app bundle. Generic REST upload stops after inspection. Follow the ITSI installation procedure."
     ),
     "phases": os.environ.get("JSON_PHASES", "").split(sep)
     if os.environ.get("JSON_PHASES")
@@ -151,7 +152,7 @@ PY
             echo "Package boundary: the shared installer pins verified ITSI ${VERIFIED_ITSI_VERSION}; review ITSI 5.0 native-object changes before config management."
         fi
         if [[ "${INSTALL}" == "true" ]]; then
-            echo "Install command:"
+            echo "Package command (generic REST stops before multi-app installation):"
             echo "  $(render_shell_command "${INSTALL_CMD[@]}")"
             if [[ -n "${FALLBACK_CMD[0]+set}" ]]; then
                 echo "Fallback install command:"

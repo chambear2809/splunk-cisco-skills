@@ -86,8 +86,8 @@ doctor.
 
 Render-first workflow for the verified security appliance packages:
 
-- `Splunk_TA_bit9-carbonblack` `3.0.0`, Splunkbase `2790`
-- `Splunk_TA_symantec-ep` `4.0.0`, Splunkbase `2772`
+- `Splunk_TA_bit9-carbonblack` `3.0.1`, Splunkbase `2790`
+- `Splunk_TA_symantec-ep` `4.1.0`, Splunkbase `2772`
 
 Other security products remain supported-addons install-only until their exact
 packages are resolved and extracted.
