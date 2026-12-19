@@ -128,6 +128,27 @@ bash skills/splunk-attack-analyzer-setup/scripts/validate.sh
 - Treat tenant connection and input creation as a licensed tenant workflow
   unless a supported app REST contract is verified in the target deployment.
 
+## Package coverage (6999 add-on evidence)
+
+The reviewed package pin remains the registry-approved version. The inspected
+1.3.2 archive confirms the following completion surface:
+
+- Create an encrypted `Splunk_TA_SAA` account with `base_url` and `api_key`,
+  then create a `jobs_input` stanza with the account, index, 300-second-or-
+  longer interval, optional `since`/backfill filters, and optional
+  `forensic_components`/`ingest_forensics` settings.
+- Completed jobs emit `splunk:aa:job`, `splunk:aa:job:task`, and
+  `splunk:aa:job:resource`; normalized forensic components emit
+  `splunk:aa:forensic:<component>` source types. Validate the selected index
+  for both job and forensic events after enabling the input.
+- The package ships the `saa_alert_submit_url` adaptive-response action. It
+  requires a configured account and is an optional Enterprise Security
+  correlation-search handoff; never place its API key in a search or command.
+- Shipped views are `dashboard` (Monitoring Dashboard), `operations`,
+  `inputs`, and `configuration`. The Operations and dashboard views query
+  package logs/checkpoints, so completion requires visibility plus data, not
+  merely app installation or macro creation.
+
 Read `reference.md` for source links, app IDs, and handoff notes.
 
 ## MCP Tools

@@ -102,12 +102,11 @@ DC Networking TAs in several ways:
 
 ## Package Model
 
-**Pull from Splunkbase first (latest version), fall back to `splunk-ta/`.**
-Use `splunk-app-install` with `--source splunkbase --app-id 7719` to get the
-latest release. The listing-default `0.9.0` archive was downloaded and
-inspected on 2026-11-16 (10 views and path-vis, trace, event, activity, and
-refresh-token inputs). If Splunkbase is unavailable, fall back to the local package
-in `splunk-ta/`. This applies to both Splunk Cloud (ACS) and Splunk Enterprise.
+Use `splunk-app-install` with `--source splunkbase --app-id 7719` for the
+reviewed 0.9.0 release. The December 19 archive inspection confirmed ten
+views and the metrics, trace, event, activity, alert and token refresh inputs.
+If Splunkbase is unavailable, verify the identity and digest of an approved
+local package before retrying on Splunk Cloud or Enterprise.
 
 After installation, use this skill to authenticate via OAuth, configure HEC,
 create indexes, and enable inputs. Any `splunk-ta/_unpacked/` tree is

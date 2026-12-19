@@ -132,8 +132,8 @@ check_prereqs() {
     fi
     local companion_version
     companion_version="$(rest_get_app_version "$SK" "$SPLUNK_URI" "${CATALYST_TA_APP}" 2>/dev/null || true)"
-    if [[ "${companion_version}" != "3.2.44" && "${ACCEPT_UNSUPPORTED_PLATFORM}" != "true" ]]; then
-        log "ERROR: Companion ${CATALYST_TA_APP} ${companion_version:-unknown} is not the reviewed 3.2.44 pair for ${APP_NAME} ${VERIFIED_APP_VERSION}."
+    if [[ "${companion_version}" != "4.0.80" && "${ACCEPT_UNSUPPORTED_PLATFORM}" != "true" ]]; then
+        log "ERROR: Companion ${CATALYST_TA_APP} ${companion_version:-unknown} is not the latest 4.0.80 pair for ${APP_NAME} ${VERIFIED_APP_VERSION}."
         log "Refusing dashboard and acceleration mutations before paired-package migration review."
         exit 1
     fi

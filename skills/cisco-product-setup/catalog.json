@@ -1,6 +1,6 @@
 {
   "description": "Generated from the pinned normalized SCAN catalog source plus skills/cisco-product-setup/catalog_overrides.json local overrides and synthetic products.",
-  "product_count": 86,
+  "product_count": 87,
   "products": [
     {
       "accepted_non_secret_keys": [
@@ -109,6 +109,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -242,6 +243,7 @@
       "sourcetypes": [
         "cisco:dc:aci:authentication",
         "cisco:dc:aci:class",
+        "cisco:dc:aci:custom",
         "cisco:dc:aci:health",
         "cisco:dc:aci:managed_object",
         "cisco:dc:aci:stats",
@@ -443,6 +445,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1347,6 +1350,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1492,19 +1496,34 @@
         "cisco:catalyst:center:compliance:report",
         "cisco:catalyst:center:inventory:report",
         "cisco:catalyst:center:report",
+        "cisco:catalyst:client",
+        "cisco:catalyst:clienthealth",
+        "cisco:catalyst:compliance",
+        "cisco:catalyst:devicehealth",
+        "cisco:catalyst:issue",
+        "cisco:catalyst:networkhealth",
+        "cisco:catalyst:securityadvisory",
+        "cisco:dnac:ap:position",
+        "cisco:dnac:application:inventory",
         "cisco:dnac:application:traffic",
         "cisco:dnac:audit:logs",
         "cisco:dnac:client",
         "cisco:dnac:clienthealth",
         "cisco:dnac:compliance",
+        "cisco:dnac:compliance:report",
+        "cisco:dnac:custom",
+        "cisco:dnac:custom:*",
         "cisco:dnac:devicehealth",
         "cisco:dnac:devicehealth:interface",
+        "cisco:dnac:event",
+        "cisco:dnac:inventory:report",
         "cisco:dnac:issue",
         "cisco:dnac:networkhealth",
+        "cisco:dnac:report",
         "cisco:dnac:securityadvisory",
         "cisco:dnac:site:topology",
-        "cisco:dnac:swim",
-        "cisco:dnac:custom:*"
+        "cisco:dnac:sitehealth",
+        "cisco:dnac:swim"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -1653,19 +1672,26 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:firewall:logs",
+        "cisco:sdwan:access:logs",
         "cisco:sdwan:acl:logs",
         "cisco:sdwan:alert:off",
         "cisco:sdwan:alert:on",
         "cisco:sdwan:audit:logs",
         "cisco:sdwan:block:host",
+        "cisco:sdwan:custom",
         "cisco:sdwan:custom:*",
         "cisco:sdwan:dmi:cli:engine:write:fail",
         "cisco:sdwan:drop:pkt",
         "cisco:sdwan:energy:stats",
+        "cisco:sdwan:firewall:logs",
         "cisco:sdwan:host:tcp:alert:on",
+        "cisco:sdwan:insecureconfig",
         "cisco:sdwan:linkhealth",
         "cisco:sdwan:log:summary",
         "cisco:sdwan:pass:pkt",
+        "cisco:sdwan:realtime",
+        "cisco:sdwan:securityadvisory",
         "cisco:sdwan:session:audit:trail",
         "cisco:sdwan:session:audit:trail:start",
         "cisco:sdwan:sessions:maximum",
@@ -1676,10 +1702,12 @@
         "cisco:sdwan:ssetunnels",
         "cisco:sdwan:syslog",
         "cisco:sdwan:system:logs",
+        "cisco:sdwan:sytem:logs",
         "cisco:sdwan:tunnelhealth",
         "cisco:sdwan:unblock:host",
         "cisco:sdwan:utd:logs",
-        "cisco:sdwan:utdhealth"
+        "cisco:sdwan:utdhealth",
+        "cisco:sgacl:logs"
       ],
       "status": "active",
       "subcategory": "routing_wan",
@@ -1832,6 +1860,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -2452,6 +2481,109 @@
       "addon_label": "",
       "addon_uid": "",
       "aliases": [
+        "Provider Connectivity Assurance"
+      ],
+      "app_viz": "",
+      "app_viz_2": "",
+      "app_viz_label": "",
+      "app_viz_uid": "",
+      "automation_state": "partial",
+      "category": "observability",
+      "companion_skills": [],
+      "conditional_required_secret_rules": [],
+      "dashboards": [],
+      "description": "Network and service assurance with performance monitoring, synthetic testing, SLA visibility, and predictive analytics. Export alerts directly to Splunk Enterprise through HTTP Event Collector (HEC); no Splunk add-on or app is required. [Product overview](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/provider-connectivity-assurance/provider-connect-assurance-so.html)",
+      "display_name": "Cisco Crosswork Assurance",
+      "id": "cisco_crosswork_assurance",
+      "install_apps": [],
+      "keywords": [
+        "crosswork assurance",
+        "crossworks assurance",
+        "provider connectivity assurance",
+        "pca",
+        "accedian",
+        "skylight",
+        "hec",
+        "http event collector",
+        "alert export",
+        "service assurance",
+        "sla monitoring",
+        "synthetic testing",
+        "itsi"
+      ],
+      "learn_more_url": "https://docs.crossworkassurance.cisco.com/docs/splunk-alert-and-metric-integration",
+      "manual_gap_reason": "",
+      "normalized_search_terms": [
+        "cisco crosswork assurance",
+        "provider connectivity assurance",
+        "crosswork assurance",
+        "crossworks assurance",
+        "pca",
+        "accedian",
+        "skylight",
+        "hec",
+        "http event collector",
+        "alert export",
+        "service assurance",
+        "sla monitoring",
+        "synthetic testing",
+        "itsi"
+      ],
+      "notes": "Alert export only. No TA or ITSI content is installed. Direct worker export to Splunk Cloud is unavailable.",
+      "optional_non_secret_keys": [],
+      "prereq_apps": [],
+      "prereq_labels": [],
+      "primary_skill": "splunk-hec-service-setup",
+      "required_non_secret_keys": [],
+      "required_secret_keys": [],
+      "route": {
+        "handoff": "Render a dedicated Splunk Enterprise HEC input for cisco:crossworkassurance. Follow skills/cisco-product-setup/reference.md to configure alert policies in Crosswork and verify a matching event.",
+        "sourcetypes": [
+          "cisco:crossworkassurance"
+        ],
+        "workflow_scripts": [
+          "skills/splunk-hec-service-setup/scripts/setup.sh",
+          "skills/splunk-hec-service-setup/scripts/validate.sh"
+        ]
+      },
+      "route_type": "workflow_handoff",
+      "search_terms": [
+        "cisco_crosswork_assurance",
+        "cisco crosswork assurance",
+        "Cisco Crosswork Assurance",
+        "Provider Connectivity Assurance",
+        "crosswork assurance",
+        "crossworks assurance",
+        "provider connectivity assurance",
+        "pca",
+        "accedian",
+        "skylight",
+        "hec",
+        "http event collector",
+        "alert export",
+        "service assurance",
+        "sla monitoring",
+        "synthetic testing",
+        "itsi"
+      ],
+      "secret_keys": [],
+      "sourcetypes": [
+        "cisco:crossworkassurance"
+      ],
+      "status": "active",
+      "subcategory": "infrastructure_monitoring",
+      "template_checks": {},
+      "template_paths": [
+        "skills/splunk-hec-service-setup/template.example"
+      ],
+      "value_proposition": "Correlate network and service performance alerts with other Splunk data. ITSI integration content is in development."
+    },
+    {
+      "accepted_non_secret_keys": [],
+      "addon": "",
+      "addon_label": "",
+      "addon_uid": "",
+      "aliases": [
         "Cisco NSO",
         "Tail-f NCS"
       ],
@@ -2649,12 +2781,13 @@
       "sourcetypes": [
         "cisco:cybervision:activities",
         "cisco:cybervision:components",
+        "cisco:cybervision:custom",
+        "cisco:cybervision:custom:*",
         "cisco:cybervision:devices",
         "cisco:cybervision:events",
         "cisco:cybervision:flows",
         "cisco:cybervision:syslog",
-        "cisco:cybervision:vulnerabilities",
-        "cisco:cybervision:custom:*"
+        "cisco:cybervision:vulnerabilities"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -3976,11 +4109,21 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:ise",
         "cisco:ise:analytics",
         "cisco:ise:analytics:applications",
         "cisco:ise:analytics:fullreport",
         "cisco:ise:analytics:hardware",
         "cisco:ise:analytics:registry",
+        "cisco:ise:custom",
+        "cisco:ise:custom:*",
+        "cisco:ise:dataconnect",
+        "cisco:ise:endpoint_context",
+        "cisco:ise:ers",
+        "cisco:ise:guest",
+        "cisco:ise:monitoring",
+        "cisco:ise:policy",
+        "cisco:ise:pxgrid",
         "cisco:ise:radius:authz:policy",
         "cisco:ise:radius:policyset",
         "cisco:ise:securitygroups",
@@ -3988,7 +4131,8 @@
         "cisco:ise:syslog",
         "cisco:ise:tacacs:authz:policy",
         "cisco:ise:tacacs:policyset",
-        "cisco:ise:custom:*"
+        "cisco:ise:threat",
+        "cisco:ise:vulnerability"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -4289,6 +4433,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -4750,19 +4895,21 @@
     },
     {
       "accepted_non_secret_keys": [],
-      "addon": "",
-      "addon_label": "",
-      "addon_uid": "",
+      "addon": "cisco_dc_networking_app_for_splunk",
+      "addon_label": "Cisco DC Networking",
+      "addon_uid": "7777",
       "aliases": [],
       "app_viz": "",
       "app_viz_2": "",
       "app_viz_label": "",
       "app_viz_uid": "",
-      "automation_state": "unsupported_roadmap",
+      "automation_state": "partial",
       "category": "networking",
       "companion_skills": [],
       "conditional_required_secret_rules": [],
-      "dashboards": [],
+      "dashboards": [
+        "mds_san_command_center"
+      ],
       "description": "MDS 9000 series multilayer SAN directors and fabric switches providing Fibre Channel, FCoE, and FCIP-based storage networking for enterprise data centers \u2014 with analytics, encryption, and slow-drain detection for mission-critical storage fabrics.",
       "display_name": "Cisco MDS Storage Networking",
       "id": "cisco_mds_switches",
@@ -4778,7 +4925,7 @@
         "nexus one"
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/cloud-networking-switches/storage-area-networking/index.html",
-      "manual_gap_reason": "This product is a roadmap / coverage-gap item in the SCAN catalog.",
+      "manual_gap_reason": "",
       "normalized_search_terms": [
         "cisco mds switches",
         "cisco mds storage networking",
@@ -4789,17 +4936,31 @@
         "fcoe",
         "storage networking",
         "fabric switch",
-        "nexus one"
+        "nexus one",
+        "cisco dc networking app for splunk",
+        "cisco dc networking"
       ],
-      "notes": "",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure MDS SAN. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account.",
       "optional_non_secret_keys": [],
       "prereq_apps": [],
       "prereq_labels": [],
-      "primary_skill": "",
+      "primary_skill": "cisco-dc-networking-setup",
       "required_non_secret_keys": [],
       "required_secret_keys": [],
-      "route": {},
-      "route_type": "",
+      "route": {
+        "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed MDS SAN input for Splunkbase 7777. Verify fresh events and the mds_san_command_center dashboard before acceptance.",
+        "sourcetypes": [
+          "cisco:dc:mds:alarm",
+          "cisco:dc:mds:congestion",
+          "cisco:dc:mds:custom",
+          "cisco:dc:mds:inventory",
+          "cisco:dc:mds:performance",
+          "cisco:dc:mds:san_analytics",
+          "cisco:dc:mds:syslog"
+        ],
+        "workflow_scripts": []
+      },
+      "route_type": "workflow_handoff",
       "search_terms": [
         "cisco_mds_switches",
         "cisco mds switches",
@@ -4811,15 +4972,26 @@
         "fcoe",
         "storage networking",
         "fabric switch",
-        "nexus one"
+        "nexus one",
+        "cisco_dc_networking_app_for_splunk",
+        "cisco dc networking app for splunk",
+        "Cisco DC Networking"
       ],
       "secret_keys": [],
-      "sourcetypes": [],
-      "status": "roadmap",
+      "sourcetypes": [
+        "cisco:dc:mds:alarm",
+        "cisco:dc:mds:congestion",
+        "cisco:dc:mds:custom",
+        "cisco:dc:mds:inventory",
+        "cisco:dc:mds:performance",
+        "cisco:dc:mds:san_analytics",
+        "cisco:dc:mds:syslog"
+      ],
+      "status": "active",
       "subcategory": "data_center_net",
       "template_checks": {},
       "template_paths": [],
-      "value_proposition": "Splunk integration could ingest MDS zone-change events, port-flap alerts, slow-drain analytics, and fabric-health metrics \u2014 giving storage and data-center teams real-time SAN visibility alongside compute and network telemetry."
+      "value_proposition": "Monitor MDS inventory, alarms, performance, congestion, and SAN analytics in Splunk alongside data center network telemetry."
     },
     {
       "accepted_non_secret_keys": [],
@@ -5146,11 +5318,12 @@
         "meraki:assurancealerts",
         "meraki:audit",
         "meraki:cameras",
+        "meraki:custom",
         "meraki:devices",
         "meraki:devicesavailabilities",
         "meraki:devicesavailabilitieschangehistory",
-        "meraki:devicesuplinkslossandlatency",
         "meraki:devicesuplinksaddressesbydevice",
+        "meraki:devicesuplinkslossandlatency",
         "meraki:firmwareupgrades",
         "meraki:licensescotermlicenses",
         "meraki:licensesoverview",
@@ -5171,6 +5344,13 @@
         "meraki:switches",
         "meraki:switchportsbyswitch",
         "meraki:switchportsoverview",
+        "meraki:syslog",
+        "meraki:syslog:airmarshal",
+        "meraki:syslog:events",
+        "meraki:syslog:flows",
+        "meraki:syslog:security",
+        "meraki:syslog:unknown",
+        "meraki:syslog:urls",
         "meraki:webhook",
         "meraki:webhooklogs:api",
         "meraki:wirelesscontrolleravailabilitieschangehistory",
@@ -5611,10 +5791,14 @@
         "cisco:dc:nd:advisories",
         "cisco:dc:nd:anomalies",
         "cisco:dc:nd:congestion",
+        "cisco:dc:nd:custom",
         "cisco:dc:nd:endpoints",
+        "cisco:dc:nd:fabrics",
         "cisco:dc:nd:flows",
         "cisco:dc:nd:mso",
+        "cisco:dc:nd:operational",
         "cisco:dc:nd:protocols",
+        "cisco:dc:nd:switches",
         "cisco:dc:nd:syslog"
       ],
       "status": "active",
@@ -5631,19 +5815,21 @@
     },
     {
       "accepted_non_secret_keys": [],
-      "addon": "",
-      "addon_label": "",
-      "addon_uid": "",
+      "addon": "cisco_dc_networking_app_for_splunk",
+      "addon_label": "Cisco DC Networking",
+      "addon_uid": "7777",
       "aliases": [],
       "app_viz": "",
       "app_viz_2": "",
       "app_viz_label": "",
       "app_viz_uid": "",
-      "automation_state": "unsupported_roadmap",
+      "automation_state": "partial",
       "category": "networking",
       "companion_skills": [],
       "conditional_required_secret_rules": [],
-      "dashboards": [],
+      "dashboards": [
+        "nexus_hyperfabric_command_center"
+      ],
       "description": "Cloud-managed data center networking delivered as a service \u2014 simplified operations, automated lifecycle management, and AI-driven insights for modern workloads.",
       "display_name": "Cisco Nexus HyperFabric",
       "id": "cisco_nexus_hyperfabric",
@@ -5656,24 +5842,36 @@
         "nexus one"
       ],
       "learn_more_url": "https://www.cisco.com/c/en/us/support/data-center-networking/nexus-hyperfabric/series.html",
-      "manual_gap_reason": "This product is a roadmap / coverage-gap item in the SCAN catalog.",
+      "manual_gap_reason": "",
       "normalized_search_terms": [
         "cisco nexus hyperfabric",
         "nexus hyperfabric",
         "hyperfabric",
         "cloud managed fabric",
         "dcn",
-        "nexus one"
+        "nexus one",
+        "cisco dc networking app for splunk",
+        "cisco dc networking"
       ],
-      "notes": "",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure Nexus Hyperfabric. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account.",
       "optional_non_secret_keys": [],
       "prereq_apps": [],
       "prereq_labels": [],
-      "primary_skill": "",
+      "primary_skill": "cisco-dc-networking-setup",
       "required_non_secret_keys": [],
       "required_secret_keys": [],
-      "route": {},
-      "route_type": "",
+      "route": {
+        "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed Nexus Hyperfabric input for Splunkbase 7777. Verify fresh events and the nexus_hyperfabric_command_center dashboard before acceptance.",
+        "sourcetypes": [
+          "cisco:dc:hyperfabric:audit",
+          "cisco:dc:hyperfabric:custom",
+          "cisco:dc:hyperfabric:inventory",
+          "cisco:dc:hyperfabric:notification",
+          "cisco:dc:hyperfabric:performance"
+        ],
+        "workflow_scripts": []
+      },
+      "route_type": "workflow_handoff",
       "search_terms": [
         "cisco_nexus_hyperfabric",
         "cisco nexus hyperfabric",
@@ -5682,11 +5880,20 @@
         "hyperfabric",
         "cloud managed fabric",
         "dcn",
-        "nexus one"
+        "nexus one",
+        "cisco_dc_networking_app_for_splunk",
+        "cisco dc networking app for splunk",
+        "Cisco DC Networking"
       ],
       "secret_keys": [],
-      "sourcetypes": [],
-      "status": "roadmap",
+      "sourcetypes": [
+        "cisco:dc:hyperfabric:audit",
+        "cisco:dc:hyperfabric:custom",
+        "cisco:dc:hyperfabric:inventory",
+        "cisco:dc:hyperfabric:notification",
+        "cisco:dc:hyperfabric:performance"
+      ],
+      "status": "active",
       "subcategory": "data_center_net",
       "template_checks": {},
       "template_paths": [],
@@ -5810,6 +6017,7 @@
       ],
       "sourcetypes": [
         "cisco:dc:nexus9k",
+        "cisco:dc:nexus9k:custom",
         "cisco:dc:nexus9k:dme",
         "cisco:dc:nexus9k:syslog"
       ],
@@ -9894,6 +10102,7 @@
         "password"
       ],
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -9912,13 +10121,13 @@
     }
   ],
   "scan_source": {
-    "catalog_version": "2026_08_01_2130",
+    "catalog_version": "2026_11_08_0352",
     "kind": "scan_public_catalog",
-    "minimum_scan_version": "1.0.29",
+    "minimum_scan_version": "1.0.26",
     "normalized_fixture": "scan_products.fixture.json",
-    "normalized_fixture_sha256": "fc78f41e41892cdded95a871a0b4f9749354e0131cd3f5508bb9cc96d73d06cd",
-    "retrieved_date": "2026-08-20",
-    "sha256": "a5b95860d65736f51c7d9f388e0717b5bf45a80e8f51fa2956597ba4f43a9a71",
+    "normalized_fixture_sha256": "2009e675a730dd119f28fd12357ed16b81611dce18c6e351f2b4ee378f3726b0",
+    "retrieved_date": "2026-12-15",
+    "sha256": "ab7b1f687d0427a6b30e9771cd3a8495a47e7649061cfbf9ec4100efe3e2e136",
     "url": "https://is4s.s3.amazonaws.com/scan/products.conf"
   }
 }

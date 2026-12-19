@@ -93,15 +93,12 @@ Input type prefix: `cisco_nexus_dashboard://`
 | `mso_fabric_policy` | Orchestrator | `orchestrator_arguments=fabric policy` | 300s | `cisco_nd` |
 | `mso_audit_user` | Orchestrator | `orchestrator_arguments=audit user` | 300s | `cisco_nd` |
 
-The repo-inspected app `1.2.0` still ships the `fabrics` and `switches` inputs
-and parser stanzas. However, pinned SCAN catalog `2026_08_01_2130` no longer
-advertises `cisco:dc:nd:fabrics` or `cisco:dc:nd:switches`. Keep those inputs
-version-bound: they may be enabled for a reviewed `1.2.0` deployment, but do
-not count them as current SCAN product coverage without observed event and
-dashboard evidence. The current advertised Nexus Dashboard family is:
-`cisco:dc:nd:advisories`, `cisco:dc:nd:anomalies`,
+The inspected `1.2.0` package ships `fabrics` and `switches` inputs and parser
+stanzas. SCAN `2026_11_08_0352` lists both again. Check these inputs against the
+deployed package and verify their events and dashboards. Existing families
+include `cisco:dc:nd:advisories`, `cisco:dc:nd:anomalies`,
 `cisco:dc:nd:congestion`, `cisco:dc:nd:endpoints`, `cisco:dc:nd:flows`,
-`cisco:dc:nd:mso`, `cisco:dc:nd:protocols`, and `cisco:dc:nd:syslog`, plus
+`cisco:dc:nd:mso`, `cisco:dc:nd:protocols`, `cisco:dc:nd:syslog` and
 `cisco:dc:mso:syslog`.
 
 ### Nexus Dashboard Account Configuration Fields
@@ -177,3 +174,59 @@ Configured in `local/cisco_dc_networking_app_for_splunk_settings.conf`:
 `validate.sh --completion` (alias `--strict`) makes absent accounts, enabled
 inputs, recent events, required indexes, dashboard macros, or dashboard views a
 nonzero completion failure. The no-flag form preserves warning-only diagnosis.
+
+## 2026-12-15 SCAN drift and 2.x staging handoff
+
+The [source comparison](../../docs/catalog-drift-2026-12-15.json) reports newly
+advertised coverage for five DC families. The `addon_uid` observed for both
+new product families is `7777`; the reviewed/default package pin remains
+`1.2.2`. Do not advance the pin or enable any of these additions in a live
+environment from this reference alone. The [package audit](../../docs/cisco-package-review-network-dc-2026-11-16.md) found Cisco DC
+Networking 2.0.0 (Splunkbase app `7777`) to be a Beta major migration; stage it
+on a test search tier, preserve existing indexes/accounts, and collect direct
+event and dashboard evidence before cutover. The current wrappers configure
+only the 1.x ACI, Nexus Dashboard, and Nexus 9K contract.
+
+### Drift inventory (tokens and dashboard IDs are verbatim)
+
+| SCAN product | Added sourcetypes (verbatim) | Observed dashboard ID | Automation status |
+|---|---|---|---|
+| `cisco_aci` (ACI) | `cisco:dc:aci:custom` | — | Partial: existing ACI account/input automation remains available; the new custom family requires a staged 2.x input review. |
+| `cisco_nexus` (Nexus 9K) | `cisco:dc:nexus9k:custom` | — | Partial: existing Nexus 9K account/input automation remains available; the new custom family requires a staged 2.x input review. |
+| `cisco_nexus_dashboard` (Nexus Dashboard) | `cisco:dc:nd:custom`, `cisco:dc:nd:fabrics`, `cisco:dc:nd:operational`, `cisco:dc:nd:switches` | — | Partial: use the reviewed ND workflow; treat the added families as version-bound until observed events and dashboard searches are proven. |
+| `cisco_mds_switches` (MDS) | `cisco:dc:mds:alarm`, `cisco:dc:mds:congestion`, `cisco:dc:mds:custom`, `cisco:dc:mds:inventory`, `cisco:dc:mds:performance`, `cisco:dc:mds:san_analytics`, `cisco:dc:mds:syslog` | `mds_san_command_center` | Partial handoff only: MDS/SAN account/input fields are not accepted by `configure_account.sh`; no live enablement is claimed. |
+| `cisco_nexus_hyperfabric` (Hyperfabric) | `cisco:dc:hyperfabric:audit`, `cisco:dc:hyperfabric:custom`, `cisco:dc:hyperfabric:inventory`, `cisco:dc:hyperfabric:notification`, `cisco:dc:hyperfabric:performance` | `nexus_hyperfabric_command_center` | Partial handoff only: 2.x requires bearer-token authentication (`hyperfabric_bearer_token`), which current automation does not accept; no live enablement is claimed. |
+
+### Operator procedure for the added families
+
+1. **Freeze and inventory.** Keep `1.2.2` as the selected pin. Record the
+   target Splunk version, deployment topology, existing `cisco_aci`,
+   `cisco_nd`, and `cisco_nexus_9k` indexes/macros, and the package SHA from
+   the package-audit record. Do not replace an existing package in place.
+2. **Render a test plan.** On a test search tier, inspect the candidate 2.x
+   `README/inputs.conf.spec`, `default/inputs.conf`, parser/sourcetype
+   definitions, and shipped views. Map each verbatim token above to its exact
+   input stanza, account fields, index, interval, and dashboard base search.
+   The existing scripts may be used for read-only help/dry-run inspection;
+   they must not be reported as configuring a new family.
+3. **Use existing automation only where its contract matches.** For ACI,
+   Nexus 9K, and the pre-existing ND inputs, use the documented account,
+   index, macro, enable, and validation workflow. For `cisco:dc:aci:custom`,
+   `cisco:dc:nexus9k:custom`, and ND custom or operational data,
+   inspect the candidate input definitions before mapping them. Check fabrics
+   and switches against the existing package first.
+4. **Hand off MDS and Hyperfabric.** An operator with the vendor package and
+   target access must supply the MDS/SAN account details and map the MDS
+   tokens, or supply a Hyperfabric bearer token through the approved secret
+   file mechanism and map the Hyperfabric tokens. Do not put credentials in
+   chat, command arguments, or this file. Until those mappings are reviewed,
+   leave the inputs disabled and record the handoff as incomplete.
+5. **Validate before any cutover.** For every enabled test input, prove recent
+   events by exact sourcetype, correct index, and expected fields. Open the
+   shipped dashboard by its exact ID where present (`mds_san_command_center`
+   or `nexus_hyperfabric_command_center`) and prove its searches return data;
+   a visible view without data is not completion. Capture the evidence and
+   obtain explicit migration approval before considering a 2.x pin advance.
+
+This section is a planning and handoff contract, not authorization to install,
+enable, restart, or otherwise mutate Splunk or Cisco systems.

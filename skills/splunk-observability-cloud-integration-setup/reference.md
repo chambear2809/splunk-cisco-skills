@@ -195,3 +195,29 @@ See [references/coverage.md](references/coverage.md) for the full per-section
 support boundary matrix and [references/error-catalog.md](references/error-catalog.md)
 for the catalog of known errors and the exact next-step commands the skill
 emits in response.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Infrastructure Monitoring Add-on (5247)
+
+Reviewed pin `1.3.2` · Inspected listing `1.3.2` · `splunk_ta_sim`
+
+Input stanzas observed in defaults or specs, including internal tasks: `sim_modular_input`.
+
+Shipped views and panels, including setup screens: `configuration`, `sim_command_health_check`, `sim_modular_input_health_check`, `welcome`.
+
+Check the selected realm and organization. Validate modular input freshness and search command health separately.
+
+### Splunk Synthetic Monitoring Add-on (5608)
+
+Reviewed pin `1.1.0` · Inspected listing `1.1.0` · `sa_ssm`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+Shipped views and panels, including setup screens: `api_check_detail`, `benchmark_check_detail`, `check_detail`, `configuration`, `content_check_detail`, `http_check_detail`, `improve`, `kpi_browser`, `kpi_comparison`, `page_avgs`, `policy_configs`, `scores`, `welcome`.
+
+Compare a known synthetic check run and location to the detail view. Verify the upstream feed and search scope first.

@@ -97,7 +97,7 @@ wrapper reads the actual installed version before any REST mutation and refuses
 an unverified selection unless `--accept-unsupported-platform` is backed by
 documented vendor approval for the exact package and stack; the override is not
 compatibility certification. The guard applies on Enterprise 10.6 as well as
-Cloud 10.5 and checks that the companion TA is the reviewed `3.2.44` before
+Cloud 10.5 and checks that the companion TA is the latest `4.0.80` before
 changing dashboard macros or acceleration.
 The shared installer enforces the required Cisco Catalyst Add-on dependency and
 installs `TA_cisco_catalyst` (Splunkbase ID `7538`) first when it is missing,

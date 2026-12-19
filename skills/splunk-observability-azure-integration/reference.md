@@ -235,3 +235,21 @@ resource ra 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 | `namedToken` changed | ForceNew: integration recreated | Expected; old integration stops flowing data immediately |
 | `AZURE_US_GOVERNMENT` + wrong realm | Realm must be a GovCloud realm | Contact Splunk for GovCloud org |
 | Rate limited | Poll rate too fast | Increase `poll_rate_seconds` (300+ recommended) |
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Microsoft Cloud Services (3110)
+
+Reviewed pin `6.3.5` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
+
+Related workflow: [splunk-microsoft-cloud-setup](../splunk-microsoft-cloud-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `mscs_azure_audit`, `mscs_azure_consumption`, `mscs_azure_event_hub`, `mscs_azure_kql`, `mscs_azure_metrics`, `mscs_azure_resource`, `mscs_storage_blob`, `mscs_storage_table`.
+
+Shipped views and panels, including setup screens: `configuration`, `error_details`, `health_overview`, `inputs`, `resource_utilization`, `warning_details`.
+
+Check each selected tenant and subscription. Confirm Event Hub consumer group ownership and checkpoint progress independently of storage and API feeds.

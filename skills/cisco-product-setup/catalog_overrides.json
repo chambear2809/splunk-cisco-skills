@@ -472,6 +472,34 @@
     "cisco_nexus_dashboard": {
       "route_type": "dc_networking",
       "account_type": "nd"
+    },
+    "cisco_crosswork_assurance": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "splunk-hec-service-setup",
+      "workflow_scripts": [
+        "skills/splunk-hec-service-setup/scripts/setup.sh",
+        "skills/splunk-hec-service-setup/scripts/validate.sh"
+      ],
+      "template_paths": [
+        "skills/splunk-hec-service-setup/template.example"
+      ],
+      "handoff": "Render a dedicated Splunk Enterprise HEC input for cisco:crossworkassurance. Follow skills/cisco-product-setup/reference.md to configure alert policies in Crosswork and verify a matching event.",
+      "notes": "Alert export only. No TA or ITSI content is installed. Direct worker export to Splunk Cloud is unavailable."
+    },
+    "cisco_mds_switches": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-dc-networking-setup",
+      "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed MDS SAN input for Splunkbase 7777. Verify fresh events and the mds_san_command_center dashboard before acceptance.",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure MDS SAN. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account."
+    },
+    "cisco_nexus_hyperfabric": {
+      "automation_state": "partial",
+      "route_type": "workflow_handoff",
+      "primary_skill": "cisco-dc-networking-setup",
+      "handoff": "Follow skills/cisco-dc-networking-setup/reference.md to stage a separately reviewed Nexus Hyperfabric input for Splunkbase 7777. Verify fresh events and the nexus_hyperfabric_command_center dashboard before acceptance.",
+      "notes": "The pinned DC Networking 1.2.2 workflow cannot configure Nexus Hyperfabric. Do not substitute an ACI, Nexus 9K or Nexus Dashboard account."
     }
   }
 }

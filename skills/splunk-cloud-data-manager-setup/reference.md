@@ -79,3 +79,16 @@ Every render must emit:
 - `apply-plan.json` with no secrets and no unsupported Data Manager API or
   Terraform resource claims.
 - Provider runbooks and scripts that use placeholders and file paths only.
+
+## CrowdStrike FDR collection choice
+
+The [separate FDR add-on](../../docs/splunkbase-alternate-handoffs-2026-12-19.md)
+5579 version 3.2.0 owns inputs. Assign one collection owner per feed. Do not
+point Data Manager and the TA at the same queue. For an existing TA deployment,
+review the selected S3 and consumer path (`fdr_s3bucket_monitor_service`,
+`simple_consumer_input`, `sqs_based_manager`, `managed_consumer_input`)
+separately from inventory (`inventory_sync_service`,
+`device_api_inventory_sync_service`). Verify queue progress and reconcile a
+recent event ID and sensor identity with the source. Confirm the packaged
+`dashboard` searches use the target indexes and return events. The `inputs`
+and `configuration` screens alone do not establish successful ingest.

@@ -323,6 +323,9 @@ def test_reviewed_releases_have_explicit_mcp_product_boundary_rules() -> None:
     assert {
         "ai_assistant_beta",
         "global_dashboards",
+        "alert_history",
+        "dashboard_access",
+        "distributed_tracing_ga",
         "generic_alert_webhooks",
         "experiment_groups_playgrounds_ci",
         "large_dataset_batched_experiments",
@@ -360,15 +363,15 @@ def test_reviewed_releases_have_explicit_mcp_product_boundary_rules() -> None:
 def test_product_audit_fails_on_a_newer_unreviewed_release() -> None:
     audit = load_script(AUDIT, "galileo_mcp_product_audit_future_release")
     matrix = (SKILL_DIR / "references/product-gap-matrix.md").read_text(encoding="utf-8")
-    docs = f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-12">'
+    docs = f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-25">'
 
     failures = audit.missing_coverage(docs, matrix)
 
     assert {
         "id": "unreviewed_release",
         "reason": "newer_release_note_detected",
-        "latest_documented_release": "2026-11-12",
-        "latest_reviewed_release": "2026-11-11",
+        "latest_documented_release": "2026-11-25",
+        "latest_reviewed_release": "2026-11-24",
     } in failures
 
 
@@ -376,7 +379,7 @@ def test_product_audit_json_cli_exits_nonzero_on_drift(tmp_path: Path) -> None:
     audit = load_script(AUDIT, "galileo_mcp_product_audit_json_exit")
     docs_path = tmp_path / "llms-full.txt"
     docs_path.write_text(
-        f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-12">',
+        f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-25">',
         encoding="utf-8",
     )
 
@@ -408,7 +411,7 @@ def test_product_audit_detects_release_present_only_in_new_era_index(
     new_era_path = tmp_path / "new-era-llms-full.txt"
     legacy_path.write_text(audit.FALLBACK_DOCS_INDEX, encoding="utf-8")
     new_era_path.write_text(
-        f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-12">',
+        f'{audit.FALLBACK_DOCS_INDEX}\n<Update label="2026-11-25">',
         encoding="utf-8",
     )
 
@@ -432,22 +435,22 @@ def test_product_audit_detects_release_present_only_in_new_era_index(
 
     assert result.returncode == 2
     report = json.loads(result.stdout)
-    assert report["latest_documented_release"] == "2026-11-12"
+    assert report["latest_documented_release"] == "2026-11-25"
     assert report["docs_sources"] == {
         "legacy": {
-            "latest_documented_release": "2026-11-11",
+            "latest_documented_release": "2026-11-24",
             "source": str(legacy_path),
         },
         "new_era": {
-            "latest_documented_release": "2026-11-12",
+            "latest_documented_release": "2026-11-25",
             "source": str(new_era_path),
         },
     }
     assert {
         "id": "unreviewed_release",
         "reason": "newer_release_note_detected",
-        "latest_documented_release": "2026-11-12",
-        "latest_reviewed_release": "2026-11-11",
+        "latest_documented_release": "2026-11-25",
+        "latest_reviewed_release": "2026-11-24",
     } in report["missing_coverage"]
 
 
@@ -486,7 +489,7 @@ def test_product_audit_checks_release_markup_in_each_docs_epoch(tmp_path: Path) 
         "reason": "release_note_date_markup_not_found",
         "docs_epoch": "new_era",
         "docs_source": str(new_era_path),
-        "latest_reviewed_release": "2026-11-11",
+        "latest_reviewed_release": "2026-11-24",
     } in report["missing_coverage"]
 
 
@@ -500,7 +503,7 @@ def test_product_audit_fails_when_release_date_markup_disappears() -> None:
     assert {
         "id": "release_label_not_found",
         "reason": "release_note_date_markup_not_found",
-        "latest_reviewed_release": "2026-11-11",
+        "latest_reviewed_release": "2026-11-24",
     } in failures
 
 

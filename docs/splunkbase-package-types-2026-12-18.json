@@ -1,0 +1,486 @@
+{
+  "review_date": "2026-12-18",
+  "source": "https://splunkbase.splunk.com/api/v2/apps/{id}",
+  "entries": [
+    {
+      "splunkbase_id": "263",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "742",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "833",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1143",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "1620",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1621",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1724",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "1747",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1761",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1809",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "1841",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "1876",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1910",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "1928",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2648",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2679",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2680",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2686",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2729",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2731",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2758",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2770",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2772",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2790",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2848",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2881",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2882",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2883",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2884",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2890",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "2891",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2897",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "2911",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2934",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2958",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2965",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "2966",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3088",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3110",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3135",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3172",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3185",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3186",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3215",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3225",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3258",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3411",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "3412",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3418",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3435",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "3449",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3471",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "3546",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "3549",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "4055",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "4147",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "4240",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "4603",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "4607",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "4882",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "4886",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "4992",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "5089",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5160",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5210",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5234",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5238",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5247",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5391",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "5478",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5556",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5558",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "5580",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5608",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5615",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5616",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5663",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5709",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "5863",
+      "app_type": "connector"
+    },
+    {
+      "splunkbase_id": "6149",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6150",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6151",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6152",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6153",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6154",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6207",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6254",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6332",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6361",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "6415",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "6553",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6785",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6841",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6843",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "6872",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "6999",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7000",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7095",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7125",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7180",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7214",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7245",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7404",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7416",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7417",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7538",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7539",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7557",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7569",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7719",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7777",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "7828",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "7931",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "8133",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "8365",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "8485",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "8566",
+      "app_type": "app"
+    },
+    {
+      "splunkbase_id": "8698",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "8699",
+      "app_type": "addon"
+    },
+    {
+      "splunkbase_id": "8704",
+      "app_type": "addon"
+    }
+  ]
+}

@@ -15,9 +15,9 @@ def test_setup_covers_current_parameter_complete_inputs_and_intervals() -> None:
 
     expected_inputs = {
         "cisco_catalyst_dnac_clienthealth": "300",
-        "cisco_catalyst_dnac_devicehealth": "300",
+        "cisco_catalyst_dnac_devicehealth": "900",
         "cisco_catalyst_dnac_compliance": "900",
-        "cisco_catalyst_dnac_issue": "300",
+        "cisco_catalyst_dnac_issue": "1800",
         "cisco_catalyst_dnac_networkhealth": "300",
         "cisco_catalyst_dnac_securityadvisory": "3600",
         "cisco_catalyst_dnac_swim": "3600",
@@ -45,7 +45,7 @@ def test_setup_covers_current_parameter_complete_inputs_and_intervals() -> None:
     assert "utd_health,link_health,sse_tunnel_health" in setup
     assert "site_health,tunnel_health,sse_tunnels" in setup
     assert 'ta_handler_available "data/inputs/${optional_type}"' in setup
-    assert "the installed TA does not expose this 3.2.44 source-contract handler" in setup
+    assert "the installed TA does not expose this 4.0.80 source-contract handler" in setup
 
 
 def test_setup_does_not_guess_environment_specific_input_parameters() -> None:
@@ -136,7 +136,10 @@ def test_mcp_tools_cover_structured_health_and_current_device_fields() -> None:
     assert "cisco:sdwan:custom:device_bfd_summary" in bfd
     assert "cisco:sdwan:custom:device_bfd_synced_sessions" in bfd
     assert "cisco:sdwan:custom:device_bfd_history" in bfd
-    assert "target_device_id" in bfd
+    assert 'sourcetype="cisco:sdwan:custom"' in bfd
+    for path in ("summary", "synced/sessions", "history"):
+        assert f'"/dataservice/device/bfd/{path}"' in bfd
+    assert "by sourcetype target_device_id endpoint_path" in bfd
     syslog = tools["cisco_catalyst:sdwan_syslog_status"]["spl"]
     assert "cisco:firewall:logs" in syslog
     assert "cisco:sdwan:utd:logs" in syslog
@@ -155,16 +158,39 @@ def test_docs_record_current_ta_source_contract_without_overstating_package_evid
     skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
     reference = (SKILL_ROOT / "reference.md").read_text(encoding="utf-8")
 
-    # Keep the reviewed pair distinct from the newer inspected listing default.
-    assert "both `3.2.44`" in skill
-    assert "`4.0.60`" in skill
-    assert "downloaded and inspected" in skill
-    assert "29 modular input types" in reference
+    registry = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())
+    app = next(a for a in registry["apps"] if a["app_name"] == "TA_cisco_catalyst")
+    text = " ".join(skill.split())
+    assert app["latest_verified_version"] == "4.0.80"
+    assert f"installer verified pin remain `{app['latest_verified_version']}`" in text
+    assert "44 disabled input stanzas" in reference
+    assert "`4.0.60`" in text and "43-input contract" in text
+    assert "downloaded and inspected" in text
+    assert app["latest_release_version"] == "4.0.80"
+    assert f"version `{app['latest_release_version']}`, 44 input stanzas" in text
+    assert "onboarding workflow and dashboard" in text
 
-    # Closing that gap must not turn into overstated evidence: the one surviving
-    # package gap still has to be recorded rather than silently dropped.
-    assert "no public release through `3.2.44` ships" in skill
-    assert "IOS-XE CLI" in skill
+    # Limit the missing-handler claim to the packages actually inspected.
+    assert "4.0.80 package lacks the IOS-XE CLI account and input handlers" in text
+    assert "stop the Beta CLI workflow when they are absent" in text
+
+
+def test_reference_records_the_inspected_4x_input_inventory_and_installer_pin() -> None:
+    reference = (SKILL_ROOT / "reference.md").read_text(encoding="utf-8")
+    for input_name in (
+        "cisco_catalyst_dnac_sitehealth",
+        "cisco_catalyst_dnac_interface_stats",
+        "cisco_catalyst_sdwan_insecure_config",
+        "cisco_catalyst_sdwan_realtime",
+        "cisco_catalyst_ise_endpoint_context",
+        "cisco_catalyst_ise_pxgrid",
+        "cisco_catalyst_ise_data_connect",
+    ):
+        assert input_name in reference
+    assert "44 disabled input stanzas" in reference
+    assert "06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41" in reference
+    assert "Reviewed pin `4.0.80`" in reference
+    assert "Inspected listing `4.0.80`" in reference
 
 
 def test_docs_cover_sdwan_device_scope_and_bfd_example() -> None:

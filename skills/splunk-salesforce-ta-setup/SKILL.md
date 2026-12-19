@@ -84,18 +84,13 @@ hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
 Render-first automation for `Splunk_TA_salesforce` (Splunkbase `3549`, verified
-`7.0.0`). The renderer emits reviewable object/event-log inputs, an OAuth or
+`7.0.2`). The renderer emits reviewable object/event-log inputs, an OAuth or
 connected-app account runbook, install commands, metadata, and validation SPL.
 It never handles Salesforce secret values.
 
 ## Package Verification Boundary
 
-The package-derived baseline is `7.0.0`, the current public release, which
-advertises Splunk 10.5. Both `6.0.2` and `7.0.0` were unpacked and diffed here,
-and the rendered templates follow `7.0.0`, so the shared installer's default pin
-needs no review override. When Splunkbase publishes a newer release, re-check
-its input schema, REST handlers, source types, and shipped views before
-advancing the pin.
+The selected release is `7.0.2`, which advertises Splunk 10.5. Its input schema, REST handlers, source types, and shipped views were inspected.
 
 ## Workflow
 

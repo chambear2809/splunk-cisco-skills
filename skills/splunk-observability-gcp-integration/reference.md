@@ -300,3 +300,23 @@ or gcloud pool/provider scripts.
 | WIF auth failure | Missing, modified, malformed, insecure, or stale generated config | Download a fresh official `gcp_wif_config.json`, keep it unchanged with mode 600, and re-apply |
 | `use_metric_source_project_for_quota` 403 | Missing `roles/serviceusage.serviceUsageConsumer` | Add the role or set the flag to false |
 | Custom metric not appearing | Not in `customMetricTypeDomains` | Add the metric type prefix |
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for Google Cloud Platform (3088)
+
+Reviewed pin `5.2.0` · Inspected listing `5.2.0` · `Splunk_TA_google-cloudplatform`
+
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
+
+Related workflow: [splunk-gcp-ta-setup](../splunk-gcp-ta-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `google_cloud_billing`, `google_cloud_bucket_metadata`, `google_cloud_monitor`, `google_cloud_pubsub`, `google_cloud_pubsub_based_bucket`, `google_cloud_pubsub_lite`, `google_cloud_resource_metadata`, `google_cloud_resource_metadata_cloud_storage`, `google_cloud_resource_metadata_kubernetes`, `google_cloud_resource_metadata_vpc_access`, `script`.
+
+Shipped views and panels, including setup screens: `configuration`, `inputs`.
+
+Reconcile each selected project and subscription with a known record. Check subscriber backlog and checkpoint progress for message feeds.

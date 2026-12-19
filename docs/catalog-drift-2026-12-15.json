@@ -1,0 +1,501 @@
+{
+  "review_date": "2026-12-15",
+  "baseline": "4b6e089b plus local Catalyst listing and skill changes",
+  "splunkbase_listing_changes": [
+    {
+      "id": "263",
+      "app": "SplunkEnterpriseSecuritySuite",
+      "previous_listing": "8.8.0",
+      "current_listing": "8.9.0",
+      "selected_pin": "8.5.1"
+    },
+    {
+      "id": "833",
+      "app": "Splunk_TA_nix",
+      "previous_listing": "10.3.4",
+      "current_listing": "10.4.0",
+      "selected_pin": "10.3.3"
+    },
+    {
+      "id": "1143",
+      "app": "SplunkPCIComplianceSuite",
+      "previous_listing": "8.8.0",
+      "current_listing": "8.9.0",
+      "selected_pin": "8.6.1"
+    },
+    {
+      "id": "1621",
+      "app": "Splunk_SA_CIM",
+      "previous_listing": "8.8.0",
+      "current_listing": "8.9.0",
+      "selected_pin": "8.5.0"
+    },
+    {
+      "id": "1809",
+      "app": "splunk_app_stream",
+      "previous_listing": "8.1.7",
+      "current_listing": "8.1.8",
+      "selected_pin": "8.1.6"
+    },
+    {
+      "id": "2686",
+      "app": "splunk_app_db_connect",
+      "previous_listing": "4.3.0",
+      "current_listing": "4.4.0",
+      "selected_pin": "4.3.0"
+    },
+    {
+      "id": "2772",
+      "app": "Splunk_TA_symantec-ep",
+      "previous_listing": "4.0.1",
+      "current_listing": "4.1.0",
+      "selected_pin": "4.0.1"
+    },
+    {
+      "id": "2881",
+      "app": "Splunk_SA_Scientific_Python_darwin_x86_64",
+      "previous_listing": "4.3.4",
+      "current_listing": "4.3.6",
+      "selected_pin": "4.3.4"
+    },
+    {
+      "id": "2882",
+      "app": "Splunk_SA_Scientific_Python_linux_x86_64",
+      "previous_listing": "4.3.5",
+      "current_listing": "4.3.6",
+      "selected_pin": "4.3.4"
+    },
+    {
+      "id": "2883",
+      "app": "Splunk_SA_Scientific_Python_windows_x86_64",
+      "previous_listing": "4.3.5",
+      "current_listing": "4.3.6",
+      "selected_pin": "4.3.4"
+    },
+    {
+      "id": "2890",
+      "app": "Splunk_ML_Toolkit",
+      "previous_listing": "6.2.0",
+      "current_listing": "6.3.0",
+      "selected_pin": "6.0.2"
+    },
+    {
+      "id": "2897",
+      "app": "SplunkPCIComplianceSuite_ES",
+      "previous_listing": "8.8.0",
+      "current_listing": "8.9.0",
+      "selected_pin": "8.6.1"
+    },
+    {
+      "id": "3110",
+      "app": "Splunk_TA_microsoft-cloudservices",
+      "previous_listing": "6.3.3",
+      "current_listing": "6.3.4",
+      "selected_pin": "6.3.1"
+    },
+    {
+      "id": "3411",
+      "app": "phantom",
+      "previous_listing": "8.8.0",
+      "current_listing": "8.8.1",
+      "selected_pin": "8.7.0"
+    },
+    {
+      "id": "3449",
+      "app": "DA-ESS-ContentUpdate",
+      "previous_listing": "6.10.0",
+      "current_listing": "6.12.0",
+      "selected_pin": "6.4.0"
+    },
+    {
+      "id": "3471",
+      "app": "Splunk_TA_AppDynamics",
+      "previous_listing": "3.3.0",
+      "current_listing": "3.3.1",
+      "selected_pin": "3.3.0"
+    },
+    {
+      "id": "4055",
+      "app": "splunk_ta_o365",
+      "previous_listing": "6.1.1",
+      "current_listing": "6.1.2",
+      "selected_pin": "6.1.0"
+    },
+    {
+      "id": "4607",
+      "app": "mltk-container",
+      "previous_listing": "5.2.4",
+      "current_listing": "5.2.5",
+      "selected_pin": "5.2.4"
+    },
+    {
+      "id": "5238",
+      "app": "Splunk_TA_stream",
+      "previous_listing": "8.1.7",
+      "current_listing": "8.1.8",
+      "selected_pin": "8.1.6"
+    },
+    {
+      "id": "5247",
+      "app": "Splunk_TA_sim",
+      "previous_listing": "1.3.1",
+      "current_listing": "1.3.2",
+      "selected_pin": "1.3.1"
+    },
+    {
+      "id": "5478",
+      "app": "Splunk_TA_checkpoint_log_exporter",
+      "previous_listing": "1.2.0",
+      "current_listing": "1.2.1",
+      "selected_pin": "1.2.0"
+    },
+    {
+      "id": "5558",
+      "app": "cisco-cloud-security",
+      "previous_listing": "1.0.60",
+      "current_listing": "1.0.61",
+      "selected_pin": "1.0.60"
+    },
+    {
+      "id": "5580",
+      "app": "Splunk_TA_cisco_meraki",
+      "previous_listing": "3.5.0",
+      "current_listing": "3.5.10",
+      "selected_pin": "3.5.0"
+    },
+    {
+      "id": "5709",
+      "app": "Splunk_TA_microsoft_sysmon",
+      "previous_listing": "5.0.1",
+      "current_listing": "5.0.2",
+      "selected_pin": "5.0.1"
+    },
+    {
+      "id": "6254",
+      "app": "Splunk_TA_github",
+      "previous_listing": "4.0.1",
+      "current_listing": "4.0.2",
+      "selected_pin": "4.0.0"
+    },
+    {
+      "id": "6553",
+      "app": "Splunk_TA_okta_identity_cloud",
+      "previous_listing": "5.1.0",
+      "current_listing": "5.1.1",
+      "selected_pin": "5.1.0"
+    },
+    {
+      "id": "6785",
+      "app": "Splunk_SA_Scientific_Python_darwin_arm64",
+      "previous_listing": "4.3.5",
+      "current_listing": "4.3.6",
+      "selected_pin": "4.3.4"
+    },
+    {
+      "id": "7125",
+      "app": "Splunk_TA_otel",
+      "previous_listing": "0.164.0",
+      "current_listing": "0.166.0",
+      "selected_pin": "0.158.0"
+    },
+    {
+      "id": "7245",
+      "app": "Splunk_AI_Assistant_Cloud",
+      "previous_listing": "2.3.6",
+      "current_listing": "2.4.1",
+      "selected_pin": "2.2.0"
+    },
+    {
+      "id": "7404",
+      "app": "CiscoSecurityCloud",
+      "previous_listing": "4.1.3",
+      "current_listing": "4.2.0",
+      "selected_pin": "3.6.10"
+    },
+    {
+      "id": "7557",
+      "app": "Splunk_TA_Talos_Intelligence",
+      "previous_listing": "1.0.3",
+      "current_listing": "1.0.4",
+      "selected_pin": "1.0.3"
+    },
+    {
+      "id": "7777",
+      "app": "cisco_dc_networking_app_for_splunk",
+      "previous_listing": "2.0.0",
+      "current_listing": "2.0.10",
+      "selected_pin": "1.2.2"
+    },
+    {
+      "id": "7828",
+      "app": "Splunk_TA_Cisco_Intersight",
+      "previous_listing": "3.2.2",
+      "current_listing": "3.3.1",
+      "selected_pin": "3.1.1"
+    },
+    {
+      "id": "7931",
+      "app": "Splunk_MCP_Server",
+      "previous_listing": "2.1.0",
+      "current_listing": "2.2.0",
+      "selected_pin": "1.3.1"
+    },
+    {
+      "id": "8365",
+      "app": "ta_cisco_webex_add_on_for_splunk",
+      "previous_listing": "1.4.3",
+      "current_listing": "1.6.1",
+      "selected_pin": "1.4.3"
+    },
+    {
+      "id": "8566",
+      "app": "splunk-cisco-app-navigator",
+      "previous_listing": "1.0.50",
+      "current_listing": "1.0.60",
+      "selected_pin": "1.0.30"
+    },
+    {
+      "id": "8698",
+      "app": "Splunk_TA_otel_linux_x86_64",
+      "previous_listing": "0.164.0",
+      "current_listing": "0.166.0",
+      "selected_pin": "0.158.0"
+    },
+    {
+      "id": "8699",
+      "app": "Splunk_TA_otel_windows_x86_64",
+      "previous_listing": "0.164.0",
+      "current_listing": "0.166.0",
+      "selected_pin": "0.158.0"
+    },
+    {
+      "id": "8704",
+      "app": "splunk-connect-for-otlp",
+      "previous_listing": "0.164.0",
+      "current_listing": "0.166.0",
+      "selected_pin": "0.4.1"
+    }
+  ],
+  "scan_source": {
+    "ok": false,
+    "source_url": "https://is4s.s3.amazonaws.com/scan/products.conf",
+    "drift": {
+      "catalog_version": {
+        "pinned": "2026_08_01_2130",
+        "live": "2026_11_08_0352"
+      },
+      "minimum_scan_version": {
+        "pinned": "1.0.29",
+        "live": "1.0.26"
+      },
+      "sha256": {
+        "pinned": "a5b95860d65736f51c7d9f388e0717b5bf45a80e8f51fa2956597ba4f43a9a71",
+        "live": "ab7b1f687d0427a6b30e9771cd3a8495a47e7649061cfbf9ec4100efe3e2e136"
+      },
+      "normalized_fixture_sha256": {
+        "pinned": "fc78f41e41892cdded95a871a0b4f9749354e0131cd3f5508bb9cc96d73d06cd",
+        "live": "2009e675a730dd119f28fd12357ed16b81611dce18c6e351f2b4ee378f3726b0"
+      }
+    }
+  },
+  "scan_product_deltas": {
+    "cisco_access_points": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_aci": {
+      "added_sourcetypes": [
+        "cisco:dc:aci:custom"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_asr": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_catalyst_center": {
+      "added_sourcetypes": [
+        "cisco:catalyst:client",
+        "cisco:catalyst:clienthealth",
+        "cisco:catalyst:compliance",
+        "cisco:catalyst:devicehealth",
+        "cisco:catalyst:issue",
+        "cisco:catalyst:networkhealth",
+        "cisco:catalyst:securityadvisory",
+        "cisco:dnac:ap:position",
+        "cisco:dnac:application:inventory",
+        "cisco:dnac:compliance:report",
+        "cisco:dnac:custom",
+        "cisco:dnac:event",
+        "cisco:dnac:inventory:report",
+        "cisco:dnac:report",
+        "cisco:dnac:sitehealth"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_catalyst_sdwan": {
+      "added_sourcetypes": [
+        "cisco:firewall:logs",
+        "cisco:sdwan:access:logs",
+        "cisco:sdwan:custom",
+        "cisco:sdwan:firewall:logs",
+        "cisco:sdwan:insecureconfig",
+        "cisco:sdwan:realtime",
+        "cisco:sdwan:securityadvisory",
+        "cisco:sdwan:sytem:logs",
+        "cisco:sgacl:logs"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_catalyst_switches": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_crosswork_assurance": {
+      "status": {
+        "pinned": null,
+        "observed": "active"
+      },
+      "addon_uid": {
+        "pinned": null,
+        "observed": ""
+      },
+      "app_viz_uid": {
+        "pinned": null,
+        "observed": ""
+      },
+      "dashboards": {
+        "pinned": null,
+        "observed": []
+      },
+      "added_sourcetypes": [
+        "cisco:crossworkassurance"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_crs": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_cyber_vision": {
+      "added_sourcetypes": [
+        "cisco:cybervision:custom"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_ise": {
+      "added_sourcetypes": [
+        "cisco:ise",
+        "cisco:ise:custom",
+        "cisco:ise:dataconnect",
+        "cisco:ise:endpoint_context",
+        "cisco:ise:ers",
+        "cisco:ise:guest",
+        "cisco:ise:monitoring",
+        "cisco:ise:policy",
+        "cisco:ise:pxgrid",
+        "cisco:ise:threat",
+        "cisco:ise:vulnerability"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_isr": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_mds_switches": {
+      "status": {
+        "pinned": "roadmap",
+        "observed": "active"
+      },
+      "addon_uid": {
+        "pinned": "",
+        "observed": "7777"
+      },
+      "dashboards": {
+        "pinned": [],
+        "observed": [
+          "mds_san_command_center"
+        ]
+      },
+      "added_sourcetypes": [
+        "cisco:dc:mds:alarm",
+        "cisco:dc:mds:congestion",
+        "cisco:dc:mds:custom",
+        "cisco:dc:mds:inventory",
+        "cisco:dc:mds:performance",
+        "cisco:dc:mds:san_analytics",
+        "cisco:dc:mds:syslog"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_meraki": {
+      "added_sourcetypes": [
+        "meraki:custom",
+        "meraki:syslog",
+        "meraki:syslog:airmarshal",
+        "meraki:syslog:events",
+        "meraki:syslog:flows",
+        "meraki:syslog:security",
+        "meraki:syslog:unknown",
+        "meraki:syslog:urls"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_nexus": {
+      "added_sourcetypes": [
+        "cisco:dc:nexus9k:custom"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_nexus_dashboard": {
+      "added_sourcetypes": [
+        "cisco:dc:nd:custom",
+        "cisco:dc:nd:fabrics",
+        "cisco:dc:nd:operational",
+        "cisco:dc:nd:switches"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_nexus_hyperfabric": {
+      "status": {
+        "pinned": "roadmap",
+        "observed": "active"
+      },
+      "addon_uid": {
+        "pinned": "",
+        "observed": "7777"
+      },
+      "dashboards": {
+        "pinned": [],
+        "observed": [
+          "nexus_hyperfabric_command_center"
+        ]
+      },
+      "added_sourcetypes": [
+        "cisco:dc:hyperfabric:audit",
+        "cisco:dc:hyperfabric:custom",
+        "cisco:dc:hyperfabric:inventory",
+        "cisco:dc:hyperfabric:notification",
+        "cisco:dc:hyperfabric:performance"
+      ],
+      "removed_sourcetypes": []
+    },
+    "cisco_wlc": {
+      "added_sourcetypes": [
+        "cisco:catalyst:syslog"
+      ],
+      "removed_sourcetypes": []
+    }
+  }
+}

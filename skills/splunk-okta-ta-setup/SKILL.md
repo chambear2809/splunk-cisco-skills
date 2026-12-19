@@ -96,12 +96,10 @@ Universal Forwarder role). Run inputs on a single node to avoid duplicates.
 
 ## Package Verification Boundary
 
-This skill's package-derived input/account model was verified against `5.1.0`,
-the current public release, which advertises Splunk 10.5. The package was
-downloaded, unpacked, and inspected here, so the shared installer's default pin
-needs no review override. When Splunkbase publishes a newer release, re-inspect
-its UCC schema, metrics, source types, and shipped views before advancing the
-pin.
+This skill's package-derived input/account model was verified against the
+selected release `5.1.1`, which advertises Splunk 10.5. The December 18, 2026
+Splunkbase inventory confirms this current listing. Inspect its UCC schema, metrics, source types, and shipped
+views before deployment.
 
 ## Metrics And Source Types
 

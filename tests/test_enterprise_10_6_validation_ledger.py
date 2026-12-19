@@ -36,7 +36,7 @@ def test_complete_catalog_and_separate_results():
 def test_incomplete_or_unsafe_evidence_rejected(tmp_path, observation):
     value = module()
     path = tmp_path / "evidence.json"
-    path.write_text(json.dumps({"schema_version": 1, "enterprise_version": "10.6.0.5", "assessment_date": "2026-10-07", "workflows": {"splunk-app-install": observation}}))
+    path.write_text(json.dumps({"schema_version": 1, "enterprise_version": "10.6.2.5", "assessment_date": "2026-10-07", "workflows": {"splunk-app-install": observation}}))
     value.EVIDENCE = path
     with pytest.raises(ValueError):
         value.build()
@@ -56,3 +56,13 @@ def test_check_rejects_tampered_generated_ledger(tmp_path, monkeypatch):
 
     markdown_output.write_text(markdown_output.read_text(encoding="utf-8") + "tampered\n", encoding="utf-8")
     assert value.main() == 1
+
+def test_current_lab_evidence_is_separate_from_previous_release():
+    ledger = module()
+    result = ledger.build()
+    assert result["enterprise_version"] == "10.6.2.5"
+    assert all("10.6.2.5" in row["test_target"] for row in result["workflows"])
+    assert all(result["functional_counts"][key] > 0 for key in ("partial", "blocked", "pending"))
+    ledger.EVIDENCE = ROOT / "skills/shared/references/splunk_enterprise_10_6_validation_evidence.json"
+    with pytest.raises(ValueError, match="explicitly target"):
+        ledger.build()

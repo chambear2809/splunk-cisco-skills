@@ -67,15 +67,15 @@ def test_cloud_package_evidence_does_not_qualify_enterprise_packages() -> None:
     assert conditional > 0
 
 
-def test_itsi_502_is_the_verified_enterprise_106_default_package() -> None:
+def test_itsi_503_is_the_verified_enterprise_106_default_package() -> None:
     import json
 
     registry = json.loads((ROOT / "skills/shared/app_registry.json").read_text())
     app = next(item for item in registry["apps"] if item.get("splunkbase_id") == "1841")
-    assert app["latest_verified_version"] == "5.0.2"
+    assert app["latest_verified_version"] == "5.0.3"
     assert "10.6" in app["verified_platform_versions"]
     evidence = load_audit().selected_package_evidence(app)
-    assert evidence["version"] == "5.0.2"
+    assert evidence["version"] == "5.0.3"
     assert evidence["supports"] is True
 
 

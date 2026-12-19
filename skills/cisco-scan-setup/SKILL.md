@@ -6,8 +6,8 @@ description: "Use when the user asks about SCAN, Cisco App Navigator, product ca
   catalog and Splunkbase lookup, triggers catalog sync from S3, and validates the deployment."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
-  splunk_enterprise_10_6: "supported"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "conditional"
+  enterprise_compatibility_verified: "2026-12-15"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -15,6 +15,11 @@ metadata:
 # Splunk Cisco App Navigator (SCAN) Setup Automation
 
 ## Prerequisites
+
+The December 15, 2026 [Splunkbase release API](https://splunkbase.splunk.com/api/v1/app/8566/release/) no longer lists
+`splunk-cisco-app-navigator` 1.0.30. This reviewed pin is historical.
+Confirm package availability and independent approval for the exact platform
+before installation. The listing default 1.0.60 requires separate review.
 
 | Tool or access | Purpose | Verify |
 |---|---|---|

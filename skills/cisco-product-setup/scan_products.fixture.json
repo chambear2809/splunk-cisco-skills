@@ -1013,11 +1013,12 @@
         "meraki:assurancealerts",
         "meraki:audit",
         "meraki:cameras",
+        "meraki:custom",
         "meraki:devices",
         "meraki:devicesavailabilities",
         "meraki:devicesavailabilitieschangehistory",
-        "meraki:devicesuplinkslossandlatency",
         "meraki:devicesuplinksaddressesbydevice",
+        "meraki:devicesuplinkslossandlatency",
         "meraki:firmwareupgrades",
         "meraki:licensescotermlicenses",
         "meraki:licensesoverview",
@@ -1038,6 +1039,13 @@
         "meraki:switches",
         "meraki:switchportsbyswitch",
         "meraki:switchportsoverview",
+        "meraki:syslog",
+        "meraki:syslog:airmarshal",
+        "meraki:syslog:events",
+        "meraki:syslog:flows",
+        "meraki:syslog:security",
+        "meraki:syslog:unknown",
+        "meraki:syslog:urls",
         "meraki:webhook",
         "meraki:webhooklogs:api",
         "meraki:wirelesscontrolleravailabilitieschangehistory",
@@ -1177,12 +1185,13 @@
       "sourcetypes": [
         "cisco:cybervision:activities",
         "cisco:cybervision:components",
+        "cisco:cybervision:custom",
+        "cisco:cybervision:custom:*",
         "cisco:cybervision:devices",
         "cisco:cybervision:events",
         "cisco:cybervision:flows",
         "cisco:cybervision:syslog",
-        "cisco:cybervision:vulnerabilities",
-        "cisco:cybervision:custom:*"
+        "cisco:cybervision:vulnerabilities"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -1226,19 +1235,34 @@
         "cisco:catalyst:center:compliance:report",
         "cisco:catalyst:center:inventory:report",
         "cisco:catalyst:center:report",
+        "cisco:catalyst:client",
+        "cisco:catalyst:clienthealth",
+        "cisco:catalyst:compliance",
+        "cisco:catalyst:devicehealth",
+        "cisco:catalyst:issue",
+        "cisco:catalyst:networkhealth",
+        "cisco:catalyst:securityadvisory",
+        "cisco:dnac:ap:position",
+        "cisco:dnac:application:inventory",
         "cisco:dnac:application:traffic",
         "cisco:dnac:audit:logs",
         "cisco:dnac:client",
         "cisco:dnac:clienthealth",
         "cisco:dnac:compliance",
+        "cisco:dnac:compliance:report",
+        "cisco:dnac:custom",
+        "cisco:dnac:custom:*",
         "cisco:dnac:devicehealth",
         "cisco:dnac:devicehealth:interface",
+        "cisco:dnac:event",
+        "cisco:dnac:inventory:report",
         "cisco:dnac:issue",
         "cisco:dnac:networkhealth",
+        "cisco:dnac:report",
         "cisco:dnac:securityadvisory",
         "cisco:dnac:site:topology",
-        "cisco:dnac:swim",
-        "cisco:dnac:custom:*"
+        "cisco:dnac:sitehealth",
+        "cisco:dnac:swim"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -1278,11 +1302,21 @@
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/security/identity-services-engine/index.html",
       "sourcetypes": [
+        "cisco:ise",
         "cisco:ise:analytics",
         "cisco:ise:analytics:applications",
         "cisco:ise:analytics:fullreport",
         "cisco:ise:analytics:hardware",
         "cisco:ise:analytics:registry",
+        "cisco:ise:custom",
+        "cisco:ise:custom:*",
+        "cisco:ise:dataconnect",
+        "cisco:ise:endpoint_context",
+        "cisco:ise:ers",
+        "cisco:ise:guest",
+        "cisco:ise:monitoring",
+        "cisco:ise:policy",
+        "cisco:ise:pxgrid",
         "cisco:ise:radius:authz:policy",
         "cisco:ise:radius:policyset",
         "cisco:ise:securitygroups",
@@ -1290,7 +1324,8 @@
         "cisco:ise:syslog",
         "cisco:ise:tacacs:authz:policy",
         "cisco:ise:tacacs:policyset",
-        "cisco:ise:custom:*"
+        "cisco:ise:threat",
+        "cisco:ise:vulnerability"
       ],
       "status": "active",
       "subcategory": "campus_wireless",
@@ -1333,19 +1368,26 @@
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/solutions/networking/sdwan/index.html",
       "sourcetypes": [
+        "cisco:firewall:logs",
+        "cisco:sdwan:access:logs",
         "cisco:sdwan:acl:logs",
         "cisco:sdwan:alert:off",
         "cisco:sdwan:alert:on",
         "cisco:sdwan:audit:logs",
         "cisco:sdwan:block:host",
+        "cisco:sdwan:custom",
         "cisco:sdwan:custom:*",
         "cisco:sdwan:dmi:cli:engine:write:fail",
         "cisco:sdwan:drop:pkt",
         "cisco:sdwan:energy:stats",
+        "cisco:sdwan:firewall:logs",
         "cisco:sdwan:host:tcp:alert:on",
+        "cisco:sdwan:insecureconfig",
         "cisco:sdwan:linkhealth",
         "cisco:sdwan:log:summary",
         "cisco:sdwan:pass:pkt",
+        "cisco:sdwan:realtime",
+        "cisco:sdwan:securityadvisory",
         "cisco:sdwan:session:audit:trail",
         "cisco:sdwan:session:audit:trail:start",
         "cisco:sdwan:sessions:maximum",
@@ -1356,10 +1398,12 @@
         "cisco:sdwan:ssetunnels",
         "cisco:sdwan:syslog",
         "cisco:sdwan:system:logs",
+        "cisco:sdwan:sytem:logs",
         "cisco:sdwan:tunnelhealth",
         "cisco:sdwan:unblock:host",
         "cisco:sdwan:utd:logs",
-        "cisco:sdwan:utdhealth"
+        "cisco:sdwan:utdhealth",
+        "cisco:sgacl:logs"
       ],
       "status": "active",
       "subcategory": "routing_wan",
@@ -1421,6 +1465,7 @@
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/cloud-networking-switches/nexus-9000-switches/index.html",
       "sourcetypes": [
         "cisco:dc:nexus9k",
+        "cisco:dc:nexus9k:custom",
         "cisco:dc:nexus9k:dme",
         "cisco:dc:nexus9k:syslog"
       ],
@@ -1459,6 +1504,7 @@
       "sourcetypes": [
         "cisco:dc:aci:authentication",
         "cisco:dc:aci:class",
+        "cisco:dc:aci:custom",
         "cisco:dc:aci:health",
         "cisco:dc:aci:managed_object",
         "cisco:dc:aci:stats",
@@ -1495,10 +1541,14 @@
         "cisco:dc:nd:advisories",
         "cisco:dc:nd:anomalies",
         "cisco:dc:nd:congestion",
+        "cisco:dc:nd:custom",
         "cisco:dc:nd:endpoints",
+        "cisco:dc:nd:fabrics",
         "cisco:dc:nd:flows",
         "cisco:dc:nd:mso",
+        "cisco:dc:nd:operational",
         "cisco:dc:nd:protocols",
+        "cisco:dc:nd:switches",
         "cisco:dc:nd:syslog"
       ],
       "status": "active",
@@ -1506,7 +1556,13 @@
       "value_proposition": "Stream Nexus Dashboard operational data into Splunk for proactive alerting and cross-fabric analytics."
     },
     {
+      "addon": "cisco_dc_networking_app_for_splunk",
+      "addon_label": "Cisco DC Networking",
+      "addon_uid": "7777",
       "category": "networking",
+      "dashboards": [
+        "nexus_hyperfabric_command_center"
+      ],
       "description": "Cloud-managed data center networking delivered as a service \u2014 simplified operations, automated lifecycle management, and AI-driven insights for modern workloads.",
       "display_name": "Cisco Nexus HyperFabric",
       "id": "cisco_nexus_hyperfabric",
@@ -1518,7 +1574,14 @@
         "nexus one"
       ],
       "learn_more_url": "https://www.cisco.com/c/en/us/support/data-center-networking/nexus-hyperfabric/series.html",
-      "status": "roadmap",
+      "sourcetypes": [
+        "cisco:dc:hyperfabric:audit",
+        "cisco:dc:hyperfabric:custom",
+        "cisco:dc:hyperfabric:inventory",
+        "cisco:dc:hyperfabric:notification",
+        "cisco:dc:hyperfabric:performance"
+      ],
+      "status": "active",
       "subcategory": "data_center_net",
       "value_proposition": "Stream HyperFabric operational telemetry into Splunk for unified data center visibility and proactive issue detection."
     },
@@ -1548,6 +1611,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/c/en/us/products/wireless/access-points/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1582,6 +1646,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/c/en/us/products/routers/asr-1000-series-aggregation-services-routers/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1615,6 +1680,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/c/en/us/products/routers/carrier-routing-system/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1660,6 +1726,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/switches/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1693,6 +1760,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/sdwan-routers/1000-series-integrated-services-routers-isr/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -1729,6 +1797,7 @@
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/wireless/wireless-lan-controllers/index.html",
       "sourcetypes": [
+        "cisco:catalyst:syslog",
         "cisco:ios",
         "cisco:ios:traceback",
         "cisco:telemetry"
@@ -2307,7 +2376,13 @@
       "value_proposition": "A future Splunk integration for industrial networking could bring OT network telemetry \u2014 spanning-tree events, CIP inspection logs, and environmental alerts \u2014 into the SOC, bridging the IT/OT visibility divide."
     },
     {
+      "addon": "cisco_dc_networking_app_for_splunk",
+      "addon_label": "Cisco DC Networking",
+      "addon_uid": "7777",
       "category": "networking",
+      "dashboards": [
+        "mds_san_command_center"
+      ],
       "description": "MDS 9000 series multilayer SAN directors and fabric switches providing Fibre Channel, FCoE, and FCIP-based storage networking for enterprise data centers \u2014 with analytics, encryption, and slow-drain detection for mission-critical storage fabrics.",
       "display_name": "Cisco MDS Storage Networking",
       "id": "cisco_mds_switches",
@@ -2322,9 +2397,49 @@
         "nexus one"
       ],
       "learn_more_url": "https://www.cisco.com/site/us/en/products/networking/cloud-networking-switches/storage-area-networking/index.html",
-      "status": "roadmap",
+      "sourcetypes": [
+        "cisco:dc:mds:alarm",
+        "cisco:dc:mds:congestion",
+        "cisco:dc:mds:custom",
+        "cisco:dc:mds:inventory",
+        "cisco:dc:mds:performance",
+        "cisco:dc:mds:san_analytics",
+        "cisco:dc:mds:syslog"
+      ],
+      "status": "active",
       "subcategory": "data_center_net",
-      "value_proposition": "Splunk integration could ingest MDS zone-change events, port-flap alerts, slow-drain analytics, and fabric-health metrics \u2014 giving storage and data-center teams real-time SAN visibility alongside compute and network telemetry."
+      "value_proposition": "Monitor MDS inventory, alarms, performance, congestion, and SAN analytics in Splunk alongside data center network telemetry."
+    },
+    {
+      "aliases": [
+        "Provider Connectivity Assurance"
+      ],
+      "category": "observability",
+      "description": "Network and service assurance with performance monitoring, synthetic testing, SLA visibility, and predictive analytics. Export alerts directly to Splunk Enterprise through HTTP Event Collector (HEC); no Splunk add-on or app is required. [Product overview](https://www.cisco.com/c/en/us/products/collateral/cloud-systems-management/provider-connectivity-assurance/provider-connect-assurance-so.html)",
+      "display_name": "Cisco Crosswork Assurance",
+      "id": "cisco_crosswork_assurance",
+      "keywords": [
+        "crosswork assurance",
+        "crossworks assurance",
+        "provider connectivity assurance",
+        "pca",
+        "accedian",
+        "skylight",
+        "hec",
+        "http event collector",
+        "alert export",
+        "service assurance",
+        "sla monitoring",
+        "synthetic testing",
+        "itsi"
+      ],
+      "learn_more_url": "https://docs.crossworkassurance.cisco.com/docs/splunk-alert-and-metric-integration",
+      "sourcetypes": [
+        "cisco:crossworkassurance"
+      ],
+      "status": "active",
+      "subcategory": "infrastructure_monitoring",
+      "value_proposition": "Correlate network and service performance alerts with other Splunk data. ITSI integration content is in development."
     },
     {
       "addon": "TA-skylight-for-splunk",

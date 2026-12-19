@@ -582,3 +582,29 @@ paths, then delegate adjacent operations according to this matrix.
 - Compliance attestation (PCI / HIPAA / FedRAMP / SOC 2 /
   DISA STIG sign-off). The skill renders STIG-aligned configs and
   cites NIST controls but does not certify.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### SSL Certificate Checker (3172)
+
+Reviewed pin `4.3.0` · Inspected listing `4.3.0` · `ssl_checker`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`.
+
+Shipped views and panels, including setup screens: `certificate_expiration_overview`.
+
+Compare certificate subject, expiry and target port to the selected endpoint and check the expiry overview time range.
+
+### Splunk Health Assistant Add-on (4603)
+
+Reviewed pin `2026.11.2` · Inspected listing `2026.11.2` · `splunk_health_assistant_addon`
+
+No input stanza types were identified in the scanned defaults or specs.
+
+No view or panel files were found in the inspected archive.
+
+Check the selected health findings against the reporting Splunk instance. Verify the consuming health workflow after rollout.

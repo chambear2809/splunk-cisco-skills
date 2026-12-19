@@ -105,7 +105,7 @@ if "/services/apps/local/" in decoded_path:
     if output_target == "/dev/null":
         missing = os.environ.get("MOCK_MISSING_TA") == "1" and app == "TA_cisco_catalyst"
         respond(code=404 if missing else 200)
-    version = "3.2.20" if app == "cisco-catalyst-app" else "3.2.44"
+    version = "3.2.20" if app == "cisco-catalyst-app" else "4.0.80"
     if app == "TA_cisco_catalyst":
         version = os.environ.get("MOCK_TA_VERSION", version)
     respond(json.dumps({"entry": [{"content": {"version": version}}]}))
@@ -363,7 +363,7 @@ def test_setup_refuses_unreviewed_ta_app_pair_on_enterprise_10_6(tmp_path: Path)
         "--target-splunk-version", "10.6",
     )
     assert result.returncode == 1
-    assert "not the reviewed 3.2.44 pair" in result.stdout
+    assert "not the latest 4.0.80 pair" in result.stdout
     assert not any("/configs/conf-" in call["url"] for call in _calls(curl_log))
 
 

@@ -53,7 +53,7 @@ class NewTaRendererTests(unittest.TestCase):
             inputs = (out / "inputs.local.conf.template").read_text(encoding="utf-8")
             account = (out / "account-setup.md").read_text(encoding="utf-8")
             self.assertEqual(metadata["splunkbase_id"], "3549")
-            self.assertEqual(metadata["latest_verified_version"], "7.0.0")
+            self.assertEqual(metadata["latest_verified_version"], "7.0.2")
             self.assertIn("sfdc:loginhistory", metadata["sourcetypes"])
             self.assertIn("[sfdc_object://loginhistory]", inputs)
             self.assertIn("[sfdc_event_log://event_log]", inputs)
@@ -78,7 +78,7 @@ class NewTaRendererTests(unittest.TestCase):
             metadata = json.loads((out / "metadata.json").read_text(encoding="utf-8"))
             inputs = (out / "inputs.local.conf.template").read_text(encoding="utf-8")
             self.assertEqual(metadata["splunkbase_id"], "2679")
-            self.assertEqual(metadata["latest_verified_version"], "5.0.0")
+            self.assertEqual(metadata["latest_verified_version"], "5.0.1")
             self.assertIn("box:filecontent:json", metadata["sourcetypes"])
             self.assertIn("[box_service://box_historical]", inputs)
             self.assertIn("[box_live_monitoring_service://box_live]", inputs)
@@ -93,7 +93,7 @@ class NewTaRendererTests(unittest.TestCase):
             self.assertNotIn("[box_service://box_historical]", inputs)
             self.assertNotIn("[box_file_ingestion_service://box_file]", inputs)
 
-    def test_cyberark_supported_epm_and_archived_epv_pta_render(self) -> None:
+    def test_cyberark_supported_epm_and_parser_only_epv_pta_render(self) -> None:
         self.assert_help_and_no_secret_args("splunk-cyberark-ta-setup")
         render = SKILLS / "splunk-cyberark-ta-setup/scripts/render_assets.py"
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -105,11 +105,11 @@ class NewTaRendererTests(unittest.TestCase):
             handoff = (out / "transport-handoff.md").read_text(encoding="utf-8")
             self.assertEqual(metadata["apps"]["epm"]["splunkbase_id"], "5160")
             self.assertEqual(metadata["apps"]["epv_pta"]["splunkbase_id"], "2891")
-            self.assertTrue(metadata["apps"]["epv_pta"]["archived_not_supported"])
+            self.assertFalse(metadata["apps"]["epv_pta"]["archived_not_supported"])
             self.assertIn("[policy_audit_events://policy_audit_events]", inputs)
             self.assertNotIn("application_events://", inputs)
             self.assertIn("cyberark:epv:cef", handoff)
-            self.assertIn("archived/not-supported", handoff)
+            self.assertIn("Splunk-supported and parser-only", handoff)
             self.assert_no_unscoped_validation_or(out)
 
         with tempfile.TemporaryDirectory() as tmpdir:
