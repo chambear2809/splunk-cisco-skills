@@ -105,15 +105,15 @@
   "splunkbase_pins": {
     "7125": {
       "app_name": "Splunk_TA_otel",
-      "latest_version": "0.158.0",
-      "published_date": "2026-08-07",
-      "max_platform_version": "10.5"
+      "latest_version": "0.167.0",
+      "published_date": "2026-12-18",
+      "max_platform_version": "10.9"
     },
     "8704": {
       "app_name": "splunk-connect-for-otlp",
-      "latest_version": "0.4.1",
-      "published_date": "2026-05-01",
-      "max_platform_version": "10.5"
+      "latest_version": "0.167.0",
+      "published_date": "2026-12-18",
+      "max_platform_version": "10.9"
     },
     "7180": {
       "app_name": "SplunkAssetRiskIntelligence",
@@ -123,21 +123,21 @@
     },
     "263": {
       "app_name": "SplunkEnterpriseSecuritySuite",
-      "latest_version": "8.5.1",
-      "published_date": "2026-04-16",
-      "max_platform_version": "10.5"
+      "latest_version": "8.9.0",
+      "published_date": "2026-12-14",
+      "max_platform_version": "10.9"
     },
     "8698": {
       "app_name": "Splunk_TA_otel_linux_x86_64",
-      "latest_version": "0.158.0",
-      "published_date": "2026-08-07",
-      "max_platform_version": "10.5"
+      "latest_version": "0.167.0",
+      "published_date": "2026-12-18",
+      "max_platform_version": "10.9"
     },
     "8699": {
       "app_name": "Splunk_TA_otel_windows_x86_64",
-      "latest_version": "0.158.0",
-      "published_date": "2026-08-07",
-      "max_platform_version": "10.5"
+      "latest_version": "0.167.0",
+      "published_date": "2026-12-18",
+      "max_platform_version": "10.9"
     }
   },
   "upgrade_notes_10_4": {

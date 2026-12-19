@@ -205,6 +205,24 @@ search against three matching API events and one unrelated event. No vendor
 scripts, inputs or scheduled searches are installed. See the
 [10.6.2.5 results](docs/enterprise-10.6.2.5-local-validation.md) for scope.
 
+### Premium package validation
+
+For the separate ES and ITSI checks, place entitled copies of
+`splunk-enterprise-security_890.spl` and
+`splunk-it-service-intelligence_503.spl` in the ignored `splunk-ta/` directory.
+Keep the archives out of Git. After reviewing and accepting the same lab
+terms, run the installer identity and isolated registration checks with
+
+```bash
+SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_PREMIUM_TEST=1 \
+  python -m pytest -q -s tests/test_local_splunk_premium.py
+```
+
+The test compares the archives with the recorded publisher digests, then
+stages only app metadata and XML views. It does not install the licensed
+products or run their post-install steps. The standard add-on checks do
+not require either premium package.
+
 The app-development smoke script launches Docker itself. Run it from the
 host with the [authoring toolchain](skills/splunk-app-development/SKILL.md#prerequisites)
 on `PATH` alongside pytest. The UCC build can download dependencies on

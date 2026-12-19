@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INSTALLER = ROOT / "skills/splunk-app-install/scripts/install_app.sh"
-SHA = "88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b"
+SHA = "87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219"
 MEMBERS = {
     "DA-ITSI-APPSERVER", "DA-ITSI-DATABASE", "DA-ITSI-EUEM", "DA-ITSI-LB",
     "DA-ITSI-OS", "DA-ITSI-STORAGE", "DA-ITSI-VIRTUALIZATION", "DA-ITSI-WEBSERVER",
@@ -27,7 +27,7 @@ def inspector_source() -> str:
     return source[start:end]
 
 
-def write_archive(path: Path, names: set[str], *, version: str = "5.0.2", bad_id: str | None = None) -> None:
+def write_archive(path: Path, names: set[str], *, version: str = "5.0.3", bad_id: str | None = None) -> None:
     with tarfile.open(path, "w:gz") as archive:
         for name in sorted(names):
             package_id = bad_id if name == "SA-ITOA" and bad_id else name
@@ -37,7 +37,7 @@ def write_archive(path: Path, names: set[str], *, version: str = "5.0.2", bad_id
             archive.addfile(info, io.BytesIO(body))
 
 
-def run_inspector(package: Path, *, expected_sha: str = SHA, expected_version: str = "5.0.2") -> subprocess.CompletedProcess[str]:
+def run_inspector(package: Path, *, expected_sha: str = SHA, expected_version: str = "5.0.3") -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["python3", "-c", inspector_source(), str(package), "SA-ITOA", expected_version, expected_sha],
         text=True,
@@ -49,7 +49,7 @@ def run_inspector(package: Path, *, expected_sha: str = SHA, expected_version: s
 def test_contract_is_bound_to_actual_digest_and_exact_member_set() -> None:
     source = INSTALLER.read_text(encoding="utf-8")
     assert "actual_sha = sha256.hexdigest()" in source
-    assert "actual_sha == \"88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b\"" in source
+    assert "actual_sha == \"87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219\"" in source
     assert "top_levels != verified_itsi_members" in source
     for member in MEMBERS:
         assert member in source

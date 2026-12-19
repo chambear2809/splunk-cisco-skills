@@ -60,10 +60,10 @@ The companion JSON contains package releases, install dependencies, documented h
 | `widefield-splunk-siem-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `widefield-google-secops-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `widefield-identity-threat-doctor` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `splunk-itsi-setup` | supported | blocked | Splunkbase returned HTTP 403 for ITSI 5.0.2. Next: Provide an entitled ITSI 5.0.2 archive and licensed test environment. |
-| `splunk-itsi-config` | supported | blocked | Splunkbase returned HTTP 403 for ITSI 5.0.2. Next: Provide an entitled ITSI 5.0.2 archive and licensed test environment. |
-| `splunk-enterprise-security-install` | supported | blocked | Splunkbase returned HTTP 403 for ES 8.5.1. Next: Provide an entitled ES 8.5.1 archive and licensed test environment. |
-| `splunk-enterprise-security-config` | conditional | blocked | Splunkbase returned HTTP 403 for ES 8.5.1. Next: Provide an entitled ES 8.5.1 archive and licensed test environment. |
+| `splunk-itsi-setup` | supported | partial | ITSI 5.0.3 matched its publisher digest and 19-root installer contract. REST returned all 19 component versions and 96 XML views. No licensed deployment was installed. |
+| `splunk-itsi-config` | supported | partial | The 19 staged ITSI app identities and 96 XML views matched. Native objects and content-pack operations require a licensed environment. |
+| `splunk-enterprise-security-install` | supported | partial | Both offline indexer TA generation paths passed. ES 8.9.0 matched its publisher digest. Archive inspection and REST readback of the outer app and 82 XML views passed. Licensed post-install steps remain untested. |
+| `splunk-enterprise-security-config` | conditional | partial | Offline checks classified the package configuration families and confirmed Exposure Analytics index names. The 82 ES 8.9.0 outer-app XML views registered. No live configuration or panel results were verified. |
 | `splunk-security-portfolio-setup` | delegated | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-security-essentials-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-security-content-update-setup` | supported | partial | REST confirmed 1 primary app version and 7 registered XML views. See the package table for scope. Detection activation requires licensed Enterprise Security. |

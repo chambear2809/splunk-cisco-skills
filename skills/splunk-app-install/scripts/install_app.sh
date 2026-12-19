@@ -569,9 +569,9 @@ with open(archive_path, "rb") as package_stream:
 actual_sha = sha256.hexdigest()
 is_verified_itsi_bundle = (
     expected_name == "SA-ITOA"
-    and expected_version == "5.0.2"
-    and expected_sha.lower() == "88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b"
-    and actual_sha == "88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b"
+    and expected_version == "5.0.3"
+    and expected_sha.lower() == "87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219"
+    and actual_sha == "87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219"
 )
 if len(top_levels) != 1 and not is_verified_itsi_bundle:
     print(f"ERROR: Package must contain exactly one top-level Splunk app directory; found {sorted(top_levels)!r}.", file=sys.stderr)
@@ -1884,8 +1884,8 @@ cleanup_remote_stage_file() {
 
 is_verified_itsi_bundle_contract() {
     [[ "${PACKAGE_INSPECTED_NAME:-}" == "SA-ITOA" \
-        && "${PACKAGE_INSPECTED_VERSION:-}" == "5.0.2" \
-        && "${EXPECTED_SHA256,,}" == "88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b" ]]
+        && "${PACKAGE_INSPECTED_VERSION:-}" == "5.0.3" \
+        && "${EXPECTED_SHA256,,}" == "87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219" ]]
 }
 
 install_app() {

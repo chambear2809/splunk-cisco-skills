@@ -71,9 +71,9 @@ Baseline evidence date: `2026-10-05`. Canonical skills audited: `181`. Newly ver
 | `widefield-splunk-siem-setup` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `widefield-google-secops-setup` | not-applicable | 2026-10-05 | No direct package evidence recorded |
 | `widefield-identity-threat-doctor` | not-applicable | 2026-10-05 | No direct package evidence recorded |
-| `splunk-itsi-setup` | supported | 2026-10-05 | 1841 `SA-ITOA` selected `5.0.2` explicitly lists Enterprise 10.6 |
+| `splunk-itsi-setup` | supported | 2026-10-05 | 1841 `SA-ITOA` selected `5.0.3` explicitly lists Enterprise 10.6 |
 | `splunk-itsi-config` | supported | 2026-10-05 | 5391 `DA-ITSI-ContentLibrary` selected `2.5.1` explicitly lists Enterprise 10.6 |
-| `splunk-enterprise-security-install` | supported | 2026-10-05 | 263 `SplunkEnterpriseSecuritySuite` selected `8.5.1` explicitly lists Enterprise 10.6 |
+| `splunk-enterprise-security-install` | supported | 2026-10-05 | 263 `SplunkEnterpriseSecuritySuite` selected `8.9.0` explicitly lists Enterprise 10.6 |
 | `splunk-enterprise-security-config` | conditional | 2026-10-05 | No direct package evidence recorded |
 | `splunk-security-portfolio-setup` | delegated | 2026-10-05 | No direct package evidence recorded |
 | `splunk-security-essentials-setup` | supported | 2026-10-07 | 3435 `Splunk_Security_Essentials` selected `3.8.3` explicitly lists Enterprise 10.6 |

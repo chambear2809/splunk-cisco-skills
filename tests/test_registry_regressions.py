@@ -932,9 +932,16 @@ class PlatformVersionsContractTests(ShellScriptRegressionBase):
         self.assertIn("10.4", payload["svd_enterprise_floors"])
         self.assertEqual(payload["svd_enterprise_floors"]["10.4"], "10.4.0")
         pins = payload["splunkbase_pins"]
-        self.assertEqual(pins["7125"]["latest_version"], "0.158.0")
-        for app_id in ("7125", "8698", "8699", "8704", "7180", "263"):
-            self.assertEqual(pins[app_id]["max_platform_version"], "10.5")
+        apps = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())["apps"]
+        registered = {app["splunkbase_id"]: app for app in apps}
+        for app_id in ("7125", "8698", "8699", "8704", "263"):
+            app = registered[app_id]
+            self.assertEqual(pins[app_id]["latest_version"], app["latest_verified_version"])
+            self.assertEqual(
+                pins[app_id]["max_platform_version"],
+                max(app["verified_platform_versions"], key=lambda v: tuple(map(int, v.split(".")))),
+            )
+        self.assertEqual(pins["7180"]["max_platform_version"], "10.5")
 
         import sys
 

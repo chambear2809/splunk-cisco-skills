@@ -184,12 +184,35 @@ and rendered configuration. These tests did not simulate failover.
 | Deployer and three search heads | The elected captain reported initialized and ready. All three members reported Up. The test supplied member management URIs and replication ports during initialization. |
 | Deployment server and client | The client enrolled, received the test app and reported version 1.0.0. The live deployment server validator passed. |
 
+## Premium package validation
+
+The user supplied current archives after earlier Splunkbase downloads
+returned HTTP 403. Both packages matched their publisher SHA-256 values.
+The [separate lab test](../tests/test_local_splunk_premium.py) checked the
+installer's archive inspection and read back all 20 app identities and 178
+XML views through Splunk REST with zero mismatches. These counts are outside
+the 90 add-ons and 245 views reported above.
+
+| Package | Build | App roots | XML views | Archive SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| Enterprise Security 8.9.0 (263) | 316325 | 1 | 82 | `d1e28c26c3088d4570bb1c0d63118a97d4f0994d48b7f32c662cce1084229d2a` |
+| ITSI 5.0.3 (1841) | 121206 | 19 | 96 | `87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219` |
+
+Offline tests extracted `Splunk_TA_ForIndexers-8.9.0-316325.spl` through
+both generator paths, checked Exposure Analytics indexes, and classified
+the ES configuration families. ITSI checks confirmed that the archive
+includes REST, event management and content-pack handlers.
+
+Only the ES outer app and the 19 ITSI roots were staged. Each ITSI member
+was checked against its own launcher version. The lab did not execute
+vendor scripts or install ES nested components. See the
+[reproduction steps](../CONTRIBUTING.md#premium-package-validation).
+
 ## Remaining deployment evidence
 
-Splunkbase returned HTTP 403 for ES 8.5.1 (263) and ITSI 5.0.2 (1841).
-No corresponding licensed packages or isolated SOAR instance were
-available. Installation, configuration and related licensed workflows
-remain blocked until those prerequisites are available.
+Licensed installation, post-install operations, live configuration, data
+collection and populated dashboards still require suitable test deployments.
+No isolated SOAR instance was available.
 
 The [workflow ledger](../SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md)
 records 10.6.2.5 separately from the

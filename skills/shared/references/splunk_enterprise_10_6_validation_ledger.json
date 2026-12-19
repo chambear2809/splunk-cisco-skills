@@ -9,9 +9,9 @@
   },
   "enterprise_version": "10.6.2.5",
   "functional_counts": {
-    "blocked": 5,
+    "blocked": 1,
     "not-applicable": 68,
-    "partial": 58,
+    "partial": 62,
     "pending": 50
   },
   "schema_version": 1,
@@ -132,7 +132,7 @@
         },
         {
           "enterprise_compatibility": "conditional",
-          "functional_status": "blocked",
+          "functional_status": "partial",
           "skill": "splunk-enterprise-security-config"
         },
         {
@@ -1965,22 +1965,20 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "splunk-app-install",
         "splunk-itsi-config"
       ],
       "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_premium.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Provide an entitled ITSI 5.0.2 archive and licensed test environment.",
-        "notes": "Splunkbase returned HTTP 403 for ITSI 5.0.2.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "ITSI 5.0.3 matched its publisher digest and 19-root installer contract. REST returned all 19 component versions and 96 XML views. No licensed deployment was installed.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -1992,7 +1990,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.0.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.0.3` explicitly lists Enterprise 10.6",
           "id": "1841",
           "install_requires": [],
           "name": "SA-ITOA",
@@ -2004,7 +2002,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "5.0.2"
+          "version": "5.0.3"
         }
       ],
       "skill": "splunk-itsi-setup",
@@ -2022,16 +2020,15 @@
       "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_premium.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Provide an entitled ITSI 5.0.2 archive and licensed test environment.",
-        "notes": "Splunkbase returned HTTP 403 for ITSI 5.0.2.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "The 19 staged ITSI app identities and 96 XML views matched. Native objects and content-pack operations require a licensed environment.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -2073,16 +2070,16 @@
       "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_premium.py",
+          "tests/test_flag_parsing.bats"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Provide an entitled ES 8.5.1 archive and licensed test environment.",
-        "notes": "Splunkbase returned HTTP 403 for ES 8.5.1.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "Both offline indexer TA generation paths passed. ES 8.9.0 matched its publisher digest. Archive inspection and REST readback of the outer app and 82 XML views passed. Licensed post-install steps remain untested.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -2094,7 +2091,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `8.5.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `8.9.0` explicitly lists Enterprise 10.6",
           "id": "263",
           "install_requires": [],
           "name": "SplunkEnterpriseSecuritySuite",
@@ -2106,7 +2103,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "8.5.1"
+          "version": "8.9.0"
         }
       ],
       "skill": "splunk-enterprise-security-install",
@@ -2122,16 +2119,16 @@
       "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_premium.py",
+          "tests/test_splunk_enterprise_security_config.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Provide an entitled ES 8.5.1 archive and licensed test environment.",
-        "notes": "Splunkbase returned HTTP 403 for ES 8.5.1.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "Offline checks classified the package configuration families and confirmed Exposure Analytics index names. The 82 ES 8.9.0 outer-app XML views registered. No live configuration or panel results were verified.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -2179,12 +2176,12 @@
         },
         {
           "enterprise_compatibility": "conditional",
-          "functional_status": "blocked",
+          "functional_status": "partial",
           "skill": "splunk-enterprise-security-config"
         },
         {
           "enterprise_compatibility": "supported",
-          "functional_status": "blocked",
+          "functional_status": "partial",
           "skill": "splunk-enterprise-security-install"
         },
         {
@@ -4740,7 +4737,8 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
-        "cisco-catalyst-ta-setup"
+        "cisco-catalyst-ta-setup",
+        "splunk-itsi-setup"
       ],
       "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",

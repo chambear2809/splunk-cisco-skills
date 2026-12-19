@@ -19,7 +19,7 @@
         "release_date": "December 14, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "0954333da7d5ad4587d916f9ba38a3d440c21bc1405826e99235bef6e62f7279",
+      "registry_package_facts_sha256": "d60a750fb46b4fe9d3383bfc1425dfb32a582a8adb096c8c491d3fd0774579a9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -38,19 +38,17 @@
         "install_method_distributed": "assisted",
         "install_method_single": "assisted",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
-          "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.2"
         ],
-        "release_date": "April 16, 2026",
+        "release_date": "December 14, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "8.5.1"
+        "version": "8.9.0"
       }
     },
     {
@@ -601,7 +599,7 @@
         "release_date": "October 28, 2026",
         "version": "5.0.3"
       },
-      "registry_package_facts_sha256": "f85207f0cead96ce7dc18190ce28b8b0f6cf59fa7652777db7115153e4d67005",
+      "registry_package_facts_sha256": "8d0a87db667e8738fde8bb70b405534add214c09470284788c47b401b74ddbf8",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -627,9 +625,9 @@
           "10.5",
           "10.4"
         ],
-        "release_date": "September 17, 2026",
+        "release_date": "October 28, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "5.0.2"
+        "version": "5.0.3"
       }
     },
     {
@@ -7003,7 +7001,7 @@
     "verified_install_method_single",
     "verified_install_method_distributed"
   ],
-  "registry_package_facts_sha256": "08aa01c7bc52056bec64706d7331cafcbca5ce5f4dd61e7671114012321f58cb",
+  "registry_package_facts_sha256": "cad1cebee0d4c5dead975f28ea9fb3b58fe88e5e8828081cc53f4ac6909f75db",
   "schema_version": 1,
   "scope": "Public Splunkbase listing and release API metadata/release provenance only; does not verify downloadable package binaries or package checksums."
 }

@@ -23,11 +23,12 @@ The shared snapshot requires a clean live comparison for every numeric entry;
 its refresh therefore updates public metadata for all 120 apps. This does not
 advance unrelated package pins or establish package/runtime inspection for them.
 
-- ITSI (`1841`) now selects checksum-verified `5.0.2`; the earlier `4.21.2`
-  entitlement hold is resolved. Its Enterprise 10.6 workflow still requires
-  postponing cohosted KV Store migration for ITSI 5.0.x.
-- Enterprise Security (`263`) retains reviewed `8.5.1`; public version facts
-  are refreshed separately from the selected pin.
+- ITSI (`1841`) selects 5.0.3 build 121206. Its 19-app bundle requires
+  the ITSI installation procedure. Defer cohosted KV Store migration for ITSI 5.0.x.
+- Enterprise Security (`263`) selects 8.9.0 build 316325. Both premium
+  archives matched publisher SHA-256 checksums on December 19. See the
+  [local validation report](../../../docs/enterprise-10.6.2.5-local-validation.md)
+  for the limits of these checks.
 - All 90 registered add-ons select the listing default. Each has a
   [publisher-matched archive](../../../docs/splunkbase-addon-archive-inventory-2026-12-18.json).
   The dated inventory's `reviewed_pin` field describes the previous selection.

@@ -263,24 +263,24 @@
       "notes": "The clients endpoint listed the test client and the skill's live validator passed."
     },
     "splunk-enterprise-security-config": {
-      "status": "blocked",
-      "notes": "Splunkbase returned HTTP 403 for ES 8.5.1.",
-      "owner": "Lab administrator",
-      "next_action": "Provide an entitled ES 8.5.1 archive and licensed test environment.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_premium.py",
+        "tests/test_splunk_enterprise_security_config.py"
+      ],
+      "notes": "Offline checks classified the package configuration families and confirmed Exposure Analytics index names. The 82 ES 8.9.0 outer-app XML views registered. No live configuration or panel results were verified."
     },
     "splunk-enterprise-security-install": {
-      "status": "blocked",
-      "notes": "Splunkbase returned HTTP 403 for ES 8.5.1.",
-      "owner": "Lab administrator",
-      "next_action": "Provide an entitled ES 8.5.1 archive and licensed test environment.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_premium.py",
+        "tests/test_flag_parsing.bats"
+      ],
+      "notes": "Both offline indexer TA generation paths passed. ES 8.9.0 matched its publisher digest. Archive inspection and REST readback of the outer app and 82 XML views passed. Licensed post-install steps remain untested."
     },
     "splunk-gcp-ta-setup": {
       "status": "partial",
@@ -338,24 +338,22 @@
       "notes": "Two peers held complete searchable copies after a synthetic event and hot bucket roll. Failover remains untested."
     },
     "splunk-itsi-config": {
-      "status": "blocked",
-      "notes": "Splunkbase returned HTTP 403 for ITSI 5.0.2.",
-      "owner": "Lab administrator",
-      "next_action": "Provide an entitled ITSI 5.0.2 archive and licensed test environment.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_premium.py"
+      ],
+      "notes": "The 19 staged ITSI app identities and 96 XML views matched. Native objects and content-pack operations require a licensed environment."
     },
     "splunk-itsi-setup": {
-      "status": "blocked",
-      "notes": "Splunkbase returned HTTP 403 for ITSI 5.0.2.",
-      "owner": "Lab administrator",
-      "next_action": "Provide an entitled ITSI 5.0.2 archive and licensed test environment.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_premium.py"
+      ],
+      "notes": "ITSI 5.0.3 matched its publisher digest and 19-root installer contract. REST returned all 19 component versions and 96 XML views. No licensed deployment was installed."
     },
     "splunk-knowledge-objects-setup": {
       "status": "partial",

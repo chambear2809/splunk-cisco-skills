@@ -3,10 +3,10 @@
   "splunkbase_metadata_evidence": {
     "schema_version": 1,
     "path": "skills/shared/references/splunkbase_registry_evidence.json",
-    "sha256": "8752246d2d2fca06cf5db7b2fe9d0e9d0ddc94255542fd2455133cba04b9a3ff",
+    "sha256": "625ebd26f9400673f861f856724d3da27dfcf07c4d9b94564096672df2793f29",
     "generated_date": "2026-12-19",
     "max_evidence_age_days": 90,
-    "registry_package_facts_sha256": "08aa01c7bc52056bec64706d7331cafcbca5ce5f4dd61e7671114012321f58cb",
+    "registry_package_facts_sha256": "cad1cebee0d4c5dead975f28ea9fb3b58fe88e5e8828081cc53f4ac6909f75db",
     "scope": "Public Splunkbase listing and release API metadata/release provenance only; does not verify downloadable package binaries or package checksums."
   },
   "compatibility_target": "10.5",
@@ -4966,7 +4966,7 @@
         "splunk-it-service-intelligence_*",
         "itsi_*"
       ],
-      "min_splunk_version": "9.0",
+      "min_splunk_version": "10.4",
       "role_support": {
         "search-tier": "required",
         "indexer": "none",
@@ -4982,7 +4982,7 @@
         "needs_packet_capture": false,
         "uf_safe": false
       },
-      "latest_verified_version": "5.0.2",
+      "latest_verified_version": "5.0.3",
       "latest_release_version": "5.0.3",
       "verified_platform_versions": [
         "10.9",
@@ -4992,9 +4992,9 @@
         "10.5",
         "10.4"
       ],
-      "latest_verified_date": "September 17, 2026",
+      "latest_verified_date": "October 28, 2026",
       "latest_release_date": "October 28, 2026",
-      "last_verified_date": "December 15, 2026",
+      "last_verified_date": "December 19, 2026",
       "platform_versions": [
         "10.9",
         "10.8",
@@ -5004,13 +5004,10 @@
         "10.4"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk IT Service Intelligence 5.0.2. Splunkbase lists Enterprise 10.6, 10.5, 10.4, 10.3, and 10.2. The local SA-ITOA 5.0.2 build 117138 package was checksum-verified (SHA-256 88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b). ITSI 5.0.x requires deferring the Enterprise 10.6 cohosted PostgreSQL KV Store migration; review 5.0 native-object assumptions before configuration changes.",
+      "notes": "Splunk IT Service Intelligence 5.0.3. The inspected 19-app bundle contains SA-ITOA build 121206 and matches the publisher SHA-256 (87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219). Defer cohosted PostgreSQL KV Store migration for ITSI 5.0.x on Enterprise 10.6. Review native object contracts before applying configuration.",
       "cloud_compatible": true,
-      "verified_cloud_compatible": true,
       "install_method_single": "assisted",
-      "verified_install_method_single": "assisted",
-      "install_method_distributed": "assisted",
-      "verified_install_method_distributed": "assisted"
+      "install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-itsi-config",
@@ -5079,7 +5076,7 @@
       "package_patterns": [
         "splunk-enterprise-security_*"
       ],
-      "min_splunk_version": "9.0",
+      "min_splunk_version": "10.2",
       "role_support": {
         "search-tier": "required",
         "indexer": "none",
@@ -5095,22 +5092,20 @@
         "needs_packet_capture": false,
         "uf_safe": false
       },
-      "latest_verified_version": "8.5.1",
+      "latest_verified_version": "8.9.0",
       "latest_release_version": "8.9.0",
       "verified_platform_versions": [
+        "10.9",
+        "10.8",
+        "10.7",
         "10.6",
         "10.5",
         "10.4",
-        "10.3",
-        "10.2",
-        "10.1",
-        "10.0",
-        "9.4",
-        "9.3"
+        "10.2"
       ],
-      "latest_verified_date": "April 16, 2026",
+      "latest_verified_date": "December 14, 2026",
       "latest_release_date": "December 14, 2026",
-      "last_verified_date": "December 15, 2026",
+      "last_verified_date": "December 19, 2026",
       "platform_versions": [
         "10.9",
         "10.8",
@@ -5121,13 +5116,10 @@
         "10.2"
       ],
       "compatibility_status": "supported",
-      "notes": "Splunk Enterprise Security. Repo-verified 8.5.1 advertises Splunk 10.5; current public 8.6.1 could not be downloaded for package verification because the Splunkbase download is entitlement-gated (HTTP 403 without an ES entitlement). Keep 8.5.1 pinned until an entitled download verifies 8.6.1.",
+      "notes": "Splunk Enterprise Security 8.9.0 build 316325. The publisher SHA-256 matches the inspected archive (d1e28c26c3088d4570bb1c0d63118a97d4f0994d48b7f32c662cce1084229d2a). Cloud installation requires assistance. Verify the license and post-install steps on the deployment.",
       "cloud_compatible": true,
-      "verified_cloud_compatible": true,
       "install_method_single": "assisted",
-      "verified_install_method_single": "assisted",
-      "install_method_distributed": "assisted",
-      "verified_install_method_distributed": "assisted"
+      "install_method_distributed": "assisted"
     },
     {
       "skill": "splunk-security-essentials-setup",
