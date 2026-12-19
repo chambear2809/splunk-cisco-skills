@@ -43,7 +43,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `cisco-webex-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
 | `cisco-ucs-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
 | `cisco-secure-email-web-gateway-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. The validator rejected missing web data and passed with both datasets. |
-| `cisco-asa-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. |
+| `cisco-asa-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level. |
 | `cisco-talos-intelligence-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-spaces-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
 | `cisco-dc-networking-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -98,7 +98,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-cyberark-ta-setup` | conditional | partial | REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
 | `splunk-rsa-securid-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
 | `splunk-security-appliance-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-syslog-web-proxy-ta-setup` | conditional | partial | REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. |
+| `splunk-syslog-web-proxy-ta-setup` | conditional | partial | REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields. |
 | `splunk-vmware-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
 | `splunk-database-ta-setup` | supported | partial | REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
 | `splunk-netapp-ontap-ta-setup` | supported | partial | REST confirmed 3 primary app version(s) and 3 registered XML view(s). See the package table for scope. |

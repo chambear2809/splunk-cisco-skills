@@ -152,6 +152,13 @@ The following seven reviewed versions were unavailable. Listing versions were no
 
 ## Additional isolated runs
 
+A [separate extraction test](../tests/test_local_splunk_extractions.py)
+loaded reviewed `props.conf` and `transforms.conf` rules without optional
+CSV lookups. A raw ASA connection event produced message ID 302013 and
+log level 6. Apache, NGINX and Squid each produced the expected client
+address, HTTP status, method and request or URL. This covers one input
+format per package. The pivot and dashboard tests used separate fixtures.
+
 The [candidate review](seven-pin-upgrade-review-2026-12-19.md) records
 seven separately tested listing versions, with 15 registered XML views.
 None count toward the 83 reviewed versions. The authenticated downloader

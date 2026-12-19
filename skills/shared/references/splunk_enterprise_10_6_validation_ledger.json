@@ -1381,10 +1381,11 @@
         "evidence": [
           "docs/enterprise-10.6.2.5-local-validation.md",
           "tests/test_local_splunk_packages.py",
-          "tests/test_local_splunk_parsers.py"
+          "tests/test_local_splunk_parsers.py",
+          "tests/test_local_splunk_extractions.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros.",
+        "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4012,10 +4013,11 @@
         "evidence": [
           "docs/enterprise-10.6.2.5-local-validation.md",
           "tests/test_local_splunk_packages.py",
-          "tests/test_local_splunk_parsers.py"
+          "tests/test_local_splunk_parsers.py",
+          "tests/test_local_splunk_extractions.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events.",
+        "notes": "REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields.",
         "status": "partial"
       },
       "required_evidence": [
