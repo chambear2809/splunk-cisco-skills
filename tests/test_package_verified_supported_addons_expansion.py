@@ -152,7 +152,7 @@ def test_exchange_renderer_keeps_audit_scripted_inputs(tmp_path: Path) -> None:
     assert "`MSExchange:2013:MailboxAudit`" in placement
 
 
-def test_unresolved_security_products_remain_install_only() -> None:
+def test_security_products_remain_install_only_after_package_inspection() -> None:
     catalog = json.loads(
         (REPO_ROOT / "skills/splunk-supported-addons-setup/catalog.json").read_text(encoding="utf-8")
     )
@@ -166,4 +166,10 @@ def test_unresolved_security_products_remain_install_only() -> None:
         "rsa-dlp",
         "ossec",
     ]:
-        assert key not in routes, f"{key} should stay generic install-only until package extraction is verified"
+        assert routes[key]["status"] == "install_only_handoff"
+        assert routes[key]["inspected_package"]["splunkbase_id"]
+        assert "unsupported" in routes[key]["inspected_package"]["inputs"]
+    websense = routes["websense-dlp"]["inspected_package"]
+    assert websense["splunkbase_id"] == "2955"
+    assert "websense:dlp:system:cef" in websense["inputs"]
+    assert "Four shipped panels" in websense["views"]

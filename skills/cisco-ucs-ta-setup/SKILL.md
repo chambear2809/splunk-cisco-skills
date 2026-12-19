@@ -69,7 +69,7 @@ handoff checks report `[PASS]` or exit nonzero.
 | UCS login fails | Host, username, or protected password is wrong | Verify the account outside chat and retry |
 | Task has no events | Template/domain access is incomplete | Review template and logs |
 | API load is high | Tasks overlap or poll too frequently | Reduce task scope or increase intervals |
-| No TA dashboards | TA supplies collection/parsing | Validate consuming content |
+| Missing UCS inventory panels | The packaged Monitoring Dashboard tracks collector health | Verify inventory in the consuming app |
 
 ## TA Completion Gate
 
@@ -150,5 +150,5 @@ See `reference.md` for default templates and package-derived CIM/source details.
 
 Run the command above for diagnostics. Add `--completion` (alias `--strict`) to
 require the UCS index, all default templates, a UCS Manager server record, an
-enabled task input, and `cisco:ucs` events. This TA ships no standalone
-dashboards.
+enabled task input, and `cisco:ucs` events. Check the packaged Monitoring Dashboard for collector
+health and confirm UCS inventory and performance data in the consuming app.

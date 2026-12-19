@@ -527,11 +527,11 @@ class RegistryRegressionTests(ShellScriptRegressionBase):
         self.assertEqual(dbx["role_support"]["search-tier"], "supported")
         self.assertEqual(dbx["role_support"]["heavy-forwarder"], "supported")
         self.assertEqual(dbx["role_support"]["indexer"], "none")
-        self.assertEqual(dbx["latest_verified_version"], "4.3.0")
-        self.assertEqual(dbx["latest_verified_date"], "May 11, 2026")
+        self.assertEqual(dbx["latest_verified_version"], "4.4.0")
+        self.assertEqual(dbx["latest_verified_date"], "December 9, 2026")
 
         driver_expectations = {
-            "6149": ("Amazon Redshift JDBC Driver Add-on for Splunk DB Connect", "1.2.2", "September 3, 2025"),
+            "6149": ("Amazon Redshift JDBC Driver Add-on for Splunk DB Connect", "1.2.3", "September 16, 2026"),
             "6150": ("Microsoft SQL Server JDBC Driver Add-on for Splunk DB Connect", "1.3.2", "August 8, 2025"),
             "6151": ("Oracle JDBC Driver Add-on for Splunk DB Connect", "2.2.2", "September 3, 2025"),
             "6152": ("PostgreSQL JDBC Driver Add-on for Splunk DB Connect", "1.2.2", "September 3, 2025"),
@@ -539,7 +539,7 @@ class RegistryRegressionTests(ShellScriptRegressionBase):
             "6154": ("MySQL JDBC Driver Add-on for Splunk DB Connect", "1.1.3", "September 3, 2025"),
             "6332": ("IBM DB2 JDBC Driver Add-on for Splunk DB Connect", "1.1.1", "September 22, 2025"),
             "7095": ("MongoDB JDBC Driver Add-on for Splunk DB Connect", "1.3.0", "September 3, 2025"),
-            "8133": ("Amazon Athena JDBC Driver Add-on for Splunk DB Connect", "1.0.1", "December 16, 2025"),
+            "8133": ("Amazon Athena JDBC Driver Add-on for Splunk DB Connect", "1.0.2", "September 23, 2026"),
         }
         for app_id, (app_name, version, release_date) in driver_expectations.items():
             with self.subTest(app_id=app_id):
@@ -730,12 +730,12 @@ class RegistryRegressionTests(ShellScriptRegressionBase):
 
         # Sanity: at least one entry still separates the verified pin from the
         # current public release, so the two fields cannot collapse into one.
-        # Keep the verified pin distinct from current public metadata.
+        self.assertTrue(any(a.get("latest_verified_version") != a.get("latest_release_version") for a in registry["apps"]))
         intersight = next(
             app for app in registry["apps"] if app.get("splunkbase_id") == "7828"
         )
-        self.assertEqual(intersight["latest_verified_version"], "3.1.1")
-        self.assertNotEqual(intersight["latest_release_version"], intersight["latest_verified_version"])
+        self.assertEqual(intersight["latest_verified_version"], "3.3.1")
+        self.assertEqual(intersight["latest_release_version"], intersight["latest_verified_version"])
         self.assertIn("10.5", intersight["verified_platform_versions"])
         self.assertEqual(
             intersight["compatibility_status"],
@@ -932,9 +932,16 @@ class PlatformVersionsContractTests(ShellScriptRegressionBase):
         self.assertIn("10.4", payload["svd_enterprise_floors"])
         self.assertEqual(payload["svd_enterprise_floors"]["10.4"], "10.4.0")
         pins = payload["splunkbase_pins"]
-        self.assertEqual(pins["7125"]["latest_version"], "0.158.0")
-        for app_id in ("7125", "8698", "8699", "8704", "7180", "263"):
-            self.assertEqual(pins[app_id]["max_platform_version"], "10.5")
+        apps = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())["apps"]
+        registered = {app["splunkbase_id"]: app for app in apps}
+        for app_id in ("7125", "8698", "8699", "8704", "263"):
+            app = registered[app_id]
+            self.assertEqual(pins[app_id]["latest_version"], app["latest_verified_version"])
+            self.assertEqual(
+                pins[app_id]["max_platform_version"],
+                max(app["verified_platform_versions"], key=lambda v: tuple(map(int, v.split(".")))),
+            )
+        self.assertEqual(pins["7180"]["max_platform_version"], "10.5")
 
         import sys
 

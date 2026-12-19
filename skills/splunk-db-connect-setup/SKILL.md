@@ -165,7 +165,7 @@ bash skills/splunk-db-connect-setup/scripts/setup.sh \
 Rendered assets include checks for:
 
 - DB Connect app and JDBC add-on installation
-- Java `17` or `21` on Enterprise/customer-managed runtimes; Splunk-managed
+- Java `17`, `21` or `25` on Enterprise/customer-managed runtimes; Splunk-managed
   JRE validation for Splunk Cloud Victoria search heads
 - working KV Store
 - DBX file permissions

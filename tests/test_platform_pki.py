@@ -48,7 +48,7 @@ GENERATED_FILES manifest:
     link title, so a Splunk URL migration does not fail the build -- with
     companion tests proving both that a slug rename passes and that a
     missing, wrong, or off-vendor citation is still caught.
-25. Splunk 10.5 blocks legacy SSL Certificate Checker app 3172 and renders
+25. Splunk keeps SSL Certificate Checker app 3172 optional and renders
     native expiry-monitoring guidance instead.
 """
 
@@ -815,9 +815,9 @@ def test_splunk_10_5_is_rejected_and_current_enterprise_renders_native_expiry(tm
     monitoring = (rendered / "handoff/post-install-monitoring.md").read_text()
     expire_watch = (rendered / "pki/rotate/expire-watch.sh").read_text()
 
-    assert "Splunkbase 3172 is blocked" in readme
-    assert "Splunkbase 3172 was not installed" in operator
-    assert "do not install SSL Certificate Checker" in monitoring
+    assert "Splunkbase 3172 is an optional" in readme
+    assert "optional Splunkbase 3172 was considered" in operator
+    assert "Treat SSL Certificate Checker (Splunkbase 3172) as optional" in monitoring
     assert "expire-watch.sh" in monitoring
     assert "native monitoring" in expire_watch
     assert "SSL Certificate Checker (Splunkbase 3172) installed" not in operator

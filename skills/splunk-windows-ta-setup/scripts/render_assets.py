@@ -20,7 +20,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-windows-ta-rendered"
 
 APP_NAME = "Splunk_TA_windows"
 SPLUNKBASE_ID = "742"
-LATEST_VERIFIED_VERSION = "11.0.2"
+LATEST_VERIFIED_VERSION = "12.0.0"
 
 # WinEventLog channels shipped by Splunk_TA_windows default/inputs.conf, with
 # the source type the add-on assigns and the CIM data model it maps to.
@@ -111,6 +111,14 @@ def render_inputs(event_index: str, perfmon_index: str) -> str:
             f"index = {event_index}",
             "",
         ]
+    lines += [
+        "# Optional DNS debug log. Confirm the DNS logging path on the selected server.",
+        r"[MonitorNoHandle://$WINDIR\System32\Dns\dns.log]",
+        "disabled = 1",
+        "sourcetype = MSAD:NT6:DNS",
+        f"index = {event_index}",
+        "",
+    ]
     return "\n".join(lines).rstrip() + "\n"
 
 
@@ -138,19 +146,32 @@ def render_install_commands(event_index: str, perfmon_index: str) -> str:
 
 
 def render_validation_spl(event_index: str, perfmon_index: str) -> str:
+    event_sourcetypes = ",".join(
+        [f'"{entry["sourcetype"]}"' for entry in WINEVENTLOG_CHANNELS]
+        + ['"MSAD:NT6:DNS"']
+    )
+    perfmon_sourcetypes = ",".join(f'"{entry["sourcetype"]}"' for entry in PERFMON_OBJECTS)
     return f"""# {APP_NAME} validation searches
 
-index={event_index} sourcetype IN ("WinEventLog:Security","WinEventLog:System","WinEventLog:Application")
+# Search 1: all rendered event and optional DNS inputs.
+index={event_index} sourcetype IN ({event_sourcetypes})
 | stats count min(_time) as first_seen max(_time) as last_seen dc(host) as hosts by sourcetype
 | convert ctime(first_seen) ctime(last_seen)
 
-index={perfmon_index} sourcetype IN ("Perfmon:CPU","Perfmon:Memory","Perfmon:LogicalDisk","Perfmon:Network")
+# Search 2: all rendered Perfmon inputs.
+index={perfmon_index} sourcetype IN ({perfmon_sourcetypes})
 | stats count dc(host) as hosts by sourcetype
 
+# Search 3: all rendered WinHostMon inputs.
+index={event_index} sourcetype="WinHostMon"
+| stats count dc(host) as hosts by sourcetype
+
+# Search 4: Security CIM mapping.
 | datamodel Authentication Authentication search
 | search tag=authentication sourcetype="WinEventLog:Security"
 | stats count by action
 
+# Search 5: input/runtime errors.
 index=_internal source=*splunkd.log* ({APP_NAME} OR WinEventLog OR perfmon OR "permission denied")
 | stats count values(log_level) as levels by host
 """

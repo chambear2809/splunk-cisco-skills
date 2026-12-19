@@ -40,6 +40,21 @@ def test_restart_orchestrator_registry_and_skill_files_are_present() -> None:
     assert topology["role_support"]["external-collector"] == "none"
 
 
+def test_validator_help_needs_no_audit_tools_or_output(tmp_path: Path) -> None:
+    # The catalog reads help for every validator, including in parallel checkouts.
+    result = subprocess.run(
+        ["/bin/bash", str(SKILL_DIR / "scripts/validate.sh"), "--help"],
+        env={**os.environ, "TMPDIR": str(tmp_path), "PATH": str(tmp_path)},
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "Usage: validate.sh" in result.stdout
+    assert "offline validation passed" not in result.stdout
+    assert not list(tmp_path.iterdir())
+
+
 def test_setup_plan_json_is_dry_and_does_not_render_secrets(tmp_path: Path) -> None:
     credentials = tmp_path / "credentials"
     sentinel = "top-secret-do-not-render"

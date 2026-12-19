@@ -86,8 +86,8 @@ class CiscoProductSetupTests(unittest.TestCase):
         self.assertEqual(manifest["schema_version"], 1)
         self.assertEqual(manifest["source"]["kind"], "scan_public_catalog")
         self.assertEqual(manifest["source"]["url"], self.module.SCAN_SOURCE_URL)
-        self.assertEqual(manifest["source"]["catalog_version"], "2026_08_01_2130")
-        self.assertEqual(manifest["source"]["minimum_scan_version"], "1.0.29")
+        self.assertEqual(manifest["source"]["catalog_version"], "2026_11_08_0352")
+        self.assertEqual(manifest["source"]["minimum_scan_version"], "1.0.26")
         self.assertEqual(
             date.fromisoformat(manifest["source"]["retrieved_date"]).isoformat(),
             manifest["source"]["retrieved_date"],
@@ -137,17 +137,88 @@ class CiscoProductSetupTests(unittest.TestCase):
         self.assertEqual(
             {entry["product_id"] for entry in reconciliation["entries"]},
             {
+                "cisco_access_points",
+                "cisco_aci",
+                "cisco_asr",
+                "cisco_catalyst_center",
                 "cisco_catalyst_sdwan",
+                "cisco_catalyst_switches",
+                "cisco_crosswork_assurance",
+                "cisco_crs",
                 "cisco_cyber_vision",
-                "cisco_duo",
-                "cisco_evm",
-                "cisco_isovalent",
-                "cisco_isovalent_edge_processor",
-                "cisco_multicloud_defense",
-                "cisco_secure_firewall",
-                "cisco_secure_ips",
+                "cisco_ise",
+                "cisco_isr",
+                "cisco_mds_switches",
+                "cisco_meraki",
+                "cisco_nexus",
+                "cisco_nexus_dashboard",
+                "cisco_nexus_hyperfabric",
+                "cisco_wlc",
             },
         )
+
+        self.assertEqual(reconciliation["previous_source_catalog_version"], "2026_08_01_2130")
+        self.assertEqual(sum(len(e["added_sourcetypes"]) for e in reconciliation["entries"]), 69)
+        for entry in reconciliation["entries"]:
+            evidence = {token for item in entry["evidence"] for token in item["required_tokens"]}
+            self.assertTrue(set(entry["added_sourcetypes"]) <= evidence)
+
+    def test_reviewed_scan_routes_preserve_source_and_collection_boundaries(self) -> None:
+        fixture = json.loads((BUILD_SCRIPT.parents[1] / "scan_products.fixture.json").read_text())
+        products = {p["id"]: p for p in fixture["products"]}
+        for entry in json.loads(
+            (BUILD_SCRIPT.parents[1] / "scan_sourcetype_reconciliation.json").read_text()
+        )["entries"]:
+            product_id = entry["product_id"]
+            with self.subTest(product=product_id):
+                result = self.run_command(
+                    "bash", str(SETUP_SCRIPT), "--catalog", str(self.catalog_path),
+                    "--product", product_id, "--dry-run", "--json",
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                plan = json.loads(result.stdout)
+                product = products[product_id]
+                self.assertEqual(plan["resolved_product"]["id"], product_id)
+                self.assertEqual(plan["resolved_product"]["primary_skill"], entry["owner_skills"][0])
+                self.assertCountEqual(plan["scan_sourcetypes"], product["sourcetypes"])
+                self.assertEqual(plan["dashboards"], product.get("dashboards", []))
+                if product_id in {"cisco_crosswork_assurance", "cisco_mds_switches", "cisco_nexus_hyperfabric"}:
+                    self.assertEqual(product["status"], "active")
+                    self.assertEqual(plan["resolved_product"]["automation_state"], "partial")
+                    self.assertEqual(plan["planned_phases"], ["handoff"])
+                    self.assertEqual(plan["install_apps"], [])
+                    self.assertEqual(plan["route"]["type"], "workflow_handoff")
+                    self.assertFalse(plan["route"]["apply_capable"])
+                    self.assertCountEqual(plan["route"]["sourcetypes"], product["sourcetypes"])
+                    if product_id == "cisco_crosswork_assurance":
+                        self.assertIn("Enterprise HEC", plan["route"]["handoff"])
+                        self.assertIn("skills/splunk-hec-service-setup/scripts/setup.sh", plan["workflow_scripts"])
+                    else:
+                        self.assertEqual(product["addon_uid"], "7777")
+                        self.assertIn(product["dashboards"][0], plan["route"]["handoff"])
+                        self.assertEqual(plan["workflow_scripts"], [])
+                    blocked = self.run_command(
+                        "bash", str(SETUP_SCRIPT), "--catalog", str(self.catalog_path),
+                        "--product", product_id, "--configure-only",
+                    )
+                    self.assertEqual(blocked.returncode, 1, blocked.stdout + blocked.stderr)
+                    self.assertIn("handoff preview", blocked.stdout)
+                else:
+                    self.assertEqual(plan["resolved_product"]["automation_state"], "automated")
+
+    def test_crosswork_assurance_is_distinct_from_crosswork(self) -> None:
+        for query, expected in (
+            ("Crosswork Assurance", "cisco_crosswork_assurance"),
+            ("Provider Connectivity Assurance", "cisco_crosswork_assurance"),
+            ("PCA", "cisco_crosswork_assurance"),
+            ("Crosswork", "cisco_crosswork"),
+            ("MDS", "cisco_mds_switches"),
+            ("Hyperfabric", "cisco_nexus_hyperfabric"),
+        ):
+            with self.subTest(query=query):
+                result, payload = self.run_resolver_json(query)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(payload["matches"][0]["id"], expected)
 
     def test_scan_fixture_rejects_untrusted_source_identity_and_date(self) -> None:
         manifest = json.loads(
@@ -267,7 +338,7 @@ sourcetypes = cisco:test
             self.module.find_scan_package = original
             self.module.fetch_scan_source = original_fetch
 
-        self.assertEqual(catalog["product_count"], 86)
+        self.assertEqual(catalog["product_count"], 87)
         self.assertEqual(catalog["scan_source"]["kind"], "scan_public_catalog")
 
     def test_resolve_aci(self) -> None:

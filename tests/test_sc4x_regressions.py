@@ -767,6 +767,7 @@ class SC4xRegressionTests(ShellScriptRegressionBase):
                 "--splunk-prep",
                 "--hec-only",
                 env=env,
+                timeout=300,
             )
             self.assertEqual(setup_result.returncode, 0, msg=setup_result.stdout + setup_result.stderr)
             self.assertIn("exists but is disabled. Enabling it via Splunk REST", setup_result.stdout)

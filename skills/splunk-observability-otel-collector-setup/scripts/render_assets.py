@@ -154,10 +154,10 @@ LINUX_INSTALLER_URL = (
     f"v{COLLECTOR_AUDITED_VERSION}/packaging/installer/install.sh"
 )
 LINUX_INSTALLER_SHA256 = "cea51eefdf12a906e45db06ea0943931903df1328d9779a4dbfa7d17c0bb4b1b"
-TA_LATEST_VERSION = "0.158.0"
-TA_PUBLISHED_DATE = "2026-08-07"
+TA_LATEST_VERSION = "0.167.0"
+TA_PUBLISHED_DATE = "2026-12-18"
 TA_SPLUNK_MIN_VERSION = "9.0"
-TA_SPLUNK_MAX_VERSION = "10.5"
+TA_SPLUNK_MAX_VERSION = "10.9"
 TA_SUPPORTED_ROOTS = (
     "Splunk_TA_otel",
     "Splunk_TA_otel_linux_x86_64",
@@ -195,6 +195,10 @@ TA_SPLUNKBASE_METADATA = {
         "min": TA_SPLUNK_MIN_VERSION,
         "max": TA_SPLUNK_MAX_VERSION,
         "listed": [
+            "10.9",
+            "10.8",
+            "10.7",
+            "10.6",
             "10.5",
             "10.4",
             "10.3",
@@ -215,31 +219,31 @@ TA_SPLUNKBASE_METADATA = {
     "sources": {
         "splunkbase": "https://splunkbase.splunk.com/app/7125",
         "docs_install": "https://help.splunk.com/en/splunk-observability-cloud/manage-data/splunk-distribution-of-the-opentelemetry-collector/get-started-with-the-splunk-distribution-of-the-opentelemetry-collector/splunk-add-on-for-opentelemetry-collector/install-the-technical-add-on",
-        "upstream": "https://github.com/signalfx/splunk-otel-collector/tree/v0.158.0/packaging/ta-v2",
+        "upstream": "https://github.com/signalfx/splunk-otel-collector/tree/v0.167.0/packaging/ta-v2",
     },
-    "filename": "splunk-add-on-for-opentelemetry-collector_01580.tgz",
-    "sha256": "b50a495b44577f7a4b80f9a300fce8ea2b9e0711e074d5b1be01c5c8395a44b5",
+    "filename": "splunk-add-on-for-opentelemetry-collector_01670.tgz",
+    "sha256": "5ecbf7da79f7ca28246dccf361ad6cc46fcbc5326345745d48222fca5db4f93a",
     "signed_available": False,
 }
 TA_ARTIFACTS = {
     "Splunk_TA_otel": {
         "splunkbase_app_id": "7125",
-        "filename": "splunk-add-on-for-opentelemetry-collector_01580.tgz",
-        "sha256": "b50a495b44577f7a4b80f9a300fce8ea2b9e0711e074d5b1be01c5c8395a44b5",
+        "filename": "splunk-add-on-for-opentelemetry-collector_01670.tgz",
+        "sha256": "5ecbf7da79f7ca28246dccf361ad6cc46fcbc5326345745d48222fca5db4f93a",
         "cloud_compatible": True,
         "source": "https://splunkbase.splunk.com/app/7125",
     },
     "Splunk_TA_otel_linux_x86_64": {
         "splunkbase_app_id": "8698",
-        "filename": "splunk-add-on-for-opentelemetry-collector-for-linux-x86_64_01580.tgz",
-        "sha256": "6fb7e34553f59b803bf1e01d3b191e6314a431f2a6a640a50080012b100575ba",
+        "filename": "splunk-add-on-for-opentelemetry-collector-for-linux-x86_64_01670.tgz",
+        "sha256": "6cde899371fd4eba35c094df9969dede07be6375021d381b1d9b25dfa443295c",
         "cloud_compatible": False,
         "source": "https://splunkbase.splunk.com/app/8698",
     },
     "Splunk_TA_otel_windows_x86_64": {
         "splunkbase_app_id": "8699",
-        "filename": "splunk-add-on-for-opentelemetry-collector-for-windows-x86_64_01580.tgz",
-        "sha256": "b9100e0171558bd12d8cc244569fcd5709013aac438113f92ee7397da60a822c",
+        "filename": "splunk-add-on-for-opentelemetry-collector-for-windows-x86_64_01670.tgz",
+        "sha256": "608620a566c4b4461435863933dba568adc12ad4129cda16c0b4b38e23cb068a",
         "cloud_compatible": False,
         "source": "https://splunkbase.splunk.com/app/8699",
     },

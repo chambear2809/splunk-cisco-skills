@@ -125,6 +125,10 @@ def test_primary_metric_parser_rejects_zero_filled_timechart_and_accepts_positiv
         ("data", {"results": [{"count": "4"}]}, "4"),
         ("version", {"results": [{"version": "6.1.2"}]}, "6.1.2"),
         ("rows", {"results": []}, "0"),
+        ("data", {"messages": [{"type": "FATAL"}]}, "ERR:search response error"),
+        ("data", {"messages": []}, "ERR:invalid search response"),
+        ("data", {"results": {}}, "ERR:invalid search response"),
+        ("data", {"results": [None]}, "ERR:invalid search response"),
         ("data", {"messages": [{"type": "ERROR", "text": "fixture failure"}], "results": []}, "ERR:search response error"),
     ]:
         result = subprocess.run(
@@ -150,6 +154,7 @@ def test_completion_binds_dashboard_queries_to_index_and_requires_data() -> None
     assert 'defaults.get(match.group(1), match.group(0))' in source
     assert "dashboard query does not resolve a supported context" in source
     assert "asa_dashboard_oneshot" in source
+    assert 'splunk_curl_post "${SK}" "${dashboard_body}" --fail' in source
     assert 'field == "data"' in source
     assert '"Event count", "Total"' in source
     assert '"${dashboard_query_kind}" == "metadata"' in source

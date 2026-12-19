@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import shlex
+from pathlib import Path
 from typing import Any
 
 
@@ -13,7 +14,7 @@ SETUP_SCRIPT = "skills/splunk-ai-assistant-setup/scripts/setup.sh"
 VALIDATE_SCRIPT = "skills/splunk-ai-assistant-setup/scripts/validate.sh"
 APP_NAME = "Splunk_AI_Assistant_Cloud"
 SPLUNKBASE_ID = "7245"
-LATEST_VERIFIED_APP_VERSION = "2.2.0"
+REGISTRY = Path(__file__).resolve().parents[2] / "shared/app_registry.json"
 # Prior reviewed pin, withdrawn from the public Splunkbase release API.
 PRIOR_REVIEWED_APP_VERSION = "2.0.0"
 
@@ -22,20 +23,47 @@ def shell_join(parts: list[str]) -> str:
     return " ".join(shlex.quote(part) for part in parts)
 
 
-def install_command(app_version: str | None) -> str:
-    command = ["bash", SETUP_SCRIPT, "--install"]
-    if app_version:
-        command.extend(["--app-version", app_version])
-    return shell_join(command)
+def package_selection(app_version: str | None) -> tuple[dict[str, str], dict[str, Any]]:
+    """Describe the selected release without authorizing a replacement for a held pin."""
+    apps = json.loads(REGISTRY.read_text(encoding="utf-8"))["apps"]
+    app = next(row for row in apps if row["splunkbase_id"] == SPLUNKBASE_ID)
+    verified = app["latest_verified_version"]
+    latest = app["latest_release_version"]
+    selected = app_version or verified
+    status = app.get("verified_release_evidence_status", "source-verified-current-release-api")
+    metadata = {
+        "latest_verified_version": verified,
+        "latest_release_version": latest,
+        "selected_version": selected,
+        "prior_reviewed_version": PRIOR_REVIEWED_APP_VERSION,
+        "package_verification_status": status,
+    }
+    step: dict[str, Any] = {
+        "name": "Review the exact Splunkbase release and target compatibility",
+        "automation": "operator-check",
+    }
+    if selected == verified and status == "source-verified-current-release-api":
+        step["automation"] = "supported"
+        step["name"] = "Install or update public Splunkbase app"
+    elif selected == verified:
+        step["details"] = [
+            f"The reviewed pin {verified} lacks current release evidence. Stop before installation.",
+            f"Review package availability and platform approval independently. The listing default {latest} requires separate review.",
+        ]
+        return metadata, step
+    elif selected != latest:
+        step["details"] = [f"Release {selected} has no current registry evidence. Stop before installation."]
+        return metadata, step
+    else:
+        step["details"] = [f"Review release {selected} independently before running this command."]
+    step["command"] = shell_join(["bash", SETUP_SCRIPT, "--install", "--app-version", selected])
+    return metadata, step
 
 
 def cloud_plan(args: argparse.Namespace) -> dict[str, Any]:
+    package, install = package_selection(args.app_version)
     steps = [
-        {
-            "name": "Install or update public Splunkbase app",
-            "automation": "supported",
-            "command": install_command(args.app_version),
-        },
+        install,
         {
             "name": "Validate app visibility and REST reachability",
             "automation": "supported",
@@ -76,13 +104,11 @@ def cloud_plan(args: argparse.Namespace) -> dict[str, Any]:
         "platform": "cloud",
         "app": APP_NAME,
         "splunkbase_id": SPLUNKBASE_ID,
-        "latest_verified_version": LATEST_VERIFIED_APP_VERSION,
-        "prior_reviewed_version": PRIOR_REVIEWED_APP_VERSION,
-        "package_verification_status": "verified_pin_is_current_public_release",
+        **package,
         "steps": steps,
         "notes": [
             "Splunk AI Assistant for SPL was renamed to Splunk AI Assistant in the 2.0.0 documentation.",
-            "The shared installer pins verified 2.2.0, which is also the current public release; the prior 2.0.0 pin is no longer published on Splunkbase.",
+            "Continue onboarding only after the exact selected release is approved and installed.",
             "This plan does not collect secrets and does not drive browser-only Cloud onboarding screens.",
             "Cloud installs remain ACS/public Splunkbase only; Enterprise cloud-connected activation uses setup.sh handlers instead.",
             "After install, use the app UI to review Context settings and Model Runtime.",
@@ -91,12 +117,9 @@ def cloud_plan(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def enterprise_plan(args: argparse.Namespace) -> dict[str, Any]:
+    package, install = package_selection(args.app_version)
     steps = [
-        {
-            "name": "Install or update public Splunkbase app",
-            "automation": "supported",
-            "command": install_command(args.app_version),
-        },
+        install,
         {
             "name": "Submit cloud-connected onboarding form",
             "automation": "supported",
@@ -143,14 +166,12 @@ def enterprise_plan(args: argparse.Namespace) -> dict[str, Any]:
         "platform": "enterprise",
         "app": APP_NAME,
         "splunkbase_id": SPLUNKBASE_ID,
-        "latest_verified_version": LATEST_VERIFIED_APP_VERSION,
-        "prior_reviewed_version": PRIOR_REVIEWED_APP_VERSION,
-        "package_verification_status": "verified_pin_is_current_public_release",
+        **package,
         "steps": steps,
         "notes": [
             "Splunk AI Assistant for SPL was renamed to Splunk AI Assistant in the 2.0.0 documentation.",
-            "The shared installer pins verified 2.2.0, which is also the current public release; the prior 2.0.0 pin is no longer published on Splunkbase.",
-            "Confirm release-specific requirements rather than inheriting the Splunkbase Enterprise 9.3+ listing statement.",
+            "Continue onboarding only after the exact selected release is approved and installed.",
+            "Check the target against the selected release’s supported Splunk versions.",
             "Activation codes and proxy passwords must be stored in local files, never chat or command-line arguments.",
             "The search head must be able to reach Splunk-managed cloud services on HTTPS.",
             "Agent Mode is not enabled by this Cloud Connected workflow; it is Cloud-region gated.",
@@ -163,7 +184,9 @@ def render_text(plan: dict[str, Any]) -> str:
         f"Workflow: {plan['workflow']}",
         f"Platform: {plan['platform']}",
         f"App: {plan['app']} ({plan['splunkbase_id']})",
-        f"Latest verified version: {plan['latest_verified_version']}",
+        f"Reviewed pin: {plan['latest_verified_version']} ({plan['package_verification_status']})",
+        f"Listing default: {plan['latest_release_version']}",
+        f"Selected version: {plan['selected_version']}",
         f"Prior reviewed version: {plan['prior_reviewed_version']} (withdrawn from Splunkbase)",
         "",
         "Steps:",

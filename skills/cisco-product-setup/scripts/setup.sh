@@ -1279,6 +1279,7 @@ emit_summary() {
     if [[ -n "$(product_field manual_gap_reason)" ]]; then
         echo "Reason: $(product_field manual_gap_reason)"
     fi
+    print_list_or_none "SCAN sourcetypes (discovery only)" "sourcetypes"
     print_list_or_none "Dashboards" "dashboards"
     print_list_or_none "Template paths" "template_paths"
     print_install_apps
@@ -1541,6 +1542,7 @@ payload = {
         "handoff_targets": product.get("route", {}).get("handoff_targets", []),
         "documentation_paths": product.get("route", {}).get("documentation_paths", []),
     },
+    "scan_sourcetypes": product.get("sourcetypes", []) or [],
     "dashboards": product.get("dashboards", []) or [],
     "template_paths": product.get("template_paths", []) or [],
     "install_apps": install_apps,

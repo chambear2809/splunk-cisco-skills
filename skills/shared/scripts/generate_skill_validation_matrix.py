@@ -182,7 +182,7 @@ def render() -> str:
         f"| Strict/completion mode | {summary['strict_or_completion']} / "
         f"{summary['skills']} | Validator help exposes `--strict` or `--completion`. |",
         f"| TA/app completion gate | {summary['ta_completion_gate']} / {summary['skills']} "
-        "| The skill requires ingest plus dashboard/macro evidence, or no-dashboard proof. |",
+        "| The skill links to the ingest and dashboard requirements. This count measures documentation only. |",
         f"| Recorded integration/mock result | {recorded_counts['integration_mock']} / "
         f"{summary['skills']} | A sanitized result is checked into the evidence registry. |",
         f"| Recorded live read-only result | {recorded_counts['live_read_only']} / "

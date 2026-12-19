@@ -55,3 +55,17 @@ its panels, including permissions to these internal indexes; REST view
 presence alone cannot prove browser rendering. No standalone UCS business
 dashboard is claimed. Use downstream CIM/ES/ITSI content or a separately
 reviewed UCS visualization app for that use case.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### Splunk Add-on for Cisco UCS (2731)
+
+Reviewed pin `5.0.0` · Inspected listing `5.0.0` · `Splunk_TA_cisco-ucs`
+
+Input stanzas observed in defaults or specs, including internal tasks: `cisco_ucs_task`, `script`.
+
+Shipped views and panels, including setup screens: `configuration`, `dashboard`, `inputs`.
+
+Compare a server inventory record and a selected fault with UCS Manager. Verify the collector schedule and the dashboard time range.

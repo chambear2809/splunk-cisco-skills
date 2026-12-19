@@ -26,7 +26,7 @@ Options:
   --dry-run                Show render targets without writing files
   --help                   Show this help
 
-CyberArk EPM credentials are configured through the add-on account flow, never via this script. EPV/PTA is archived/not-supported and parser-only.
+CyberArk EPM credentials are configured through the add-on account flow, never via this script. EPV/PTA 2.0.0 is parser-only and requires external transport.
 EOF
 exit "${1:-0}"; }
 while [[ $# -gt 0 ]]; do case "$1" in --render) RENDER=true; shift ;; --install) INSTALL=true; shift ;; --no-restart) NO_RESTART=true; shift ;; --create-index) CREATE_INDEX=true; shift ;; --index) require_arg "$1" $# || exit 1; INDEX="$2"; shift 2 ;; --account-name) require_arg "$1" $# || exit 1; ACCOUNT_NAME="$2"; shift 2 ;; --products) require_arg "$1" $# || exit 1; PRODUCTS="$2"; shift 2 ;; --epm-inputs) require_arg "$1" $# || exit 1; EPM_INPUTS="$2"; shift 2 ;; --syslog-port) require_arg "$1" $# || exit 1; SYSLOG_PORT="$2"; shift 2 ;; --output-dir) require_arg "$1" $# || exit 1; OUTPUT_DIR="$2"; shift 2 ;; --json) JSON=true; shift ;; --dry-run) DRY_RUN=true; shift ;; --help|-h) usage ;; *) echo "ERROR: Unknown option: $1" >&2; usage 1 ;; esac; done

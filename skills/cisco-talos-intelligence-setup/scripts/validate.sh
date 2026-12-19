@@ -10,7 +10,9 @@ Usage: bash skills/cisco-talos-intelligence-setup/scripts/validate.sh [--strict|
 Validates Cisco Talos Intelligence app readiness without querying Talos.
 Diagnostic mode reports incomplete service-account provisioning as warnings.
 --strict and its alias --completion make completion-critical findings exit
-nonzero. The package ships ES enrichment actions, not standalone dashboards.
+nonzero. The repo-pinned 1.0.3 inspection did not establish an operational
+Talos logs dashboard. Inspected 1.0.4 and newer packages are checked for the
+shipped `talos_logs` view and, in strict mode, recent dashboard data.
 EOF
     exit 0
 fi
@@ -100,6 +102,40 @@ if [[ -n "${SK}" ]]; then
         talos_app_present=true
     else
         fail "Talos app missing: ${APP_NAME}"
+    fi
+
+    if ${talos_app_present} && version_at_least "${version}" "1.0.4"; then
+        view_count=$(splunk_curl "${SK}" "${SPLUNK_URI}/servicesNS/nobody/${APP_NAME}/data/ui/views/talos_logs?output_mode=json&count=1" 2>/dev/null \
+            | python3 -c 'import json, sys
+try:
+    data = json.load(sys.stdin)
+    entries = data.get("entry", [])
+    print(sum(1 for entry in entries
+              if entry.get("name") == "talos_logs"
+              and all(str(entry.get("content", {}).get(k, 1)).lower() in ("1", "true") for k in ("isVisible", "isDashboard"))
+              and all(str(entry.get("content", {}).get(k, 0)).lower() in ("0", "false") for k in ("disabled", "isHidden"))
+              and str(entry.get("content", {}).get("displayFor", "")).lower() not in ("none", "hidden")))
+except Exception:
+    print(0)' 2>/dev/null || echo "0")
+        if [[ "${view_count}" =~ ^[0-9]+$ ]] && [[ "${view_count}" -gt 0 ]]; then
+            pass "Talos logs dashboard view is visible (1.0.4+ package)"
+        else
+            completion_issue "Talos ${version} ships talos_logs, but the dashboard view is not visible"
+        fi
+        if ${STRICT}; then
+            dashboard_events=$(rest_oneshot_search "${SK}" "${SPLUNK_URI}" \
+                'search index=cim_modactions earliest=-24h (action_name="intelligence_collection_from_talos" OR action_name="intelligence_enrichment_with_talos") | stats count' \
+                "count" 2>/dev/null || echo "0")
+            if [[ "${dashboard_events}" =~ ^[0-9]+$ ]] && [[ "${dashboard_events}" -gt 0 ]]; then
+                pass "Talos logs dashboard has ${dashboard_events} recent cim_modactions event(s)"
+            else
+                completion_issue "Talos logs dashboard has no recent cim_modactions events"
+            fi
+        fi
+    elif ${talos_app_present} && [[ ! "${version}" =~ ^[0-9]+([.][0-9]+)+$ ]]; then
+        completion_issue "Cannot determine the Talos dashboard contract without the installed version"
+    elif ${talos_app_present}; then
+        log "  INFO: Talos ${version} predates the inspected 1.0.4 talos_logs dashboard evidence"
     fi
 
     if ! ${supported_posture}; then

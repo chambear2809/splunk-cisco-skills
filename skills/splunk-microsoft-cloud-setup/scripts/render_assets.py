@@ -25,10 +25,11 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-microsoft-cloud-rendered"
 # Real package facts.
 MSCS_APP = "Splunk_TA_microsoft-cloudservices"
 MSCS_ID = "3110"
-MSCS_VERSION = "6.3.1"
+MSCS_VERSION = "6.3.5"
+MSCS_RELEASE_VERSION = "6.3.5"
 O365_APP = "splunk_ta_o365"
 O365_ID = "4055"
-O365_VERSION = "6.1.0"
+O365_VERSION = "6.1.2"
 
 # Office 365 Management Activity content types (real values from the spec).
 O365_MGMT_CONTENT_TYPES = [
@@ -130,6 +131,67 @@ subscription_id = __AZURE_SUBSCRIPTION_ID__
 interval = 300
 index = {args.azure_index}
 sourcetype = mscs:azure:audit
+
+# Additional MSCS 6.3.5 input families. They remain disabled until the
+# operator supplies and reviews the account, source, and index values.
+[mscs_storage_blob://{args.account_name}_storage_blob]
+disabled = 1
+account = {args.account_name}
+container_name = __AZURE_BLOB_CONTAINER__
+index = {args.azure_index}
+sourcetype = __STORAGE_BLOB_SOURCETYPE__
+
+[mscs_storage_table://{args.account_name}_storage_table]
+disabled = 1
+account = {args.account_name}
+storage_table_type = __STORAGE_TABLE_TYPE__
+table_list = __STORAGE_TABLES__
+index = {args.azure_index}
+sourcetype = mscs:storage:table
+
+[mscs_azure_resource://{args.account_name}_resource]
+disabled = 1
+description = __RESOURCE_INPUT_DESCRIPTION__
+
+[mscs_azure_event_hub://{args.account_name}_event_hub]
+disabled = 1
+account = {args.account_name}
+event_hub_namespace = __EVENT_HUB_NAMESPACE__
+event_hub_name = __EVENT_HUB_NAME__
+consumer_group = __EVENT_HUB_CONSUMER_GROUP__
+blob_checkpoint_enabled = 1
+storage_account = __CHECKPOINT_STORAGE_ACCOUNT__
+container_name = __EVENT_HUB_CHECKPOINT_CONTAINER__
+max_wait_time = 30
+max_batch_size = 100
+event_format_flags = 0
+use_amqp_over_websocket = 0
+force_amqp_over_proxy = 0
+sourcetype = mscs:azure:eventhub
+
+[mscs_azure_kql://{args.account_name}_kql]
+disabled = 1
+account = {args.account_name}
+workspace_id = __LOG_ANALYTICS_WORKSPACE_ID__
+kql_query = __KQL_QUERY__
+index = {args.azure_index}
+sourcetype = mscs:kql
+
+[mscs_azure_metrics://{args.account_name}_metrics]
+disabled = 1
+account = {args.account_name}
+subscription_id = __AZURE_SUBSCRIPTION_ID__
+namespaces = __METRIC_NAMESPACES__
+index = {args.azure_index}
+sourcetype = mscs:metrics
+
+[mscs_azure_consumption://{args.account_name}_consumption]
+disabled = 1
+account = {args.account_name}
+subscription_id = __AZURE_SUBSCRIPTION_ID__
+data_type = Usage Details
+query_days = 7
+start_date = __CONSUMPTION_START_DATE__
 """
 
 
@@ -263,7 +325,8 @@ def render_plan_md(args: argparse.Namespace, products: list[str]) -> str:
     return f"""# Microsoft Cloud Add-ons Setup Plan
 
 Office 365 add-on: `{O365_APP}` (Splunkbase `{O365_ID}`, verified `{O365_VERSION}`)
-MSCS add-on: `{MSCS_APP}` (Splunkbase `{MSCS_ID}`, verified `{MSCS_VERSION}`)
+MSCS add-on: `{MSCS_APP}` (Splunkbase `{MSCS_ID}`, reviewed pin `{MSCS_VERSION}`;
+latest public release observed `{MSCS_RELEASE_VERSION}`)
 O365 index: `{args.o365_index}`
 Azure index: `{args.azure_index}`
 
@@ -324,7 +387,12 @@ def render_assets(args: argparse.Namespace, products: list[str]) -> dict[str, An
 
     metadata = {
         "office365": {"app_name": O365_APP, "splunkbase_id": O365_ID, "latest_verified_version": O365_VERSION},
-        "mscs": {"app_name": MSCS_APP, "splunkbase_id": MSCS_ID, "latest_verified_version": MSCS_VERSION},
+        "mscs": {
+            "app_name": MSCS_APP,
+            "splunkbase_id": MSCS_ID,
+            "latest_verified_version": MSCS_VERSION,
+            "latest_release_version": MSCS_RELEASE_VERSION,
+        },
         "o365_index": args.o365_index,
         "azure_index": args.azure_index,
         "products": products,

@@ -276,6 +276,7 @@ else
         sbg_duo_input \
         cisco_sma_input \
         sbg_xdr_input \
+        sbg_sfw_json_syslog_input \
         sbg_sfw_syslog_input \
         sbg_sfw_asa_syslog_input \
         sbg_fw_estreamer_input \

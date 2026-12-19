@@ -107,6 +107,10 @@ def test_dependency_and_mutation_routing_fields_are_bound() -> None:
         "relationship",
         "compatibility_classification",
         "target_product",
+        "production_status",
+        "verified_cloud_compatible",
+        "verified_install_method_single",
+        "verified_install_method_distributed",
     }
     assert required <= set(module.PACKAGE_FACT_FIELDS)
 
@@ -121,6 +125,56 @@ def test_dependency_and_mutation_routing_fields_are_bound() -> None:
     )
 
     assert any("package-facts binding" in item["message"] for item in findings)
+
+
+def test_verified_cloud_placement_is_release_specific_and_bound() -> None:
+    module = load_module()
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    apps = module.registry_apps(registry)
+    for app in apps:
+        assert set(module.CLOUD_RELEASE_FIELDS) <= app.keys()
+        if app.get("verified_release_evidence_status") == module.HISTORICAL_ONLY_STATUS:
+            assert not app["verified_platform_versions"]
+            assert "verified_cloud_compatible" not in app
+        elif app["latest_verified_version"] != app["latest_release_version"]:
+            assert all("verified_" + key in app for key in module.CLOUD_RELEASE_FIELDS)
+
+    # CyberArk 2.0.0 is now eligible. Exercise distinct Cloud facts with
+    # the separately pinned DC Networking companion app.
+    current = next(app for app in apps if app["splunkbase_id"] == "2891")
+    assert module.expected_release_facts(current, verified=True)["cloud_compatible"] is True
+    pin = next(app for app in apps if app["splunkbase_id"] == "7777")
+    assert module.expected_release_facts(pin, verified=False)["cloud_compatible"] is True
+    assert module.expected_release_facts(pin, verified=True)["cloud_compatible"] is False
+    pin.pop("verified_cloud_compatible")
+    assert any(item["field"] == "verified_cloud_compatible"
+               for item in module.audit_offline(apps, "10.5"))
+    findings, _ = module.audit_evidence(registry, apps, REGISTRY)
+    assert any(item["field"] == "apps.7777.registry_package_facts_sha256"
+               for item in findings)
+
+
+def test_cloud_false_unknown_install_methods_are_valid_source_metadata() -> None:
+    module = load_module()
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    app = next(item for item in module.registry_apps(registry) if item["splunkbase_id"] == "3225")
+
+    assert app["cloud_compatible"] is False
+    assert app["install_method_single"] == "unknown"
+    assert app["install_method_distributed"] == "unknown"
+    findings = module.audit_offline(module.registry_apps(registry), "10.5")
+    assert not any(item["id"] == "3225" for item in findings)
+
+
+def test_production_block_is_part_of_the_package_evidence() -> None:
+    module = load_module()
+    registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    apps = module.registry_apps(registry)
+    app = next(row for row in apps if row["splunkbase_id"] == "7931")
+    assert app.pop("production_status") == "blocked"
+    findings, _ = module.audit_evidence(registry, apps, REGISTRY)
+    assert any(item["field"] == "apps.7931.registry_package_facts_sha256"
+               for item in findings)
 
 
 def test_dependency_schema_rejects_invalid_graphs() -> None:

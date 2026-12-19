@@ -90,6 +90,7 @@ required_fields_for_type() {
         sbg_duo_input) echo "api_host index interval" ;;
         cisco_sma_input) echo "api_host interval index after" ;;
         sbg_xdr_input) echo "region auth_method client_id xdr_import_time_range interval index" ;;
+        sbg_sfw_json_syslog_input) echo "type port sourcetype event_types index interval" ;;
         sbg_sfw_syslog_input) echo "type port sourcetype event_types index interval" ;;
         sbg_sfw_asa_syslog_input) echo "type port sourcetype event_types index interval" ;;
         sbg_fw_estreamer_input) echo "fmc_host fmc_port estreamer_import_time_range event_types index interval" ;;
@@ -244,9 +245,8 @@ fi
 
 # Direct configure_product/configure_input entry points must enforce the same
 # reviewed package contract as setup.sh before creating indexes or mutating an
-# input. The public 4.x line is intentionally held until its FTD migration is
-# approved. A vendor-approved override is explicit and remains unsupported.
-verified_app_version="3.6.10"
+# input. Review custom FTD sourcetypes when migrating to 4.x.
+verified_app_version="4.2.0"
 installed_app_version="$(rest_get_app_version "$SK" "$SPLUNK_URI" "$APP_NAME" 2>/dev/null || true)"
 if [[ "${installed_app_version}" != "${verified_app_version}" ]]; then
     if [[ "${SPLUNK_ACCEPT_UNSUPPORTED_PLATFORM:-false}" != "true" ]]; then

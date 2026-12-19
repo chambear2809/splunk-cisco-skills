@@ -93,14 +93,13 @@ installer defaults to the repository-reviewed `1.2.2` release. If Splunkbase
 is unavailable, fall back to the local package in `splunk-ta/`. This applies
 to both Splunk Cloud (ACS) and Splunk Enterprise.
 
-[Splunkbase](https://splunkbase.splunk.com/app/7777) listed `2.0.0` as its
-default on November 16, 2026, with Splunk 10.5 and Cloud compatibility. The
-new 2.0.0 package was downloaded and inspected, but remains a Beta major
-upgrade and is not adopted as the default. It adds Nexus Hyperfabric and MDS/SAN
-content, ships 88 views, and introduces additional sourcetypes and migration helpers. Treat upgrades from
-the 1.x contract as a planned migration: preserve existing indexes and
-accounts, stage the app on a test search tier, and validate each enabled input
-and dashboard before cutover.
+[Splunkbase](https://splunkbase.splunk.com/app/7777) lists `2.0.10` as of
+December 15, 2026 and includes Nexus Hyperfabric and MDS/SAN. The
+[November package review](../../docs/cisco-package-review-network-dc-2026-11-16.md)
+covered the `2.0.0` Beta archive, which ships 88 views, new sourcetypes and
+migration helpers. Keep `1.2.2` selected. Review the exact candidate package
+before any 2.x migration, preserve existing indexes and accounts, stage the
+app on a test search tier and validate each enabled input and dashboard.
 
 After installation, use this skill to configure accounts, inputs, macros, and
 validation over search-tier REST. Any `splunk-ta/_unpacked/` tree is
@@ -319,10 +318,10 @@ the app. Macro updates run over search-tier REST.
 | `cisco:dc:aci:authentication` | `cisco_nexus_aci://authentication` | APIC session/login records |
 
 For Nexus Dashboard, use the current SCAN-advertised `cisco:dc:nd:*` family
-documented in [reference.md](reference.md). The local `1.2.0` package still
-contains version-bound `fabrics` and `switches` inputs, but those two
-sourcetypes are no longer advertised by pinned SCAN catalog
-`2026_08_01_2130` and therefore require direct event/dashboard evidence.
+documented in [reference.md](reference.md). SCAN `2026_11_08_0352` again advertises
+`fabrics` and `switches`. Verify input availability on the installed package,
+recent events and dashboard searches. MDS and Nexus Hyperfabric remain
+operator handoffs outside the pinned 1.x account workflow.
 
 ## MCP Server Integration
 

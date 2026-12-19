@@ -1,38 +1,32 @@
 # Splunk Enterprise Security Install Reference
 
-This reference is based on Splunk Enterprise Security 8.5 documentation and the
-local package `splunk-ta/splunk-enterprise-security_851.spl`.
+This reference is based on Splunk Enterprise Security 8.9 documentation and the
+local package `splunk-ta/splunk-enterprise-security_890.spl`.
 
 ## Current Version
 
 - Splunkbase app ID: `263`
-- Splunk ES 8.5.1 release notes state that 8.5.1 was released April 16, 2026.
-- Public Splunkbase app `263` checked on July 2, 2026 displayed latest version
-  `8.5.1` from April 16, 2026. The skill still prefers the reviewed local ES
-  package when present.
-- Local package: `SplunkEnterpriseSecuritySuite` version `8.5.1`, build
-  `263675`
-- Splunkbase compatibility shown for the public listing: Splunk Enterprise and
-  Splunk Cloud, platform versions `10.5`, `10.4`, `10.3`, `10.2`, `10.1`,
-  `10.0`, `9.4`, `9.3`, CIM `8.x`
-- Repository interpretation: `10.5` is the current Splunk Cloud target;
-  self-managed Splunk Enterprise remains on the `10.4.1` default. Confirm the
-  target-specific ES matrix and do not treat the cross-product listing as
-  self-managed Enterprise `10.5` validation.
+- Splunkbase app `263` provides the reviewed `8.9.0` package.
+- Local package: `SplunkEnterpriseSecuritySuite` version `8.9.0`, build
+  `316325`
+- The inspected release lists Enterprise trains `10.2`, `10.4`, `10.5`,
+  `10.6`, `10.7`, `10.8` and `10.9`. The installer rejects an unlisted train
+  before any package mutation.
+- Cloud installation requires an assisted workflow. Confirm entitlement and placement with Splunk Support.
 
 ## Official Sources
 
 - Splunkbase listing: `https://splunkbase.splunk.com/app/263/`
-- ES 8.5 release notes:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.5/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security`
+- ES 8.9 release notes:
+  `https://help.splunk.com/en/splunk-enterprise-security-8/release-notes-and-resources/8.9/splunk-enterprise-security-release-notes/release-notes-for-splunk-enterprise-security`
 - Deployment considerations:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/planning/deployment-considerations-for-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/planning/deployment-considerations-for-splunk-enterprise-security`
 - On-prem search head install:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/install-splunk-enterprise-security-on-an-on-prem-search-head`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/install-splunk-enterprise-security-on-an-on-prem-search-head`
 - SHC deployer install:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/install-splunk-enterprise-security-in-a-search-head-cluster-environment`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/install-splunk-enterprise-security-in-a-search-head-cluster-environment`
 - Deploy technology add-ons:
-  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.5/installation/deploy-technology-add-ons-to-splunk-enterprise-security`
+  `https://help.splunk.com/en/splunk-enterprise-security-8/install/8.9/installation/deploy-technology-add-ons-to-splunk-enterprise-security`
 
 ## Preflight Checklist
 
@@ -107,7 +101,7 @@ local package `splunk-ta/splunk-enterprise-security_851.spl`.
 
 ## Package Contents Observed Locally
 
-The ES 8.5.1 package has top-level app `SplunkEnterpriseSecuritySuite`.
+The ES 8.9.0 package has top-level app `SplunkEnterpriseSecuritySuite`.
 Important bundled apps under `SplunkEnterpriseSecuritySuite/install/` include:
 
 - `DA-ESS-AccessProtection`
@@ -141,7 +135,7 @@ Important bundled apps under `SplunkEnterpriseSecuritySuite/install/` include:
 - `splunk_cloud_connect`
 - `Splunk_TA_ForIndexers` for Splunk Cloud package content
 
-Do not disable the framework apps. ES 8.5 release notes also state that
+Do not disable the framework apps. ES 8.9 release notes also state that
 Mission Control is part of ES and must not be uninstalled.
 
 ## essinstall Command
@@ -162,7 +156,7 @@ performing the post-install process.
 Validate these after installation:
 
 - `SplunkEnterpriseSecuritySuite` app is installed, visible, enabled, and
-  version `8.5.1` or expected.
+  version `8.9.0` or expected.
 - `ess_setup.conf [install] configured_version` is populated after setup.
 - Required ES framework apps are installed and enabled.
 - KV Store status is `ready`.
@@ -181,7 +175,7 @@ Validate these after installation:
 | Package install | `--install` / default | Apply | Splunkbase app 263, local `splunk-ta/` fallback, or forced local via `--file` |
 | Post-install workflow | `--post-install` | Apply | Runs `\| essinstall` on the connected search head |
 | Preflight (license, `/tmp`, KV Store, deploymentclient, admin role, upgrade confirmation, platform version) | `--preflight-only` or default flow | Apply (REST reads) | Hard-fails if any check fails; pass `--skip-preflight` to override with a logged WARN |
-| Splunk platform version floor | (automatic in preflight) | Apply (REST read) | Compares `/services/server/info` version against `ES_MIN_PLATFORM_VERSION` (default `9.3`) |
+| Splunk platform version floor | (automatic in preflight) | Apply (REST read) | Compares `/services/server/info` version against `ES_MIN_PLATFORM_VERSION` (default `10.2`) and rejects unlisted trains |
 | ES premium entitlement hint | (automatic in preflight) | Apply (REST read) | Scans `/services/licenser/stack` feature labels for `enterprise_security` / `*_es` |
 | SHC platform limits (`max_upload_size`, `max_content_length`, `splunkdConnectionTimeout`) | `--set-shc-limits` | Apply | POST to `/services/configs/conf-web` and `/services/configs/conf-server` when below ES-required minimums |
 | Upgrade safety | `--confirm-upgrade` + `--backup-notice PATH` | Apply | Refuses to proceed when ES is already installed unless confirmation flag is set; writes a runbook of backup commands |

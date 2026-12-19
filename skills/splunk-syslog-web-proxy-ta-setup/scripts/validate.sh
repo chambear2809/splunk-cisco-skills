@@ -41,7 +41,7 @@ product_sourcetypes(){ case "$1" in
   bluecoat) echo '"bluecoat","bluecoat:proxysg:access:syslog","bluecoat:proxysg:access:file","bluecoat:proxysg:access:kv"' ;;
   forcepoint) echo '"websense","websense:cg:kv"' ;;
   checkpoint) echo '"cp_log","cp_log:syslog"' ;;
-  f5) echo '"f5:bigip:syslog","f5:bigip:asm:syslog","f5:bigip:apm:syslog","f5:telemetry:json","f5:bigip:ltm:icontrol","f5:bigip:system:icontrol"' ;;
+  f5) echo '"f5:bigip:syslog","f5:bigip:asm:syslog","f5:bigip:apm:syslog","f5:telemetry:json","f5:bigip:ltm:locallb:icontrol","f5:bigip:ltm:locallb:pool:icontrol","f5:bigip:gtm:globallb:icontrol","f5:bigip:networking:icontrol","f5:bigip:management:icontrol","f5:bigip:management:device:icontrol","f5:bigip:management:usermanagement:icontrol","f5:bigip:networking:interfaces:icontrol","f5:bigip:networking:adminip:icontrol","f5:bigip:system:systeminfo:icontrol","f5:bigip:system:statistics:icontrol","f5:bigip:system:disk:icontrol","f5:bigip:ltm:icontrol","f5:bigip:system:icontrol"' ;;
   citrix) echo '"citrix:netscaler","citrix:netscaler:syslog","citrix:netscaler:ipfix","citrix:netscaler:ipfix:syslog","citrix:netscaler:nitro","citrix:netscaler:appfw","citrix:netscaler:appfw:cef"' ;;
   infoblox) echo '"infoblox:dns","infoblox:dhcp","infoblox:audit","infoblox:threatprotect","infoblox:file","infoblox:port"' ;;
 esac; }
@@ -62,7 +62,11 @@ if [[ -n "${SK:-}" ]]; then
     fi
     sts="$(product_sourcetypes "${product}")"
     count=$(rest_oneshot_search "${SK}" "${SPLUNK_URI}" "| tstats count where index=\"${idx}\" sourcetype IN (${sts})" "count" 2>/dev/null || echo 0)
-    [[ "${count}" =~ ^[0-9]+$ && "${count}" -gt 0 ]] && pass "${product} events found in ${idx}: ${count}" || warn "No ${product} events found in ${idx}"
+    if [[ "${count}" =~ ^[0-9]+$ && "${count}" -gt 0 ]]; then
+        pass "${product} events found in ${idx}: ${count}"
+    else
+        warn "No ${product} events found in ${idx}"
+    fi
   done
 fi
 log ""; log "=== Validation Summary ==="; log "  PASS: ${PASS} | WARN: ${WARN} | FAIL: ${FAIL}"; [[ "${FAIL}" -eq 0 ]]

@@ -30,6 +30,53 @@ This skill is a router over the existing Cisco setup skills in this repo.
 | `collaboration` | `cisco-collaboration-setup` | CUCM, Expressway, Meeting Management, Meeting Server (partial render/validate handoff only) |
 | `gap_handoff` | `cisco-collaboration-setup` | BroadWorks and RoomOS collaboration hardware (state remains `unsupported_roadmap`; no executable workflow) |
 | `workflow_handoff` | `splunk-connect-for-syslog-setup`, `splunk-connect-for-snmp-setup` | IMC and other collector handoffs |
+| `workflow_handoff` | `splunk-hec-service-setup` | Crosswork Assurance alert export to Splunk Enterprise |
+| `workflow_handoff` | `cisco-dc-networking-setup` | MDS and Nexus Hyperfabric package review and dashboard checks |
+
+### Crosswork Assurance alert export
+
+Crosswork Assurance (Provider Connectivity Assurance) sends alerts to Splunk
+Enterprise over HEC. The [Cisco integration guide](https://docs.crossworkassurance.cisco.com/latest/docs/splunk-alert-and-metric-integration)
+documents a direct outbound connectivity limit for Splunk Cloud. Stop for a
+topology review on Cloud. This route covers alerts only. SCAN lists no
+required add-on or dashboard and does not supply ITSI content for this route.
+
+1. Confirm the approved event index, trusted TLS endpoint and alert policy.
+   Preview the handoff, then render a dedicated Enterprise input. Replace the
+   example index in both flags if necessary. Rendering does not enable HEC.
+
+   ```bash
+   bash skills/cisco-product-setup/scripts/setup.sh --product "Crosswork Assurance" --dry-run --json
+   bash skills/splunk-hec-service-setup/scripts/setup.sh --phase render \
+     --platform enterprise --token-name crosswork_alerts \
+     --default-index crosswork --allowed-indexes crosswork \
+     --sourcetype cisco:crossworkassurance --enable-ssl true --use-ack false
+   ```
+
+2. Review the global HEC settings and index permissions with the tier owner.
+   Follow the [HEC workflow](../splunk-hec-service-setup/SKILL.md) for any
+   approved apply and status checks. Keep the token in an owner-only file.
+3. In Crosswork, configure the `splunk-hec` alert export for only the selected
+   policies using `https://<hec-host>:<port>/services/collector/event`.
+   The protected export credential needs the literal prefix `Splunk ` including
+   the space. Never put its value in the plan, command line or logs.
+4. Match a known policy alert and timestamp to a recent event in Splunk.
+   Check the actual indexed sourcetype because the sender can override HEC
+   defaults. Record a redacted event ID and the time window. A healthy HEC
+   endpoint alone does not prove delivery.
+
+   ```spl
+   index=crosswork sourcetype="cisco:crossworkassurance" earliest=-30m
+   | stats count latest(_time) AS last_seen by host source sourcetype
+   ```
+
+### MDS and Nexus Hyperfabric
+
+SCAN lists both products as active under Splunkbase 7777. The selected
+DC Networking 1.2.2 workflow has no matching account types. Use the
+[staging and dashboard checks](../cisco-dc-networking-setup/reference.md#2026-12-15-scan-drift-and-2x-staging-handoff)
+before any migration. The router offers neither an install nor an apply for
+these two products.
 
 ## Output States
 
@@ -83,8 +130,8 @@ with a different catalog version therefore cannot silently regenerate
 `catalog.json`; the reconciliation record and downstream assets must be
 reviewed first.
 
-For the retired Cisco Secure IPS entry, SCAN `2026_08_01_2130` retains only
-`cisco:ips:syslog` and removes the legacy `cisco:ips:input` and
-`sdee_connection` labels. This does not reactivate the retired add-on or create
+For the retired Cisco Secure IPS entry, SCAN `2026_11_08_0352` retains only
+`cisco:ips:syslog`. The legacy `cisco:ips:input` and `sdee_connection` labels
+remain absent. This does not reactivate the retired add-on or create
 a collection route. Existing SDEE deployments require a migration handoff to
 Cisco Secure Firewall; new router requests remain `unsupported_legacy`.

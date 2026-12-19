@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import stat
 import subprocess
@@ -63,6 +64,28 @@ def test_install_help_documents_preflight_and_ta_controls() -> None:
         "--deploy-ta-for-indexers CM_URI",
     ):
         assert expected in result.stdout
+
+
+def test_es_890_preflight_uses_the_inspected_enterprise_train_list() -> None:
+    text = INSTALL_SETUP.read_text(encoding="utf-8")
+    assert 'MIN_PLATFORM_VERSION="${ES_MIN_PLATFORM_VERSION:-10.2}"' in text
+    registry = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())
+    es = next(a for a in registry["apps"] if a["splunkbase_id"] == "263")
+    trains = ",".join(es["verified_platform_versions"])
+    assert f'SUPPORTED_PLATFORM_VERSIONS="{trains}"' in text
+    start = text.index("preflight_platform_version() {")
+    function = text[start:text.index("\n}", start) + 2]
+    harness = """
+server_version() { echo "$version_under_test"; }
+preflight_fail() { echo "FAIL $*"; }
+preflight_pass() { echo "PASS $*"; }
+MIN_PLATFORM_VERSION=10.2
+SUPPORTED_PLATFORM_VERSIONS=$1
+version_under_test=$2
+""" + function + "\npreflight_platform_version"
+    for version, expected in (("10.2.1", "PASS"), ("10.3.1", "FAIL"), ("10.6.2.5", "PASS"), ("11.0", "FAIL")):
+        result = run_bash("-c", harness, "test", trains, version)
+        assert result.returncode == 0 and result.stdout.startswith(expected), result.stdout
 
 
 def test_uninstall_help_does_not_promise_kv_cleanup() -> None:

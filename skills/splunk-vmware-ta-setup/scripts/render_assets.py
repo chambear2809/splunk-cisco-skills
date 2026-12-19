@@ -47,11 +47,11 @@ thawedPath = $SPLUNK_DB/{metrics_index}/thaweddb
 
 def validation_spl(event_index: str, esxi_index: str, metrics_index: str) -> str:
     return f"""# VMware package and data validation searches.
-| rest /services/apps/local | search title IN ("Splunk_TA_vmware","Splunk_TA_esxilogs","Splunk_TA_vmware_inframon") | table title version disabled
+| rest /services/apps/local | search title IN ("Splunk_TA_vmware","Splunk_TA_vcenter","Splunk_TA_esxilogs","Splunk_TA_vmware_inframon","SA-VMWIndex","SA-VMWIndex-inframon","TA-VMW-FieldExtractions") | table title version disabled
 
-| eventcount summarize=false index={event_index} index={esxi_index} index={metrics_index}
+| tstats count where index IN ("{event_index}","{esxi_index}") by index sourcetype
 
-index={event_index} OR index={esxi_index} sourcetype=vmware* earliest=-24h
+((index={event_index} sourcetype=vmware:*) OR (index={esxi_index} sourcetype=vmw-syslog) OR (index={esxi_index} sourcetype=vmware:esxlog:*)) earliest=-24h
 | stats count min(_time) as first max(_time) as last by index sourcetype host
 | convert ctime(first) ctime(last)
 
