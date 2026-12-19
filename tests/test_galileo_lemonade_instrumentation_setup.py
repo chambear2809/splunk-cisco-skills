@@ -22,6 +22,9 @@ from tests.regression_helpers import REPO_ROOT
 
 GALILEO_SKILL = REPO_ROOT / "skills/splunk-agent-observability-lemonade-instrumentation-setup"
 LEMONADE_SKILL = REPO_ROOT / "skills/lemonade-splunk-otel"
+LEMONADE_CLIENT_REQUIREMENTS = (
+    GALILEO_SKILL / "assets/lemonade_openinference_client.requirements.txt"
+)
 RENDER = GALILEO_SKILL / "scripts/render_collector_config.py"
 VALIDATE = GALILEO_SKILL / "scripts/validate_collector_config.py"
 
@@ -101,6 +104,26 @@ def load(path: Path) -> dict[str, object]:
     value = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(value, dict)
     return value
+
+
+def test_lemonade_client_otel_pins_are_security_patched_and_coherent() -> None:
+    pins = {
+        name: version
+        for line in LEMONADE_CLIENT_REQUIREMENTS.read_text(encoding="utf-8").splitlines()
+        if line and not line.startswith("#") and "==" in line
+        for name, version in [line.split("==", 1)]
+    }
+    stable_otel = (
+        "opentelemetry-api",
+        "opentelemetry-exporter-otlp-proto-http",
+        "opentelemetry-sdk",
+    )
+    assert len({pins[name] for name in stable_otel}) == 1
+    assert tuple(map(int, pins["opentelemetry-api"].split("."))) >= (1, 45, 2)
+    assert (
+        pins["opentelemetry-instrumentation"]
+        == pins["opentelemetry-semantic-conventions"]
+    )
 
 
 def test_server_fanout_is_exact_idempotent_and_preserves_unknown_config(
