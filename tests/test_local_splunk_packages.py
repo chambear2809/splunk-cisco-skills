@@ -18,33 +18,40 @@ def reviewed_packages():
     inventory = json.loads(
         (DOCS / "splunkbase-addon-archive-inventory-2026-12-18.json").read_text()
     )
-    delta = json.loads(
-        (DOCS / "splunkbase-addon-version-differences-2026-12-19.json").read_text()
-    )
-    changes = {p["splunkbase_id"]: p for p in delta["packages"]}
     for item in inventory["packages"]:
-        key = item["splunkbase_id"]
-        if item["listing_version"] == item["reviewed_pin"]:
-            assert item["sha256"] == item["publisher_sha256"]
-            yield item, "cache", item["sha256"]
-        elif changes[key]["status"] == "compared":
-            assert changes[key]["reviewed_pin"] == item["reviewed_pin"]
-            yield (
-                item,
-                "verified-cache" if key == "742" else "reviewed-cache",
-                changes[key]["reviewed_archive_sha256"],
-            )
+        # The supported set follows the latest publisher listing. Historical
+        # pins remain available as migration evidence, but are not installed.
+        assert item["sha256"] == item["publisher_sha256"]
+        yield item, "cache", item["sha256"]
 
 
 def test_local_pin_selection():
     pins = list(reviewed_packages())
-    assert len({item["splunkbase_id"] for item, _, _ in pins}) == len(pins) == 83
+    assert len({item["splunkbase_id"] for item, _, _ in pins}) == len(pins) == 90
     assert all(re.fullmatch("[a-f0-9]{64}", digest) for _, _, digest in pins)
 
 
-def app_files(expected, selected=None, include_cim=False, *, candidates=None):
-    packages = reviewed_packages() if candidates is None else candidates
-    for item, directory, digest in packages:
+def test_latest_listing_versions_are_explicit_for_every_registry_id():
+    inventory = json.loads(
+        (DOCS / "splunkbase-addon-archive-inventory-2026-12-18.json").read_text()
+    )
+    registry = json.loads((ROOT / "skills/shared/app_registry.json").read_text())
+    by_id = {row.get("splunkbase_id"): row for row in registry["apps"]}
+    assert len(inventory["packages"]) == 90
+    for item in inventory["packages"]:
+        app = by_id[item["splunkbase_id"]]
+        assert (
+            app["latest_verified_version"]
+            == app["latest_release_version"]
+            == item["listing_version"]
+        )
+        assert app["verified_platform_versions"] == app["platform_versions"]
+        assert "verified_release_evidence_status" not in app
+        assert item["sha256"] == item["publisher_sha256"]
+
+
+def app_files(expected, selected=None, include_cim=False):
+    for item, directory, digest in reviewed_packages():
         key = item["splunkbase_id"]
         if selected is not None and key not in selected:
             continue
@@ -98,9 +105,7 @@ def app_files(expected, selected=None, include_cim=False, *, candidates=None):
             views.remove("ta_nix_configuration.env_cloud")
         expected[root] = {
             "id": key,
-            "version": item["reviewed_pin"]
-            if candidates is None
-            else item["listing_version"],
+            "version": item["listing_version"],
             "views": views,
             "skill": item["skill"],
         }
@@ -108,10 +113,6 @@ def app_files(expected, selected=None, include_cim=False, *, candidates=None):
 
 
 def test_live_reviewed_app_metadata_and_views():
-    verify_metadata()
-
-
-def verify_metadata(*, candidates=None):
     if os.getenv("SPLUNK_LOCAL_ARCHIVE_TEST") != "1":
         pytest.skip("Requires reviewed local package archives")
     expected = {}
@@ -120,7 +121,7 @@ def verify_metadata(*, candidates=None):
         yield "apps.json", json.dumps(expected).encode()
         yield "apps.py", (ROOT / "tests/fixtures/local_splunk/apps.py").read_bytes()
 
-    with enterprise(app_files(expected, candidates=candidates), helpers()) as execute:
+    with enterprise(app_files(expected), helpers()) as execute:
         result = execute("python3", f"{LAB}/apps.py", check=False, timeout=900)
         print(result.stdout.decode())
         assert result.returncode == 0, result.stderr

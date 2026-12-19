@@ -154,7 +154,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Enterprise Networking Add-on for Splunk (7538)
 
-Reviewed pin `3.2.44` · Inspected listing `4.0.80` · `TA_cisco_catalyst`
+Reviewed pin `4.0.80` · Inspected listing `4.0.80` · `TA_cisco_catalyst`
 
 Related workflow: [cisco-catalyst-ta-setup](../cisco-catalyst-ta-setup/SKILL.md).
 

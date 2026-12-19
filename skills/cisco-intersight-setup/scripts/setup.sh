@@ -7,7 +7,7 @@ source "${SCRIPT_DIR}/../../shared/lib/platform_version_helpers.sh"
 
 APP_NAME="Splunk_TA_Cisco_Intersight"
 APP_ID="7828"
-VERIFIED_APP_VERSION="3.1.1"
+VERIFIED_APP_VERSION="3.3.1"
 INSPECTED_OLD_APP_VERSION="3.2.2"
 
 INDEXES_ONLY=false

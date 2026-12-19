@@ -19,9 +19,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-gcp-ta-rendered"
 
 APP_NAME = "Splunk_TA_google-cloudplatform"
 SPLUNKBASE_ID = "3088"
-LATEST_VERIFIED_VERSION = "5.1.1"
-# Public release observed during the package audit; the reviewed pin remains
-# unchanged until a separate qualification pass approves the upgrade.
+LATEST_VERIFIED_VERSION = "5.2.0"
 LATEST_RELEASE_VERSION = "5.2.0"
 
 # Audit log source types the add-on auto-assigns to Pub/Sub messages via props.

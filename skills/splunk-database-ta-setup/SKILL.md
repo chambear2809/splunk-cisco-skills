@@ -87,7 +87,7 @@ Render-first workflow for verified database add-ons:
 
 - `Splunk_TA_microsoft-sqlserver` `3.1.0`, Splunkbase `2648`
 - `Splunk_TA_mysql` `3.2.0`, Splunkbase `2848`
-- `Splunk_TA_oracle` `4.2.0`, Splunkbase `1910`
+- `Splunk_TA_oracle` `5.0.0`, Splunkbase `1910`
 
 ## Workflow
 

@@ -1,4 +1,4 @@
-"""Run the candidate GitHub collector in a network-isolated container."""
+"""Run the selected GitHub collector in a network-isolated container."""
 
 import importlib.util
 import json

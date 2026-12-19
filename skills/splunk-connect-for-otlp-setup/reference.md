@@ -4,17 +4,16 @@
 
 - Splunkbase app: `8704`
 - App/package ID: `splunk-connect-for-otlp`
-- Release: `0.4.1`
-- Published app record: May 1, 2026
-- Splunk compatibility: `9.4` through `10.5`
+- Release: `0.167.0`
+- Published app record: December 18, 2026
+- Splunk compatibility: `9.0–9.4` and `10.0–10.9`
 - Splunk Cloud compatible: `false`
 - Single-instance Cloud install method: `rejected`
 - Distributed Cloud install method: `rejected`
-- SHA256: `fde0d93532703e04ab5aa544815d52232ef62afae2c0a55e374dc74d2d58f9d1`
-- MD5: `6190585a3c12cb9f273f7f9f11cdb3be`
+- SHA256: `b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e`
+- MD5: `a9be47506044561eb4e1672c107882cf`
 
-GitHub release `v0.4.1` package hash matched the Splunkbase package metadata.
-Upstream `go test ./...` passed against the inspected release source.
+The cached Splunkbase archive hash matches the publisher-verified package inventory.
 
 The Splunk version list and Cloud placement are separate contracts. Version
 `10.5` appears in `product_versions`, but the explicit Cloud fields prohibit a
@@ -33,7 +32,7 @@ Splunk-approved IDM changes remain a Support-coordinated handoff.
 
 ## Package Contents
 
-Expected `0.4.1` package file list:
+Expected `0.167.0` package file list:
 
 ```text
 splunk-connect-for-otlp/README/inputs.conf.spec
@@ -90,6 +89,9 @@ Splunk modular-input fields:
 - `source`
 - `sourcetype`
 - `interval`
+- `refresh_interval` (positive duration, default `3m`)
+- `refresh_timeout` (positive duration, default `30s`)
+- `max_staleness` (positive duration, default `10m`, greater than refresh interval plus refresh timeout)
 
 The skill rejects port `0` for real deployments even though upstream source
 tests use it as a local fixture.
@@ -118,8 +120,8 @@ Inbound OTLP requests must include the Splunk HEC auth format:
 Authorization: Splunk <HEC_TOKEN>
 ```
 
-The inspected binary queries `data/inputs/http`, authenticates the supplied
-token, validates allowed indexes, and emits HEC-shaped JSON to stdout. Token
+The package specification documents HEC token refresh settings. Runtime token
+authentication and HEC output require a live supported Splunk tier. Token
 creation, token rotation, default index, and allowed-index management remain
 delegated to `splunk-hec-service-setup`.
 
@@ -203,7 +205,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Connect for OTLP (8704)
 
-Reviewed pin `0.4.1` · Inspected listing `0.167.0` · `splunk-connect-for-otlp`
+Reviewed pin `0.167.0` · Inspected listing `0.167.0` · `splunk-connect-for-otlp`
 
 The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
 

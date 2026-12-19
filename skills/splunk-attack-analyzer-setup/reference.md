@@ -9,7 +9,7 @@
 | Splunk Add-on for Splunk Attack Analyzer | `Splunk_TA_SAA` | `6999` | `splunk-add-on-for-splunk-attack-analyzer_*` |
 | Splunk App for Splunk Attack Analyzer | `Splunk_App_SAA` | `7000` | `splunk-app-for-splunk-attack-analyzer_*` |
 
-The reviewed registry pin is `1.3.0`; the inspected public package was `1.3.2`.
+The reviewed registry pin and inspected public package are both `1.3.2`.
 Both are unrestricted and Cloud compatible for
 Splunk platform versions `9.4` through `10.5`.
 
@@ -56,7 +56,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-On for Splunk Attack Analyzer (6999)
 
-Reviewed pin `1.3.0` · Inspected listing `1.3.2` · `Splunk_TA_SAA`
+Reviewed pin `1.3.2` · Inspected listing `1.3.2` · `Splunk_TA_SAA`
 
 Input stanzas observed in defaults or specs, including internal tasks: `jobs_input`.
 

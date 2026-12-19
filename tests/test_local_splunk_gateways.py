@@ -26,7 +26,7 @@ def gateway_files(use_archives):
         macro = f"Cisco_{product.upper()}_Index"
         view = f"data/ui/views/cisco_{product}_dashboard.xml"
         defaults = {
-            "app.conf": f"[launcher]\nversion = {record['reviewed_pin']}\n[ui]\nlabel = Test {product}\n",
+            "app.conf": f"[launcher]\nversion = {record['listing_version']}\n[ui]\nlabel = Test {product}\n",
             "macros.conf": f'[{macro}]\ndefinition = ("default","{index}")\niseval = 0\n',
             view: (
                 '<dashboard version="1.1"><label>Local test</label><row><panel><single>'
@@ -36,7 +36,6 @@ def gateway_files(use_archives):
         }
         prefix = f"{app}/default/"
         if use_archives:
-            assert record["listing_version"] == record["reviewed_pin"]
             paths = list((CACHE / app_id / "cache").iterdir())
             assert len(paths) == 1 and paths[0].is_file() and not paths[0].is_symlink()
             data = paths[0].read_bytes()

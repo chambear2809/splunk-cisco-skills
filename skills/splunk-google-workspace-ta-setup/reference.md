@@ -1,20 +1,18 @@
 # Splunk_TA_Google_Workspace Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_Google_Workspace-4.0.0/Splunk_TA_Google_Workspace`.
+Reviewed package [Splunkbase 5556](https://splunkbase.splunk.com/app/5556) version `5.1.0`.
 
 ## Package Version Boundary
 
-- Repo-verified package: `4.0.0`. Current public release: `5.1.0` as of
-  2026-11-16, according to the shared live metadata refresh.
-- Both records advertise Splunk `10.5`; the earlier platform gap for public
-  5.0.x is not the current default's limitation. Retain `4.0.0` because the
-  newer package/configuration contract was not inspected in the Cisco audit.
-- No unrelated package pin was advanced by the full-registry metadata refresh.
-  Review the exact 5.1.0 package fields, runtime and deployment before adoption.
-  This skill has no platform preflight wrapper; do not infer a new package's
-  configuration compatibility from its listing declaration.
+The inspected `5.1.0` release advertises Splunk 10.5 and 10.6. Check API scopes, delegated access and input settings before migration.
 
 ## Inputs
+
+For 5.1.0, use `--applications meet,ldap` for Google Meet and Secure LDAP
+activity. Check `gws:reports:meet` and `gws:reports:ldap` separately.
+The migrated Gmail input accepts `--gmail-lookback-offset` from 600 to
+216000 seconds. It defaults to 600 seconds. This delays the query to account
+for late BigQuery data and does not rewind the saved checkpoint.
 
 | Input | Key fields | Source type |
 | --- | --- | --- |
@@ -45,7 +43,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Google Workspace (5556)
 
-Reviewed pin `4.0.0` · Inspected listing `5.1.0` · `Splunk_TA_Google_Workspace`
+Reviewed pin `5.1.0` · Inspected listing `5.1.0` · `Splunk_TA_Google_Workspace`
 
 Input stanzas observed in defaults or specs, including internal tasks: `activity_report`, `gws_alert_center`, `gws_gmail_logs`, `gws_gmail_logs_migrated`, `gws_usage_report`, `gws_user_identity`.
 

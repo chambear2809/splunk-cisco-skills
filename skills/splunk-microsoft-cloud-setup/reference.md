@@ -2,9 +2,8 @@
 
 Grounded in two real packages:
 
-- `splunk_ta_o365` (Splunkbase `4055`, verified `6.1.0`)
-- `Splunk_TA_microsoft-cloudservices` (Splunkbase `3110`, reviewed pin `6.3.1`;
-  public release `6.3.5` inspected but not promoted to the reviewed pin)
+- `splunk_ta_o365` (Splunkbase `4055`, verified `6.1.2`)
+- `Splunk_TA_microsoft-cloudservices` (Splunkbase `3110`, reviewed pin `6.3.5`). The listing lacks explicit Enterprise 10.6 support.
 
 Note the exact app folder names: the Office 365 add-on installs as the
 lowercase `splunk_ta_o365`, and the Microsoft Cloud Services add-on installs as
@@ -126,7 +125,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Microsoft Cloud Services (3110)
 
-Reviewed pin `6.3.1` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
+Reviewed pin `6.3.5` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
 
 Related workflow: [splunk-observability-azure-integration](../splunk-observability-azure-integration/SKILL.md).
 
@@ -138,7 +137,7 @@ Check each selected tenant and subscription. Confirm Event Hub consumer group ow
 
 ### Splunk Add-on for Microsoft Office 365 (4055)
 
-Reviewed pin `6.1.0` · Inspected listing `6.1.2` · `splunk_ta_o365`
+Reviewed pin `6.1.2` · Inspected listing `6.1.2` · `splunk_ta_o365`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`, `splunk_ta_o365_cloud_app_security`, `splunk_ta_o365_graph_api`, `splunk_ta_o365_management_activity`, `splunk_ta_o365_message_trace`, `splunk_ta_o365_microsoft_entra_id_metadata`, `splunk_ta_o365_service_message`, `splunk_ta_o365_service_status`.
 

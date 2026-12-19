@@ -241,7 +241,7 @@ class GoogleWorkspaceTaSetupTests(unittest.TestCase):
             account = (out / "account-setup.md").read_text(encoding="utf-8")
             self.assertIn("splunk_ta_google_workspace_account", account)
             metadata = json.loads((out / "metadata.json").read_text(encoding="utf-8"))
-            self.assertEqual(metadata["latest_verified_version"], "4.0.0")
+            self.assertEqual(metadata["latest_verified_version"], "5.1.0")
 
     def test_input_family_selection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

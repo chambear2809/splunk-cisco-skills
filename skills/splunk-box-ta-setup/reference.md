@@ -1,6 +1,6 @@
 # Splunk_TA_box Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_box-5.0.0/Splunk_TA_box`.
+Reviewed package [Splunkbase 2679](https://splunkbase.splunk.com/app/2679) version `5.0.1`.
 
 ## Package Identity
 
@@ -8,7 +8,7 @@ Package source of truth: `splunk-ta/_unpacked/Splunk_TA_box-5.0.0/Splunk_TA_box`
 | --- | --- |
 | Splunkbase | `2679` |
 | App directory | `Splunk_TA_box` |
-| Verified version | `5.0.0` |
+| Verified version | `5.0.1` |
 
 ## Inputs And Source Types
 

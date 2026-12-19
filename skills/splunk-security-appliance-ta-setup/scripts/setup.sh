@@ -96,8 +96,8 @@ install_selected() {
     python3 - "${PRODUCTS}" <<'PY' | while IFS=$'\t' read -r app_id version app_name; do
 import sys
 profiles = {
-    "carbon_black": ("2790", "3.0.0", "Splunk_TA_bit9-carbonblack"),
-    "symantec_endpoint_protection": ("2772", "4.0.0", "Splunk_TA_symantec-ep"),
+    "carbon_black": ("2790", "3.0.1", "Splunk_TA_bit9-carbonblack"),
+    "symantec_endpoint_protection": ("2772", "4.1.0", "Splunk_TA_symantec-ep"),
 }
 for item in [part.strip().lower() for part in sys.argv[1].split(",") if part.strip()]:
     if item not in profiles:

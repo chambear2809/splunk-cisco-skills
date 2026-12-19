@@ -4,12 +4,12 @@
 
 | Product | App directory | Splunkbase | Verified | Support note |
 | --- | --- | --- | --- | --- |
-| CyberArk EPM | `Splunk_TA_cyberark_epm` | `5160` | `5.0.0` | Supported API collection path |
-| CyberArk EPV/PTA | `Splunk_TA_cyberark` | `2891` | `1.2.0` | Archived/not-supported parser-only path |
+| CyberArk EPM | `Splunk_TA_cyberark_epm` | `5160` | `5.0.1` | Supported API collection path |
+| CyberArk EPV/PTA | `Splunk_TA_cyberark` | `2891` | `2.0.0` | Splunk-supported parser-only path |
 
 ## EPM Inputs And Source Types
 
-Inputs verified from the `5.0.0` package are `inbox_events`,
+Inputs verified from the `5.0.1` package are `inbox_events`,
 `policy_audit_events`, `policies_and_computers`, `admin_audit_logs`, and
 `account_admin_audit_logs`.
 
@@ -44,7 +44,10 @@ or a reviewed file/HEC pipeline and stamp the exact package source type.
 
 ## Guardrails
 
-- Do not hide the archived EPV/PTA status in plans or metadata.
+- For EPV/PTA 2.0.0, review the changed syslog translator and compare session,
+  failure, user, object and network field mappings against existing CIM searches.
+- EPM 5.0.1 negotiates the API version except for Computer Groups (v2). Check
+  account admin audit events for duplicates across the five-minute overlap.
 - Store EPM API credentials only through the add-on account handler.
 - Avoid generic `cef`/`syslog` readiness matching; require the exact CyberArk
   package source type or a constrained source/source-type pair.
@@ -57,7 +60,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for CyberArk (2891)
 
-Reviewed pin `1.2.0` · Inspected listing `2.0.0` · `Splunk_TA_cyberark`
+Reviewed pin `2.0.0` · Inspected listing `2.0.0` · `Splunk_TA_cyberark`
 
 No input stanza types were identified in the scanned defaults or specs.
 
@@ -67,9 +70,9 @@ Match a Vault audit record to its forwarded copy, including user, action and tar
 
 ### Splunk Add-on for CyberArk EPM (5160)
 
-Reviewed pin `5.0.0` · Inspected listing `5.0.1` · `Splunk_TA_cyberark_epm`
+Reviewed pin `5.0.1` · Inspected listing `5.0.1` · `Splunk_TA_cyberark_epm`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 Input stanzas observed in defaults or specs, including internal tasks: `account_admin_audit_logs`, `admin_audit_logs`, `inbox_events`, `policies_and_computers`, `policy_audit_events`.
 

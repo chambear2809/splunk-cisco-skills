@@ -1,5 +1,10 @@
 # Splunk add-on version drift review
 
+> **December 19 update.** The [current registry](../skills/shared/app_registry.json)
+> now selects the inspected listing releases for all 90 registered add-ons.
+> Pin decisions below describe the earlier review. See the
+> [10.6.2.5 results](enterprise-10.6.2.5-local-validation.md) for validation scope.
+
 Date: 2026-12-19
 
 This review covers the 50 registered add-ons whose current public Splunkbase

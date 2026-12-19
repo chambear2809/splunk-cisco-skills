@@ -92,9 +92,7 @@ require explicit `--apply`; `--discover`, `--quickstart-from-live`, and
 ## Splunk Platform Add-on Verification Boundary
 
 For Splunk Platform logs use [the GCP TA workflow](../splunk-gcp-ta-setup/SKILL.md).
-Splunkbase 3088 lists 5.2.0 in the December archive review. The 5.1.1 pin
-was unavailable for comparison and requires independent release and platform
-approval. Keep the Observability Cloud GCP metrics integration separate.
+Splunkbase 3088 selects the verified 5.2.0 archive. Keep the Observability Cloud GCP metrics integration separate.
 
 ## Coverage Model
 

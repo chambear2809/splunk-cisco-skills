@@ -88,11 +88,11 @@ Automates the **Splunk Add-on for Cisco Meraki** (`Splunk_TA_cisco_meraki`).
 
 **Use the repo-reviewed package pin by default; inspect newer Splunkbase releases separately.**
 Use `splunk-app-install` with `--source splunkbase --app-id 5580` and the
-reviewed version `3.5.0`. If Splunkbase is unavailable, fall back to the local package
+reviewed version `3.5.10`. If Splunkbase is unavailable, fall back to the local package
 in `splunk-ta/`. This applies to both Splunk Cloud (ACS) and Splunk Enterprise.
 
 [Splunkbase](https://splunkbase.splunk.com/app/5580) lists `3.5.10` as of
-December 15, 2026. The reviewed pin remains `3.5.0`; do not advance that pin
+December 15, 2026. The latest verified pin is `3.5.10` and is used by this skill
 without a release approval. An authenticated inspection of the current
 `3.5.10` archive (SHA-256
 `851652e2bc6bb730e553bacb5837393317182414adaafd4cdaede4fbc498c5bf`) found

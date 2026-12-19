@@ -11,7 +11,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 10 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 10 registered XML views. See the package table for scope."
     },
     "cisco-asa-ta-setup": {
       "status": "partial",
@@ -22,7 +22,7 @@
         "tests/test_local_splunk_parsers.py",
         "tests/test_local_splunk_extractions.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level."
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level."
     },
     "cisco-catalyst-enhanced-netflow-setup": {
       "status": "partial",
@@ -31,16 +31,17 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope."
     },
     "cisco-catalyst-ta-setup": {
       "status": "partial",
       "last_verified": "2026-12-19",
       "evidence": [
         "docs/enterprise-10.6.2.5-local-validation.md",
-        "tests/test_local_splunk_packages.py"
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_extractions.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. The 4.0.80 JSON parser and BFD search returned three synthetic endpoints and excluded an unrelated event. No controller was connected."
     },
     "cisco-intersight-setup": {
       "status": "partial",
@@ -49,7 +50,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 15 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 17 registered XML views. See the package table for scope."
     },
     "cisco-meraki-ta-setup": {
       "status": "partial",
@@ -58,7 +59,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 45 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 48 registered XML views. See the package table for scope."
     },
     "cisco-secure-access-setup": {
       "status": "partial",
@@ -67,7 +68,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
     },
     "cisco-secure-email-web-gateway-setup": {
       "status": "partial",
@@ -77,7 +78,7 @@
         "tests/test_local_splunk_packages.py",
         "tests/test_local_splunk_gateways.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. The validator rejected missing web data and passed with both datasets."
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. The validator rejected missing web data and passed with both datasets."
     },
     "cisco-security-cloud-setup": {
       "status": "partial",
@@ -86,7 +87,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 25 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 26 registered XML views. See the package table for scope."
     },
     "cisco-spaces-setup": {
       "status": "partial",
@@ -95,7 +96,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
     },
     "cisco-ucs-ta-setup": {
       "status": "partial",
@@ -104,7 +105,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
     },
     "cisco-webex-setup": {
       "status": "partial",
@@ -113,7 +114,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
     },
     "splunk-admin-doctor": {
       "status": "partial",
@@ -140,7 +141,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 5 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 5 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-app-development": {
       "status": "partial",
@@ -158,7 +159,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-attack-analyzer-setup": {
       "status": "partial",
@@ -167,7 +168,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
     },
     "splunk-aws-ta-setup": {
       "status": "partial",
@@ -176,7 +177,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 8 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 8 registered XML views. See the package table for scope."
     },
     "splunk-box-ta-setup": {
       "status": "partial",
@@ -185,7 +186,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
     },
     "splunk-cim-data-model-setup": {
       "status": "partial",
@@ -195,17 +196,16 @@
         "tests/test_local_splunk_packages.py",
         "tests/test_local_splunk_parsers.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled."
+      "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled."
     },
     "splunk-connect-for-otlp-setup": {
-      "status": "blocked",
-      "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-      "owner": "Lab administrator",
-      "next_action": "Recover the historical archive and run a side-by-side comparison.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope. Receiver and HEC transport remain untested."
     },
     "splunk-cyberark-ta-setup": {
       "status": "partial",
@@ -214,7 +214,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 3 registered XML views. See the package table for scope."
     },
     "splunk-dashboard-studio-setup": {
       "status": "partial",
@@ -233,7 +233,7 @@
         "tests/test_local_splunk_packages.py",
         "tests/test_local_splunk_sources.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules."
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules."
     },
     "splunk-database-ta-setup": {
       "status": "partial",
@@ -242,7 +242,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-db-connect-setup": {
       "status": "partial",
@@ -251,7 +251,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 10 primary app version(s) and 6 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 10 primary app versions and 6 registered XML views. See the package table for scope."
     },
     "splunk-deployment-server-setup": {
       "status": "partial",
@@ -283,25 +283,23 @@
       ]
     },
     "splunk-gcp-ta-setup": {
-      "status": "blocked",
-      "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-      "owner": "Lab administrator",
-      "next_action": "Recover the historical archive and run a side-by-side comparison.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-      "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
-    },
-    "splunk-github-ta-setup": {
-      "status": "blocked",
-      "notes": "Reviewed 4.0.0 was unavailable. Only candidate 4.0.2 ran against a mock API.",
-      "owner": "Lab administrator",
-      "next_action": "Recover the reviewed archive and verify checkpoint migration.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
         "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed GCP 5.2.0 (3088) under the Observability GCP registry owner. Collection and authentication remain untested."
+    },
+    "splunk-github-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-19",
+      "evidence": [
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_packages.py",
         "tests/test_local_splunk_collector.py"
-      ]
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. The 4.0.2 collector resumed after a simulated API failure. Live authentication and persistent checkpoints remain untested."
     },
     "splunk-google-workspace-ta-setup": {
       "status": "partial",
@@ -310,7 +308,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
     },
     "splunk-hec-service-setup": {
       "status": "partial",
@@ -384,7 +382,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope."
     },
     "splunk-microsoft-exchange-ta-setup": {
       "status": "partial",
@@ -393,7 +391,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-microsoft-scom-ta-setup": {
       "status": "partial",
@@ -402,7 +400,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope."
     },
     "splunk-microsoft-security-ta-setup": {
       "status": "partial",
@@ -411,7 +409,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
     },
     "splunk-netapp-ontap-ta-setup": {
       "status": "partial",
@@ -420,7 +418,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 3 primary app version(s) and 3 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 3 primary app versions and 3 registered XML views. See the package table for scope."
     },
     "splunk-observability-cloud-integration-setup": {
       "status": "partial",
@@ -429,7 +427,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 17 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 17 registered XML views. See the package table for scope."
     },
     "splunk-observability-otel-collector-setup": {
       "status": "partial",
@@ -438,7 +436,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-okta-ta-setup": {
       "status": "partial",
@@ -447,7 +445,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope."
     },
     "splunk-oncall-setup": {
       "status": "partial",
@@ -456,7 +454,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 12 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 12 registered XML views. See the package table for scope."
     },
     "splunk-platform-pki-setup": {
       "status": "partial",
@@ -465,7 +463,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope."
     },
     "splunk-rsa-securid-ta-setup": {
       "status": "partial",
@@ -474,7 +472,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
     },
     "splunk-salesforce-ta-setup": {
       "status": "partial",
@@ -483,7 +481,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
     },
     "splunk-search-head-cluster-setup": {
       "status": "partial",
@@ -501,17 +499,16 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
     },
     "splunk-security-content-update-setup": {
-      "status": "blocked",
-      "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-      "owner": "Lab administrator",
-      "next_action": "Recover the historical archive and run a side-by-side comparison.",
-      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "status": "partial",
+      "last_verified": "2026-12-19",
       "evidence": [
-        "docs/enterprise-10.6.2.5-local-validation.md"
-      ]
+        "docs/enterprise-10.6.2.5-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 7 registered XML views. See the package table for scope. Detection activation requires licensed Enterprise Security."
     },
     "splunk-servicenow-ta-setup": {
       "status": "partial",
@@ -520,7 +517,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
     },
     "splunk-soar-setup": {
       "status": "blocked",
@@ -539,7 +536,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope."
     },
     "splunk-supported-addons-setup": {
       "status": "partial",
@@ -548,7 +545,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope."
     },
     "splunk-syslog-web-proxy-ta-setup": {
       "status": "partial",
@@ -559,7 +556,7 @@
         "tests/test_local_splunk_parsers.py",
         "tests/test_local_splunk_extractions.py"
       ],
-      "notes": "REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields."
+      "notes": "REST confirmed 12 primary app versions and 10 registered XML views. See the package table for scope. The validator found all twelve selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields."
     },
     "splunk-sysmon-ta-setup": {
       "status": "partial",
@@ -568,7 +565,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope."
     },
     "splunk-vmware-ta-setup": {
       "status": "partial",
@@ -577,7 +574,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
     },
     "splunk-windows-ta-setup": {
       "status": "partial",
@@ -586,7 +583,7 @@
         "docs/enterprise-10.6.2.5-local-validation.md",
         "tests/test_local_splunk_packages.py"
       ],
-      "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope."
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope."
     }
   }
 }

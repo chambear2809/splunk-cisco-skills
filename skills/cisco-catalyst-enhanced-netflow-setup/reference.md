@@ -9,7 +9,7 @@ Enterprise Networking NetFlow dashboards.
 |---|---|
 | App name | `splunk_app_stream_ipfix_cisco_hsl` |
 | Splunkbase ID | `6872` |
-| Latest packaged version in repo | `2.1.0` |
+| Latest packaged version in repo | `4.0.0` |
 | Local package patterns | `cisco-catalyst-enhanced-netflow-add-on-for-splunk_*` or `cisco-enterprise-networking-netflow-add-on-for-splunk_*` |
 | Reviewed vendor package | `cisco-enterprise-networking-netflow-add-on-for-splunk_400.tgz` (4.0.0; SHA-256 `94722579e0f120e0b5c93c9eac2873fb94f4749134b08652f578bb398803fc52`) |
 
@@ -18,7 +18,7 @@ The 4.0.0 archive was downloaded and inspected. The alternate
 current release uses that vendor naming, while older repository caches use the
 `cisco-catalyst-*` name. A fresh download requires Splunkbase authentication
 (the public release endpoint is not an unauthenticated package source); do not
-substitute an unverified archive or change the `2.1.0` pin.
+substitute an unverified archive or change the `4.0.0` pin.
 
 ## Deployment Model
 
@@ -104,7 +104,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Enterprise Networking NetFlow Add-on for Splunk (6872)
 
-Reviewed pin `2.1.0` · Inspected listing `4.0.0` · `splunk_app_stream_ipfix_cisco_hsl`
+Reviewed pin `4.0.0` · Inspected listing `4.0.0` · `splunk_app_stream_ipfix_cisco_hsl`
 
 No input stanza types were identified in the scanned defaults or specs.
 

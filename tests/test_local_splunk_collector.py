@@ -1,4 +1,4 @@
-"""Execute a GitHub candidate TA collector in a network-isolated Docker container."""
+"""Execute a GitHub TA collector in a network-isolated Docker container."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ DRIVER = ROOT / "tests/fixtures/local_splunk/collector_driver.py"
 def test_github_collector_pagination_and_checkpoint_in_isolated_container() -> None:
     if not ARCHIVE.is_file():
         pytest.fail(
-            "SPLUNK_LOCAL_ARCHIVE_TEST=1 but candidate GitHub archive is unavailable"
+            "SPLUNK_LOCAL_ARCHIVE_TEST=1 but selected GitHub archive is unavailable"
         )
     inventory = json.loads(
         (ROOT / "docs/splunkbase-addon-archive-inventory-2026-12-18.json").read_text()

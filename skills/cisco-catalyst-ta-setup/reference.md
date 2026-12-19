@@ -1,41 +1,45 @@
 # Cisco Catalyst TA — Input Reference
 
-Complete catalog of all 29 modular input types, default arguments, and
-recommended index mapping from the inspected TA `3.2.44` source contract.
+Input types, default arguments, and
+recommended index mapping from the inspected TA `4.0.80` source contract.
 
 ## 4.0.80 Package Inventory (Upgrade Boundary)
 
 The locally inspected `TA_cisco_catalyst` `4.0.80` archive (SHA-256
 `06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41`) ships
-44 disabled input stanzas. This is an inventory for upgrade qualification,
-not an instruction to move the installer off its verified `3.2.44` pin.
+44 disabled input stanzas. This is the current package contract used by the
+installer.
 
-The 4.x-only or newly surfaced handlers are:
+Review these 4.x inputs separately from the bulk command. Use the package
+forms to select the product account, destination index and collection scope.
+Check that the chosen deployment exposes the form before enabling an input.
+Verify recent data in the selected index against the listed sourcetype.
+For interface mappings, inspect the resulting lookup or mapping data.
 
-```text
-cisco_catalyst_dnac_sitehealth
-cisco_catalyst_dnac_ap_positions
-cisco_catalyst_dnac_interface_stats
-cisco_catalyst_dnac_events
-cisco_catalyst_sdwan_security_advisory
-cisco_catalyst_sdwan_insecure_config
-cisco_catalyst_sdwan_realtime
-cisco_catalyst_sdwan_interface_mappings
-cisco_catalyst_ise_endpoint_context
-cisco_catalyst_ise_guest
-cisco_catalyst_ise_vulnerability
-cisco_catalyst_ise_threat
-cisco_catalyst_ise_ers
-cisco_catalyst_ise_monitoring
-cisco_catalyst_ise_pxgrid
-cisco_catalyst_ise_data_connect
-```
+| Input | Default interval (seconds) | Packaged sourcetype |
+| --- | ---: | --- |
+| `cisco_catalyst_dnac_sitehealth` | 300 | `cisco:dnac:sitehealth` |
+| `cisco_catalyst_dnac_ap_positions` | 3600 | `cisco:dnac:ap:position` |
+| `cisco_catalyst_dnac_interface_stats` | 900 | `cisco:dnac:devicehealth:interface` |
+| `cisco_catalyst_dnac_events` | 300 | `cisco:dnac:event` |
+| `cisco_catalyst_sdwan_security_advisory` | 3600 | `cisco:sdwan:securityadvisory` |
+| `cisco_catalyst_sdwan_insecure_config` | 3600 | `cisco:sdwan:insecureconfig` |
+| `cisco_catalyst_sdwan_realtime` | 900 | `cisco:sdwan:realtime` |
+| `cisco_catalyst_sdwan_interface_mappings` | 300 | None specified |
+| `cisco_catalyst_ise_endpoint_context` | 3600 | `cisco:ise:endpoint_context` |
+| `cisco_catalyst_ise_guest` | 3600 | `cisco:ise:guest` |
+| `cisco_catalyst_ise_vulnerability` | 3600 | `cisco:ise:vulnerability` |
+| `cisco_catalyst_ise_threat` | 3600 | `cisco:ise:threat` |
+| `cisco_catalyst_ise_ers` | 3600 | `cisco:ise:ers` |
+| `cisco_catalyst_ise_monitoring` | 3600 | `cisco:ise:monitoring` |
+| `cisco_catalyst_ise_pxgrid` | 3600 | `cisco:ise:pxgrid` |
+| `cisco_catalyst_ise_data_connect` | 3600 | `cisco:ise:dataconnect` |
 
 The archive also packages `application_setup`, `add_input`,
 `data_collection_health`, and `user_guide` views, and declares Splunk 9.4+
 with Python 3.9/3.13. These 4.x handlers need account-field, sourcetype,
 dashboard, and live Splunk 10.6 validation before they can be enabled by the
-setup scripts. Do not infer their REST contract from the 3.2.44 forms.
+setup scripts.
 
 > Note: The "Default Interval" columns below reflect the TA package's shipped
 > per-input defaults. `setup.sh` preserves these defaults for every
@@ -48,18 +52,18 @@ SCAN `2026_11_08_0352` again lists legacy aliases alongside the current
 [reconciliation](#2026-12-15-scan-sourcetype-reconciliation) for the exact
 names. Check the indexed output before choosing a completion search.
 
-The repo-inspected Catalyst TA `3.2.44` still contains compatibility parser
+The repo-inspected Catalyst TA `4.0.80` still contains compatibility parser
 stanzas for several old inputs and normalizes them to canonical outputs such as
 `cisco:ise:syslog`, `cisco:sdwan:system:logs`, and
 `cisco:sdwan:sgacl:logs`. Treat those old names as parser compatibility, not as
 current dashboard or completion-search contracts.
 
-The August 1 catalog adds the already package-backed
-`cisco:sdwan:custom:*`, `cisco:sdwan:syslog`, and
-`cisco:cybervision:custom:*` families. Treat the custom wildcards as the
-families produced by their bounded REST inputs, not as literal sourcetypes to
-assign to events. Text syslog completion remains source constrained and must
-confirm `cisco:sdwan:syslog` or the more specific routed SD-WAN types.
+In 4.0.80 each generic API input uses one stable sourcetype. Filter
+`endpoint_path` or `endpoint_name` to distinguish requests. Earlier BFD data
+may use `cisco:sdwan:custom:device_bfd_summary`,
+`cisco:sdwan:custom:device_bfd_synced_sessions` or
+`cisco:sdwan:custom:device_bfd_history`. The BFD search handles both formats.
+Validate text syslog separately using its receiver and routed sourcetypes.
 
 ## Catalyst Center (DNAC) Inputs
 
@@ -68,14 +72,14 @@ Input type prefix: `cisco_catalyst_dnac_`
 | Input Stanza | Sourcetype | Default Interval | Index |
 |---|---|---|---|
 | `cisco_catalyst_center_reports://<name>` | `cisco:catalyst:center:*:report` | 3600s | `catalyst` |
-| `cisco_catalyst_dnac_api://<name>` | `cisco:dnac:custom:*` | 3600s | `catalyst` |
-| `cisco_catalyst_dnac_application_traffic://<name>` | `cisco:dnac:application:traffic` | 900s | `catalyst` |
+| `cisco_catalyst_dnac_api://<name>` | `cisco:dnac:custom` | 3600s | `catalyst` |
+| `cisco_catalyst_dnac_application_traffic://<name>` | `cisco:dnac:application:inventory` | 900s | `catalyst` |
 | `cisco_catalyst_dnac_audit_logs://<name>` | `cisco:dnac:audit:logs` | 300s | `catalyst` |
 | `cisco_catalyst_dnac_client://<name>` | `cisco:dnac:client` | 3600s | `catalyst` |
 | `cisco_catalyst_dnac_clienthealth://<name>` | `cisco:dnac:clienthealth` | 300s | `catalyst` |
 | `cisco_catalyst_dnac_compliance://<name>` | `cisco:dnac:compliance` | 900s | `catalyst` |
-| `cisco_catalyst_dnac_devicehealth://<name>` | `cisco:dnac:devicehealth` | 300s | `catalyst` |
-| `cisco_catalyst_dnac_issue://<name>` | `cisco:dnac:issue` | 300s | `catalyst` |
+| `cisco_catalyst_dnac_devicehealth://<name>` | `cisco:dnac:devicehealth` | 900s | `catalyst` |
+| `cisco_catalyst_dnac_issue://<name>` | `cisco:dnac:issue` | 1800s | `catalyst` |
 | `cisco_catalyst_dnac_networkhealth://<name>` | `cisco:dnac:networkhealth` | 300s | `catalyst` |
 | `cisco_catalyst_dnac_securityadvisory://<name>` | `cisco:dnac:securityadvisory` | 3600s | `catalyst` |
 | `cisco_catalyst_dnac_site_topology://<name>` | `cisco:dnac:site:topology` | 3600s | `catalyst` |
@@ -109,7 +113,7 @@ Input type prefix: `cisco_catalyst_ise_`
 |---|---|---|---|
 | `cisco_catalyst_ise_administrative_input://<name>` | `security_group_tags,authz_policy_hit,ise_tacacs_rule_hit` | 3600s | `ise` |
 | `cisco_catalyst_ise_analytics_reports://<name>` | `cisco:ise:analytics*` | 3600s | `ise` |
-| `cisco_catalyst_ise_api://<name>` | `cisco:ise:custom:*` or canonical dedicated source types | 3600s | `ise` |
+| `cisco_catalyst_ise_api://<name>` | `cisco:ise:custom` or canonical dedicated source types | 3600s | `ise` |
 
 ### ISE Input Fields
 
@@ -211,7 +215,7 @@ Input type prefix: `cisco_catalyst_sdwan_`
 
 | Input Stanza | Health Type | Default Interval | Index |
 |---|---|---|---|
-| `cisco_catalyst_sdwan_api://<name>` | `cisco:sdwan:custom:*` | 3600s | `sdwan` |
+| `cisco_catalyst_sdwan_api://<name>` | `cisco:sdwan:custom` | 3600s | `sdwan` |
 | `cisco_catalyst_sdwan_audit_logs://<name>` | `cisco:sdwan:audit:logs` | 300s | `sdwan` |
 | `cisco_catalyst_sdwan_energy_stats://<name>` | `cisco:sdwan:energy:stats` | 300s | `sdwan` |
 | `cisco_catalyst_sdwan_health://<name>` | `utd_health,link_health,sse_tunnel_health` | 900s | `sdwan` |
@@ -227,7 +231,7 @@ Input type prefix: `cisco_catalyst_sdwan_`
 | `interval` | Collection interval in seconds |
 | `logging_level` | INFO, DEBUG, WARNING, ERROR |
 
-All five SD-WAN API input forms allow `interval` changes during edit. Values
+The SD-WAN API input forms allow `interval` changes during edit. Values
 below the form's recommended interval require explicit confirmation.
 
 The `cisco_catalyst_sdwan_api` **API Endpoint Collection** input also uses:
@@ -244,9 +248,9 @@ example uses one stanza per endpoint:
 
 | Endpoint | Sourcetype | Purpose |
 |---|---|---|
-| `/dataservice/device/bfd/summary` | `cisco:sdwan:custom:device_bfd_summary` | Per-device summary |
-| `/dataservice/device/bfd/synced/sessions` | `cisco:sdwan:custom:device_bfd_synced_sessions` | Current synchronized sessions |
-| `/dataservice/device/bfd/history` | `cisco:sdwan:custom:device_bfd_history` | Session history |
+| `/dataservice/device/bfd/summary` | `cisco:sdwan:custom` | Per-device summary |
+| `/dataservice/device/bfd/synced/sessions` | `cisco:sdwan:custom` | Current synchronized sessions |
+| `/dataservice/device/bfd/history` | `cisco:sdwan:custom` | Session history |
 
 These are structured REST snapshots, not arbitrary CLI execution. Do not add
 every `/dataservice/device/bfd/*` endpoint unless a distinct data requirement
@@ -315,7 +319,7 @@ Input type prefix: `cisco_catalyst_cybervision_`
 | Input Stanza | Sourcetype | Default Interval | Index |
 |---|---|---|---|
 | `cisco_catalyst_cybervision_activities://<name>` | `cisco:cybervision:activities` | 300s | `cybervision` |
-| `cisco_catalyst_cybervision_api://<name>` | `cisco:cybervision:custom:*` | 3600s | `cybervision` |
+| `cisco_catalyst_cybervision_api://<name>` | `cisco:cybervision:custom` | 3600s | `cybervision` |
 | `cisco_catalyst_cybervision_components://<name>` | `cisco:cybervision:components` | 900s | `cybervision` |
 | `cisco_catalyst_cybervision_devices://<name>` | `cisco:cybervision:devices` | 900s | `cybervision` |
 | `cisco_catalyst_cybervision_events://<name>` | `cisco:cybervision:events` | 300s | `cybervision` |
@@ -394,17 +398,15 @@ when installed. The no-flag form remains diagnostic.
 | `cisco:dnac:networkhealth` | Catalyst Center | Network health summary |
 | `cisco:dnac:securityadvisory` | Catalyst Center | PSIRTs and advisories |
 | `cisco:dnac:swim` | Catalyst Center | Software image inventory and compliance |
-| `cisco:dnac:application:traffic` | Catalyst Center | Application visibility traffic statistics |
+| `cisco:dnac:application:inventory` | Catalyst Center | Application visibility traffic statistics |
 | `cisco:dnac:client` | Catalyst Center | Client details |
 | `cisco:dnac:audit:logs` | Catalyst Center | Audit trail |
 | `cisco:dnac:site:topology` | Catalyst Center | Site hierarchy |
-| `cisco:dnac:custom:*` | Catalyst Center | Allow-listed generic endpoint data |
+| `cisco:dnac:custom` | Catalyst Center | Allow-listed generic endpoint data |
 | `cisco:catalyst:center:*:report` | Catalyst Center | Scheduled report data |
 | `cisco:ise:*` | ISE | Administrative, analytics-report, and generic API data |
 | `cisco:sdwan:*` | SD-WAN | Health, tunnels, audit, energy, and generic API data |
-| `cisco:sdwan:custom:device_bfd_summary` | SD-WAN | Per-device BFD summary from API Endpoint Collection |
-| `cisco:sdwan:custom:device_bfd_synced_sessions` | SD-WAN | Current synchronized per-device BFD sessions |
-| `cisco:sdwan:custom:device_bfd_history` | SD-WAN | Per-device BFD session history |
+| `cisco:sdwan:custom` | SD-WAN | Generic API data including BFD summary, synchronized sessions and history. Filter on `endpoint_path`. |
 | `cisco:firewall:logs` | SD-WAN | Required ingress sourcetype for dedicated text-syslog splitting; normally rewritten at index time |
 | `cisco:sdwan:utd:logs` | SD-WAN | UTD IPS/IDS, URL filtering, AMP/file, and TLS-decryption text events |
 | `cisco:sdwan:syslog` | SD-WAN | Stable generic IOS-XE `%FAC-SEV-MNEM:` operational syslog |
@@ -426,7 +428,7 @@ before changing completion searches.
 
 ## 2026-12-15 SCAN Sourcetype Reconciliation
 
-The drift report is a discovery catalog, not proof that the pinned `3.2.44`
+The drift report is a discovery catalog, not proof that the current `4.0.80`
 package emits every exact string below. Treat the following exact tokens as
 discovery-only unless the installed package's `props.conf`, input handler, or a
 live event proves otherwise. Do not create synthetic events just to satisfy a
@@ -436,10 +438,10 @@ catalog entry.
 |---|---|---|
 | Access points, ASR, Catalyst switches, CRS, ISR, and WLC | `cisco:catalyst:syslog` | **Reviewed pin support as compatibility ingress.** Collect device text syslog through SC4S/HEC, a relay, or a permitted listener; preserve this ingress only for older mixed populations. Validate `index=<target> sourcetype="cisco:catalyst:syslog"` and then confirm downstream routing. Do not claim API coverage from this token. |
 | Catalyst Center | `cisco:catalyst:client`, `cisco:catalyst:clienthealth`, `cisco:catalyst:compliance`, `cisco:catalyst:devicehealth`, `cisco:catalyst:issue`, `cisco:catalyst:networkhealth`, `cisco:catalyst:securityadvisory` | **Discovery-only exact aliases.** The reviewed pin's operator contract is the `cisco:dnac:*` family in the Catalyst Center table above. Search both families while inventorying an upgraded package, but configure the documented DNAC inputs and confirm the actual emitted sourcetype before dashboard wiring. |
-| Catalyst Center | `cisco:dnac:ap:position`, `cisco:dnac:application:inventory`, `cisco:dnac:compliance:report`, `cisco:dnac:custom`, `cisco:dnac:event`, `cisco:dnac:inventory:report`, `cisco:dnac:report`, `cisco:dnac:sitehealth` | **Discovery-only exact tokens for this pin.** `cisco:dnac:custom` is intentionally not interchangeable with the reviewed wildcard `cisco:dnac:custom:*`. Use the catalog token only after package inspection or observed events. For API/report inputs, validate event count, `_time`, `host`, and JSON fields; then check the shipped Data Collection Health view and any companion dashboard macro. |
-| Catalyst SD-WAN | `cisco:firewall:logs`, `cisco:sdwan:access:logs`, `cisco:sdwan:custom`, `cisco:sdwan:firewall:logs`, `cisco:sdwan:insecureconfig`, `cisco:sdwan:realtime`, `cisco:sdwan:securityadvisory`, `cisco:sdwan:sytem:logs`, `cisco:sgacl:logs` | `cisco:firewall:logs` is **reviewed pin support as the text-syslog/SC4S ingress contract**; validate receiver metadata before index-time routing. The remaining exact strings are **discovery-only** for the pin. Preserve the catalog spelling `cisco:sdwan:sytem:logs` when searching drift, but the reviewed canonical spelling is `cisco:sdwan:system:logs`; never silently rename an observed event. API health/audit/energy inputs are separate from syslog. |
-| Cyber Vision | `cisco:cybervision:custom` | **Discovery-only exact alias.** The reviewed API input emits the bounded family `cisco:cybervision:custom:*`; configure that input, keep the API token file-backed, and validate recent events plus the Cyber Vision dashboard/readiness search. Do not assign the unqualified token to new events without package/event evidence. |
-| ISE | `cisco:ise`, `cisco:ise:custom`, `cisco:ise:dataconnect`, `cisco:ise:endpoint_context`, `cisco:ise:ers`, `cisco:ise:guest`, `cisco:ise:monitoring`, `cisco:ise:policy`, `cisco:ise:pxgrid`, `cisco:ise:threat`, `cisco:ise:vulnerability` | **Discovery-only exact tokens.** The reviewed pin supports the documented ISE API/analytics paths and `cisco:ise:custom:*`; `cisco:ise` and `cisco:ise:custom` are not completion contracts. For ERS, pxGrid, Data Connect, guest, policy, threat, and vulnerability data, verify the specific enabled input, account scope, and observed sourcetype. For syslog, validate receiver transport and use `cisco:catalyst:syslog` compatibility ingress where applicable. |
+| Catalyst Center | `cisco:dnac:ap:position`, `cisco:dnac:application:inventory`, `cisco:dnac:compliance:report`, `cisco:dnac:custom`, `cisco:dnac:event`, `cisco:dnac:inventory:report`, `cisco:dnac:report`, `cisco:dnac:sitehealth` | 4.0.80 supplies AP positions, application inventory, generic API, events and site health. Check the selected report and observed fields before assuming a report sourcetype. |
+| Catalyst SD-WAN | `cisco:firewall:logs`, `cisco:sdwan:access:logs`, `cisco:sdwan:custom`, `cisco:sdwan:firewall:logs`, `cisco:sdwan:insecureconfig`, `cisco:sdwan:realtime`, `cisco:sdwan:securityadvisory`, `cisco:sdwan:sytem:logs`, `cisco:sgacl:logs` | Check SC4S ingress for firewall logs. The package defines custom, insecure configuration, realtime and advisory API sources. Confirm remaining aliases in data. The canonical spelling is `cisco:sdwan:system:logs`. |
+| Cyber Vision | `cisco:cybervision:custom` | The 4.0.80 generic API emits this exact sourcetype. Verify endpoint fields and recent events before checking companion dashboards. |
+| ISE | `cisco:ise`, `cisco:ise:custom`, `cisco:ise:dataconnect`, `cisco:ise:endpoint_context`, `cisco:ise:ers`, `cisco:ise:guest`, `cisco:ise:monitoring`, `cisco:ise:policy`, `cisco:ise:pxgrid`, `cisco:ise:threat`, `cisco:ise:vulnerability` | Check each enabled ISE input and its account permissions. The generic API emits `cisco:ise:custom`. Verify the exact source in data for policy and legacy aliases. |
 
 ### Safe validation and dashboard gate
 
@@ -464,7 +466,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Enterprise Networking Add-on for Splunk (7538)
 
-Reviewed pin `3.2.44` · Inspected listing `4.0.80` · `TA_cisco_catalyst`
+Reviewed pin `4.0.80` · Inspected listing `4.0.80` · `TA_cisco_catalyst`
 
 Related workflow: [cisco-enterprise-networking-setup](../cisco-enterprise-networking-setup/SKILL.md).
 

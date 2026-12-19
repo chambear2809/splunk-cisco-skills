@@ -27,9 +27,9 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk ES Content Update (3449)
 
-Reviewed pin `6.4.0` · Inspected listing `6.13.0` · `DA-ESS-ContentUpdate`
+Reviewed pin `6.13.0` · Inspected listing `6.13.0` · `DA-ESS-ContentUpdate`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 No input stanza types were identified in the scanned defaults or specs.
 

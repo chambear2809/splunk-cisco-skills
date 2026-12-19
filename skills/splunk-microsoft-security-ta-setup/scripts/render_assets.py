@@ -14,7 +14,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-microsoft-security-ta-rendered"
 
 APP_NAME = "Splunk_TA_MS_Security"
 SPLUNKBASE_ID = "6207"
-LATEST_VERIFIED_VERSION = "4.0.0"
+LATEST_VERIFIED_VERSION = "5.1.0"
 
 STREAMING_EVENT_TYPES = (
     "AlertInfo,AlertEvidence,DeviceInfo,DeviceNetworkInfo,DeviceProcessEvents,"
@@ -43,7 +43,7 @@ SOURCETYPES = [
     "m365:defender:incident:advanced_hunting",
     "ms365:defender:incident:alerts",
     # Present in the inspected 5.1.0 package's legacy ATP/stash inputs. These
-    # are validation-only until the reviewed 4.0.0 pin is separately qualified.
+    # are validation-only because legacy tasks should not be provisioned as new inputs.
     "ms:defender:atp",
     "stash_ms_advance_hunt",
     "stash_ms_update_incident",

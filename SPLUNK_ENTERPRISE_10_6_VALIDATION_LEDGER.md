@@ -15,9 +15,9 @@ The companion JSON contains package releases, install dependencies, documented h
 | `cisco-cloud-control-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-data-fabric-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-scan-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `cisco-catalyst-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope. |
-| `cisco-catalyst-enhanced-netflow-setup` | supported | partial | REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `cisco-appdynamics-setup` | supported | partial | REST confirmed 1 primary app version(s) and 10 registered XML view(s). See the package table for scope. |
+| `cisco-catalyst-ta-setup` | supported | partial | REST confirmed 1 primary app version and 4 registered XML views. The 4.0.80 JSON parser and BFD search returned three synthetic endpoints and excluded an unrelated event. No controller was connected. |
+| `cisco-catalyst-enhanced-netflow-setup` | supported | partial | REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. |
+| `cisco-appdynamics-setup` | supported | partial | REST confirmed 1 primary app version and 10 registered XML views. See the package table for scope. |
 | `splunk-appdynamics-setup` | delegated | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-appdynamics-platform-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-appdynamics-controller-admin-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
@@ -38,17 +38,17 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-appdynamics-tags-extensions-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-appdynamics-security-ai-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-appdynamics-sap-agent-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `cisco-security-cloud-setup` | supported | partial | REST confirmed 1 primary app version(s) and 25 registered XML view(s). See the package table for scope. |
-| `cisco-secure-access-setup` | conditional | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
-| `cisco-webex-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
-| `cisco-ucs-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
-| `cisco-secure-email-web-gateway-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. The validator rejected missing web data and passed with both datasets. |
-| `cisco-asa-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level. |
+| `cisco-security-cloud-setup` | supported | partial | REST confirmed 1 primary app version and 26 registered XML views. See the package table for scope. |
+| `cisco-secure-access-setup` | conditional | partial | REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope. |
+| `cisco-webex-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. |
+| `cisco-ucs-ta-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. |
+| `cisco-secure-email-web-gateway-setup` | supported | partial | REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. The validator rejected missing web data and passed with both datasets. |
+| `cisco-asa-ta-setup` | supported | partial | REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level. |
 | `cisco-talos-intelligence-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `cisco-spaces-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
+| `cisco-spaces-setup` | supported | partial | REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope. |
 | `cisco-dc-networking-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `cisco-intersight-setup` | supported | partial | REST confirmed 1 primary app version(s) and 15 registered XML view(s). See the package table for scope. |
-| `cisco-meraki-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 45 registered XML view(s). See the package table for scope. |
+| `cisco-intersight-setup` | supported | partial | REST confirmed 1 primary app version and 17 registered XML views. See the package table for scope. |
+| `cisco-meraki-ta-setup` | supported | partial | REST confirmed 1 primary app version and 48 registered XML views. See the package table for scope. |
 | `cisco-meraki-aam-thousandeyes-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `cisco-enterprise-networking-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `cisco-thousandeyes-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -66,46 +66,46 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-enterprise-security-config` | conditional | blocked | Splunkbase returned HTTP 403 for ES 8.5.1. Next: Provide an entitled ES 8.5.1 archive and licensed test environment. |
 | `splunk-security-portfolio-setup` | delegated | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-security-essentials-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-security-content-update-setup` | conditional | blocked | The reviewed archive could not be resolved. Candidate metadata was checked separately. Next: Recover the historical archive and run a side-by-side comparison. |
+| `splunk-security-content-update-setup` | supported | partial | REST confirmed 1 primary app version and 7 registered XML views. See the package table for scope. Detection activation requires licensed Enterprise Security. |
 | `splunk-lookup-file-editing-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-infosec-app-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-pci-compliance-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-fraud-analytics-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-asset-risk-intelligence-setup` | conditional | partial | REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `splunk-attack-analyzer-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
+| `splunk-asset-risk-intelligence-setup` | conditional | partial | REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope. |
+| `splunk-attack-analyzer-setup` | supported | partial | REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope. |
 | `splunk-uba-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-ai-assistant-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-ai-ml-toolkit-setup` | conditional | partial | REST confirmed 5 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
+| `splunk-ai-ml-toolkit-setup` | conditional | partial | REST confirmed 5 primary app versions and 0 registered XML views. See the package table for scope. |
 | `splunk-mcp-server-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-admin-doctor` | supported | partial | Authenticated server info confirmed version 10.6.2.5. Full health diagnosis remains untested. |
-| `splunk-data-source-readiness-doctor` | supported | partial | REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules. |
-| `splunk-supported-addons-setup` | supported | partial | REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope. |
-| `splunk-windows-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. |
-| `splunk-microsoft-cloud-setup` | supported | partial | REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-aws-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 8 registered XML view(s). See the package table for scope. |
+| `splunk-data-source-readiness-doctor` | supported | partial | REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules. |
+| `splunk-supported-addons-setup` | supported | partial | REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope. |
+| `splunk-windows-ta-setup` | supported | partial | REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. |
+| `splunk-microsoft-cloud-setup` | supported | partial | REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope. |
+| `splunk-aws-ta-setup` | supported | partial | REST confirmed 1 primary app version and 8 registered XML views. See the package table for scope. |
 | `splunk-amazon-kinesis-firehose-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-okta-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope. |
-| `splunk-gcp-ta-setup` | conditional | blocked | The reviewed archive could not be resolved. Candidate metadata was checked separately. Next: Recover the historical archive and run a side-by-side comparison. |
-| `splunk-servicenow-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
-| `splunk-google-workspace-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
-| `splunk-microsoft-security-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
-| `splunk-microsoft-exchange-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `splunk-microsoft-scom-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-sysmon-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `splunk-github-ta-setup` | conditional | blocked | Reviewed 4.0.0 was unavailable. Only candidate 4.0.2 ran against a mock API. Next: Recover the reviewed archive and verify checkpoint migration. |
-| `splunk-salesforce-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. |
-| `splunk-box-ta-setup` | supported | partial | REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
-| `splunk-cyberark-ta-setup` | conditional | partial | REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `splunk-rsa-securid-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-security-appliance-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-syslog-web-proxy-ta-setup` | conditional | partial | REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields. |
-| `splunk-vmware-ta-setup` | supported | partial | REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. |
-| `splunk-database-ta-setup` | supported | partial | REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
-| `splunk-netapp-ontap-ta-setup` | supported | partial | REST confirmed 3 primary app version(s) and 3 registered XML view(s). See the package table for scope. |
+| `splunk-okta-ta-setup` | supported | partial | REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope. |
+| `splunk-gcp-ta-setup` | conditional | partial | REST confirmed GCP 5.2.0 (3088) under the Observability GCP registry owner. Collection and authentication remain untested. |
+| `splunk-servicenow-ta-setup` | supported | partial | REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope. |
+| `splunk-google-workspace-ta-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. |
+| `splunk-microsoft-security-ta-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. |
+| `splunk-microsoft-exchange-ta-setup` | supported | partial | REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope. |
+| `splunk-microsoft-scom-ta-setup` | supported | partial | REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope. |
+| `splunk-sysmon-ta-setup` | supported | partial | REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope. |
+| `splunk-github-ta-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. The 4.0.2 collector resumed after a simulated API failure. Live authentication and persistent checkpoints remain untested. |
+| `splunk-salesforce-ta-setup` | supported | partial | REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope. |
+| `splunk-box-ta-setup` | supported | partial | REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. |
+| `splunk-cyberark-ta-setup` | supported | partial | REST confirmed 2 primary app versions and 3 registered XML views. See the package table for scope. |
+| `splunk-rsa-securid-ta-setup` | supported | partial | REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. |
+| `splunk-security-appliance-ta-setup` | supported | partial | REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. |
+| `splunk-syslog-web-proxy-ta-setup` | supported | partial | REST confirmed 12 primary app versions and 10 registered XML views. See the package table for scope. The validator found all twelve selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields. |
+| `splunk-vmware-ta-setup` | supported | partial | REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. |
+| `splunk-database-ta-setup` | supported | partial | REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope. |
+| `splunk-netapp-ontap-ta-setup` | supported | partial | REST confirmed 3 primary app versions and 3 registered XML views. See the package table for scope. |
 | `splunk-spl2-pipeline-kit` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-ingest-processor-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-cloud-data-manager-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `splunk-db-connect-setup` | supported | partial | REST confirmed 10 primary app version(s) and 6 registered XML view(s). See the package table for scope. |
+| `splunk-db-connect-setup` | supported | partial | REST confirmed 10 primary app versions and 6 registered XML views. See the package table for scope. |
 | `splunk-app-development` | conditional | partial | Built and inspected four starters and ran image smoke tests. Hosted checks remain outstanding. |
 | `splunk-app-install` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-universal-forwarder-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -113,11 +113,11 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-workload-management-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-hec-service-setup` | supported | partial | Indexed one synthetic event through HEC and verified its count. |
 | `splunk-platform-restart-orchestrator` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-connect-for-otlp-setup` | conditional | blocked | The reviewed archive could not be resolved. Candidate metadata was checked separately. Next: Recover the historical archive and run a side-by-side comparison. |
+| `splunk-connect-for-otlp-setup` | supported | partial | REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope. Receiver and HEC transport remain untested. |
 | `splunk-federated-search-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-index-lifecycle-smartstore-setup` | conditional | partial | Created a local test index. Remote storage and lifecycle transitions remain untested. |
 | `splunk-kvstore-admin-setup` | supported | partial | Read back ready status. Backup and recovery remain untested. |
-| `splunk-cim-data-model-setup` | supported | partial | REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled. |
+| `splunk-cim-data-model-setup` | supported | partial | REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled. |
 | `splunk-knowledge-objects-setup` | conditional | partial | Verified a saved search by REST. |
 | `splunk-ingest-actions-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-ddaa-archive-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
@@ -127,7 +127,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-enterprise-host-setup` | supported | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-enterprise-kubernetes-setup` | blocked | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-platform-sizing` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `splunk-observability-otel-collector-setup` | supported | partial | REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
+| `splunk-observability-otel-collector-setup` | supported | partial | REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope. |
 | `splunk-observability-ai-agent-monitoring-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-agent-observability-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-agent-observability-sizing` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
@@ -139,7 +139,7 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-observability-k8s-frontend-rum-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-observability-browser-rum-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-observability-mobile-rum-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `splunk-observability-cloud-integration-setup` | conditional | partial | REST confirmed 2 primary app version(s) and 17 registered XML view(s). See the package table for scope. |
+| `splunk-observability-cloud-integration-setup` | conditional | partial | REST confirmed 2 primary app versions and 17 registered XML views. See the package table for scope. |
 | `splunk-observability-thousandeyes-integration` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-agent-observability-on-prem-kubernetes-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `galileo-on-prem-kubernetes-setup` | delegated | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -176,8 +176,8 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-observability-slo-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-observability-metrics-pipeline-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-observability-mts-audit` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
-| `splunk-oncall-setup` | conditional | partial | REST confirmed 1 primary app version(s) and 12 registered XML view(s). See the package table for scope. |
-| `splunk-stream-setup` | supported | partial | REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope. |
+| `splunk-oncall-setup` | conditional | partial | REST confirmed 1 primary app version and 12 registered XML views. See the package table for scope. |
+| `splunk-stream-setup` | supported | partial | REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope. |
 | `splunk-stream-windows-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-connect-for-syslog-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
 | `splunk-connect-for-snmp-setup` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
@@ -190,4 +190,4 @@ The companion JSON contains package releases, install dependencies, documented h
 | `splunk-cloud-acs-admin-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-cloud-acs-allowlist-setup` | not-applicable | not-applicable | No direct Enterprise runtime dependency. |
 | `splunk-enterprise-public-exposure-hardening` | conditional | pending | No current Enterprise 10.6 workflow evidence recorded. |
-| `splunk-platform-pki-setup` | conditional | partial | REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope. |
+| `splunk-platform-pki-setup` | supported | partial | REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope. |

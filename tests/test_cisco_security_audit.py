@@ -2,6 +2,7 @@
 """Regression checks for the security/access package review boundary."""
 
 import hashlib
+import json
 import os
 import subprocess
 import unittest
@@ -29,6 +30,22 @@ class CiscoSecurityAuditTests(unittest.TestCase):
             "54345d6220e288942ec245a0cfa2f1f9433b4b9f9e82c1426f9c4689505104a6",
         )
 
+    def test_security_cloud_routes_cover_all_inspected_input_types(self) -> None:
+        skill = ROOT / "skills/cisco-security-cloud-setup"
+        products = json.loads((skill / "products.json").read_text())
+        inventory = json.loads(
+            (ROOT / "docs/splunkbase-addon-archive-inventory-2026-12-18.json").read_text()
+        )
+        package = next(p for p in inventory["packages"] if p["splunkbase_id"] == "7404")
+        self.assertCountEqual(
+            [p["input_type"] for p in products.values()], package["input_stanza_types"]
+        )
+        setup = (skill / "scripts/configure_input.sh").read_text()
+        validate = (skill / "scripts/validate.sh").read_text()
+        for handler in package["input_stanza_types"]:
+            self.assertIn(f"{handler})", setup)
+            self.assertIn(handler, validate)
+
     def test_security_cloud_skill_keeps_ftd_boundary(self) -> None:
         text = (ROOT / "skills/cisco-security-cloud-setup/reference.md").read_text(
             encoding="utf-8"
@@ -55,7 +72,7 @@ class CiscoSecurityAuditTests(unittest.TestCase):
         self.assertIn("release API `124894`", access)
         self.assertIn("v17/v16 log-version support", access)
         self.assertIn("updated CIM mapping", access)
-        self.assertIn("3.6.10", security)
+        self.assertIn("4.2.0", security)
         self.assertIn("1.0.57", access)
 
     def test_talos_dashboard_evidence_is_version_gated_without_advancing_pin(self) -> None:
@@ -104,7 +121,7 @@ class CiscoSecurityAuditTests(unittest.TestCase):
                 "--target-splunk-version",
                 "10.6",
                 "--app-version",
-                "3.6.10",
+                "4.2.0",
             ],
             cwd=ROOT,
             capture_output=True,

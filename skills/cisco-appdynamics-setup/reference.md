@@ -11,6 +11,7 @@ Configured through `Splunk_TA_AppDynamics_account`:
 | Field | Required | Encrypted | Description |
 |-------|----------|-----------|-------------|
 | `name` | Yes | No | Connection stanza name |
+| `appd_account_name` | No | No | Optional controller account override from `--controller-account` in 3.3.1 |
 | `appd_controller_url` | Yes | No | AppDynamics controller URL |
 | `appd_client_name` | Yes | No | AppDynamics API client name |
 | `appd_client_secret` | Yes | Yes | AppDynamics API client secret |
@@ -217,7 +218,7 @@ Default values:
 
 ### Application Topology
 
-Input type: `appdynamics_topology` (inspected package releases 3.3.0 and 3.3.1)
+Input type: `appdynamics_topology` (latest inspected package release 3.3.1)
 
 Exact package fields:
 
@@ -227,13 +228,12 @@ Exact package fields:
 - `interval=3600`
 - `application_list` — Blank collects all active APM applications
 
-Both extracted releases ship the same topology input specification and
-collector script. Their REST handlers differ in index validation: 3.3.0
-requires a letter or digit followed by at most 79 letters, digits, underscores
-or hyphens. The setup wrapper checks that narrower rule for 3.3.0 and refuses
-unrecognized installed releases. The `all` mode keeps the reviewed 3.3.0
-behavior and skips topology unless the exact 3.3.1 package is installed; select
-topology explicitly for 3.3.0. Validate topology events and the
+The latest 3.3.1 package is the default. Backwards compatibility for 3.3.0
+remains explicit, including its stricter index-name validation. The setup
+wrapper refuses unrecognized installed releases. The `all` mode includes
+topology when the exact 3.3.1 package is installed and requires explicit
+topology selection on 3.3.0.
+Validate topology events and the
 `appdynamics_topology` sourcetype after enabling it.
 
 ## Sourcetypes
@@ -323,7 +323,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Splunk Add-on for AppDynamics (3471)
 
-Reviewed pin `3.3.0` · Inspected listing `3.3.1` · `Splunk_TA_AppDynamics`
+Reviewed pin `3.3.1` · Inspected listing `3.3.1` · `Splunk_TA_AppDynamics`
 
 Related workflow: [splunk-appdynamics-setup](../splunk-appdynamics-setup/SKILL.md).
 

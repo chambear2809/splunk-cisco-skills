@@ -8,7 +8,7 @@ This skill covers the first supported-addons router domain:
 
 | Profile | Add-on | App folder | Splunkbase | Reviewed pin |
 | --- | --- | --- | --- | --- |
-| `unix-linux-os-scripts` | Splunk Add-on for Unix and Linux | `Splunk_TA_nix` | `833` | `10.3.3`, August 11, 2026 |
+| `unix-linux-os-scripts` | Splunk Add-on for Unix and Linux | `Splunk_TA_nix` | `833` | `10.4.0`, December 14, 2026 |
 | `linux-collectd-auditd` | Splunk Add-on for Linux | `Splunk_TA_Linux` | `3412` | `2.1.1`, March 30, 2026 |
 
 `Splunk_TA_nix` is the broader *nix scripted-input and file-monitoring add-on.
@@ -61,7 +61,7 @@ to first-class setup skills when the workflow is larger than package delivery:
 | NetApp Data ONTAP, ONTAP Extractions, ONTAP Indexes | `splunk-netapp-ontap-ta-setup` | `netapp_ontap` |
 | Carbon Black, Symantec Endpoint Protection | `splunk-security-appliance-ta-setup` | `carbon_black`, `symantec_endpoint_protection` |
 
-CyberArk EPV/PTA remains explicitly archived/not-supported and parser-only.
+CyberArk EPV/PTA 2.0.0 provides Splunk-supported parsing of externally delivered events.
 Websense DLP, Imperva, McAfee, Sophos, RSA DLP, Symantec DLP and OSSEC remain
 install-only, and their historical package evidence is recorded in
 `docs/splunkbase-catalog-only-package-review-2026-12-18.md`. Those listings are
@@ -82,15 +82,13 @@ unsupported; the legacy McAfee package is marked `do_not_reinstate`.
 - The Unix and Linux supported-addons page points to Splunk Add-on for Unix and
   Linux and says it can collect data from Unix and Linux hosts through a
   forwarder, and can feed ITSI and Enterprise Security.
-- The earlier Splunkbase review for Unix and Linux covered version
-  `10.3.3`, released August 11, 2026, with Splunk Enterprise/Splunk Cloud,
-  platform versions `10.5`, `10.4`, `10.3`, `10.2`, `10.1`, `10.0`, and `9.4`,
-  and CIM `6.x`. The `10.3.x` line dropped the `9.3` and `9.2` platform entries
-  that `10.2.0` advertised.
+- The reviewed Unix and Linux add-on is `10.4.0`, released December 14,
+  2026. It declares support for Splunk 10.5 and 10.6. Use the registry
+  platform list for the exact release before targeting other trains.
 - The Unix and Linux release notes reviewed for the earlier `10.2.0` pin list
   its compatibility as Splunk platform `9.3.x`, `9.4.x`, and `10.x`, CIM
   `6.2.0`, and supported Unix operating systems. Re-read the release notes for
-  the selected release (reviewed `10.3.3`, listing `10.4.0`) before relying on version-specific behavior.
+  the selected release (reviewed `10.4.0`, listing `10.4.0`) before relying on version-specific behavior.
 - The Unix and Linux docs require inputs to be enabled after install. The setup
   page is available only on heavy forwarders and full Splunk Enterprise
   instances. Universal Forwarders require configuration files.
@@ -162,7 +160,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Unix and Linux (833)
 
-Reviewed pin `10.3.3` · Inspected listing `10.4.0` · `Splunk_TA_nix`
+Reviewed pin `10.4.0` · Inspected listing `10.4.0` · `Splunk_TA_nix`
 
 Input stanzas observed in defaults or specs, including internal tasks: `monitor`, `script`.
 

@@ -163,7 +163,7 @@ and `custom_api` is an operator-defined endpoint.
 | `cisco_meraki_wireless_devices_by_wlc://<name>` | `meraki:wirelessdeviceswirelesscontrollersbydevice` | Compatibility alias; use the canonical wireless-controller stanza. |
 | `cisco_meraki_custom_api://<name>` | `meraki:custom` | Advanced, bounded API path; validate endpoint, rate, index, fields, and dashboard compatibility before enabling. |
 
-The reviewed `3.5.0` pin remains the default implementation contract. These
+The reviewed `3.5.10` pin remains the default implementation contract. These
 current-package findings establish upgrade coverage, not approval to change
 the pin or enable duplicate aliases.
 
@@ -224,7 +224,7 @@ evidence into failures. The no-flag validator remains diagnostic.
 ## 2026-12-15 SCAN Sourcetype Reconciliation
 
 The drift report adds exact Meraki names that must be reconciled with the
-reviewed `3.5.0` pin. The pin's documented API inputs above remain the setup
+reviewed `3.5.10` pin. The pin's documented API inputs above remain the setup
 contract. The following additions are **discovery-only exact tokens** until the
 installed archive or observed events confirms them; do not invent events or
 change API input sourcetypes to match the catalog.
@@ -260,7 +260,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Meraki Add-on for Splunk (5580)
 
-Reviewed pin `3.5.0` · Inspected listing `3.5.10` · `Splunk_TA_cisco_meraki`
+Reviewed pin `3.5.10` · Inspected listing `3.5.10` · `Splunk_TA_cisco_meraki`
 
 Related workflow: [cisco-meraki-aam-thousandeyes-setup](../cisco-meraki-aam-thousandeyes-setup/SKILL.md).
 

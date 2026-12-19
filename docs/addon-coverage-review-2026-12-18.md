@@ -1,5 +1,10 @@
 # Repository add-on coverage review
 
+> **December 19 update.** The [current registry](../skills/shared/app_registry.json)
+> now selects the inspected listing releases for all 90 registered add-ons.
+> Pin decisions below describe the earlier review. See the
+> [10.6.2.5 results](enterprise-10.6.2.5-local-validation.md) for validation scope.
+
 The December 18, 2026 review classified all 120 registered Splunkbase packages
 using each listing's v2 `app_type`. Ninety are add-ons. All 90 listing-default
 archives were downloaded and safely extracted for static inspection. Their

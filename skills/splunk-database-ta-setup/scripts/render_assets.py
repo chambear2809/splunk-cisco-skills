@@ -68,7 +68,7 @@ PRODUCTS: dict[str, dict[str, Any]] = {
         "label": "Oracle Database",
         "app": "Splunk_TA_oracle",
         "id": "1910",
-        "version": "4.2.0",
+        "version": "5.0.0",
         "source_pack": "oracle_database",
         "placement": "DB Connect JDBC handoff plus alert/listener/audit file collection",
         "sourcetypes": [

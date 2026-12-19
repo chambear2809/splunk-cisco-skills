@@ -128,6 +128,16 @@ class CiscoTARegressionTests(ShellScriptRegressionBase):
             self.assertEqual(syslog_result.returncode, 0, msg=syslog_result.stdout + syslog_result.stderr)
             self.assertIn("Configuring Cisco Secure Firewall Syslog via secure_firewall_syslog", syslog_result.stdout)
 
+            json_syslog = self.run_script(
+                "skills/cisco-security-cloud-setup/scripts/configure_product.sh",
+                "--product", "secure_firewall_json_syslog",
+                "--set", "type", "udp",
+                "--set", "port", "5514",
+                "--set", "event_types", "connection,security",
+                env=env,
+            )
+            self.assertEqual(json_syslog.returncode, 0, msg=json_syslog.stdout + json_syslog.stderr)
+
             cii_result = self.run_script(
                 "skills/cisco-security-cloud-setup/scripts/configure_product.sh",
                 "--product",
@@ -186,6 +196,9 @@ class CiscoTARegressionTests(ShellScriptRegressionBase):
                 "SecureFirewall_Syslog_Default",
                 state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_sfw_syslog_input"],
             )
+            json_handler = state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_sfw_json_syslog_input"]
+            self.assertIn("SecureFirewall_JSON_Syslog_Default", json_handler)
+            self.assertIn("cisco:ftd:syslog:json", json.dumps(json_handler))
             self.assertIn(
                 "CII_Webhook_Default",
                 state["security_cloud_handlers"]["CiscoSecurityCloud_sbg_cii_input"],

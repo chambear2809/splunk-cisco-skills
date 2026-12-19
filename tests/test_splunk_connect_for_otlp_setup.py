@@ -54,8 +54,8 @@ def test_registry_entry_covers_splunkbase_8704() -> None:
     topology = next(item for item in registry["skill_topologies"] if item["skill"] == "splunk-connect-for-otlp-setup")
 
     assert entry["app_name"] == "splunk-connect-for-otlp"
-    assert entry["latest_verified_version"] == "0.4.1"
-    assert entry["latest_verified_date"] == "May 1, 2026"
+    assert entry["latest_verified_version"] == "0.167.0"
+    assert entry["latest_verified_date"] == "December 18, 2026"
     assert "splunk-connect-for-otlp*.tgz" in entry["package_patterns"]
     assert entry["capabilities"]["needs_custom_rest"] is False
     assert entry["capabilities"]["needs_kvstore"] is False
@@ -78,9 +78,9 @@ def test_registry_audit_cloud_fields_are_explicit_but_optional_for_legacy_rows()
         "splunkbase_id": "8704",
         "platform_versions": ["10.5"],
         "compatibility_status": "supported",
-        "latest_verified_version": "0.4.1",
+        "latest_verified_version": "0.167.0",
         "latest_verified_date": "May 1, 2026",
-        "latest_release_version": "0.4.1",
+        "latest_release_version": "0.167.0",
         "latest_release_date": "May 1, 2026",
         "last_verified_date": "July 2, 2026",
     }
@@ -96,7 +96,7 @@ def test_registry_audit_cloud_fields_are_explicit_but_optional_for_legacy_rows()
 
     releases = [
         {
-            "name": "0.4.1",
+            "name": "0.167.0",
             "product_versions": ["10.5", "10.4"],
             "cloud_compatible": False,
             "install_method_single": "rejected",
@@ -161,9 +161,9 @@ def test_registry_live_audit_compares_only_explicit_cloud_fields(monkeypatch) ->
     base = {
         "platform_versions": ["10.5"],
         "compatibility_status": "supported",
-        "latest_verified_version": "0.4.1",
+        "latest_verified_version": "0.167.0",
         "latest_verified_date": "May 1, 2026",
-        "latest_release_version": "0.4.1",
+        "latest_release_version": "0.167.0",
         "latest_release_date": "May 1, 2026",
         "last_verified_date": "July 2, 2026",
     }
@@ -185,20 +185,20 @@ def test_registry_live_audit_compares_only_explicit_cloud_fields(monkeypatch) ->
         include_cloud_metadata: bool = False,
         verified_release_version: str | None = None,
     ) -> dict:
-        assert verified_release_version == "0.4.1"
+        assert verified_release_version == "0.167.0"
         requested[app_id] = include_cloud_metadata
         result = {
             "splunkbase_id": app_id,
-            "latest_version": "0.4.1",
+            "latest_version": "0.167.0",
             "latest_release_date": "May 1, 2026",
             "platform_versions": ["10.5"],
             "latest_release_facts": {
-                "version": "0.4.1",
+                "version": "0.167.0",
                 "release_date": "May 1, 2026",
                 "platform_versions": ["10.5"],
             },
             "verified_release_facts": {
-                "version": "0.4.1",
+                "version": "0.167.0",
                 "release_date": "May 1, 2026",
                 "platform_versions": ["10.5"],
             },
@@ -308,11 +308,51 @@ def test_setup_dry_run_json_includes_safe_full_lifecycle_plan() -> None:
     assert payload["input"]["grpc_port"] == 4317
     assert payload["input"]["http_port"] == 4318
     assert payload["input"]["enableSSL"] is True
+    assert payload["input"]["refresh_interval"] == "3m"
+    assert payload["input"]["refresh_timeout"] == "30s"
+    assert payload["input"]["max_staleness"] == "10m"
     assert payload["sender"]["tls"] is True
     assert payload["sender"]["auth_header_format"] == "Authorization: Splunk <HEC_TOKEN>"
     assert payload["sender"]["token_value_rendered"] is False
     assert payload["hec_handoff"]["skill"] == "splunk-hec-service-setup"
     assert "SECRET" not in result.stdout
+
+
+def test_setup_rejects_invalid_or_stale_hec_refresh_durations() -> None:
+    common = [
+        "bash",
+        str(SETUP),
+        "--dry-run",
+        "--json",
+        "--configure-input",
+        "--server-cert",
+        "/tmp/server.pem",
+        "--server-key",
+        "/tmp/server.key",
+    ]
+    for value in ("0s", "1d", "9223372037s", "99999999999999999999m"):
+        invalid = run_cmd(*common, "--refresh-interval", value, check=False)
+        assert invalid.returncode != 0
+        assert "refresh-interval must be a positive duration" in invalid.stderr
+
+    valid = run_cmd(
+        *common, "--refresh-interval", "1m", "--refresh-timeout", "5s",
+        "--max-staleness", "66s",
+    )
+    assert json.loads(valid.stdout)["input"]["max_staleness"] == "66s"
+
+    stale = run_cmd(
+        *common,
+        "--refresh-interval",
+        "10m",
+        "--refresh-timeout",
+        "30s",
+        "--max-staleness",
+        "630s",
+        check=False,
+    )
+    assert stale.returncode != 0
+    assert "max-staleness must exceed" in stale.stderr
 
 
 def test_setup_refuses_mutation_on_managed_cloud_profile(tmp_path: Path) -> None:
@@ -531,8 +571,8 @@ def test_package_inspection_constants_match_audited_release_metadata() -> None:
     sys.modules.setdefault("otlp_doctor", module)
     spec.loader.exec_module(module)
 
-    assert module.KNOWN_SHA256 == "fde0d93532703e04ab5aa544815d52232ef62afae2c0a55e374dc74d2d58f9d1"
-    assert module.KNOWN_MD5 == "6190585a3c12cb9f273f7f9f11cdb3be"
+    assert module.KNOWN_SHA256 == "b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e"
+    assert module.KNOWN_MD5 == "a9be47506044561eb4e1672c107882cf"
     assert module.EXPECTED_FILES == [
         "splunk-connect-for-otlp/README/inputs.conf.spec",
         "splunk-connect-for-otlp/default/app.conf",

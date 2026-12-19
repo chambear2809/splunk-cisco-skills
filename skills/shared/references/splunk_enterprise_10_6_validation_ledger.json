@@ -2,16 +2,16 @@
   "assessment_date": "2026-12-19",
   "compatibility_counts": {
     "blocked": 1,
-    "conditional": 44,
+    "conditional": 38,
     "delegated": 15,
     "not-applicable": 68,
-    "supported": 53
+    "supported": 59
   },
   "enterprise_version": "10.6.2.5",
   "functional_counts": {
-    "blocked": 9,
+    "blocked": 5,
     "not-applicable": 68,
-    "partial": 54,
+    "partial": 58,
     "pending": 50
   },
   "schema_version": 1,
@@ -353,10 +353,11 @@
       "observation": {
         "evidence": [
           "docs/enterprise-10.6.2.5-local-validation.md",
-          "tests/test_local_splunk_packages.py"
+          "tests/test_local_splunk_packages.py",
+          "tests/test_local_splunk_extractions.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. The 4.0.80 JSON parser and BFD search returned three synthetic endpoints and excluded an unrelated event. No controller was connected.",
         "status": "partial"
       },
       "required_evidence": [
@@ -369,7 +370,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.2.44` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.0.80` explicitly lists Enterprise 10.6",
           "id": "7538",
           "install_requires": [],
           "name": "TA_cisco_catalyst",
@@ -381,7 +382,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.2.44"
+          "version": "4.0.80"
         }
       ],
       "skill": "cisco-catalyst-ta-setup",
@@ -404,7 +405,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -417,7 +418,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `2.1.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.0.0` explicitly lists Enterprise 10.6",
           "id": "6872",
           "install_requires": [],
           "name": "splunk_app_stream_ipfix_cisco_hsl",
@@ -429,7 +430,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "2.1.0"
+          "version": "4.0.0"
         }
       ],
       "skill": "cisco-catalyst-enhanced-netflow-setup",
@@ -452,7 +453,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 10 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 10 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -465,7 +466,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.3.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.3.1` explicitly lists Enterprise 10.6",
           "id": "3471",
           "install_requires": [],
           "name": "Splunk_TA_AppDynamics",
@@ -477,7 +478,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.3.0"
+          "version": "3.3.1"
         }
       ],
       "skill": "cisco-appdynamics-setup",
@@ -1063,7 +1064,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 25 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 26 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1076,7 +1077,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.6.10` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.2.0` explicitly lists Enterprise 10.6",
           "id": "7404",
           "install_requires": [],
           "name": "CiscoSecurityCloud",
@@ -1088,7 +1089,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.6.10"
+          "version": "4.2.0"
         }
       ],
       "skill": "cisco-security-cloud-setup",
@@ -1109,7 +1110,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1172,7 +1173,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1185,7 +1186,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.4.3` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.6.1` explicitly lists Enterprise 10.6",
           "id": "8365",
           "install_requires": [],
           "name": "ta_cisco_webex_add_on_for_splunk",
@@ -1197,7 +1198,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.4.3"
+          "version": "1.6.1"
         },
         {
           "evidence": "selected `2.0.0` explicitly lists Enterprise 10.6",
@@ -1235,7 +1236,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1284,7 +1285,7 @@
           "tests/test_local_splunk_gateways.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope. The validator rejected missing web data and passed with both datasets.",
+        "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. The validator rejected missing web data and passed with both datasets.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1385,7 +1386,7 @@
           "tests/test_local_splunk_extractions.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level.",
+        "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1471,7 +1472,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1559,7 +1560,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 15 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 17 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1572,7 +1573,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.1.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.3.1` explicitly lists Enterprise 10.6",
           "id": "7828",
           "install_requires": [],
           "name": "Splunk_TA_Cisco_Intersight",
@@ -1584,7 +1585,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.1.1"
+          "version": "3.3.1"
         }
       ],
       "skill": "cisco-intersight-setup",
@@ -1607,7 +1608,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 45 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 48 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -1620,7 +1621,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.5.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.5.10` explicitly lists Enterprise 10.6",
           "id": "5580",
           "install_requires": [],
           "name": "Splunk_TA_cisco_meraki",
@@ -1632,7 +1633,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "3.5.0"
+          "version": "3.5.10"
         }
       ],
       "skill": "cisco-meraki-ta-setup",
@@ -2212,8 +2213,8 @@
           "skill": "splunk-pci-compliance-setup"
         },
         {
-          "enterprise_compatibility": "conditional",
-          "functional_status": "blocked",
+          "enterprise_compatibility": "supported",
+          "functional_status": "partial",
           "skill": "splunk-security-content-update-setup"
         },
         {
@@ -2314,19 +2315,18 @@
       "documented_skill_handoffs": [
         "splunk-enterprise-security-config"
       ],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_packages.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Recover the historical archive and run a side-by-side comparison.",
-        "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "REST confirmed 1 primary app version and 7 registered XML views. See the package table for scope. Detection activation requires licensed Enterprise Security.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -2340,7 +2340,7 @@
       ],
       "selected_packages": [
         {
-          "evidence": "selected `6.4.0` has no explicit Enterprise 10.6 evidence; newer public `6.13.0` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `6.13.0` explicitly lists Enterprise 10.6",
           "id": "3449",
           "install_requires": [
             "263"
@@ -2353,8 +2353,8 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "6.4.0"
+          "supports": true,
+          "version": "6.13.0"
         }
       ],
       "skill": "splunk-security-content-update-setup",
@@ -2541,7 +2541,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -2634,7 +2634,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -2647,7 +2647,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.3.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.3.2` explicitly lists Enterprise 10.6",
           "id": "6999",
           "install_requires": [],
           "name": "Splunk_TA_SAA",
@@ -2659,7 +2659,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.3.0"
+          "version": "1.3.2"
         },
         {
           "evidence": "selected `1.3.0` explicitly lists Enterprise 10.6",
@@ -2778,7 +2778,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 5 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 5 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -2791,7 +2791,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.3.4` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.3.6` explicitly lists Enterprise 10.6",
           "id": "2882",
           "install_requires": [],
           "name": "Splunk_SA_Scientific_Python_linux_x86_64",
@@ -2803,10 +2803,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.4"
+          "version": "4.3.6"
         },
         {
-          "evidence": "selected `4.3.4` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.3.6` explicitly lists Enterprise 10.6",
           "id": "2883",
           "install_requires": [],
           "name": "Splunk_SA_Scientific_Python_windows_x86_64",
@@ -2818,10 +2818,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.4"
+          "version": "4.3.6"
         },
         {
-          "evidence": "selected `4.3.4` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.3.6` explicitly lists Enterprise 10.6",
           "id": "2881",
           "install_requires": [],
           "name": "Splunk_SA_Scientific_Python_darwin_x86_64",
@@ -2833,10 +2833,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.4"
+          "version": "4.3.6"
         },
         {
-          "evidence": "selected `4.3.4` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.3.6` explicitly lists Enterprise 10.6",
           "id": "6785",
           "install_requires": [],
           "name": "Splunk_SA_Scientific_Python_darwin_arm64",
@@ -2848,7 +2848,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.4"
+          "version": "4.3.6"
         },
         {
           "evidence": "selected `6.0.2` explicitly lists Enterprise 10.6",
@@ -3019,7 +3019,7 @@
           "tests/test_local_splunk_sources.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules.",
+        "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3071,7 +3071,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3084,7 +3084,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `10.3.3` explicitly lists Enterprise 10.6",
+          "evidence": "selected `10.4.0` explicitly lists Enterprise 10.6",
           "id": "833",
           "install_requires": [],
           "name": "Splunk_TA_nix",
@@ -3096,7 +3096,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "10.3.3"
+          "version": "10.4.0"
         },
         {
           "evidence": "selected `2.1.1` explicitly lists Enterprise 10.6",
@@ -3135,7 +3135,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 1 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3148,7 +3148,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `11.0.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `12.0.0` explicitly lists Enterprise 10.6",
           "id": "742",
           "install_requires": [],
           "name": "Splunk_TA_windows",
@@ -3160,7 +3160,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "11.0.2"
+          "version": "12.0.0"
         }
       ],
       "skill": "splunk-windows-ta-setup",
@@ -3183,7 +3183,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3196,7 +3196,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `6.1.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `6.1.2` explicitly lists Enterprise 10.6",
           "id": "4055",
           "install_requires": [],
           "name": "splunk_ta_o365",
@@ -3208,7 +3208,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "6.1.0"
+          "version": "6.1.2"
         }
       ],
       "skill": "splunk-microsoft-cloud-setup",
@@ -3232,7 +3232,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 8 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 8 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3245,7 +3245,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `8.2.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `8.3.1` explicitly lists Enterprise 10.6",
           "id": "1876",
           "install_requires": [],
           "name": "Splunk_TA_aws",
@@ -3257,7 +3257,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "8.2.2"
+          "version": "8.3.1"
         }
       ],
       "skill": "splunk-aws-ta-setup",
@@ -3302,7 +3302,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 5 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3315,7 +3315,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.1.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.1.1` explicitly lists Enterprise 10.6",
           "id": "6553",
           "install_requires": [],
           "name": "Splunk_TA_okta_identity_cloud",
@@ -3327,7 +3327,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "5.1.0"
+          "version": "5.1.1"
         }
       ],
       "skill": "splunk-okta-ta-setup",
@@ -3343,16 +3343,15 @@
       "enterprise_compatibility": "conditional",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_packages.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Recover the historical archive and run a side-by-side comparison.",
-        "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "REST confirmed GCP 5.2.0 (3088) under the Observability GCP registry owner. Collection and authentication remain untested.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -3383,7 +3382,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3396,7 +3395,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `11.0.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `11.3.0` explicitly lists Enterprise 10.6",
           "id": "1928",
           "install_requires": [],
           "name": "Splunk_TA_snow",
@@ -3408,7 +3407,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "11.0.2"
+          "version": "11.3.0"
         }
       ],
       "skill": "splunk-servicenow-ta-setup",
@@ -3431,7 +3430,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3444,7 +3443,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.0.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.1.0` explicitly lists Enterprise 10.6",
           "id": "5556",
           "install_requires": [],
           "name": "Splunk_TA_Google_Workspace",
@@ -3456,7 +3455,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.0.0"
+          "version": "5.1.0"
         }
       ],
       "skill": "splunk-google-workspace-ta-setup",
@@ -3479,7 +3478,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3492,7 +3491,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.0.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.1.0` explicitly lists Enterprise 10.6",
           "id": "6207",
           "install_requires": [],
           "name": "Splunk_TA_MS_Security",
@@ -3504,7 +3503,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.0.0"
+          "version": "5.1.0"
         }
       ],
       "skill": "splunk-microsoft-security-ta-setup",
@@ -3527,7 +3526,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3590,7 +3589,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 2 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3603,7 +3602,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.5.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.5.2` explicitly lists Enterprise 10.6",
           "id": "2729",
           "install_requires": [],
           "name": "Splunk_TA_microsoft-scom",
@@ -3615,7 +3614,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.5.1"
+          "version": "4.5.2"
         }
       ],
       "skill": "splunk-microsoft-scom-ta-setup",
@@ -3640,7 +3639,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3653,7 +3652,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.0.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.0.2` explicitly lists Enterprise 10.6",
           "id": "5709",
           "install_requires": [],
           "name": "Splunk_TA_microsoft_sysmon",
@@ -3665,7 +3664,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "5.0.1"
+          "version": "5.0.2"
         }
       ],
       "skill": "splunk-sysmon-ta-setup",
@@ -3678,20 +3677,19 @@
       "documented_skill_handoffs": [
         "splunk-data-source-readiness-doctor"
       ],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
           "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_packages.py",
           "tests/test_local_splunk_collector.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Recover the reviewed archive and verify checkpoint migration.",
-        "notes": "Reviewed 4.0.0 was unavailable. Only candidate 4.0.2 ran against a mock API.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. The 4.0.2 collector resumed after a simulated API failure. Live authentication and persistent checkpoints remain untested.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -3703,7 +3701,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.0.0` has no explicit Enterprise 10.6 evidence; newer public `4.0.2` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `4.0.2` explicitly lists Enterprise 10.6",
           "id": "6254",
           "install_requires": [],
           "name": "Splunk_TA_github",
@@ -3714,8 +3712,8 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "4.0.0"
+          "supports": true,
+          "version": "4.0.2"
         }
       ],
       "skill": "splunk-github-ta-setup",
@@ -3738,7 +3736,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3751,7 +3749,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `7.0.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `7.0.2` explicitly lists Enterprise 10.6",
           "id": "3549",
           "install_requires": [],
           "name": "Splunk_TA_salesforce",
@@ -3763,7 +3761,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "7.0.0"
+          "version": "7.0.2"
         }
       ],
       "skill": "splunk-salesforce-ta-setup",
@@ -3786,7 +3784,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3822,7 +3820,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "partial",
@@ -3832,7 +3830,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3845,7 +3843,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.0.0` has no explicit Enterprise 10.6 evidence; newer public `5.0.1` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `5.0.1` explicitly lists Enterprise 10.6",
           "id": "5160",
           "install_requires": [],
           "name": "Splunk_TA_cyberark_epm",
@@ -3856,11 +3854,11 @@
             "search-tier": "required",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "5.0.0"
+          "supports": true,
+          "version": "5.0.1"
         },
         {
-          "evidence": "selected `1.2.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `2.0.0` explicitly lists Enterprise 10.6",
           "id": "2891",
           "install_requires": [],
           "name": "Splunk_TA_cyberark",
@@ -3872,7 +3870,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "1.2.0"
+          "version": "2.0.0"
         }
       ],
       "skill": "splunk-cyberark-ta-setup",
@@ -3893,7 +3891,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3954,7 +3952,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -3967,7 +3965,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `3.0.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `3.0.1` explicitly lists Enterprise 10.6",
           "id": "2790",
           "install_requires": [],
           "name": "Splunk_TA_bit9-carbonblack",
@@ -3979,10 +3977,10 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "3.0.0"
+          "version": "3.0.1"
         },
         {
-          "evidence": "selected `4.0.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.1.0` explicitly lists Enterprise 10.6",
           "id": "2772",
           "install_requires": [],
           "name": "Splunk_TA_symantec-ep",
@@ -3994,7 +3992,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "4.0.1"
+          "version": "4.1.0"
         }
       ],
       "skill": "splunk-security-appliance-ta-setup",
@@ -4005,7 +4003,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
       "functional_status": "partial",
@@ -4017,7 +4015,7 @@
           "tests/test_local_splunk_extractions.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 10 primary app version(s) and 10 registered XML view(s). See the package table for scope. The validator found all ten selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields.",
+        "notes": "REST confirmed 12 primary app versions and 10 registered XML views. See the package table for scope. The validator found all twelve selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4150,7 +4148,7 @@
           "version": "1.1.0"
         },
         {
-          "evidence": "selected `1.2.0` has no explicit Enterprise 10.6 evidence; newer public `1.2.1` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `1.2.1` explicitly lists Enterprise 10.6",
           "id": "5478",
           "install_requires": [],
           "name": "Splunk_TA_checkpoint_log_exporter",
@@ -4161,11 +4159,11 @@
             "search-tier": "required",
             "universal-forwarder": "supported"
           },
-          "supports": false,
-          "version": "1.2.0"
+          "supports": true,
+          "version": "1.2.1"
         },
         {
-          "evidence": "selected `7.0.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `7.0.1` explicitly lists Enterprise 10.6",
           "id": "2680",
           "install_requires": [],
           "name": "Splunk_TA_f5-bigip",
@@ -4177,7 +4175,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "7.0.0"
+          "version": "7.0.1"
         },
         {
           "evidence": "selected `8.2.5` explicitly lists Enterprise 10.6",
@@ -4195,7 +4193,7 @@
           "version": "8.2.5"
         },
         {
-          "evidence": "selected `2.2.0` has no explicit Enterprise 10.6 evidence; newer public `2.2.1` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `2.2.1` explicitly lists Enterprise 10.6",
           "id": "2934",
           "install_requires": [],
           "name": "Splunk_TA_infoblox",
@@ -4206,8 +4204,8 @@
             "search-tier": "required",
             "universal-forwarder": "supported"
           },
-          "supports": false,
-          "version": "2.2.0"
+          "supports": true,
+          "version": "2.2.1"
         }
       ],
       "skill": "splunk-syslog-web-proxy-ta-setup",
@@ -4233,7 +4231,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 2 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4246,7 +4244,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.2.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.2.2` explicitly lists Enterprise 10.6",
           "id": "3215",
           "install_requires": [],
           "name": "Splunk_TA_vmware",
@@ -4258,10 +4256,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.2.1"
+          "version": "4.2.2"
         },
         {
-          "evidence": "selected `5.0.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.0.2` explicitly lists Enterprise 10.6",
           "id": "5089",
           "install_requires": [],
           "name": "Splunk_TA_vmware_inframon",
@@ -4273,7 +4271,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "5.0.1"
+          "version": "5.0.2"
         }
       ],
       "skill": "splunk-vmware-ta-setup",
@@ -4296,7 +4294,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4339,7 +4337,7 @@
           "version": "3.2.0"
         },
         {
-          "evidence": "selected `4.2.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `5.0.0` explicitly lists Enterprise 10.6",
           "id": "1910",
           "install_requires": [],
           "name": "Splunk_TA_oracle",
@@ -4351,7 +4349,7 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "4.2.0"
+          "version": "5.0.0"
         }
       ],
       "skill": "splunk-database-ta-setup",
@@ -4374,7 +4372,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 3 primary app version(s) and 3 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 3 primary app versions and 3 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4521,7 +4519,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 10 primary app version(s) and 6 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 10 primary app versions and 6 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -4534,7 +4532,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.3.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `4.4.0` explicitly lists Enterprise 10.6",
           "id": "2686",
           "install_requires": [],
           "name": "splunk_app_db_connect",
@@ -4546,10 +4544,10 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "4.3.0"
+          "version": "4.4.0"
         },
         {
-          "evidence": "selected `1.2.2` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.2.3` explicitly lists Enterprise 10.6",
           "id": "6149",
           "install_requires": [
             "2686"
@@ -4563,7 +4561,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.2.2"
+          "version": "1.2.3"
         },
         {
           "evidence": "selected `1.3.2` explicitly lists Enterprise 10.6",
@@ -4685,7 +4683,7 @@
           "version": "1.3.0"
         },
         {
-          "evidence": "selected `1.0.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.0.2` explicitly lists Enterprise 10.6",
           "id": "8133",
           "install_requires": [
             "2686"
@@ -4699,7 +4697,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.0.1"
+          "version": "1.0.2"
         }
       ],
       "skill": "splunk-db-connect-setup",
@@ -4905,19 +4903,18 @@
       "documented_skill_handoffs": [
         "splunk-hec-service-setup"
       ],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {},
-      "functional_status": "blocked",
+      "functional_status": "partial",
       "observation": {
         "evidence": [
-          "docs/enterprise-10.6.2.5-local-validation.md"
+          "docs/enterprise-10.6.2.5-local-validation.md",
+          "tests/test_local_splunk_packages.py"
         ],
-        "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
-        "next_action": "Recover the historical archive and run a side-by-side comparison.",
-        "notes": "The reviewed archive could not be resolved. Candidate metadata was checked separately.",
-        "owner": "Lab administrator",
-        "status": "blocked"
+        "last_verified": "2026-12-19",
+        "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope. Receiver and HEC transport remain untested.",
+        "status": "partial"
       },
       "required_evidence": [
         "reviewed render/preflight",
@@ -4929,7 +4926,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `0.4.1` has no explicit Enterprise 10.6 evidence; newer public `0.167.0` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `0.167.0` explicitly lists Enterprise 10.6",
           "id": "8704",
           "install_requires": [],
           "name": "splunk-connect-for-otlp",
@@ -4940,8 +4937,8 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "0.4.1"
+          "supports": true,
+          "version": "0.167.0"
         }
       ],
       "skill": "splunk-connect-for-otlp-setup",
@@ -5086,7 +5083,7 @@
           "tests/test_local_splunk_parsers.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 4 registered XML view(s). See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled.",
+        "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled.",
         "status": "partial"
       },
       "required_evidence": [
@@ -5099,7 +5096,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `8.5.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `8.9.0` explicitly lists Enterprise 10.6",
           "id": "1621",
           "install_requires": [],
           "name": "Splunk_SA_CIM",
@@ -5111,7 +5108,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "8.5.0"
+          "version": "8.9.0"
         }
       ],
       "skill": "splunk-cim-data-model-setup",
@@ -5459,7 +5456,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 3 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -5472,7 +5469,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `0.158.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `0.167.0` explicitly lists Enterprise 10.6",
           "id": "7125",
           "install_requires": [],
           "name": "Splunk_TA_otel",
@@ -5484,10 +5481,10 @@
             "universal-forwarder": "required"
           },
           "supports": true,
-          "version": "0.158.0"
+          "version": "0.167.0"
         },
         {
-          "evidence": "selected `0.158.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `0.167.0` explicitly lists Enterprise 10.6",
           "id": "8698",
           "install_requires": [],
           "name": "Splunk_TA_otel_linux_x86_64",
@@ -5499,10 +5496,10 @@
             "universal-forwarder": "required"
           },
           "supports": true,
-          "version": "0.158.0"
+          "version": "0.167.0"
         },
         {
-          "evidence": "selected `0.158.0` explicitly lists Enterprise 10.6",
+          "evidence": "selected `0.167.0` explicitly lists Enterprise 10.6",
           "id": "8699",
           "install_requires": [],
           "name": "Splunk_TA_otel_windows_x86_64",
@@ -5514,7 +5511,7 @@
             "universal-forwarder": "required"
           },
           "supports": true,
-          "version": "0.158.0"
+          "version": "0.167.0"
         }
       ],
       "skill": "splunk-observability-otel-collector-setup",
@@ -5863,7 +5860,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 17 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 17 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -5876,7 +5873,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `1.3.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `1.3.2` explicitly lists Enterprise 10.6",
           "id": "5247",
           "install_requires": [],
           "name": "Splunk_TA_sim",
@@ -5888,7 +5885,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "1.3.1"
+          "version": "1.3.2"
         },
         {
           "evidence": "selected `1.1.0` has no explicit Enterprise 10.6 evidence",
@@ -6821,7 +6818,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `6.3.1` explicitly lists Enterprise 10.6",
+          "evidence": "selected `6.3.5` has no explicit Enterprise 10.6 evidence",
           "id": "3110",
           "install_requires": [],
           "name": "Splunk_TA_microsoft-cloudservices",
@@ -6832,8 +6829,8 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": true,
-          "version": "6.3.1"
+          "supports": false,
+          "version": "6.3.5"
         },
         {
           "evidence": "selected `2.1.1` explicitly lists Enterprise 10.6",
@@ -6882,7 +6879,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `5.1.1` has no explicit Enterprise 10.6 evidence; newer public `5.2.0` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `5.2.0` explicitly lists Enterprise 10.6",
           "id": "3088",
           "install_requires": [],
           "name": "Splunk_TA_google-cloudplatform",
@@ -6893,8 +6890,8 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "5.1.1"
+          "supports": true,
+          "version": "5.2.0"
         }
       ],
       "skill": "splunk-observability-gcp-integration",
@@ -7105,7 +7102,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 1 primary app version(s) and 12 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 1 primary app version and 12 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -7184,7 +7181,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 0 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -7212,7 +7209,7 @@
           "version": "8.1.6"
         },
         {
-          "evidence": "selected `8.1.6` explicitly lists Enterprise 10.6",
+          "evidence": "selected `8.1.8` explicitly lists Enterprise 10.6",
           "id": "5238",
           "install_requires": [],
           "name": "Splunk_TA_stream",
@@ -7224,10 +7221,10 @@
             "universal-forwarder": "supported"
           },
           "supports": true,
-          "version": "8.1.6"
+          "version": "8.1.8"
         },
         {
-          "evidence": "selected `8.1.6` explicitly lists Enterprise 10.6",
+          "evidence": "selected `8.1.7` explicitly lists Enterprise 10.6",
           "id": "5234",
           "install_requires": [],
           "name": "Splunk_TA_stream_wire_data",
@@ -7239,7 +7236,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "8.1.6"
+          "version": "8.1.7"
         }
       ],
       "skill": "splunk-stream-setup",
@@ -7638,7 +7635,7 @@
         "splunk-enterprise-public-exposure-hardening",
         "splunk-indexer-cluster-setup"
       ],
-      "enterprise_compatibility": "conditional",
+      "enterprise_compatibility": "supported",
       "existing_evidence_qualification": "Historical dimensions retain their original dates and environment; only the explicit Enterprise observation above qualifies this target.",
       "existing_validation_dimensions": {
         "live_apply_e2e": {
@@ -7660,7 +7657,7 @@
           "tests/test_local_splunk_packages.py"
         ],
         "last_verified": "2026-12-19",
-        "notes": "REST confirmed 2 primary app version(s) and 1 registered XML view(s). See the package table for scope.",
+        "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope.",
         "status": "partial"
       },
       "required_evidence": [
@@ -7673,7 +7670,7 @@
       "required_skills": [],
       "selected_packages": [
         {
-          "evidence": "selected `4.2.0` has no explicit Enterprise 10.6 evidence; newer public `4.3.0` lists 10.6 but is not the selected verified pin",
+          "evidence": "selected `4.3.0` explicitly lists Enterprise 10.6",
           "id": "3172",
           "install_requires": [],
           "name": "ssl_certificate_checker",
@@ -7684,11 +7681,11 @@
             "search-tier": "supported",
             "universal-forwarder": "none"
           },
-          "supports": false,
-          "version": "4.2.0"
+          "supports": true,
+          "version": "4.3.0"
         },
         {
-          "evidence": "selected `2026.5.23` explicitly lists Enterprise 10.6",
+          "evidence": "selected `2026.11.2` explicitly lists Enterprise 10.6",
           "id": "4603",
           "install_requires": [],
           "name": "splunk_health_assistant_addon",
@@ -7700,7 +7697,7 @@
             "universal-forwarder": "none"
           },
           "supports": true,
-          "version": "2026.5.23"
+          "version": "2026.11.2"
         }
       ],
       "skill": "splunk-platform-pki-setup",

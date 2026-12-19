@@ -1,7 +1,7 @@
 # Splunk Add-on for ServiceNow Reference
 
 Grounded in the `Splunk_TA_snow` package (Splunkbase app `1928`, verified
-version `11.0.2`).
+version `11.3.0`).
 
 ## Package Model
 
@@ -76,7 +76,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for ServiceNow (1928)
 
-Reviewed pin `11.0.2` · Inspected listing `11.3.0` · `Splunk_TA_snow`
+Reviewed pin `11.3.0` · Inspected listing `11.3.0` · `Splunk_TA_snow`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`, `snow`.
 

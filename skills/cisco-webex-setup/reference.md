@@ -71,7 +71,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Webex Add-on for Splunk (8365)
 
-Reviewed pin `1.4.3` · Inspected listing `1.6.1` · `ta_cisco_webex_add_on_for_splunk`
+Reviewed pin `1.6.1` · Inspected listing `1.6.1` · `ta_cisco_webex_add_on_for_splunk`
 
 Input stanzas observed in defaults or specs, including internal tasks: `webex_admin_audit_events`, `webex_contact_center_search`, `webex_detailed_call_history`, `webex_generic_endpoint`, `webex_meeting_qualities`, `webex_meetings`, `webex_meetings_summary_report`, `webex_security_audit_events`.
 

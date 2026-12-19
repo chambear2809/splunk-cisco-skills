@@ -25,11 +25,11 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-microsoft-cloud-rendered"
 # Real package facts.
 MSCS_APP = "Splunk_TA_microsoft-cloudservices"
 MSCS_ID = "3110"
-MSCS_VERSION = "6.3.1"
+MSCS_VERSION = "6.3.5"
 MSCS_RELEASE_VERSION = "6.3.5"
 O365_APP = "splunk_ta_o365"
 O365_ID = "4055"
-O365_VERSION = "6.1.0"
+O365_VERSION = "6.1.2"
 
 # Office 365 Management Activity content types (real values from the spec).
 O365_MGMT_CONTENT_TYPES = [

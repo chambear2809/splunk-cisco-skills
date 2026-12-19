@@ -1,6 +1,7 @@
 """Inject representative events and read back TA extractions in the lab."""
 
 import json
+from pathlib import Path
 import time
 import urllib.parse
 
@@ -60,6 +61,31 @@ def search(query):
     return payload.get("results", [])
 
 
+def check_bfd_search():
+    paths = {"/dataservice/device/bfd/" + suffix for suffix in ("summary", "synced/sessions", "history")}
+    # Include unrelated traffic from the same generic API source. Counting all
+    # custom events or grouping solely by device must fail this check.
+    for path in sorted(paths | {"/dataservice/device/other"}):
+        event = {"endpoint_path": path, "target_device_id": "192.0.2.15"}
+        post(
+            "receivers/simple?index=main&sourcetype=cisco%3Asdwan%3Acustom&host=ta-bfd-lab",
+            json.dumps(event) + "\n",
+        )
+    deadline = time.monotonic() + 90
+    while time.monotonic() < deadline:
+        if search("search index=main host=ta-bfd-lab | stats count") == [{"count": "4"}]:
+            break
+        time.sleep(2)
+    else:
+        raise RuntimeError("BFD fixture was not fully indexed")
+    rows = search("search " + Path(__file__).with_name("bfd.spl").read_text())
+    if len(rows) != 3 or {r.get("endpoint_path") for r in rows} != paths or any(
+        r.get("count") != "1" or r.get("target_device_id") != "192.0.2.15" for r in rows
+    ):
+        raise RuntimeError(f"BFD endpoint search mismatch: {rows}")
+    return sorted(paths)
+
+
 def main():
     for name, (sourcetype, event, _, _) in EVENTS.items():
         params = urllib.parse.urlencode(
@@ -92,6 +118,7 @@ def main():
             compact = {field: rows[0].get(field) for field in fields} if rows else rows
             raise RuntimeError(f"{name} extraction mismatch: {compact}")
         evidence[name] = {field: rows[0].get(field) for field in fields}
+    evidence["bfd"] = check_bfd_search()
     print(json.dumps(evidence, sort_keys=True))
 
 

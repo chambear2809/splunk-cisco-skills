@@ -95,7 +95,7 @@ no separate companion Splunk app in the local package cache for this workflow.
 **Use the repo-reviewed package pin by default; inspect newer Splunkbase releases separately.**
 
 Use `splunk-app-install` with `--source splunkbase --app-id 3471` and the
-repo-reviewed version `3.3.0`. The latest inspected Splunkbase release is `3.3.0` as of
+repo-reviewed version `3.3.1`. The latest inspected Splunkbase release is `3.3.1` as of
 2026-11-16; its archive was downloaded and inspected (10 shipped views,
 modular inputs, and `props.conf`). If Splunkbase is unavailable, fall back to the local archive in
 `splunk-ta/` (`cisco-splunk-add-on-for-appdynamics_*.tar.gz`) or a custom URL.
@@ -214,6 +214,10 @@ bash skills/cisco-appdynamics-setup/scripts/configure_account.sh \
   --create-inputs recommended
 ```
 
+For 3.3.1, pass `--controller-account NAME` when the API client needs an
+explicit AppDynamics account name. The `--name` option identifies the Splunk
+connection. Omitting the override leaves an existing account setting intact.
+
 REST endpoint used:
 
 - `/servicesNS/nobody/Splunk_TA_AppDynamics/Splunk_TA_AppDynamics_account`
@@ -327,13 +331,14 @@ Primary sourcetypes:
 - `appdynamics_events`
 - `appdynamics_audit`
 - `appdynamics_licenses`
-- `appdynamics_topology` (exact inspected package releases 3.3.0 and 3.3.1)
+- `appdynamics_topology` (latest inspected package release 3.3.1)
 
 Custom metrics default to the user-facing source type `appdynamics_custom_data`.
-Explicit topology collection supports the inspected 3.3.0 and 3.3.1 packages.
-The 3.3.0 package has stricter index-name validation. The `all` mode preserves
-the reviewed 3.3.0 behavior and skips topology there; select topology explicitly
-on that release. Unqualified releases remain blocked.
+Explicit topology collection supports the latest inspected 3.3.1 package.
+The latest 3.3.1 package is the default. Backwards compatibility for 3.3.0
+remains explicit, including its stricter index-name validation. The `all` mode
+includes topology for 3.3.1 and requires explicit topology selection on 3.3.0.
+Unqualified releases remain blocked.
 
 See [reference.md](reference.md) for the input catalog, settings, dashboards,
 and sourcetype details.

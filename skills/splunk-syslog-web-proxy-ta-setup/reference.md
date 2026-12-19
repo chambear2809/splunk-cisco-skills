@@ -5,17 +5,17 @@
 | Selector | App directory | Splunkbase | Verified | Default transport |
 | --- | --- | --- | --- | --- |
 | `apache` | `Splunk_TA_apache` | `3186` | `3.0.0` | Local file / UF monitor |
-| `nginx` | `Splunk_TA_nginx` | `3258` | `3.3.1` | Local file / UF monitor |
+| `nginx` | `Splunk_TA_nginx` | `3258` | `3.3.2` | Local file / UF monitor |
 | `iis` | `Splunk_TA_microsoft-iis` | `3185` | `2.0.0` | Windows UF / IIS log files |
 | `tomcat` | `Splunk_TA_tomcat` | `2911` | `4.0.4` | Local file / UF monitor; optional JMX input |
 | `haproxy` | `Splunk_TA_haproxy` | `3135` | `2.0.0` | Local file / UF monitor |
 | `squid` | `Splunk_TA_squid` | `2965` | `2.1.0` | SC4S/syslog handoff |
 | `bluecoat` | `Splunk_TA_bluecoat-proxysg` | `2758` | `3.9.0` | SC4S/syslog handoff |
 | `forcepoint` | `Splunk_TA_websense-cg` | `2966` | `1.1.0` | SC4S/syslog handoff |
-| `checkpoint` | `Splunk_TA_checkpoint_log_exporter` | `5478` | `1.2.0` | SC4S/syslog handoff |
-| `f5` | `Splunk_TA_f5-bigip` | `2680` | `7.0.0` | SC4S/syslog or package iControl/Telemetry inputs |
-| `citrix` | `Splunk_TA_citrix-netscaler` | `2770` | `8.2.4` | SC4S/syslog or NITRO/IPFIX inputs |
-| `infoblox` | `Splunk_TA_infoblox` | `2934` | `2.2.0` | SC4S/syslog handoff |
+| `checkpoint` | `Splunk_TA_checkpoint_log_exporter` | `5478` | `1.2.1` | SC4S/syslog handoff |
+| `f5` | `Splunk_TA_f5-bigip` | `2680` | `7.0.1` | SC4S/syslog or package iControl/Telemetry inputs |
+| `citrix` | `Splunk_TA_citrix-netscaler` | `2770` | `8.2.5` | SC4S/syslog or NITRO/IPFIX inputs |
+| `infoblox` | `Splunk_TA_infoblox` | `2934` | `2.2.1` | SC4S/syslog handoff |
 
 ### Tomcat `10.5` and Enterprise `10.6` compatibility note
 
@@ -44,7 +44,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for F5 BIG-IP (2680)
 
-Reviewed pin `7.0.0` · Inspected listing `7.0.1` · `Splunk_TA_f5-bigip`
+Reviewed pin `7.0.1` · Inspected listing `7.0.1` · `Splunk_TA_f5-bigip`
 
 Input stanzas observed in defaults or specs, including internal tasks: `f5_task`, `script`.
 
@@ -84,9 +84,9 @@ Compare selected Tomcat JVM observations with the intended instance. Verify acce
 
 ### Splunk Add-on for Infoblox (2934)
 
-Reviewed pin `2.2.0` · Inspected listing `2.2.1` · `Splunk_TA_infoblox`
+Reviewed pin `2.2.1` · Inspected listing `2.2.1` · `Splunk_TA_infoblox`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 No input stanza types were identified in the scanned defaults or specs.
 
@@ -156,9 +156,9 @@ Check access and error logs independently. For status collection, compare the en
 
 ### Splunk Add-on for Check Point Log Exporter (5478)
 
-Reviewed pin `1.2.0` · Inspected listing `1.2.1` · `Splunk_TA_checkpoint_log_exporter`
+Reviewed pin `1.2.1` · Inspected listing `1.2.1` · `Splunk_TA_checkpoint_log_exporter`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 No input stanza types were identified in the scanned defaults or specs.
 

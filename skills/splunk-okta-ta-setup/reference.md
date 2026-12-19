@@ -1,7 +1,7 @@
 # Splunk Add-on for Okta Identity Cloud Reference
 
 Grounded in the `Splunk_TA_okta_identity_cloud` package (Splunkbase app `6553`,
-verified version `5.1.0`).
+verified version `5.1.1`).
 
 ## Package Model
 
@@ -82,7 +82,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Okta Identity Cloud (6553)
 
-Reviewed pin `5.1.0` · Inspected listing `5.1.1` · `Splunk_TA_okta_identity_cloud`
+Reviewed pin `5.1.1` · Inspected listing `5.1.1` · `Splunk_TA_okta_identity_cloud`
 
 Input stanzas observed in defaults or specs, including internal tasks: `okta_identity_cloud`.
 

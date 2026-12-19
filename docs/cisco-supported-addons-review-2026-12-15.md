@@ -1,5 +1,10 @@
 # Cisco-supported Splunkbase add-on review
 
+> **December 19 update.** The [current registry](../skills/shared/app_registry.json)
+> now selects the inspected listing releases for all 90 registered add-ons.
+> Pin decisions below describe the earlier review. See the
+> [10.6.2.5 results](enterprise-10.6.2.5-local-validation.md) for validation scope.
+
 Reviewed December 15, 2026. The Cisco Splunkbase publisher search and the
 [previous discovery inventory](cisco-splunkbase-audit-2026-11-16/README.md)
 identify 11 Cisco-supported listings. Seven are classified as add-ons and four

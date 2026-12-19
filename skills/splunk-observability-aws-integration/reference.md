@@ -136,7 +136,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Amazon Web Services (AWS) (1876)
 
-Reviewed pin `8.2.2` · Inspected listing `8.3.1` · `Splunk_TA_aws`
+Reviewed pin `8.3.1` · Inspected listing `8.3.1` · `Splunk_TA_aws`
 
 Related workflow: [splunk-aws-ta-setup](../splunk-aws-ta-setup/SKILL.md).
 

@@ -45,12 +45,13 @@ def audit(registry: dict, types: dict, inventory: dict) -> list[str]:
             continue
         for field, registry_field in (
             ("listing_version", "latest_release_version"),
-            ("reviewed_pin", "latest_verified_version"),
+            # reviewed_pin records the baseline at inspection time.
+            ("listing_version", "latest_verified_version"),
             ("app_name", "app_name"),
             ("skill", "skill"),
         ):
             if not row.get(field) or row[field] != app.get(registry_field):
-                errors.append(f"{key}: {field} differs from registry")
+                errors.append(f"{key}: {field} differs from registry {registry_field}")
         digest = row.get("sha256", "")
         if (
             not isinstance(digest, str)
@@ -77,9 +78,7 @@ def audit(registry: dict, types: dict, inventory: dict) -> list[str]:
                 continue
             versions[name] = root["app_conf_version"]
         # Bundles can include supporting apps with their own release numbers.
-        primary = row.get("app_name")
-        if primary not in versions and len(versions) == 1:
-            primary = next(iter(versions))
+        primary = app.get("install_app_name", app.get("app_name"))
         if not versions.get(primary) or versions[primary] != row.get("listing_version"):
             errors.append(f"{key}: primary app.conf version does not match listing")
     return errors

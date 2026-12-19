@@ -1,6 +1,6 @@
 # Splunk_TA_salesforce Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_salesforce-7.0.0/Splunk_TA_salesforce`.
+Reviewed package [Splunkbase 3549](https://splunkbase.splunk.com/app/3549) version `7.0.2`.
 
 ## Package Identity
 
@@ -8,7 +8,7 @@ Package source of truth: `splunk-ta/_unpacked/Splunk_TA_salesforce-7.0.0/Splunk_
 | --- | --- |
 | Splunkbase | `3549` |
 | App directory | `Splunk_TA_salesforce` |
-| Verified version | `7.0.0` |
+| Verified version | `7.0.2` |
 
 ## Inputs And Source Types
 
@@ -46,7 +46,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Salesforce (3549)
 
-Reviewed pin `7.0.0` · Inspected listing `7.0.2` · `Splunk_TA_salesforce`
+Reviewed pin `7.0.2` · Inspected listing `7.0.2` · `Splunk_TA_salesforce`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`, `sfdc_event_log`, `sfdc_object`.
 

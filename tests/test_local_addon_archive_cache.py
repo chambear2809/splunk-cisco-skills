@@ -9,6 +9,7 @@ is explicitly set.
 from __future__ import annotations
 
 import hashlib
+import fnmatch
 import importlib.util
 import json
 import os
@@ -27,6 +28,7 @@ RELATED_CACHES = (
 )
 SUPPLEMENTAL = REPO_ROOT / "splunk-ta/_unpacked/supplemental-review-2026-12-19"
 INVENTORY = REPO_ROOT / "docs/splunkbase-addon-archive-inventory-2026-12-18.json"
+REGISTRY = REPO_ROOT / "skills/shared/app_registry.json"
 
 
 SUPPLEMENTAL_ARCHIVES = {
@@ -128,6 +130,11 @@ class LocalAddonArchiveCacheTests(unittest.TestCase):
         cls.records = {
             str(item["splunkbase_id"]): item for item in cls.inventory["packages"]
         }
+        cls.registry = {
+            str(item["splunkbase_id"]): item
+            for item in json.loads(REGISTRY.read_text(encoding="utf-8"))["apps"]
+            if item.get("splunkbase_id")
+        }
 
     def test_all_reviewed_listing_and_related_ids_are_cached(self) -> None:
         numeric_ids: set[str] = set()
@@ -143,17 +150,9 @@ class LocalAddonArchiveCacheTests(unittest.TestCase):
         self.assertEqual(len(numeric_ids), 118)
         self.assertEqual(len(numeric_ids | set(SUPPLEMENTAL_ARCHIVES)), 131)
 
-        held = 0
-        for directory in MAIN_CACHE.iterdir():
-            if not directory.is_dir() or not directory.name.isdigit():
-                continue
-            for name in ("reviewed-cache", "verified-cache"):
-                candidate = directory / name
-                if candidate.is_dir() and any(
-                    item.is_file() for item in candidate.iterdir()
-                ):
-                    held += 1
-        self.assertEqual(held, 43)
+        # Historical comparison directories may remain for migration review.
+        # The selected package set is asserted separately below and always uses
+        # the latest listing archive in each ``cache`` directory.
 
     def test_registry_listing_archives_match_hash_root_inputs_and_views(self) -> None:
         self.assertEqual(len(self.records), 90)
@@ -186,21 +185,31 @@ class LocalAddonArchiveCacheTests(unittest.TestCase):
             views = {view for snapshot in snapshots for view in snapshot["views"]}
             self.assertTrue(set(record["view_files"]).issubset(views), app_id)
 
-    def test_held_archives_use_the_reviewed_release_comparison_helper(self) -> None:
-        compare = compare_module()
-        evidence = (
-            REPO_ROOT / "docs/splunkbase-addon-version-differences-2026-12-19.json"
-        )
-        packages = json.loads(evidence.read_text(encoding="utf-8"))["packages"]
-        held = {
-            item["splunkbase_id"]: item
-            for item in packages
-            if item["status"] == "compared"
-        }
-        self.assertEqual(len(held), 43)
-        for app_id, expected in held.items():
-            self.assertEqual(
-                compare.compare(self.records[app_id], MAIN_CACHE), expected, app_id
+    def test_latest_listing_archives_are_publisher_verified(self) -> None:
+        for app_id, record in self.records.items():
+            archive = one_archive(MAIN_CACHE / app_id / "cache")
+            self.assertEqual(record["sha256"], record["publisher_sha256"], app_id)
+            self.assertEqual(sha256(archive), record["sha256"], app_id)
+            registry = self.registry[app_id]
+            patterns = registry.get("package_patterns", [])
+            self.assertTrue(
+                any(fnmatch.fnmatchcase(archive.name, pattern) for pattern in patterns),
+                (app_id, archive.name, patterns),
+            )
+            roots = set()
+            with tarfile.open(archive, "r:*") as package:
+                for member in package:
+                    path = PurePosixPath(member.name)
+                    if len(path.parts) == 3 and path.parts[1:] == (
+                        "default",
+                        "app.conf",
+                    ):
+                        roots.add(path.parts[0])
+            root = registry.get("install_app_name", registry.get("app_name"))
+            self.assertIn(
+                root,
+                roots,
+                (app_id, root, sorted(roots)),
             )
 
     def test_catalog_related_and_supplemental_archives_match_dated_evidence(

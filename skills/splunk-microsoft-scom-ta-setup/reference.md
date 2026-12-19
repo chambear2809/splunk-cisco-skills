@@ -1,6 +1,6 @@
 # Microsoft SCOM Supported Add-on Reference
 
-Package source of truth: `Splunk_TA_microsoft-scom` `4.5.1`, Splunkbase
+Package source of truth: `Splunk_TA_microsoft-scom` `4.5.2`, Splunkbase
 `2729`.
 
 ## Package-Derived Inputs And Source Types
@@ -33,7 +33,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Microsoft System Center Operations Manager (2729)
 
-Reviewed pin `4.5.1` · Inspected listing `4.5.2` · `Splunk_TA_microsoft-scom`
+Reviewed pin `4.5.2` · Inspected listing `4.5.2` · `Splunk_TA_microsoft-scom`
 
 Input stanzas observed in defaults or specs, including internal tasks: `powershell`.
 

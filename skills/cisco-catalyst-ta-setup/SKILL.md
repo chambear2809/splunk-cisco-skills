@@ -108,7 +108,7 @@ review-only.
 
 ### Package Verification Boundary
 
-The source-contract baseline and installer verified pin remain `3.2.44`. On
+The source-contract baseline and installer verified pin remain `4.0.80`. On
 November 16, 2026, Splunkbase listed `4.0.60`; that package was downloaded and
 inspected, but its 43-input contract and new runtime/report handlers were not
 modeled by this skill. On December 14, 2026, Splunkbase lists
@@ -119,10 +119,11 @@ ID `TA_cisco_catalyst`, version `4.0.80`, 44 input stanzas in
 `default/inputs.conf`, Catalyst Center account and input REST handlers, and
 the packaged Data Collection Health view. The archive SHA-256 is
 `06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41`.
-Keep the installer on the verified pin until the 4.0.80 onboarding workflow
-and dashboard pass live validation on Splunk 10.6.
+The installer uses the latest verified `4.0.80` package. Complete the
+onboarding workflow and dashboard pass on Splunk 10.6 before enabling newly
+surfaced 4.x inputs in production.
 
-The inspected 3.2.44 and 4.0.80 packages lack the IOS-XE CLI account and
+The inspected 4.0.80 package lacks the IOS-XE CLI account and
 input handlers. The setup scripts probe for those handlers before making
 changes and stop the Beta CLI workflow when they are absent.
 
@@ -334,10 +335,10 @@ bash skills/cisco-catalyst-ta-setup/scripts/setup.sh --enable-inputs \
 The Catalyst Center inputs cover client/device/network health, compliance,
 issues, advisories, SWIM, application traffic, clients, audit logs, and site
 topology. Cyber Vision covers activities, components, devices, events, flows,
-and vulnerabilities. Setup preserves the TA's tuned 300, 900, and 3600-second
+and vulnerabilities. Setup preserves the TA's tuned 300, 900, 1800, and 3600-second
 polling intervals instead of applying a uniform interval.
 
-The bulk command models the 3.2.44 input set. For a 4.0.80 evaluation, review
+The bulk command enables a subset of the 44 inputs in 4.0.80. Review
 the installed input forms and use the package defaults in the UI. Device
 Health defaults to 900 seconds and Issue defaults to 1800 seconds in 4.0.80.
 The package also includes Site Health, AP Positions, and Events. Interface
@@ -361,10 +362,11 @@ devices through **Device Scope**; do not put `deviceId` in Query Parameters.
 
 | Data | Endpoint | Sourcetype |
 |---|---|---|
-| Summary | `/dataservice/device/bfd/summary` | `cisco:sdwan:custom:device_bfd_summary` |
-| Current synchronized sessions | `/dataservice/device/bfd/synced/sessions` | `cisco:sdwan:custom:device_bfd_synced_sessions` |
-| Session history | `/dataservice/device/bfd/history` | `cisco:sdwan:custom:device_bfd_history` |
+| Summary | `/dataservice/device/bfd/summary` | `cisco:sdwan:custom` |
+| Current synchronized sessions | `/dataservice/device/bfd/synced/sessions` | `cisco:sdwan:custom` |
+| Session history | `/dataservice/device/bfd/history` | `cisco:sdwan:custom` |
 
+Filter by `endpoint_path` and `target_device_id` to distinguish endpoints and devices.
 Start broad all-device fan-out at 900 seconds or longer unless controller
 capacity testing supports a lower interval. This is structured vManage REST
 collection—the API-based equivalent for the BFD operational-data requirement.

@@ -70,7 +70,7 @@ load_splunk_credentials() { return 0; }
 get_session_key() { printf 'mock-session\n'; }
 check_current_skill_role_for_validation() { return 0; }
 rest_check_app() { return 0; }
-rest_get_app_version() { printf '11.0.2\n'; }
+rest_get_app_version() { printf '12.0.0\n'; }
 rest_count_live_inputs() { printf '1\n'; }
 platform_check_index() { return 0; }
 splunk_curl() {

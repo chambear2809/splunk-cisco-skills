@@ -13,11 +13,11 @@ visibility into:
 - Drift from the rendered configuration (someone edits
   `server.conf` by hand).
 
-## Native expiry monitoring (required for Splunk 10.5)
+## Native expiry monitoring (default for self-managed hosts)
 
-SSL Certificate Checker (Splunkbase `3172`, internal app name
-`ssl_certificate_checker`) does not list Splunk 10.5 support. **Do not install
-it on Splunk 10.5.** Use the renderer's package-independent helpers instead:
+SSL Certificate Checker (Splunkbase `3172`, registry name
+`ssl_certificate_checker`) installs as `ssl_checker`. Release 4.3.0 lists
+10.5 and 10.6. Use native monitoring by default on self-managed hosts:
 
 ```bash
 # Emits one EXPIRING line per certificate inside the threshold.
@@ -32,43 +32,43 @@ bash skills/splunk-platform-pki-setup/scripts/setup.sh \
 
 Schedule `expire-watch.sh` for 30, 14, and 7-day thresholds, forward its
 `EXPIRING:` output to the platform team's existing monitored log/index, and
-alert from that source. This remains the default even when an older target can
-use the optional add-on.
+alert from that source.
 
-## Optional legacy SSL Certificate Checker (Splunkbase 3172)
+## Optional SSL Certificate Checker (Splunkbase 3172)
 
-Splunk publishes the
-[SSL Certificate Checker Add-on](https://splunkbase.splunk.com/app/3172).
-It walks the filesystem, finds PEM files, and indexes their
-expiry dates + subjects to `index=ssl_certificate_checker`.
-
-Only consider this optional path when Splunkbase explicitly lists the target
-Splunk version. It is blocked for 10.5.
+The [SSL Certificate Checker Add-on](https://splunkbase.splunk.com/app/3172)
+discovers certificates referenced by known Splunk settings. Release 4.3.0
+has no manual path setup page. Keep the native inventory for other paths.
+Verify platform support, certificate access, bundled OpenSSL and Python 3.13
+on the host. Universal and light forwarders cannot run this input.
 
 ```bash
-# Older listed platform only; never run for a Splunk 10.5 target.
 bash skills/splunk-app-install/scripts/setup.sh \
     --source splunkbase \
     --app-id 3172
-
-# Configure on each Splunk host (the add-on auto-discovers most
-# Splunk paths). Add custom paths if the renderer placed certs
-# outside /opt/splunk/etc/auth/.
 ```
 
-Sample monitoring search:
+Review the enabled `script://./bin/ssl_checker3.py` input before rollout.
+It runs daily at midnight and uses the default index (normally `main`).
+After an approved restart and scheduled run, check the actual destination
+index for a fresh event for each expected certificate. Check `_internal`
+for errors if paths are missing. Use the latest event per host and path
+so that a replaced certificate does not raise a stale expiry alert.
 
 ```spl
-index=ssl_certificate_checker
-| eval days_to_expire = round((notAfter - now()) / 86400)
-| where days_to_expire <= 30
-| stats min(days_to_expire) as min_days
-        values(host) as hosts by subject
-| sort min_days
+index=main sourcetype=ssl_certs earliest=-26h
+| stats latest(expires) as expires by host cert
+| eval days_to_expire = floor((strptime(expires,"%b %d %H:%M:%S %Y %Z") - now()) / 86400)
+| where isnull(days_to_expire) OR days_to_expire <= 30
+| sort 0 days_to_expire
 ```
 
-Wire to Splunk On-Call / ITSI / email to alert at 30 / 14 / 7
-days before expiry.
+Investigate missing dates separately. The app is hidden by default and its
+metadata grants access to `admin` and `sc_admin`. Verify that an authorized
+operator can open `certificate_expiration_overview` directly and see rows.
+Its search uses `sourcetype=ssl_certs` without an index macro. Check the
+role's default search indexes if the explicit-index search returns data
+and the view is empty. Record view access and results before handoff.
 
 ## `/services/server/health/splunkd` REST endpoint
 

@@ -1,5 +1,10 @@
 # Add-on input-stanza triage
 
+> **December 19 update.** The [current registry](../skills/shared/app_registry.json)
+> now selects the inspected listing releases for all 90 registered add-ons.
+> Pin decisions below describe the earlier review. See the
+> [10.6.2.5 results](enterprise-10.6.2.5-local-validation.md) for validation scope.
+
 This reviews every package with a nonempty
 `input_types_not_named_in_owning_skill` in the December 18 static archive
 inventory. The names came from package defaults and specs, and are not by

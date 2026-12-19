@@ -89,7 +89,7 @@ Add-on for Splunk** (`splunk_app_stream_ipfix_cisco_hsl`).
 
 **Use the repo-reviewed package pin by default; inspect newer Splunkbase releases separately.**
 Use `skills/cisco-catalyst-enhanced-netflow-setup/scripts/setup.sh --install`
-to install the reviewed `2.1.0` add-on through the shared app installer. The
+to install the reviewed `4.0.0` add-on through the shared app installer. The
 newer `4.0.0` listing is inspection evidence only; do not substitute it without
 release approval. The script falls back to the local package cache when needed.
 

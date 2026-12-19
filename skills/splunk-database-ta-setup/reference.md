@@ -6,7 +6,7 @@ Package source of truth:
 | --- | --- | --- | --- |
 | Microsoft SQL Server | `Splunk_TA_microsoft-sqlserver` | `2648` | `3.1.0` |
 | MySQL | `Splunk_TA_mysql` | `2848` | `3.2.0` |
-| Oracle Database | `Splunk_TA_oracle` | `1910` | `4.2.0` |
+| Oracle Database | `Splunk_TA_oracle` | `1910` | `5.0.0` |
 
 ## Package-Derived Source Types
 
@@ -44,7 +44,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Oracle Database (1910)
 
-Reviewed pin `4.2.0` · Inspected listing `5.0.0` · `Splunk_TA_oracle`
+Reviewed pin `5.0.0` · Inspected listing `5.0.0` · `Splunk_TA_oracle`
 
 No input stanza types were identified in the scanned defaults or specs.
 

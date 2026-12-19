@@ -15,9 +15,9 @@ from urllib.parse import urlparse
 
 
 APP_NAME = "splunk-connect-for-otlp"
-LATEST_VERSION = "0.4.1"
-KNOWN_SHA256 = "fde0d93532703e04ab5aa544815d52232ef62afae2c0a55e374dc74d2d58f9d1"
-KNOWN_MD5 = "6190585a3c12cb9f273f7f9f11cdb3be"
+LATEST_VERSION = "0.167.0"
+KNOWN_SHA256 = "b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e"
+KNOWN_MD5 = "a9be47506044561eb4e1672c107882cf"
 EXPECTED_FILES = [
     "splunk-connect-for-otlp/README/inputs.conf.spec",
     "splunk-connect-for-otlp/default/app.conf",
@@ -172,7 +172,7 @@ def analyze_package(findings: list[Finding], package_info: dict[str, object]) ->
             findings,
             "PACKAGE_HASH_MISMATCH",
             "high",
-            "Local package hash does not match audited 0.4.1 release",
+            "Local package hash does not match audited 0.167.0 release",
             "The supplied package SHA256 differs from the Splunkbase/GitHub release hash.",
             "Use Splunkbase app 8704 or a local package whose SHA256 matches the audited release.",
         )
@@ -183,7 +183,7 @@ def analyze_package(findings: list[Finding], package_info: dict[str, object]) ->
             "high",
             "Local package is missing expected files",
             "The archive does not contain the audited Splunk Connect for OTLP file list.",
-            "Re-download the app from Splunkbase or GitHub release v0.4.1 and re-run inspection.",
+            "Re-download the app from Splunkbase or GitHub release v0.167.0 and re-run inspection.",
         )
 
 
@@ -231,7 +231,7 @@ def analyze_platform(findings: list[Finding], evidence: dict) -> None:
             "CLOUD_MANAGED_REQUIRES_IDM_OR_HF",
             "high",
             "Managed Splunk Cloud search-tier execution is disallowed",
-            "Splunkbase marks release 0.4.1 cloud_compatible=false and rejects both Cloud install methods.",
+            "Splunkbase marks release 0.167.0 cloud_compatible=false and rejects both Cloud install methods.",
             "Move the receiver to a customer-managed heavy forwarder or coordinate an approved IDM placement through Splunk Support.",
         )
 

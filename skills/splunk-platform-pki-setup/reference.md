@@ -591,7 +591,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### SSL Certificate Checker (3172)
 
-Reviewed pin `4.2.0` · Inspected listing `4.3.0` · `ssl_checker`
+Reviewed pin `4.3.0` · Inspected listing `4.3.0` · `ssl_checker`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`.
 
@@ -601,7 +601,7 @@ Compare certificate subject, expiry and target port to the selected endpoint and
 
 ### Splunk Health Assistant Add-on (4603)
 
-Reviewed pin `2026.5.23` · Inspected listing `2026.11.2` · `splunk_health_assistant_addon`
+Reviewed pin `2026.11.2` · Inspected listing `2026.11.2` · `splunk_health_assistant_addon`
 
 No input stanza types were identified in the scanned defaults or specs.
 

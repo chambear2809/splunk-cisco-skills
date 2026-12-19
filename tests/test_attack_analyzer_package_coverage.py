@@ -23,7 +23,7 @@ def test_attack_analyzer_package_features_are_documented() -> None:
         assert marker in text
 
 
-def test_attack_analyzer_reviewed_pin_is_distinguished_from_inspected_release() -> None:
+def test_attack_analyzer_reviewed_pin_matches_inspected_release() -> None:
     reference = REFERENCE.read_text(encoding="utf-8")
-    assert "reviewed registry pin is `1.3.0`" in reference
-    assert "inspected public package was `1.3.2`" in reference
+    assert "Reviewed pin `1.3.2`" in reference
+    assert "Inspected listing `1.3.2`" in reference

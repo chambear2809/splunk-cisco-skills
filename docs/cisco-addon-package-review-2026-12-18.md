@@ -1,5 +1,10 @@
 # Cisco-supported add-on package review
 
+> **December 19 update.** The [current registry](../skills/shared/app_registry.json)
+> now selects the inspected listing releases for all 90 registered add-ons.
+> Pin decisions below describe the earlier review. See the
+> [10.6.2.5 results](enterprise-10.6.2.5-local-validation.md) for validation scope.
+
 On December 18, 2026, the seven current add-on archives were downloaded from
 Splunkbase with the repository credential helper and statically extracted for
 inspection. SHA-256 identifies the downloaded archive. Existing selected pins

@@ -4,8 +4,8 @@ Package source of truth:
 
 | Selector | App | Splunkbase | Verified |
 | --- | --- | --- | --- |
-| `carbon_black` | `Splunk_TA_bit9-carbonblack` | `2790` | `3.0.0` |
-| `symantec_endpoint_protection` | `Splunk_TA_symantec-ep` | `2772` | `4.0.0` |
+| `carbon_black` | `Splunk_TA_bit9-carbonblack` | `2790` | `3.0.1` |
+| `symantec_endpoint_protection` | `Splunk_TA_symantec-ep` | `2772` | `4.1.0` |
 
 ## Package-Derived Source Types
 
@@ -36,7 +36,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Symantec Endpoint Protection (2772)
 
-Reviewed pin `4.0.1` · Inspected listing `4.1.0` · `Splunk_TA_symantec-ep`
+Reviewed pin `4.1.0` · Inspected listing `4.1.0` · `Splunk_TA_symantec-ep`
 
 No input stanza types were identified in the scanned defaults or specs.
 
@@ -46,7 +46,7 @@ Compare a known endpoint protection event with the manager record, including hos
 
 ### Splunk Add-on for Carbon Black (2790)
 
-Reviewed pin `3.0.0` · Inspected listing `3.0.1` · `Splunk_TA_bit9-carbonblack`
+Reviewed pin `3.0.1` · Inspected listing `3.0.1` · `Splunk_TA_bit9-carbonblack`
 
 No input stanza types were identified in the scanned defaults or specs.
 

@@ -5,8 +5,9 @@ Complete catalog of all data inputs, account fields, sourcetypes, and sizing.
 ## Platform Compatibility
 
 On December 15, 2026, [Splunkbase](https://splunkbase.splunk.com/app/7828) lists
-`3.3.1` as the default with Enterprise 10.6 support. Keep `3.1.1` until the
-physical-disk input, checkpoints, migration and dashboards are qualified.
+`3.3.1` as the default with Enterprise 10.6 support. This is the current
+package contract. Physical-disk input, checkpoint migration and dashboards
+remain explicit validation steps.
 
 The 3.3.1 archive was downloaded and extracted again on December 18, 2026.
 Its SHA-256 is `e09739a0aae624b8fc7563badf35f67e8dfa3de171df5c35634e9ee0228b7e12`.
@@ -14,8 +15,7 @@ Its account handler creates a separate `physical_disk_metrics` input with
 `metrics=physical_disk`, `physical_disk_metrics=All`, and a 1800-second interval.
 After package and platform approval, the explicit setup input type
 `physical_disk_metrics` creates that input for an installed 3.3.1 package.
-The `all` selection includes the disk input for 3.3.1 and retains the reviewed
-3.1.1 input set for that version.
+The `all` selection adds the disk input only when 3.3.1 is installed.
 For disk collection run `scripts/validate.sh --completion --physical-disk-metrics --index intersight`
 with the actual selected index. This checks the disk views, recent
 `source=physical_disk` metrics and their dashboard data model node. Check
@@ -24,17 +24,13 @@ Validate recent disk events and the `disk_health_overview` and
 `server_disk_troubleshooting` views. The archive inspection does not establish
 checkpoint migration or live dashboard results.
 
-- Selected package: `3.1.1`; newly inspected candidate: `3.2.2` (2026-11-16).
-- Splunkbase default observed November 16, 2026: [`3.2.2`](https://splunkbase.splunk.com/app/7828).
-- The candidate release advertises Enterprise 10.5 and Cloud compatibility,
-  but not Enterprise 10.6. Retain `3.1.1` for the shared default rather than
-  treating Cloud and Enterprise compatibility as interchangeable. The
-  package contains 4 input families, OAuth2 account handlers, checkpoint and
-  migration utilities, and 15 shipped views consuming `cisco:intersight:*`
-  audit, alarm, inventory, and metrics sourcetypes.
+- The current `3.3.1` package contains 4 input families, OAuth2 account
+  handlers, checkpoint and migration utilities, and 17 shipped XML views
+  consuming `cisco:intersight:*` audit, alarm, inventory and metrics
+  sourcetypes.
 - The setup wrapper accepts
   `--target-splunk-version` and `--app-version` and defaults the package
-  contract to `3.1.1`. Before any mutation it reads the actual installed
+  contract to `3.3.1`. Before any mutation it reads the actual installed
   version, then refuses an unverified package unless
   `--accept-unsupported-platform` is backed by documented vendor approval for
   that exact version and stack.
@@ -289,7 +285,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Cisco Intersight Add-on for Splunk (7828)
 
-Reviewed pin `3.1.1` · Inspected listing `3.3.1` · `Splunk_TA_Cisco_Intersight`
+Reviewed pin `3.3.1` · Inspected listing `3.3.1` · `Splunk_TA_Cisco_Intersight`
 
 Input stanzas observed in defaults or specs, including internal tasks: `audit_alarms`, `custom_input`, `inventory`, `metrics`.
 

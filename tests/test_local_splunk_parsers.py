@@ -9,7 +9,7 @@ from tests.local_splunk import LAB, enterprise
 from tests.test_local_splunk_entrypoints import repository_files
 from tests.test_local_splunk_packages import app_files
 
-# Only products with reviewed archives. Check Point and Infoblox pins are absent.
+# Products use the latest listing archives selected by ``app_files``.
 PRODUCTS = {
     "3186": ("apache", "apache:access"),
     "3258": ("nginx", "nginx:plus:access"),
@@ -21,6 +21,8 @@ PRODUCTS = {
     "2966": ("forcepoint", "websense"),
     "2680": ("f5", "f5:bigip:syslog"),
     "2770": ("citrix", "citrix:netscaler"),
+    "5478": ("checkpoint", "cp_log"),
+    "2934": ("infoblox", "infoblox:dns"),
 }
 
 

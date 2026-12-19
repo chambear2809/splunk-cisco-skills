@@ -77,7 +77,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for VMware (3215)
 
-Reviewed pin `4.2.1` · Inspected listing `4.2.2` · `SA-Hydra`, `Splunk_TA_vmware`
+Reviewed pin `4.2.2` · Inspected listing `4.2.2` · `SA-Hydra`, `Splunk_TA_vmware`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`, `ta_vmware_collection_scheduler`, `ta_vmware_collection_worker`.
 
@@ -131,7 +131,7 @@ app check or index definition alone is not ingest evidence.
 
 ### Splunk Add-on for VMware Metrics (5089)
 
-Reviewed pin `5.0.1` · Inspected listing `5.0.2` · `SA-Hydra-inframon`, `Splunk_TA_vmware_inframon`
+Reviewed pin `5.0.2` · Inspected listing `5.0.2` · `SA-Hydra-inframon`, `Splunk_TA_vmware_inframon`
 
 Input stanzas observed in defaults or specs, including internal tasks: `script`, `ta_vmware_collection_scheduler_inframon`, `ta_vmware_collection_worker_inframon`.
 

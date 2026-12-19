@@ -137,7 +137,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Check Point Log Exporter",
         "app": "Splunk_TA_checkpoint_log_exporter",
         "id": "5478",
-        "version": "1.2.0",
+        "version": "1.2.1",
         "transport": "sc4s_syslog",
         "index_arg": "syslog_index",
         "sourcetypes": ["cp_log", "cp_log:syslog"],
@@ -146,7 +146,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "F5 BIG-IP",
         "app": "Splunk_TA_f5-bigip",
         "id": "2680",
-        "version": "7.0.0",
+        "version": "7.0.1",
         "transport": "sc4s_syslog_or_api",
         "index_arg": "syslog_index",
         "sourcetypes": [
@@ -166,7 +166,7 @@ PROFILES: dict[str, dict[str, Any]] = {
             "f5:bigip:system:systeminfo:icontrol",
             "f5:bigip:system:statistics:icontrol",
             "f5:bigip:system:disk:icontrol",
-            # Legacy aliases retained for the reviewed 7.0.0 pin.
+            # Legacy aliases retained for the reviewed 7.0.1 pin.
             "f5:bigip:ltm:icontrol",
             "f5:bigip:system:icontrol",
         ],
@@ -175,7 +175,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Citrix NetScaler",
         "app": "Splunk_TA_citrix-netscaler",
         "id": "2770",
-        "version": "8.2.4",
+        "version": "8.2.5",
         "transport": "sc4s_syslog_or_api",
         "index_arg": "syslog_index",
         "sourcetypes": [
@@ -192,7 +192,7 @@ PROFILES: dict[str, dict[str, Any]] = {
         "label": "Infoblox",
         "app": "Splunk_TA_infoblox",
         "id": "2934",
-        "version": "2.2.0",
+        "version": "2.2.1",
         "transport": "sc4s_syslog",
         "index_arg": "syslog_index",
         "sourcetypes": [

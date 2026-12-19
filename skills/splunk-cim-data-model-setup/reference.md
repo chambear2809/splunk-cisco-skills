@@ -60,7 +60,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Common Information Model (CIM) (1621)
 
-Reviewed pin `8.5.0` · Inspected listing `8.9.0` · `Splunk_SA_CIM`
+Reviewed pin `8.9.0` · Inspected listing `8.9.0` · `Splunk_SA_CIM`
 
 Input stanzas observed in defaults or specs, including internal tasks: `batch`, `relaymodaction`.
 

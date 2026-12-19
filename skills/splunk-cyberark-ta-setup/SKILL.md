@@ -2,13 +2,13 @@
 name: splunk-cyberark-ta-setup
 description: "Use when the user asks to onboard, configure, render, or validate CyberArk data in Splunk. Umbrella
   render, install, and validation workflow for CyberArk Splunk add-ons: supported CyberArk EPM API
-  collection (Splunk_TA_cyberark_epm, Splunkbase 5160) and archived/not-supported CyberArk EPV/PTA CEF
+  collection (Splunk_TA_cyberark_epm, Splunkbase 5160) and CyberArk EPV/PTA CEF
   parsing (Splunk_TA_cyberark, Splunkbase 2891). Renders product-specific inputs, syslog/SC4S handoffs,
   encrypted account setup, metadata, and validation SPL."
 compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
 metadata:
-  splunk_enterprise_10_6: "conditional"
-  enterprise_compatibility_verified: "2026-10-05"
+  splunk_enterprise_10_6: "supported"
+  enterprise_compatibility_verified: "2026-12-19"
   splunk_cloud_10_5: "conditional"
   compatibility_verified: "2026-08-20"
 ---
@@ -85,13 +85,12 @@ doctor.
 
 Render-first umbrella workflow for CyberArk EPM and legacy EPV/PTA parsing.
 The skill keeps the support boundary explicit: `Splunk_TA_cyberark_epm`
-(Splunkbase `5160`, repo-reviewed pin `5.0.0`) is the supported API path, while
-`Splunk_TA_cyberark` (Splunkbase `2891`, verified `1.2.0`) is archived and
-parser-only.
+(Splunkbase `5160`, selected release `5.0.1`) is the supported API path, while
+`Splunk_TA_cyberark` (Splunkbase `2891`, verified `2.0.0`) provides EPV/PTA parsing for externally delivered logs.
 
 ## Workflow
 
-The [CyberArk release API](https://splunkbase.splunk.com/api/v1/app/2891/release/) rejects Cloud installation of the reviewed parser `1.2.0`. Cloud eligibility for `2.0.0` applies only to that release. The separate EPM pin `5.0.0` requires historical package and platform approval.
+The CyberArk parser `2.0.0` and EPM `5.0.1` are selected separately. Confirm Cloud placement for each package and verify syslog transport independently of API inputs.
 
 ```bash
 bash skills/splunk-cyberark-ta-setup/scripts/setup.sh --render \

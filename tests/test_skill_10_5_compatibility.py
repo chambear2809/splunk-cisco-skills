@@ -57,7 +57,7 @@ def test_help_only_aliases_delegate_runtime_compatibility_to_replacements() -> N
         assert statuses[canonical] != "delegated"
 
 
-def test_latest_release_gaps_use_verified_10_5_pins() -> None:
+def test_latest_releases_use_verified_10_5_pins() -> None:
     payload = load_audit_module().audit()
     statuses = {row["skill"]: row["status"] for row in payload["skills"]}
     release_specific = {
@@ -71,19 +71,12 @@ def test_latest_release_gaps_use_verified_10_5_pins() -> None:
         (REPO_ROOT / "skills/shared/app_registry.json").read_text(encoding="utf-8")
     )
     by_skill = {app["skill"]: app for app in registry["apps"]}
-    # Each release-specific skill keeps a reviewed pin behind public latest, so the
-    # registry must record both releases and explain the gap in notes.
+    # The current reviewed packages advertise 10.5. Workflow gates still apply.
     for skill in release_specific:
         app = by_skill[skill]
-        assert app["latest_verified_version"] != app["latest_release_version"], skill
-        assert "10.5" in app["notes"], skill
+        assert app["latest_verified_version"] == app["latest_release_version"], skill
         assert app["latest_verified_version"] in app["notes"], skill
-        assert app["latest_release_version"] in app["notes"], skill
-
-    # The selected packages advertise 10.5. Cloud workflow guards remain
-    # conditional; a newer default or parallel release does not approve adoption.
-    for skill in release_specific:
-        app = by_skill[skill]
+        assert "10.5" in app["notes"], skill
         assert "10.5" in app["verified_platform_versions"], skill
 
 

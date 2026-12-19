@@ -1,6 +1,6 @@
 # Splunk_TA_microsoft_sysmon Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_microsoft_sysmon-5.0.1/Splunk_TA_microsoft_sysmon`.
+Reviewed package [Splunkbase 5709](https://splunkbase.splunk.com/app/5709) version `5.0.2`.
 
 ## Package Defaults
 
@@ -31,7 +31,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Sysmon (5709)
 
-Reviewed pin `5.0.1` · Inspected listing `5.0.2` · `Splunk_TA_microsoft_sysmon`
+Reviewed pin `5.0.2` · Inspected listing `5.0.2` · `Splunk_TA_microsoft_sysmon`
 
 Input stanzas observed in defaults or specs, including internal tasks: `WinEventLog`.
 

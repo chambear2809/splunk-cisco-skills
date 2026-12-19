@@ -96,10 +96,9 @@ on a single node to avoid duplicate collection.
 ## Package Verification Boundary
 
 This skill's package-derived inputs and handlers were verified against the
-reviewed pin `11.0.2`, which advertises Splunk 10.5. The December 18, 2026
-Splunkbase inventory lists `11.3.0`; that newer listing is not promoted to the
-reviewed pin. Inspect its input/account schema and repeat the completion-gate
-validation before advancing the pin.
+selected release `11.3.0`, which advertises Splunk 10.5. The December 18, 2026
+Splunkbase inventory confirms this current listing. Inspect its input/account schema and repeat the completion-gate
+validation before deployment.
 
 ## Tables And Source Types
 

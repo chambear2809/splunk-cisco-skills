@@ -7,15 +7,17 @@ delegate package installation to `splunk-app-install`.
 
 ## Audited App Metadata
 
+See the [DB Connect 4.4 system requirements](https://help.splunk.com/en/data-management/connect-relational-databases/deploy-and-use-db-connect/4.4/before-you-deploy/system-requirements) for Java 17, 21 and 25 support and the separate Victoria managed JRE workflow.
+
 | Package | Splunkbase ID | App ID | Latest audited version | Latest audited date |
 | --- | --- | --- | --- | --- |
-| Splunk DB Connect | `2686` | `splunk_app_db_connect` | `4.3.0` | May 11, 2026 |
+| Splunk DB Connect | `2686` | `splunk_app_db_connect` | `4.4.0` | December 9, 2026 |
 
 ## Supported JDBC Add-Ons
 
 | Driver add-on | Splunkbase ID | Latest audited version | Notes |
 | --- | --- | --- | --- |
-| Amazon Redshift JDBC Driver Add-on for Splunk DB Connect | `6149` | `1.2.2` / September 3, 2025 | Splunk-supported add-on |
+| Amazon Redshift JDBC Driver Add-on for Splunk DB Connect | `6149` | `1.2.3` / September 16, 2026 | Splunk-supported add-on |
 | Microsoft SQL Server JDBC Driver Add-on for Splunk DB Connect | `6150` | `1.3.2` / August 8, 2025 | Includes SQL Server auth planning, stored procedures, Windows/Kerberos, and Entra notes |
 | Oracle JDBC Driver Add-on for Splunk DB Connect | `6151` | `2.2.2` / September 3, 2025 | Wallet and client-certificate planning stays file-based |
 | PostgreSQL JDBC Driver Add-on for Splunk DB Connect | `6152` | `1.2.2` / September 3, 2025 | Splunk-supported add-on |
@@ -23,7 +25,7 @@ delegate package installation to `splunk-app-install`.
 | MySQL JDBC Driver Add-on for Splunk DB Connect | `6154` | `1.1.3` / September 3, 2025 | Splunk-supported add-on |
 | IBM DB2 JDBC Driver Add-on for Splunk DB Connect | `6332` | `1.1.1` / September 22, 2025 | Splunk-supported add-on |
 | MongoDB JDBC Driver Add-on for Splunk DB Connect | `7095` | `1.3.0` / September 3, 2025 | Splunk-supported add-on |
-| Amazon Athena JDBC Driver Add-on for Splunk DB Connect | `8133` | `1.0.1` / December 16, 2025 | Splunk-supported add-on |
+| Amazon Athena JDBC Driver Add-on for Splunk DB Connect | `8133` | `1.0.2` / September 23, 2026 | Splunk-supported add-on |
 
 InfluxDB (`6759`) is tracked only as archived/not-supported driver catalog
 metadata. It is not part of normal install coverage. If an explicit install
@@ -57,7 +59,7 @@ submit through the supported Cloud app workflow.
 
 The rendered packet explicitly covers the 4.2 line's HA and driver changes:
 
-- DB Connect `4.3.0` is tracked as the latest audited maintenance release.
+- DB Connect `4.4.0` is tracked as the latest audited maintenance release.
 - DB Connect `4.2.0` added Databricks as a data source, Java diagnostics,
   multi-line JVM options, better HA checkpoint synchronization, prevention of
   parallel input execution in HA clusters, automatic HA leader re-election,
@@ -108,7 +110,7 @@ The renderer refuses:
 - fake DBX encrypted identity values such as `$7$...`
 - Splunk Cloud Classic self-service installs
 - archived JDBC driver installs without an explicit archived-driver opt-in
-- Java versions other than `17` or `21` for Enterprise/customer-managed
+- Java versions other than `17`, `21` or `25` for Enterprise/customer-managed
   runtimes
 - SHC member targeting without a deployer
 - Splunk Cloud Victoria plans without outbound database allowlist entries
@@ -172,7 +174,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk DB Connect (2686)
 
-Reviewed pin `4.3.0` · Inspected listing `4.4.0` · `splunk_app_db_connect`
+Reviewed pin `4.4.0` · Inspected listing `4.4.0` · `splunk_app_db_connect`
 
 Input stanzas observed in defaults or specs, including internal tasks: `dbx_db_input`, `dbx_db_output`, `dbxquery`, `server`.
 
@@ -182,7 +184,7 @@ Check connection health, a read-only query and each scheduled input checkpoint. 
 
 ### Splunk DBX Add-on for RedShift JDBC (6149)
 
-Reviewed pin `1.2.2` · Inspected listing `1.2.3` · `Splunk_JDBC_redshift`
+Reviewed pin `1.2.3` · Inspected listing `1.2.3` · `Splunk_JDBC_redshift`
 
 No input stanza types were identified in the scanned defaults or specs.
 
@@ -262,7 +264,7 @@ Verify the driver class loads on the DB Connect runtime with its selected Java v
 
 ### Splunk DBX Add-on for Athena JDBC (8133)
 
-Reviewed pin `1.0.1` · Inspected listing `1.0.2` · `Splunk_JDBC_athena`
+Reviewed pin `1.0.2` · Inspected listing `1.0.2` · `Splunk_JDBC_athena`
 
 No input stanza types were identified in the scanned defaults or specs.
 

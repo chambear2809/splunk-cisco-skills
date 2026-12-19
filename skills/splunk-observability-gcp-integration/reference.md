@@ -309,9 +309,9 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Google Cloud Platform (3088)
 
-Reviewed pin `5.1.1` · Inspected listing `5.2.0` · `Splunk_TA_google-cloudplatform`
+Reviewed pin `5.2.0` · Inspected listing `5.2.0` · `Splunk_TA_google-cloudplatform`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 Related workflow: [splunk-gcp-ta-setup](../splunk-gcp-ta-setup/SKILL.md).
 

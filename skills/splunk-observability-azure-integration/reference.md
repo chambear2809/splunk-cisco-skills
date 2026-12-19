@@ -244,7 +244,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Microsoft Cloud Services (3110)
 
-Reviewed pin `6.3.1` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
+Reviewed pin `6.3.5` · Inspected listing `6.3.5` · `Splunk_TA_microsoft-cloudservices`
 
 Related workflow: [splunk-microsoft-cloud-setup](../splunk-microsoft-cloud-setup/SKILL.md).
 

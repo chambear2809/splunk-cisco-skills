@@ -153,7 +153,8 @@ checks are opt-in. Neither needs project credentials or an existing server.
 
 To verify the reviewed archives, use the ignored review caches under
 `splunk-ta/_unpacked/` on the machine where the packages were downloaded.
-Missing archives fail this check. It does not download or run package code.
+The 90 registered add-ons use only the current listing archives in `cache/`.
+No `reviewed-cache/` directory is required. Missing listing archives fail this check. It does not download or run package code.
 
 ```bash
 SPLUNK_LOCAL_ARCHIVE_TEST=1 python -m pytest -q tests/test_local_addon_archive_cache.py
@@ -198,7 +199,9 @@ keeps the platform checks, readiness searches, synthetic gateways and
 validator help checks. The package and parser checks require the archives.
 The readiness test uses JSON fixtures with lab-only field extraction.
 The package test loads app metadata and XML views from the primary app
-root. The parser test also loads seven CIM model definitions. No vendor
+root. The parser test also loads seven CIM model definitions. The extraction
+test checks ASA, Apache, NGINX and Squid fields and runs the SD-WAN BFD
+search against three matching API events and one unrelated event. No vendor
 scripts, inputs or scheduled searches are installed. See the
 [10.6.2.5 results](docs/enterprise-10.6.2.5-local-validation.md) for scope.
 
@@ -212,18 +215,15 @@ SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_AUTHOR_TEST=
   python -m pytest -q tests/test_local_splunk_entrypoints.py -k starters
 ```
 
-Run these additional checks separately. The first command verifies seven
-candidate archives in a fresh instance. The second executes the reviewed
-GitHub candidate collector code as an unprivileged user with networking
+Run these additional checks separately. The first command executes the reviewed
+GitHub 4.0.2 collector code as an unprivileged user with networking
 disabled, a mock API and a simulated checkpoint store. Inspect the pinned
-archive before opting into execution. The third requires a local Docker
+archive before opting into execution. The second requires a local Docker
 engine supporting isolated internal bridges and up to four concurrent
 3 GiB nodes. It creates a temporary network for each topology without
 published ports or external connectivity. Run serially without xdist.
 
 ```bash
-SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_ARCHIVE_TEST=1 \
-  python -m pytest -q tests/test_seven_pin_upgrades.py
 SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_ARCHIVE_TEST=1 \
   SPLUNK_LOCAL_COLLECTOR_TEST=1 python -m pytest -q tests/test_local_splunk_collector.py
 SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 SPLUNK_LOCAL_TOPOLOGY_TEST=1 \

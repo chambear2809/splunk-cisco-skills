@@ -33,6 +33,12 @@ That evidence covers release metadata, not downloadable package binaries or
 package checksums; older pins absent from the current API require an additional
 explicit installer acknowledgement.
 
+All 90 registered add-ons use the publisher-designated releases checked on
+December 19, 2026. The [add-on archive inventory](docs/splunkbase-addon-archive-inventory-2026-12-18.json)
+records the inspected version in `listing_version` and the earlier baseline in
+`reviewed_pin`. The [current registry](skills/shared/app_registry.json)
+selects the inspected version. Historical archives are optional for migration studies.
+
 Every skill declares separate machine-readable Cloud 10.5 and Enterprise 10.6
 statuses in its `SKILL.md` frontmatter. See the generated
 [`SPLUNK_10_5_COMPATIBILITY.md`](SPLUNK_10_5_COMPATIBILITY.md) and

@@ -84,7 +84,7 @@ hand off dashboard use to the consuming app, ES/ITSI/ARI content, or readiness
 doctor.
 
 Render-first automation for `Splunk_TA_box` (Splunkbase `2679`, verified
-`5.0.0`). The renderer emits reviewable Box service inputs, an OAuth account
+`5.0.1`). The renderer emits reviewable Box service inputs, an OAuth account
 runbook, install commands, metadata, and validation SPL. It never handles Box
 secret values.
 

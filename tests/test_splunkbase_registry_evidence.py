@@ -139,14 +139,18 @@ def test_verified_cloud_placement_is_release_specific_and_bound() -> None:
         elif app["latest_verified_version"] != app["latest_release_version"]:
             assert all("verified_" + key in app for key in module.CLOUD_RELEASE_FIELDS)
 
-    pin = next(app for app in apps if app["splunkbase_id"] == "2891")
+    # CyberArk 2.0.0 is now eligible. Exercise distinct Cloud facts with
+    # the separately pinned DC Networking companion app.
+    current = next(app for app in apps if app["splunkbase_id"] == "2891")
+    assert module.expected_release_facts(current, verified=True)["cloud_compatible"] is True
+    pin = next(app for app in apps if app["splunkbase_id"] == "7777")
     assert module.expected_release_facts(pin, verified=False)["cloud_compatible"] is True
     assert module.expected_release_facts(pin, verified=True)["cloud_compatible"] is False
     pin.pop("verified_cloud_compatible")
     assert any(item["field"] == "verified_cloud_compatible"
                for item in module.audit_offline(apps, "10.5"))
     findings, _ = module.audit_evidence(registry, apps, REGISTRY)
-    assert any(item["field"] == "apps.2891.registry_package_facts_sha256"
+    assert any(item["field"] == "apps.7777.registry_package_facts_sha256"
                for item in findings)
 
 

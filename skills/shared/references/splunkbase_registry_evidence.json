@@ -76,7 +76,7 @@
         "release_date": "October 27, 2026",
         "version": "12.0.0"
       },
-      "registry_package_facts_sha256": "c9d44ab9c72ae4cca0026e5de6c6dcb1ef17a2e84fb590ff2743e3b96fcdfb91",
+      "registry_package_facts_sha256": "0011f414cb0301138d441843561ee2201813a0b38f6a57d419010c13ec0b2d9a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -108,9 +108,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "August 17, 2026",
+        "release_date": "October 27, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "11.0.2"
+        "version": "12.0.0"
       }
     },
     {
@@ -135,7 +135,7 @@
         "release_date": "December 14, 2026",
         "version": "10.4.0"
       },
-      "registry_package_facts_sha256": "1ccf50c3fa976fea45990f8c1ca0caa4566c63d01202c4e3e044509b5535829a",
+      "registry_package_facts_sha256": "602ee1fc1c294a0f1a7c97ba91ad1f5e26a425397b83e9a194892ba77f186829",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -166,9 +166,9 @@
           "10.0",
           "9.4"
         ],
-        "release_date": "August 11, 2026",
+        "release_date": "December 14, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "10.3.3"
+        "version": "10.4.0"
       }
     },
     {
@@ -245,7 +245,7 @@
         "release_date": "July 29, 2026",
         "version": "6.1.2"
       },
-      "registry_package_facts_sha256": "74b20ea8c4124babc0640be164e3dda9f00c167f6e4cfac86ff1a0b41e79ae47",
+      "registry_package_facts_sha256": "8e0bcb508bd40c72754ea02bf844373f8cba5c26ed92f4fd410efe2ef7ce46b0",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -304,7 +304,7 @@
         "release_date": "December 8, 2026",
         "version": "8.9.0"
       },
-      "registry_package_facts_sha256": "6296a7bd6c8003f4fa45c5c8d37f6a13a453c073ce21b60b691f2280b8009b9c",
+      "registry_package_facts_sha256": "030224dbdba6645f65925b59af98f163cf21ce0476cdcbf4eab3479d20688642",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -333,12 +333,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "April 2, 2026",
+        "release_date": "December 8, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "8.5.0"
+        "version": "8.9.0"
       }
     },
     {
@@ -427,7 +426,7 @@
         "release_date": "December 13, 2024",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "24c0819cc9c2f27eee5d6b3c9dd5adb302a1a191515564eeb4eb16d23009ebdf",
+      "registry_package_facts_sha256": "5163a89cadd0b4986f19b36f283a9bcd1d1ee403d9c3a26edeb227784fbade2f",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -491,7 +490,7 @@
         "release_date": "October 12, 2026",
         "version": "1.8.0"
       },
-      "registry_package_facts_sha256": "627f1463960a8697794cba7cf37f99416bf7c1d645ca9f781ab6e7339818ccb5",
+      "registry_package_facts_sha256": "7d4c9da4c24018fb700c8d229c5028a200d206507c044daec1df0b021cbe8f22",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -656,7 +655,7 @@
         "release_date": "October 21, 2026",
         "version": "8.3.1"
       },
-      "registry_package_facts_sha256": "f8e1a0a2b077ccf92d871a2f0a304628dcb7f7ce0ebd3aeffd9c85d0952433cb",
+      "registry_package_facts_sha256": "4a074b9270572f176cbd2310d416696b9d32ab48d01603ed000474f8daa3e646",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -688,9 +687,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "August 19, 2026",
+        "release_date": "October 21, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "8.2.2"
+        "version": "8.3.1"
       }
     },
     {
@@ -716,7 +715,7 @@
         "release_date": "October 22, 2026",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "1bd46ecf13cb51964926f2011bc16c2490f2099e24b4ae315bb9657642c5dc0b",
+      "registry_package_facts_sha256": "6be01b29942397863537fa11a2fd8e85dda6c8d7256c574def6668a3fe333286",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -746,13 +745,11 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2",
-          "9.1"
+          "9.3"
         ],
-        "release_date": "August 27, 2025",
+        "release_date": "October 22, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.2.0"
+        "version": "5.0.0"
       }
     },
     {
@@ -777,7 +774,7 @@
         "release_date": "December 17, 2026",
         "version": "11.3.0"
       },
-      "registry_package_facts_sha256": "70bcf100c9cf3aa211495778c3e855a8cfd1fbfd7778c53a3024defff2cc865f",
+      "registry_package_facts_sha256": "3374788c4327328018679f0e076504046472b86289d728f95fe8784fe4f79b99",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -806,12 +803,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "July 31, 2026",
+        "release_date": "December 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "11.0.2"
+        "version": "11.3.0"
       }
     },
     {
@@ -836,7 +832,7 @@
         "release_date": "August 22, 2024",
         "version": "3.1.0"
       },
-      "registry_package_facts_sha256": "9a1e435c6a414370a1fea8862e6b5d1595230fd64909d2d7081c9195f69d1061",
+      "registry_package_facts_sha256": "1a5685d03937337967e268c4b3bfc5ded50f1e39b55610f6cd357a790b015c4a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -895,7 +891,7 @@
         "release_date": "September 24, 2026",
         "version": "5.0.1"
       },
-      "registry_package_facts_sha256": "5cb489aef37a1d18509d2b032eb5eece41eb1fdcc7b07aca14a83a60715ce884",
+      "registry_package_facts_sha256": "13e2d35e3fed9d7a2ed457fabb8c0266ba4eb67ff2a2daddb137ec942222711e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -955,7 +951,7 @@
         "release_date": "September 2, 2026",
         "version": "7.0.1"
       },
-      "registry_package_facts_sha256": "b1cc5dec719d95424f9a0beca43fa8915f7b010d75c82bebf42a54bad911e74b",
+      "registry_package_facts_sha256": "0dfbc2c02090b9f748623a17c5793cd393dc3ae09aa2477a7518b3b15ab2d9c2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -974,6 +970,9 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -984,9 +983,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "July 27, 2026",
+        "release_date": "September 2, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "7.0.0"
+        "version": "7.0.1"
       }
     },
     {
@@ -1015,7 +1014,7 @@
         "release_date": "December 9, 2026",
         "version": "4.4.0"
       },
-      "registry_package_facts_sha256": "c460cec91bcab1c1abfa9f93de0cf446d49eb104b499a75d9e603ddabe7caad2",
+      "registry_package_facts_sha256": "25ead799849aa33f2e7a4e859ae1fbb8a54e8ed30e028ee0fbf9ebf27798081d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1050,9 +1049,9 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "May 11, 2026",
+        "release_date": "December 9, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.3.0"
+        "version": "4.4.0"
       }
     },
     {
@@ -1078,7 +1077,7 @@
         "release_date": "August 31, 2026",
         "version": "4.5.2"
       },
-      "registry_package_facts_sha256": "c28244cbf422725b702c510ddc6e695e2d1cd49ade91198758d91788c0136499",
+      "registry_package_facts_sha256": "22b52e478dee321d71709f05b654cce3b341af653758879e1e75f39b306dd4d2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1110,9 +1109,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "August 12, 2026",
+        "release_date": "August 31, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.5.1"
+        "version": "4.5.2"
       }
     },
     {
@@ -1140,7 +1139,7 @@
         "release_date": "October 21, 2026",
         "version": "5.0.0"
       },
-      "registry_package_facts_sha256": "d5bef431dd0e209e5eb30b8194c5be0ae9f33337b114c9c76e093d9558ab1f5e",
+      "registry_package_facts_sha256": "0d65b07bb4b5daf4bf469f40cdba46fd817bed114ce55830569b4449c9019eec",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1203,7 +1202,7 @@
         "release_date": "August 31, 2025",
         "version": "3.9.0"
       },
-      "registry_package_facts_sha256": "d79bf4765b0bd6b9a5748cc67c9152b86507fa15079a992d4faf4d229e8facc9",
+      "registry_package_facts_sha256": "d50988608c55663726b0e9ef597d075d026e5a40497b71bc46aadd2030d00507",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1264,7 +1263,7 @@
         "release_date": "September 24, 2026",
         "version": "8.2.5"
       },
-      "registry_package_facts_sha256": "1607cd144fac8de1b2f0d275b524b222523ac49f6974bb3e83eee8734a28927d",
+      "registry_package_facts_sha256": "9c3b9e49a94587d053fe79e57530760cd8841cfa08eff754d638d34873bf504e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1324,7 +1323,7 @@
         "release_date": "December 9, 2026",
         "version": "4.1.0"
       },
-      "registry_package_facts_sha256": "f49b1f419575fbbdffd581faca5babef300e4463dfb8dc8bb8a746fc5ab4a247",
+      "registry_package_facts_sha256": "4eda92526e88df2dab20e7ca0de2a1469ad21c7ebbc0710d999b191d92e0c739",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1356,9 +1355,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "September 10, 2026",
+        "release_date": "December 9, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.0.1"
+        "version": "4.1.0"
       }
     },
     {
@@ -1384,7 +1383,7 @@
         "release_date": "October 19, 2026",
         "version": "3.0.1"
       },
-      "registry_package_facts_sha256": "0138ad194938c4c7313f4dc7594bd7d028f1a0c0f3013fa88a1775dedf2e2ee7",
+      "registry_package_facts_sha256": "62c510a273f7d44407da59c3a7e18fed481fdfcfdb4d3ad2a9d5264e5a32d08e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1414,12 +1413,11 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2"
+          "9.3"
         ],
-        "release_date": "August 27, 2025",
+        "release_date": "October 19, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.0.0"
+        "version": "3.0.1"
       }
     },
     {
@@ -1447,7 +1445,7 @@
         "release_date": "April 18, 2025",
         "version": "3.2.0"
       },
-      "registry_package_facts_sha256": "ff60279c5887a446b52d33217e73d828b559f2486a5210b1e5496157ddbb9012",
+      "registry_package_facts_sha256": "e27e4ac513e7606b2588c670e07854f125b6a9fffd30db15eb5cfdf9aa26aba5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1505,7 +1503,7 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "f58417df20f3d2aa63d039332f8c52bcc34def2f5ab8a56c7965bc89f2124a73",
+      "registry_package_facts_sha256": "1595854438a43cab25e012d2665cc89328841aebe7c353e0798cc28ccd863f88",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1531,15 +1529,11 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.2"
         ],
-        "release_date": "July 22, 2026",
+        "release_date": "November 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.3.4"
+        "version": "4.3.6"
       }
     },
     {
@@ -1561,7 +1555,7 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "c5b2c0297458a28a84525395019c95296e79da73cb2819fd278703a30805836e",
+      "registry_package_facts_sha256": "ddadac643c4509c3fd043b92697df5fb4ef6389c4497d086d1ab5264b0cd740d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1587,15 +1581,11 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.2"
         ],
-        "release_date": "July 22, 2026",
+        "release_date": "November 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.3.4"
+        "version": "4.3.6"
       }
     },
     {
@@ -1617,7 +1607,7 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "50a5377ac95d921bb0540cdc3ff02a0560caaa87b38a13c5287a485679f0d019",
+      "registry_package_facts_sha256": "e37672d9988f46c249b7e629b8e4a4b63512be876268c2cdb00afa9cf8b02e45",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1643,15 +1633,11 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.2"
         ],
-        "release_date": "July 22, 2026",
+        "release_date": "November 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.3.4"
+        "version": "4.3.6"
       }
     },
     {
@@ -1664,7 +1650,7 @@
         "release_date": "July 27, 2018",
         "version": "1.3"
       },
-      "registry_package_facts_sha256": "d3ad564bf53d284c41f2f2c5db27e66c77e20de63f6d5026a9a21aada2dcbe4b",
+      "registry_package_facts_sha256": "d451fa57c0cf6caea30b4f9550ddfad8b4125938adf3ca215d8cfd1a8860591c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1771,7 +1757,7 @@
         "release_date": "October 2, 2026",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "4a9457214da899935f84a5d2b71f637bbf4ee454e414a54a161d425ee4c4f748",
+      "registry_package_facts_sha256": "622e10d5c9224db9505a94c7a33035cf0afbd269898580555e8b4bfc081176d2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1786,10 +1772,13 @@
       },
       "splunkbase_id": "2891",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -1798,14 +1787,11 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2",
-          "9.1",
-          "9.0"
+          "9.3"
         ],
-        "release_date": "December 2, 2021",
+        "release_date": "October 2, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.2.0"
+        "version": "2.0.0"
       }
     },
     {
@@ -1882,7 +1868,7 @@
         "release_date": "September 10, 2026",
         "version": "4.0.4"
       },
-      "registry_package_facts_sha256": "a40aabee794994337669fd25c61e825ec46c4a71e4a8db1ee8e6f2993aca430e",
+      "registry_package_facts_sha256": "e91450bdc4710dc36b5d91716e0171550b7048dc784472fdd9dbe80454d26a4b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1941,7 +1927,7 @@
         "release_date": "October 29, 2026",
         "version": "2.2.1"
       },
-      "registry_package_facts_sha256": "2918b483083f4cdf10d2171f81ec29fd4b7bf20d7053184d6fb3010f8aa3333c",
+      "registry_package_facts_sha256": "6030fd0813ec8edf562ba5320e54dfaf0694d71aeb2e9dff54c669281bf633e6",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -1956,10 +1942,25 @@
       },
       "splunkbase_id": "2934",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "October 6, 2022",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "2.2.0"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4"
+        ],
+        "release_date": "October 29, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "2.2.1"
       }
     },
     {
@@ -1986,7 +1987,7 @@
         "release_date": "November 6, 2025",
         "version": "1.5.0"
       },
-      "registry_package_facts_sha256": "0027dd3de7b1d987ea04436352b7b103b243bc382fec6a4969bb3690546366ba",
+      "registry_package_facts_sha256": "dc9a02975f56918cf33101c241ab89aa313c6d7cfcd642eb08eb81f842584f76",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2047,7 +2048,7 @@
         "release_date": "December 1, 2023",
         "version": "2.1.0"
       },
-      "registry_package_facts_sha256": "68fe2cb86e3e1a03bb2c95520f6115724e2ce8e1ff685c49848256865e2c020c",
+      "registry_package_facts_sha256": "2f62a08468bbb715da72ee8a5232c49398f83366f7ffa8b642d1e63f4f961b83",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2107,7 +2108,7 @@
         "release_date": "December 11, 2018",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "94f0490fe791721914708e96437aec31168cc10e8c71f04f4c8003b6c03d263c",
+      "registry_package_facts_sha256": "4ca3cb438c4e5f2421396e159953ef90d818ada07ae31955216f3991dfc94463",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2166,7 +2167,7 @@
         "release_date": "September 23, 2026",
         "version": "5.2.0"
       },
-      "registry_package_facts_sha256": "94adb8f0d7f93822ab27bbf59137f8544065e37b2a7c8dafa388896819c64705",
+      "registry_package_facts_sha256": "3fe0097a180df605badd78b0181f86e50f5cf176bce28179b8ef22f01e76de3e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2181,10 +2182,25 @@
       },
       "splunkbase_id": "3088",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "August 13, 2026",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "5.1.1"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4"
+        ],
+        "release_date": "September 23, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "5.2.0"
       }
     },
     {
@@ -2205,7 +2221,7 @@
         "release_date": "December 18, 2026",
         "version": "6.3.5"
       },
-      "registry_package_facts_sha256": "311cea9ec2b7a44a740e6d0744c0d5b7dff75991f6f5a74e4613ea3e3e27779d",
+      "registry_package_facts_sha256": "673e2b381445c55cb7b06d7d14fe4fac5490de6e4c9745602d5eb56ec6b9f29d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2224,22 +2240,17 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
-          "10.9",
-          "10.8",
-          "10.7",
-          "10.6",
           "10.5",
           "10.4",
           "10.3",
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "July 28, 2026",
+        "release_date": "December 18, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "6.3.1"
+        "version": "6.3.5"
       }
     },
     {
@@ -2265,7 +2276,7 @@
         "release_date": "November 23, 2020",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "3f5b0fd12a23a59812fdfdb092986b5885ec59983e7af2383819038f455da763",
+      "registry_package_facts_sha256": "859a2ca796c8c9c0f9822b8df3a13a8104d92b45fdc8194c88fd3f81affed456",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2327,7 +2338,7 @@
         "release_date": "December 17, 2026",
         "version": "4.3.0"
       },
-      "registry_package_facts_sha256": "6fe313355acec9757a1ca44b10ceff20553bd878ec7387248b3d98b809a4e207",
+      "registry_package_facts_sha256": "7dd6d96175666379d089910221e494b3a58cd7f9a350f714eafecbd04f5417a9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2342,19 +2353,28 @@
       },
       "splunkbase_id": "3172",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
           "9.4",
           "9.3",
           "9.2",
           "9.1",
           "9.0"
         ],
-        "release_date": "November 27, 2023",
+        "release_date": "December 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.2.0"
+        "version": "4.3.0"
       }
     },
     {
@@ -2382,7 +2402,7 @@
         "release_date": "April 9, 2025",
         "version": "2.0.0"
       },
-      "registry_package_facts_sha256": "2398c65cdf2f0dd1479a61d85e9631911f9c0e8e4ddabe4316af30cc0e2d3ea8",
+      "registry_package_facts_sha256": "c36dd77854d391956a5c1c253219c732dcd5946f588946e0ad3338adbd59be5b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2444,7 +2464,7 @@
         "release_date": "April 9, 2026",
         "version": "3.0.0"
       },
-      "registry_package_facts_sha256": "e00c21c803df61aa2a53a0a4c460c24d450bb7e11e43e1e418311f98ddbf2e8c",
+      "registry_package_facts_sha256": "c2280197bf292edcd17c5bb503fa67979aed798f8edcee74a4de32a06d09622d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2497,7 +2517,7 @@
         "release_date": "December 16, 2026",
         "version": "4.2.2"
       },
-      "registry_package_facts_sha256": "89dd2310cc470731d2110cdac72b1c64102f9de04e203e0f043f8e229f619338",
+      "registry_package_facts_sha256": "601df9c700d8d8420a39fd3953ec09736d5789d8917b57b8b7f8d434225ea2f4",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2522,9 +2542,9 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "July 14, 2026",
+        "release_date": "December 16, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.2.1"
+        "version": "4.2.2"
       }
     },
     {
@@ -2548,7 +2568,7 @@
         "release_date": "July 31, 2026",
         "version": "4.1.1"
       },
-      "registry_package_facts_sha256": "961cc80faac9dee7e3616b82ee79078a5f0e2b6e1cfb7602dfbba6dc08eab4e8",
+      "registry_package_facts_sha256": "393514c0828bdabec97d3fd77ba529281259f47a7ba41a187677dfab18dc333c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2605,7 +2625,7 @@
         "release_date": "September 10, 2026",
         "version": "3.3.2"
       },
-      "registry_package_facts_sha256": "675884849bd6dbe01312170d6b681da1f924555d2081de8639f81fea3bca82ce",
+      "registry_package_facts_sha256": "248fca82c0f4f2a86d51bb3a4436bea02d114462b560c34d88d8ddea4069f2ae",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2712,7 +2732,7 @@
         "release_date": "March 30, 2026",
         "version": "2.1.1"
       },
-      "registry_package_facts_sha256": "a6133d3e69079f0a6fdb85af658135238cba12017987218a71cc3b146a984ca9",
+      "registry_package_facts_sha256": "b7f98355a0d619f631daeb733e3789c788834ca2a6128284c18d566dc9f9bd5e",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2768,7 +2788,7 @@
         "release_date": "July 14, 2026",
         "version": "3.2.1"
       },
-      "registry_package_facts_sha256": "e112987b82acb181ec1ec5b5eae1158c5620494eb4f78429ced90d8a38ba3711",
+      "registry_package_facts_sha256": "2e0110b5cad8c984405f2c30dd517a6de67a089ce48ccc02c717099aec6490ef",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2880,7 +2900,7 @@
         "release_date": "December 17, 2026",
         "version": "6.13.0"
       },
-      "registry_package_facts_sha256": "eb3c1d11ad8dba70ca34ed70c00aa83ba7f31ee6f010bfb268a45bb411e6e0a9",
+      "registry_package_facts_sha256": "872e31859f4fca3b0f98585dfdc46d8fae0d46dc1559a698a3e36da1d24671b4",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2895,10 +2915,23 @@
       },
       "splunkbase_id": "3449",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "August 12, 2026",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "6.4.0"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.0"
+        ],
+        "release_date": "December 17, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "6.13.0"
       }
     },
     {
@@ -2921,7 +2954,7 @@
         "release_date": "December 2, 2026",
         "version": "3.3.1"
       },
-      "registry_package_facts_sha256": "0d4a0e53bbda09f02a8ff548375f75cf88203f1cc432d468f46de7bb31b2aca8",
+      "registry_package_facts_sha256": "ad19909753936406bd5f62e6b053a83d671ca4f703ceea41f8f7085f1546c80a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -2940,7 +2973,6 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
-          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -2951,9 +2983,9 @@
           "10.1",
           "10.0"
         ],
-        "release_date": "October 22, 2026",
+        "release_date": "December 2, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.3.0"
+        "version": "3.3.1"
       }
     },
     {
@@ -3045,7 +3077,7 @@
         "release_date": "October 21, 2026",
         "version": "7.0.2"
       },
-      "registry_package_facts_sha256": "a744beb4420e89e954e3835bd81dce475a58f3d59eb53ae126bcd42385631f62",
+      "registry_package_facts_sha256": "a77130850481750146604a788a9eb17f880353d439ca22b4545e136bdd27b62f",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3077,9 +3109,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "July 31, 2026",
+        "release_date": "October 21, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "7.0.0"
+        "version": "7.0.2"
       }
     },
     {
@@ -3105,7 +3137,7 @@
         "release_date": "November 24, 2026",
         "version": "6.1.2"
       },
-      "registry_package_facts_sha256": "0bebd27c05c743c2ca295f5ef247cd7f4d45d9eadd06a62ea3993afbd8b80fac",
+      "registry_package_facts_sha256": "b03da097e6841246adc9964a3694cad47797c339c6fe04b372a77fab5468ce20",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3137,9 +3169,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "July 30, 2026",
+        "release_date": "November 24, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "6.1.0"
+        "version": "6.1.2"
       }
     },
     {
@@ -3279,7 +3311,7 @@
         "release_date": "November 2, 2026",
         "version": "2026.11.2"
       },
-      "registry_package_facts_sha256": "29ec4b6015bdf5af67a8622ba012c2cae0a246d7c31cdad4ebcb8f9c91c772f5",
+      "registry_package_facts_sha256": "ee6ac910182c0dabdc8a62f319ec7130f560240e6f4a33fb86e66ce6d78b494b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3298,6 +3330,9 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -3307,9 +3342,9 @@
           "10.0",
           "9.4"
         ],
-        "release_date": "May 21, 2026",
+        "release_date": "November 2, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "2026.5.23"
+        "version": "2026.11.2"
       }
     },
     {
@@ -3468,7 +3503,7 @@
         "release_date": "June 30, 2026",
         "version": "2.1.0"
       },
-      "registry_package_facts_sha256": "462e0775dfab5bd54d2d6a1c8ff5471fa763377afe5a79244782c387bbfd3a2b",
+      "registry_package_facts_sha256": "a726eaec700f9b5fa59994be54278e57c1904afce368635acf743e0b2f4291d5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3593,7 +3628,7 @@
         "release_date": "December 16, 2026",
         "version": "5.0.2"
       },
-      "registry_package_facts_sha256": "1cad632e95355d93ce2f6efa750b5166d4bc8e4a73ffe32e6b69c87ee90389db",
+      "registry_package_facts_sha256": "e6a9857305013dd24d228f7e4095b7f74762d62992cd7bc5bb11b51edfdc164a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3621,9 +3656,9 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "July 14, 2026",
+        "release_date": "December 16, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "5.0.1"
+        "version": "5.0.2"
       }
     },
     {
@@ -3649,7 +3684,7 @@
         "release_date": "September 7, 2026",
         "version": "5.0.1"
       },
-      "registry_package_facts_sha256": "24bb563fabe6c1bae0a1598e89f5338d0c07225339244745a0b6ec86f3befc42",
+      "registry_package_facts_sha256": "c101d24b6c53bfb7d512e51475ffab10e8aeead1df5393b21cc49711ac34f1cd",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3664,10 +3699,26 @@
       },
       "splunkbase_id": "5160",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "July 3, 2026",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "5.0.0"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4",
+          "9.3"
+        ],
+        "release_date": "September 7, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "5.0.1"
       }
     },
     {
@@ -3693,7 +3744,7 @@
         "release_date": "August 12, 2026",
         "version": "1.2.3"
       },
-      "registry_package_facts_sha256": "422467b03948c32d49af75947fe19f071fa913f17472e8d967f961a3c6d06a42",
+      "registry_package_facts_sha256": "61dfecad249d21cf3a7b71f1408cf380e0433590f2c88021c7ef3af7e37e48b6",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3752,7 +3803,7 @@
         "release_date": "October 12, 2026",
         "version": "8.1.7"
       },
-      "registry_package_facts_sha256": "7139c61735e549ada2869a9c085884b74a5b6f5e0372b7ee431cb98d5df50918",
+      "registry_package_facts_sha256": "44dc982bab6367452f5a67adbf26584a9ed1b2e4cabed6eaf9b447373e769ac0",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3781,15 +3832,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3",
-          "9.2",
-          "9.1",
-          "9.0"
+          "9.4"
         ],
-        "release_date": "March 3, 2026",
+        "release_date": "October 12, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "8.1.6"
+        "version": "8.1.7"
       }
     },
     {
@@ -3813,7 +3860,7 @@
         "release_date": "December 1, 2026",
         "version": "8.1.8"
       },
-      "registry_package_facts_sha256": "ea7aa85f3297fd11701b057f7d9e9026a9f26af0adf5abb91e97fd3272705075",
+      "registry_package_facts_sha256": "1caea8eeadb760304096451bda881d4a33fc0da7de65494ca9d41fcf2f8ef05a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3832,6 +3879,8 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -3839,12 +3888,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "March 3, 2026",
+        "release_date": "December 1, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "8.1.6"
+        "version": "8.1.8"
       }
     },
     {
@@ -3865,7 +3913,7 @@
         "release_date": "December 1, 2026",
         "version": "1.3.2"
       },
-      "registry_package_facts_sha256": "55d385e6a544f181656b2d5c6024763f25cbe2d89c20bd6114e8f18e8392ffa7",
+      "registry_package_facts_sha256": "95848d71de82eb40e64e6d93deb53dcacb5394d22eadb84278ae9f92ac83edb5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3892,9 +3940,9 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "July 13, 2026",
+        "release_date": "December 1, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.3.1"
+        "version": "1.3.2"
       }
     },
     {
@@ -3974,7 +4022,7 @@
         "release_date": "November 17, 2026",
         "version": "1.2.1"
       },
-      "registry_package_facts_sha256": "e790ed05608b05e14940775ec41a508f2b8f33e2a801ecc52faf9c89e511e1f6",
+      "registry_package_facts_sha256": "3b11ce3922ee881b8372193c4979888655f831372dac4926a4ea44afd1872376",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -3989,10 +4037,28 @@
       },
       "splunkbase_id": "5478",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "February 15, 2024",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "1.2.0"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4",
+          "9.3",
+          "9.2",
+          "9.1"
+        ],
+        "release_date": "November 17, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "1.2.1"
       }
     },
     {
@@ -4016,7 +4082,7 @@
         "release_date": "November 2, 2026",
         "version": "5.1.0"
       },
-      "registry_package_facts_sha256": "a8bcaec90c0a5f8eb51f346c65fcac88601e9de8f303cb4d656e257b0e496533",
+      "registry_package_facts_sha256": "c9fc66051b69ff161a6654e4c8d6a90993399f3475b53106fd3ed49bd9006b57",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4031,10 +4097,11 @@
       },
       "splunkbase_id": "5556",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -4043,12 +4110,11 @@
           "10.1",
           "10.0",
           "9.4",
-          "9.3",
-          "9.2"
+          "9.3"
         ],
-        "release_date": "May 27, 2026",
+        "release_date": "November 2, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.0.0"
+        "version": "5.1.0"
       }
     },
     {
@@ -4111,7 +4177,7 @@
         "release_date": "November 23, 2026",
         "version": "3.5.10"
       },
-      "registry_package_facts_sha256": "d6f22195ec2ca57cf084284e782b907dfead8ca660cbaffe42df14fb0f3ea1dd",
+      "registry_package_facts_sha256": "c7a41446c27ff9ff02e5a84ff4d7aa9884313368b58499cfab8e971c9041a8fd",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4139,9 +4205,9 @@
           "10.3",
           "10.2"
         ],
-        "release_date": "September 24, 2026",
+        "release_date": "November 23, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.5.0"
+        "version": "3.5.10"
       }
     },
     {
@@ -4160,7 +4226,7 @@
         "release_date": "May 18, 2022",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "9056e0fee181e4613e6e552cafc8f591619fdc6ce85a539ddf4baef9d0e34111",
+      "registry_package_facts_sha256": "35af80c347671c54e8c9b1a0a1d706100827e562fb04e7f422706fab3f431059",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4216,7 +4282,7 @@
         "release_date": "August 8, 2025",
         "version": "3.0.3"
       },
-      "registry_package_facts_sha256": "a660461c6e3c3f4424739c5dd76214c00047d4c12e426b2ebafada4760810761",
+      "registry_package_facts_sha256": "fb1ea4cecbe02ecf4bcab9779f4453268d5b8533468a207953145bbe5571d187",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4282,7 +4348,7 @@
         "release_date": "August 8, 2025",
         "version": "3.0.3"
       },
-      "registry_package_facts_sha256": "9e644ea8f01179b41a7bf3f8e3b60e3c0435c53001f0bdeacd3674aacafe9135",
+      "registry_package_facts_sha256": "61cd65f468c6bbdcc03124fe7e86512579e44261f644043bf84703afa762b828",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4348,7 +4414,7 @@
         "release_date": "August 8, 2025",
         "version": "4.0.4"
       },
-      "registry_package_facts_sha256": "1e5db3f295029be9128b1f6b6b344b04df5d27edba4defa72dc560c7f490d8ae",
+      "registry_package_facts_sha256": "accf89bdf8b8d706479676759a6026bb87fac9fe88d6bed06c68a23d5a129937",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4412,7 +4478,7 @@
         "release_date": "December 3, 2026",
         "version": "5.0.2"
       },
-      "registry_package_facts_sha256": "24f162270fac602de4e5067ead45501cff24414dc6179018eafe9aa143f93d2c",
+      "registry_package_facts_sha256": "50f46d16a097b054f58717612ed67a62f1f8202d9df1f5bdd95a756dab3a9ece",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4445,9 +4511,9 @@
           "9.3",
           "9.2"
         ],
-        "release_date": "July 6, 2026",
+        "release_date": "December 3, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "5.0.1"
+        "version": "5.0.2"
       }
     },
     {
@@ -4549,7 +4615,7 @@
         "release_date": "September 16, 2026",
         "version": "1.2.3"
       },
-      "registry_package_facts_sha256": "fe22f832ff3b641797559c234743b63594d4dd539b2c320148782d8db2b4a9a5",
+      "registry_package_facts_sha256": "10622dc450ffa51c184ec150989febe6371a990f59854c89cef5d4825a1fc621",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4581,9 +4647,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "September 3, 2025",
+        "release_date": "September 16, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.2.2"
+        "version": "1.2.3"
       }
     },
     {
@@ -4612,7 +4678,7 @@
         "release_date": "August 8, 2025",
         "version": "1.3.2"
       },
-      "registry_package_facts_sha256": "b3d31a4fac8801a8881187f12afd16a27696b4f187773b71cab9943c483a1e85",
+      "registry_package_facts_sha256": "c298c90d3ca79d9c38022f1132413674c4a7fcb7c1a2e03ae3888f3be86a1bed",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4678,7 +4744,7 @@
         "release_date": "September 3, 2025",
         "version": "2.2.2"
       },
-      "registry_package_facts_sha256": "a8c5caafb0e9b0e71b9284b9b0d681b08eb2e32ab76dbd7e7b95dcb1e34b6440",
+      "registry_package_facts_sha256": "241ecff8deeb814bfab9b2e1be9fe584595d2cf1fb7336f66490ef57b0dce198",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4741,7 +4807,7 @@
         "release_date": "September 3, 2025",
         "version": "1.2.2"
       },
-      "registry_package_facts_sha256": "fa58beac082f2e274c06d592a961390ede185d269d50fdc8b55397ccd95fc088",
+      "registry_package_facts_sha256": "d2bdbeb7d02134b434aa59915d6c5bd9a97f294d7ff94dbdfe0dc0e954bf49ef",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4804,7 +4870,7 @@
         "release_date": "March 19, 2026",
         "version": "1.2.4"
       },
-      "registry_package_facts_sha256": "8d161bbb07c387141eee6d0435a8f77c07ccd251dad531d4273fc965f89e2213",
+      "registry_package_facts_sha256": "22ff704e0ac9f1ac586a7cc44ef551977c44736c94df77e9ce5a7083c3e2a1da",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4869,7 +4935,7 @@
         "release_date": "September 3, 2025",
         "version": "1.1.3"
       },
-      "registry_package_facts_sha256": "d5e635e715094079dc8b5a905a712eb2536b760690c7d6d78a8798243b1da5cc",
+      "registry_package_facts_sha256": "b372f97949fbfa4a1954c1fcabee7a0c5a6f16505d938a6b5806bae7c63a7ba6",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4929,7 +4995,7 @@
         "release_date": "December 16, 2026",
         "version": "5.1.0"
       },
-      "registry_package_facts_sha256": "a8e919da8e71a997d645c08d42fb67de8eb944270084b86d35c4621df69e0369",
+      "registry_package_facts_sha256": "dad3df8fd13430694dda29f4238ebfdd7436a18a13b977193a661405988dc7c0",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -4944,11 +5010,10 @@
       },
       "splunkbase_id": "6207",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
-          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -4958,13 +5023,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3",
-          "9.2"
+          "9.4"
         ],
-        "release_date": "July 21, 2026",
+        "release_date": "December 16, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.0.0"
+        "version": "5.1.0"
       }
     },
     {
@@ -4990,7 +5053,7 @@
         "release_date": "December 7, 2026",
         "version": "4.0.2"
       },
-      "registry_package_facts_sha256": "39cfe207a419b8f17cda219a0aab7957ea4a8c6a595bca61ddc3217984e105f2",
+      "registry_package_facts_sha256": "f865de80263998155e425897a02e5adf548653067bf91c2dce9799ce8bbd9bab",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5005,10 +5068,26 @@
       },
       "splunkbase_id": "6254",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "August 11, 2026",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "4.0.0"
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4",
+          "9.3"
+        ],
+        "release_date": "December 7, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "4.0.2"
       }
     },
     {
@@ -5034,7 +5113,7 @@
         "release_date": "September 22, 2025",
         "version": "1.1.1"
       },
-      "registry_package_facts_sha256": "3e2454fde9e4a8ada759d38609224584a09e742acc21eeb0f3bc4fbf0869a67d",
+      "registry_package_facts_sha256": "c467e409f033d2db745a5e63ed01f29cacdf8fd1bf7271898021e3c7ee0be994",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5188,7 +5267,7 @@
         "release_date": "December 1, 2026",
         "version": "5.1.1"
       },
-      "registry_package_facts_sha256": "244fad8b095b1b79e0a88324aef081243d23c4dbf006544b69178b7e31cb0d2e",
+      "registry_package_facts_sha256": "e4705839891d57ef32fa1584e832cc33a54371cdb16eb25f905e62fd4cecc072",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5220,9 +5299,9 @@
           "9.4",
           "9.3"
         ],
-        "release_date": "July 30, 2026",
+        "release_date": "December 1, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "5.1.0"
+        "version": "5.1.1"
       }
     },
     {
@@ -5244,7 +5323,7 @@
         "release_date": "November 17, 2026",
         "version": "4.3.6"
       },
-      "registry_package_facts_sha256": "6d8b3dd4ba8d684a728919c58fdbce445d6c9182d852472a16f28b307019c307",
+      "registry_package_facts_sha256": "bd77d4f28051f941050cb0f3d1444111d25065d443493b6175902af6111010d2",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5270,15 +5349,11 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.2"
         ],
-        "release_date": "July 22, 2026",
+        "release_date": "November 17, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "4.3.4"
+        "version": "4.3.6"
       }
     },
     {
@@ -5306,7 +5381,7 @@
         "release_date": "July 30, 2026",
         "version": "1.1.0"
       },
-      "registry_package_facts_sha256": "055b3a757d617ec4369ac1a848a001d93c048e6022fe882e831ce17dc88e3e3a",
+      "registry_package_facts_sha256": "2f9dba7444a29bcce43a6932dcd759c532ad3eb7975df14f308d9a75d65c2af8",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5410,7 +5485,7 @@
         "release_date": "August 26, 2026",
         "version": "4.0.0"
       },
-      "registry_package_facts_sha256": "4739d70ae79beb24e1f337a9228c7d17aa25c12375469078c6955803c2eff125",
+      "registry_package_facts_sha256": "1e7d7f53b70ec3b43787683b052f777e9e471ec13108ebf001114dd25768cb82",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5425,9 +5500,9 @@
       },
       "splunkbase_id": "6872",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
           "10.9",
           "10.8",
@@ -5436,16 +5511,11 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2",
-          "10.1",
-          "10.0",
-          "9.4",
-          "9.3",
-          "9.2"
+          "10.2"
         ],
-        "release_date": "September 10, 2024",
+        "release_date": "August 26, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "2.1.0"
+        "version": "4.0.0"
       }
     },
     {
@@ -5470,7 +5540,7 @@
         "release_date": "November 5, 2026",
         "version": "1.3.2"
       },
-      "registry_package_facts_sha256": "d8f4e4feafd9f3e9266883dfce08887760858a636ba90398ab20bac88e7975a2",
+      "registry_package_facts_sha256": "6cc782ed1a90414b71c7c72b9a6228c4e15e4b63291f6ebcf7bf7afcac25392c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5501,9 +5571,9 @@
           "10.0",
           "9.4"
         ],
-        "release_date": "July 3, 2026",
+        "release_date": "November 5, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.3.0"
+        "version": "1.3.2"
       }
     },
     {
@@ -5590,7 +5660,7 @@
         "release_date": "September 3, 2025",
         "version": "1.3.0"
       },
-      "registry_package_facts_sha256": "c932e22d405b7eedc70c8c8ec877f4581fd5da85d387c9925665bbdef34009ed",
+      "registry_package_facts_sha256": "1133e39348e3072eb7b14ea5b77026acfc54a799dda638bd9de4342c3c116b87",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5656,7 +5726,7 @@
         "release_date": "December 18, 2026",
         "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "ae98eba5648ec6d21bd6e51a9d0036d4a41c859a31ba464e8604de68acb8e772",
+      "registry_package_facts_sha256": "b628da516f654df7d14e934845797e15cdf5ace4a2f06293801b6747fff7842d",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5691,9 +5761,9 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "August 7, 2026",
+        "release_date": "December 18, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "0.158.0"
+        "version": "0.167.0"
       }
     },
     {
@@ -5762,7 +5832,7 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "aa9f985ee5b55880ce39fd74875b9cde0c55ffe8333c64a8f08a3eaa593aa7e7",
+      "registry_package_facts_sha256": "d1b0a6d0add80a21cb9450b19569bcd66c5cc109fe53f24c96ce8e981dd89fd9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5870,7 +5940,7 @@
         "release_date": "November 25, 2026",
         "version": "4.2.0"
       },
-      "registry_package_facts_sha256": "81afd4924e7e5bcda5e2f09e3c9ffb2a9cbaff0bd8973caf522b435a317fc1d1",
+      "registry_package_facts_sha256": "2d586bb0fea60e8d624292f34cab0c6398271836eb929ea5d78f220a1ce157c5",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -5889,7 +5959,6 @@
         "install_method_distributed": "appmgmt_phase",
         "install_method_single": "simple",
         "platform_versions": [
-          "10.9",
           "10.8",
           "10.7",
           "10.6",
@@ -5904,9 +5973,9 @@
           "9.2",
           "9.1"
         ],
-        "release_date": "August 12, 2026",
+        "release_date": "November 25, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.6.10"
+        "version": "4.2.0"
       }
     },
     {
@@ -5935,7 +6004,7 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "c0e3e317913fabf29079fa221516b4a84a4a9d10563495965eb45c8ad1b3f3c1",
+      "registry_package_facts_sha256": "4d3f028efc435c153fe234b6411242696059cb74f721f7ac96c709853d6fc436",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6001,7 +6070,7 @@
         "release_date": "September 17, 2025",
         "version": "1.2.0"
       },
-      "registry_package_facts_sha256": "9543e57e685ca040e3e2091aaaedb5846846fd8941317ff3889b3224e3c414f4",
+      "registry_package_facts_sha256": "38744a26b34ceebcb0c1e4656f9ffc8e087eae55806f7a78ae88c770005be3e9",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6063,7 +6132,7 @@
         "release_date": "December 8, 2026",
         "version": "4.0.80"
       },
-      "registry_package_facts_sha256": "e525f7fdfd819fec52276a128179321e09bb76ffdd21d920e6b2cb801e5ca5fc",
+      "registry_package_facts_sha256": "44770e59ba377f221ea26b3fc82b685631c72891414500251ae796f59a8f22c1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6089,11 +6158,14 @@
           "10.5",
           "10.4",
           "10.3",
-          "10.2"
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4"
         ],
-        "release_date": "August 15, 2026",
+        "release_date": "December 8, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.2.44"
+        "version": "4.0.80"
       }
     },
     {
@@ -6216,7 +6288,7 @@
         "release_date": "October 21, 2026",
         "version": "1.0.57"
       },
-      "registry_package_facts_sha256": "3ac86b0e9bb3271d4d00b69f4f773f28b68c49a34dffdf5cc315c009f6799323",
+      "registry_package_facts_sha256": "27408a530a04871f7557fd230731b21c5ec232dada6d5e8b4c574a4776ea10ae",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6389,7 +6461,7 @@
         "release_date": "November 16, 2026",
         "version": "3.3.1"
       },
-      "registry_package_facts_sha256": "469f601671fd2671d3c407b68d5ec50763ec1066ac703ad362adbcb56423c15f",
+      "registry_package_facts_sha256": "e1fb8725972066b838123b4f200b7cd1432f93e5760246e426f45892e84768e1",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6404,10 +6476,13 @@
       },
       "splunkbase_id": "7828",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -6415,12 +6490,11 @@
           "10.2",
           "10.1",
           "10.0",
-          "9.4",
-          "9.3"
+          "9.4"
         ],
-        "release_date": "March 27, 2026",
+        "release_date": "November 16, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "3.1.1"
+        "version": "3.3.1"
       }
     },
     {
@@ -6509,7 +6583,7 @@
         "release_date": "September 23, 2026",
         "version": "1.0.2"
       },
-      "registry_package_facts_sha256": "889ba0ef0d3e7bb4320e0318f05f05d5fbf7fc98af0b36b072df63e98b9a0d5e",
+      "registry_package_facts_sha256": "704e36618858b531f61c7caddf477ebdb9ce21e3e8949124b04a2828b0898c8c",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6544,9 +6618,9 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "December 16, 2025",
+        "release_date": "September 23, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.0.1"
+        "version": "1.0.2"
       }
     },
     {
@@ -6569,7 +6643,7 @@
         "release_date": "November 24, 2026",
         "version": "1.6.1"
       },
-      "registry_package_facts_sha256": "34ec290645b88a670b0b39761d9835ca6fb784f1069962e7e51d18e6d6e80dce",
+      "registry_package_facts_sha256": "0283b91e9c6acf0a94d2ee0676e77eb7d519110a7d7ff24834f9e234d5d4f112",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6584,23 +6658,23 @@
       },
       "splunkbase_id": "8365",
       "verified_release": {
-        "cloud_compatible": false,
-        "install_method_distributed": "rejected",
-        "install_method_single": "rejected",
+        "cloud_compatible": true,
+        "install_method_distributed": "appmgmt_phase",
+        "install_method_single": "simple",
         "platform_versions": [
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
           "10.3",
           "10.2",
           "10.1",
-          "10.0",
-          "9.4",
-          "9.3"
+          "10.0"
         ],
-        "release_date": "July 15, 2026",
+        "release_date": "November 24, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "1.4.3"
+        "version": "1.6.1"
       }
     },
     {
@@ -6622,7 +6696,7 @@
         "release_date": "September 21, 2026",
         "version": "2.0.20"
       },
-      "registry_package_facts_sha256": "0db35dbf8eb694364d482e7e85379eb3b55b866bb6db75b4200cc6c84b9e2f28",
+      "registry_package_facts_sha256": "a55b04791746b0c63cabbc0d8c23c1d3248657c35752bc16e6fd75395d4be32b",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6721,7 +6795,7 @@
         "release_date": "December 18, 2026",
         "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "8fbfc34c68463694bc2d36425bc43b90a8809b86e0b05530659dce976141ab9a",
+      "registry_package_facts_sha256": "7c9ad1b1f0e60417a204b7e2cb28f4f297ae0b575ec067ba5f2ff255274eeb1a",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6740,6 +6814,9 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -6753,9 +6830,9 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "August 7, 2026",
+        "release_date": "December 18, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "0.158.0"
+        "version": "0.167.0"
       }
     },
     {
@@ -6784,7 +6861,7 @@
         "release_date": "December 18, 2026",
         "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "b73d8c2cd1c5ea6009a4fc16fcc60d48d300ff12aceaf82929072b4678ca3b20",
+      "registry_package_facts_sha256": "9e28654ee9ab9cb4a834204c18ca255e7885939b4bb768e8e5899d63ebe68914",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6803,6 +6880,9 @@
         "install_method_distributed": "rejected",
         "install_method_single": "rejected",
         "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
           "10.6",
           "10.5",
           "10.4",
@@ -6816,9 +6896,9 @@
           "9.1",
           "9.0"
         ],
-        "release_date": "August 7, 2026",
+        "release_date": "December 18, 2026",
         "source_status": "source-verified-current-release-api",
-        "version": "0.158.0"
+        "version": "0.167.0"
       }
     },
     {
@@ -6847,7 +6927,7 @@
         "release_date": "December 18, 2026",
         "version": "0.167.0"
       },
-      "registry_package_facts_sha256": "cc23ae599aaa83ca6f3269aa4ea0707f30cae9941e4f8e12c284a6a04783737f",
+      "registry_package_facts_sha256": "4105e7363bfc4d517bf12a5e1a10d8799f49a86feefd42c6b232cdfadbdb7ee3",
       "sources": {
         "listing": {
           "hash_input": "canonical-json-of-fetched-next-data-with-recursively-sorted-arrays",
@@ -6862,16 +6942,35 @@
       },
       "splunkbase_id": "8704",
       "verified_release": {
-        "platform_versions": [],
-        "release_date": "May 1, 2026",
-        "source_status": "historical-review-only-not-currently-reproducible",
-        "version": "0.4.1"
+        "cloud_compatible": false,
+        "install_method_distributed": "rejected",
+        "install_method_single": "rejected",
+        "platform_versions": [
+          "10.9",
+          "10.8",
+          "10.7",
+          "10.6",
+          "10.5",
+          "10.4",
+          "10.3",
+          "10.2",
+          "10.1",
+          "10.0",
+          "9.4",
+          "9.3",
+          "9.2",
+          "9.1",
+          "9.0"
+        ],
+        "release_date": "December 18, 2026",
+        "source_status": "source-verified-current-release-api",
+        "version": "0.167.0"
       }
     }
   ],
   "compatibility_target": "10.5",
   "evidence_type": "splunkbase-public-metadata-release-provenance",
-  "generated_date": "2026-12-18",
+  "generated_date": "2026-12-19",
   "max_evidence_age_days": 90,
   "registry_package_fact_fields": [
     "skill",
@@ -6904,7 +7003,7 @@
     "verified_install_method_single",
     "verified_install_method_distributed"
   ],
-  "registry_package_facts_sha256": "d54abc5cd8ca68c78d002b5e8c40d7f018b98c31d88fb596a929c80b0d246d62",
+  "registry_package_facts_sha256": "08aa01c7bc52056bec64706d7331cafcbca5ce5f4dd61e7671114012321f58cb",
   "schema_version": 1,
   "scope": "Public Splunkbase listing and release API metadata/release provenance only; does not verify downloadable package binaries or package checksums."
 }

@@ -14,7 +14,7 @@ source hash must never be described as a package checksum.
 
 ## Current snapshot
 
-The tracked snapshot is dated `2026-12-15` and covers 120 numeric apps. The
+The tracked snapshot is dated `2026-12-19` and covers 120 numeric apps. The
 registry and JSON snapshot are authoritative for current selected releases;
 the notes below preserve earlier review history. See the
 [Cisco package audit](../../../docs/cisco-splunkbase-audit-2026-11-16/README.md)
@@ -28,17 +28,15 @@ advance unrelated package pins or establish package/runtime inspection for them.
   postponing cohosted KV Store migration for ITSI 5.0.x.
 - Enterprise Security (`263`) retains reviewed `8.5.1`; public version facts
   are refreshed separately from the selected pin.
-- Google Workspace (`5556`) retains `4.0.0`. Cisco package-specific adoption
-  decisions and outstanding holds are recorded in the dated audit.
-- Twelve reviewed pins have historical-only provenance. The December review
-  added Check Point (5478), Cisco Secure Access (5558), AI Assistant (7245),
-  Cisco Talos (7557) and SCAN (8566) to the existing set of Infoblox (2934),
-  GCP (3088), Security Content Update (3449), CyberArk EPM (5160), GitHub
-  (6254), Asset and Risk Intelligence (7180) and Connect for OTLP (8704).
-  The exact versions remain in the registry. Each needs independent approval
-  for the package and target platform before installation.
+- All 90 registered add-ons select the listing default. Each has a
+  [publisher-matched archive](../../../docs/splunkbase-addon-archive-inventory-2026-12-18.json).
+  The dated inventory's `reviewed_pin` field describes the previous selection.
+  Use `listing_version` to identify the archive and its current selection.
+- Five other packages retain historical-only pins. These are Secure Access
+  (5558), Asset and Risk Intelligence (7180), AI Assistant (7245), Talos
+  (7557) and SCAN (8566). They are outside the registered add-on inventory.
 
-Cloud placement is release-specific. The unprefixed Cloud fields describe
+The unprefixed Cloud fields describe
 the listing default. For a different, reproducible reviewed release, both
 installers use `verified_cloud_compatible`, `verified_install_method_single`
 and `verified_install_method_distributed`. Historical pins have no current
@@ -157,7 +155,7 @@ may also require `--accept-unsupported-platform`. Choosing
 `--accept-unverified-release` selects public latest for review instead of the
 historical pin.
 
-## Reviewed pins held behind public latest
+## Historical holds in the August 2026 snapshot
 
 Some entries deliberately keep a reviewed pin that is older than public latest.
 They are recorded as split entries: `latest_release_version` tracks the current

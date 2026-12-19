@@ -58,25 +58,25 @@ def test_netflow_fallback_accepts_the_current_vendor_archive_name_without_pin_dr
     assert "cisco-enterprise-networking-netflow-add-on-for-splunk_*" in setup
     assert "cisco-catalyst-enhanced-netflow-add-on-for-splunk_*" in setup
     assert "94722579e0f120e0b5c93c9eac2873fb94f4749134b08652f578bb398803fc52" in reference
-    assert "do not substitute an unverified archive or change the `2.1.0` pin" in " ".join(reference.split())
+    assert "Reviewed pin `4.0.0`" in " ".join(reference.split())
     assert '--app-id "${APP_ID}" --app-version "${VERIFIED_APP_VERSION}"' in setup
     assert "`targetWorkloads` | `_forwarders`, `_search_heads`" in reference
     assert "default/data/ui/views/home.xml" in reference
     assert "does not declare `state_change_requires_restart`" in reference
 
 
-def test_local_netflow_install_rejects_current_unverified_archive_at_reviewed_pin():
+def test_local_netflow_install_rejects_previous_archive_at_latest_pin():
     installer = ROOT / "skills/splunk-app-install/scripts/install_app.sh"
     with tempfile.TemporaryDirectory() as temp_dir:
         root = Path(temp_dir) / "splunk_app_stream_ipfix_cisco_hsl"
         default = root / "default"
         default.mkdir(parents=True)
         (default / "app.conf").write_text(
-            "[launcher]\nversion = 4.0.0\n"
+            "[launcher]\nversion = 2.1.0\n"
             "[package]\nid = splunk_app_stream_ipfix_cisco_hsl\n",
             encoding="utf-8",
         )
-        package = Path(temp_dir) / "netflow-400.tgz"
+        package = Path(temp_dir) / "netflow-210.tgz"
         with tarfile.open(package, "w:gz") as archive:
             archive.add(root, arcname=root.name)
 
@@ -91,7 +91,7 @@ def test_local_netflow_install_rejects_current_unverified_archive_at_reviewed_pi
                 "--app-id",
                 "6872",
                 "--app-version",
-                "2.1.0",
+                "4.0.0",
                 "--no-update",
             ],
             cwd=ROOT,
@@ -100,7 +100,7 @@ def test_local_netflow_install_rejects_current_unverified_archive_at_reviewed_pi
             capture_output=True,
         )
         assert result.returncode != 0
-        assert "does not match expected '2.1.0'" in result.stderr
+        assert "does not match expected '4.0.0'" in result.stderr
 
 
 def test_dc_classinfo_dry_run_serializes_the_reviewed_input_contract():
@@ -132,7 +132,7 @@ def test_setup_help_exposes_reviewed_pins_and_ucs_dashboard_contract():
     checks = (
         (
             ROOT / "skills/cisco-intersight-setup/scripts/setup.sh",
-            "repo-verified 3.1.1",
+            "repo-verified 3.3.1",
         ),
         (
             ROOT / "skills/cisco-ucs-ta-setup/scripts/validate.sh",
@@ -154,9 +154,9 @@ def test_intersight_guards_all_supported_targets_and_direct_account_path():
     account = (
         ROOT / "skills/cisco-intersight-setup/scripts/configure_account.sh"
     ).read_text(encoding="utf-8")
-    assert 'VERIFIED_APP_VERSION="3.1.1"' in setup
+    assert 'VERIFIED_APP_VERSION="3.3.1"' in setup
     assert 'TARGET_SPLUNK_VERSION}" == "10.5" ]] || return 0' not in setup
-    assert 'VERIFIED_APP_VERSION="3.1.1"' in account
+    assert 'VERIFIED_APP_VERSION="3.3.1"' in account
     assert "rest_get_app_version" in account
 
 

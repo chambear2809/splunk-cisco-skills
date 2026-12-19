@@ -92,14 +92,13 @@ Use the setup script with `--install` to install app ID `7404`. The script uses
 the shared installer, which defaults to the verified package, and falls back
 to the local package `cisco-security-cloud_*.tar.gz` when needed.
 
-The repo-verified `3.6.10` release advertises
+The repo-verified `4.2.0` release advertises
 `10.5`, and is Cloud-compatible, so the default install path needs no review
 override. The December 18, 2026 Splunkbase default is `4.2.0`; that archive
 has now been downloaded and statically inspected (release API `125822`, package
 SHA-256 `cf6cb041830c232644927cc8bc1e8053ebd4610eba8f9701def78cf3b19b28c2`).
-Its FTD 10.5 and Advanced Logging changes remain outside the repo's 3.6.10
-configuration contract, so inspection does not advance the install pin.
-The 4.x FTD sourcetype changes require a package and custom-content review
+Its FTD 10.5 and Advanced Logging changes are included in the latest package
+contract. The 4.x FTD sourcetype changes still require custom-content review
 before adopting that line. Do not select `3.6.7` on a `10.5` stack: that release advertises
 versions only through `10.4`, and the `3.6.x` line re-advertises `10.5` from
 `3.6.8` onward. Before any
@@ -231,6 +230,7 @@ integrations:
 - `secure_malware_analytics`
 - `xdr`
 - `secure_firewall_syslog`
+- `secure_firewall_json_syslog` for Advanced Logging JSON. Select a free port, transport and event types, then verify `cisco:ftd:syslog:json` ingest.
 - `secure_firewall_asa_syslog`
 - `secure_firewall_estreamer`
 - `secure_firewall_api`

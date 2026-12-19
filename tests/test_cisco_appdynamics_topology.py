@@ -101,3 +101,39 @@ log_platform_restart_guidance() { :; }
     assert result.returncode != 0
     assert "requires an index" in result.stdout
     assert not marker.exists()
+
+
+def test_controller_account_override_is_optional_on_create_and_update(tmp_path: Path) -> None:
+    script = tmp_path / "configure_account.sh"
+    script.write_text(
+        SETUP.with_name(script.name).read_text().replace(
+            'source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"',
+            'source "${SCRIPT_DIR}/helpers.sh"',
+        )
+    )
+    (tmp_path / "helpers.sh").write_text("""
+log() { :; }
+require_arg() { [ "$2" -ge 2 ]; }
+read_secret_file() { echo fixture; }
+load_splunk_credentials() { SPLUNK_URI=https://example.invalid; }
+get_session_key() { echo session; }
+form_urlencode_pairs() { printf '%s ' "$@"; }
+rest_create_or_update_account() {
+    printf '%s\\n' "$4" "$5" > "$SCRIPT_DIR/forms"
+    echo 200
+}
+""")
+    for extra in ([], ["--controller-account", "tenant"]):
+        subprocess.run(
+            [
+                "bash", str(script), "--name", "connection",
+                "--controller-url", "https://example.invalid", "--client-name", "api",
+                "--client-secret-file", str(tmp_path / "fixture"), *extra,
+            ],
+            check=True,
+        )
+        create, update = (tmp_path / "forms").read_text().splitlines()
+        assert create == "name connection " + update
+        assert ("appd_account_name tenant" in update) == bool(extra)
+        if not extra:
+            assert "appd_account_name" not in update

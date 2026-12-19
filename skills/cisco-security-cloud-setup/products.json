@@ -55,6 +55,18 @@
       "interval": "600"
     }
   },
+  "secure_firewall_json_syslog": {
+    "title": "Cisco Secure Firewall JSON Syslog",
+    "input_type": "sbg_sfw_json_syslog_input",
+    "default_name": "SecureFirewall_JSON_Syslog_Default",
+    "required_fields": ["type", "port", "sourcetype", "event_types"],
+    "secret_fields": [],
+    "defaults": {
+      "sourcetype": "cisco:ftd:syslog:json",
+      "index": "cisco_sfw_ftd_syslog",
+      "interval": "600"
+    }
+  },
   "secure_firewall_asa_syslog": {
     "title": "Cisco Secure Firewall ASA Syslog",
     "input_type": "sbg_sfw_asa_syslog_input",

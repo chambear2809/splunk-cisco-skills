@@ -55,7 +55,11 @@ if [[ -n "${SK:-}" ]]; then
 
     if [[ "${COMPLETION}" == "true" && "${app_present}" == "true" ]]; then
         enabled_inputs=$(rest_count_live_inputs "${SK}" "${SPLUNK_URI}" "${APP_NAME}" "0" 2>/dev/null || echo 0)
-        [[ "${enabled_inputs}" =~ ^[0-9]+$ && "${enabled_inputs}" -gt 0 ]] && pass "Enabled app inputs: ${enabled_inputs}" || fail "No enabled inputs owned by ${APP_NAME}"
+        if [[ "${enabled_inputs}" =~ ^[0-9]+$ && "${enabled_inputs}" -gt 0 ]]; then
+            pass "Enabled app inputs: ${enabled_inputs}"
+        else
+            fail "No enabled inputs owned by ${APP_NAME}"
+        fi
     fi
 
     if platform_check_index "${SK}" "${SPLUNK_URI}" "${INDEX}"; then
@@ -80,7 +84,7 @@ if [[ -n "${SK:-}" ]]; then
 
     if ${index_present}; then
         count=$(rest_oneshot_search "${SK}" "${SPLUNK_URI}" \
-            "| tstats count where index=${INDEX} (sourcetype=gws:reports:admin OR sourcetype=gws:reports:login)" "count")
+            "| tstats count where index=${INDEX} sourcetype=gws:reports:*" "count")
         if [[ "${count}" -gt 0 ]]; then
             pass "Google Workspace report events in ${INDEX}: ${count}"
         else

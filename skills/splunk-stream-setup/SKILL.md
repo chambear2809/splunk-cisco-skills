@@ -101,9 +101,7 @@ Automates installation and configuration of the **Splunk Stream** stack:
 
 ## Package Model
 
-The selected three-component baseline remains `8.1.6`. The December review
-found `8.1.8` for app 1809 and forwarder 5238, and `8.1.7` for wire data
-5234. Check each package separately. The app contains 19 views and four
+The selected packages are app 1809 `8.1.6`, forwarder 5238 `8.1.8` and wire data 5234 `8.1.7`. Verify the component combination before rollout. Check each package separately. The app contains 19 views and four
 scripted inputs for knowledge objects, independent Stream setup, vendor
 mappings and KV Store status. Verify `streamfwd_status` and a protocol
 dashboard against recent captures. The earlier November inspection of all

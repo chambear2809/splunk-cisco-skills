@@ -79,7 +79,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Stream Wire Data (5234)
 
-Reviewed pin `8.1.6` · Inspected listing `8.1.7` · `Splunk_TA_stream_wire_data`
+Reviewed pin `8.1.7` · Inspected listing `8.1.7` · `Splunk_TA_stream_wire_data`
 
 Related workflow: [splunk-stream-windows-setup](../splunk-stream-windows-setup/SKILL.md).
 
@@ -91,7 +91,7 @@ Verify wire-data parsing on the receiving tier with a known protocol event and c
 
 ### Splunk Add-on for Stream Forwarders (5238)
 
-Reviewed pin `8.1.6` · Inspected listing `8.1.8` · `Splunk_TA_stream`
+Reviewed pin `8.1.8` · Inspected listing `8.1.8` · `Splunk_TA_stream`
 
 Related workflow: [splunk-stream-windows-setup](../splunk-stream-windows-setup/SKILL.md).
 

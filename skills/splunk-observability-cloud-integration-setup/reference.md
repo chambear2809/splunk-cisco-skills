@@ -204,7 +204,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Infrastructure Monitoring Add-on (5247)
 
-Reviewed pin `1.3.1` · Inspected listing `1.3.2` · `splunk_ta_sim`
+Reviewed pin `1.3.2` · Inspected listing `1.3.2` · `splunk_ta_sim`
 
 Input stanzas observed in defaults or specs, including internal tasks: `sim_modular_input`.
 

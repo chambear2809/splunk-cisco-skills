@@ -19,7 +19,7 @@ def fixtures():
             {
                 "splunkbase_id": "1",
                 "latest_release_version": "2",
-                "latest_verified_version": "1",
+                "latest_verified_version": "2",
                 "skill": "example",
                 "app_name": "Example",
             }
@@ -46,6 +46,12 @@ def fixtures():
 def test_inventory_detects_missing_and_changed_addons():
     registry, types, inventory = fixtures()
     assert audit(registry, types, inventory) == []
+    stale = deepcopy(registry)
+    stale["apps"][0]["latest_verified_version"] = "1"
+    assert any("latest_verified_version" in e for e in audit(stale, types, inventory))
+    wrong_root = deepcopy(registry)
+    wrong_root["apps"][0]["install_app_name"] = "other"
+    assert any("primary app.conf" in e for e in audit(wrong_root, types, inventory))
     missing = {"packages": []}
     assert audit(registry, types, missing)
     changed = deepcopy(inventory)
@@ -141,7 +147,7 @@ def test_owner_references_cover_every_inspected_listing():
         section = reference.split(
             f"### {package['label']} ({package['splunkbase_id']})\n", 1
         )[1].split("\n##", 1)[0]
-        assert f"Reviewed pin `{package['reviewed_pin']}`" in section
+        assert f"Reviewed pin `{package['listing_version']}`" in section
         assert f"Inspected listing `{package['listing_version']}`" in section
         for stanza in package["input_stanza_types"]:
             assert f"`{stanza}`" in section
@@ -180,7 +186,8 @@ def test_all_registered_addons_resolve_by_id(monkeypatch, capsys):
         handoff = response["coverage"]
         assert handoff["handoff_skill"] == package["skill"]
         registered = handoff["registered_package"]
-        for field in ("splunkbase_id", "listing_version", "reviewed_pin"):
+        assert registered["reviewed_pin"] == package["listing_version"]
+        for field in ("splunkbase_id", "listing_version"):
             assert registered[field] == package[field]
         assert (ROOT / registered["reference"]).is_file()
 
@@ -232,3 +239,112 @@ def test_supplemental_routes_are_review_only(tmp_path, monkeypatch, capsys):
         "1808",
     }
     assert "readiness_source_pack" not in routes["microsoft-hyper-v"]
+
+
+def test_workspace_51_activity_and_gmail_lag(tmp_path):
+    import subprocess
+    import sys
+
+    renderer = ROOT / "skills/splunk-google-workspace-ta-setup/scripts/render_assets.py"
+    cmd = [
+        sys.executable,
+        str(renderer),
+        "--applications",
+        "meet,ldap",
+        "--inputs",
+        "activity_report,gws_gmail_logs_migrated",
+        "--output-dir",
+        str(tmp_path),
+    ]
+    for value in (599, 216001):
+        result = subprocess.run(
+            [*cmd, "--gmail-lookback-offset", str(value)], capture_output=True
+        )
+        assert result.returncode != 0 and b"600 and 216000" in result.stderr
+    for value in (600, 216000):
+        args = [] if value == 600 else ["--gmail-lookback-offset", str(value)]
+        subprocess.run([*cmd, *args], capture_output=True, check=True)
+        inputs = next(tmp_path.rglob("inputs.local.conf.template")).read_text()
+        assert "application = ldap" in inputs and "application = meet" in inputs
+        assert (
+            f"lookback_offset = {value}\n"
+            in inputs.split("[gws_gmail_logs_migrated://")[1]
+        )
+        assert inputs.count("lookbackOffset = 1800") == 2
+
+
+def test_skill_renderer_versions_match_selected_archives():
+    """Detect stale defaults even if the registry and skill prose agree."""
+    import ast
+
+    releases = {
+        item["splunkbase_id"]: item["listing_version"]
+        for item in json.loads(INVENTORY.read_text())["packages"]
+    }
+    checked = set()
+    for path in (ROOT / "skills").glob("*/scripts/render_assets.py"):
+        tree = ast.parse(path.read_text())
+        constants = {
+            node.targets[0].id: node.value.value
+            for node in tree.body
+            if isinstance(node, ast.Assign)
+            and isinstance(node.targets[0], ast.Name)
+            and isinstance(node.value, ast.Constant)
+        }
+
+        def check(key, version):
+            if key in releases and version is not None:
+                assert version == releases[key], (path, key, version)
+                checked.add(key)
+
+        for name, key in constants.items():
+            if name.endswith("_ID"):
+                field = {
+                    "SPLUNKBASE_ID": "LATEST_VERIFIED_VERSION",
+                    "TA_APP_ID": "TA_LATEST_VERSION",
+                }.get(name, name.removesuffix("_ID") + "_VERSION")
+                check(key, constants.get(field))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Dict):
+                entry = {
+                    key.value: value.value
+                    for key, value in zip(node.keys, node.values)
+                    if isinstance(key, ast.Constant) and isinstance(value, ast.Constant)
+                }
+                check(entry.get("id", entry.get("app_id")), entry.get("version"))
+    assert {
+        "742",
+        "1876",
+        "2686",
+        "2891",
+        "3088",
+        "5160",
+        "5556",
+        "6254",
+        "7125",
+    } <= checked
+
+
+def test_local_registration_report_matches_selected_addon_versions():
+    report = (ROOT / "docs/enterprise-10.6.2.5-local-validation.md").read_text()
+    rows = re.findall(
+        r"^\| (\d+) \| `([^`]+)` \| ([^ |]+) \| (\d+) \| `([^`]+)` \|$",
+        report,
+        re.MULTILINE,
+    )
+    inventory = json.loads(INVENTORY.read_text())["packages"]
+    registry = {a["splunkbase_id"]: a for a in json.loads(REGISTRY.read_text())["apps"]}
+    expected = {}
+    for package in inventory:
+        app_id = package["splunkbase_id"]
+        app = registry[app_id]
+        expected[app_id] = (
+            app.get("install_app_name", app["app_name"]),
+            package["listing_version"],
+            package["skill"],
+        )
+    assert len(rows) == len(expected)
+    assert {i: (root, version, owner) for i, root, version, _, owner in rows} == expected
+    views = sum(int(row[3]) for row in rows)
+    roots = sum(int(row[3]) > 0 for row in rows)
+    assert f"{views} Enterprise XML views across {roots} primary roots" in report

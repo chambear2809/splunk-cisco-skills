@@ -1,6 +1,6 @@
 # Splunk_TA_github Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_github-4.0.0/Splunk_TA_github`.
+Reviewed package [Splunkbase 6254](https://splunkbase.splunk.com/app/6254) version `4.0.2`.
 
 ## Inputs
 
@@ -33,9 +33,9 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Github (6254)
 
-Reviewed pin `4.0.0` · Inspected listing `4.0.2` · `Splunk_TA_github`
+Reviewed pin `4.0.2` · Inspected listing `4.0.2` · `Splunk_TA_github`
 
-The held archive was unavailable for comparison. Verify its identity and obtain approval before use.
+Verify the installed release and any deployment-specific prerequisites before enabling inputs.
 
 Input stanzas observed in defaults or specs, including internal tasks: `github_alerts_input`, `github_audit_input`, `github_user_input`.
 

@@ -1,11 +1,10 @@
 # Splunk Add-on for Microsoft Windows Reference
 
 Grounded in the `Splunk_TA_windows` package (Splunkbase app `742`, verified
-version `11.0.2`). Collection runs on Windows forwarders. The package ships
+version `12.0.0`). Collection runs on Windows forwarders. The package ships
 `[ui] is_visible = false` and has no account or custom REST configuration.
-Both the inspected 11.0.2 and 12.0.0 packages ship the
-`microsoft_windows_dashboard` view. The reviewed 11.0.2 archive SHA-256 is
-`cf1d7c862a839fa2ded0083c0471f30e2f9655477e8d93930f4a38f55ce1baa5`.
+The 12.0.0 package ships the `microsoft_windows_dashboard` view. Its archive SHA-256 is
+`685971810d9e5dfa0db2b9737feb6aaee07957b79fdd3aef62329c7fdcb49723`.
 Select the intended event index in the dashboard and confirm the configured
 host, sourcetype and source filters return data. The validator checks the exact
 `microsoft_windows_dashboard` view, its enabled state, and a recent event count
@@ -91,7 +90,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Microsoft Windows (742)
 
-Reviewed pin `11.0.2` · Inspected listing `12.0.0` · `Splunk_TA_windows`
+Reviewed pin `12.0.0` · Inspected listing `12.0.0` · `Splunk_TA_windows`
 
 Input stanzas observed in defaults or specs, including internal tasks: `admon`, `monitor`, `MonitorNoHandle`, `perfmon`, `powershell`, `script`, `WinEventLog`, `WinHostMon`, `WinNetMon`, `WinPrintMon`, `WinRegMon`.
 

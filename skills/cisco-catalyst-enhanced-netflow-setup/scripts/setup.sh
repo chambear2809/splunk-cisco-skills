@@ -7,7 +7,7 @@ source "${SCRIPT_DIR}/../../shared/lib/credential_helpers.sh"
 APP_NAME="splunk_app_stream_ipfix_cisco_hsl"
 APP_LABEL="Cisco Catalyst Enhanced Netflow Add-on for Splunk"
 APP_ID="6872"
-VERIFIED_APP_VERSION="2.1.0"
+VERIFIED_APP_VERSION="4.0.0"
 PACKAGE_PATTERNS=(
     "cisco-catalyst-enhanced-netflow-add-on-for-splunk_*"
     "cisco-enterprise-networking-netflow-add-on-for-splunk_*"

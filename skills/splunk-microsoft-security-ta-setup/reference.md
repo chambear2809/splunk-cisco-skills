@@ -1,6 +1,6 @@
 # Splunk_TA_MS_Security Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_MS_Security-4.0.0/Splunk_TA_MS_Security`.
+Reviewed package [Splunkbase 6207](https://splunkbase.splunk.com/app/6207) version `5.1.0`.
 
 ## Inputs
 
@@ -39,7 +39,7 @@ Check the [release differences](../../docs/addon-version-drift-review-2026-12-19
 
 ### Splunk Add-on for Microsoft Security (6207)
 
-Reviewed pin `4.0.0` · Inspected listing `5.1.0` · `Splunk_TA_MS_Security`
+Reviewed pin `5.1.0` · Inspected listing `5.1.0` · `Splunk_TA_MS_Security`
 
 Input stanzas observed in defaults or specs, including internal tasks: `batch`, `microsoft_365_defender_endpoint_incidents`, `microsoft_defender_endpoint_atp_alerts`, `microsoft_defender_endpoint_machines`, `microsoft_defender_endpoint_simulations`, `microsoft_defender_event_hub`, `microsoft_defender_threat_intelligence_datasets`, `script`.
 

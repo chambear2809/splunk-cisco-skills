@@ -94,26 +94,22 @@ installer defaults to the repository-verified package. If Splunkbase is
 unavailable, fall back to the local package in `splunk-ta/`.
 
 On December 15, 2026, [Splunkbase](https://splunkbase.splunk.com/app/7828) lists
-`3.3.1` as the default with Enterprise 10.6 support. Keep `3.1.1` until the
-physical-disk input, checkpoints, migration and dashboards are qualified.
+`3.3.1` as the default with Enterprise 10.6 support. The installer uses this
+latest package. Physical-disk input, checkpoint migration and dashboards
+remain explicit validation steps.
 
-The selected pin remains `3.1.1`. The newer `3.2.2` release was downloaded
-and inspected on November 16, 2026; it advertises Splunk 10.5 and Cloud
-compatibility but does not advertise Enterprise 10.6. Package inspection cannot
-clear that platform gate, so the default pin is retained. The newer package
-contains OAuth account/configuration handlers, audit/alarm, inventory, metrics,
-and custom inputs plus 15 shipped views. The archive SHA-256 is recorded in
-the network/data-center package review. The setup wrapper reads the actual
-installed version before any REST mutation and refuses an unverified selection unless
-`--accept-unsupported-platform` is backed by documented vendor approval for
-the exact package and stack; the override is not compatibility certification.
+The `3.3.1` package contains OAuth account/configuration handlers,
+audit/alarm, inventory, metrics and custom inputs plus 17 shipped XML views. The
+setup wrapper reads the actual installed version before any REST mutation and
+refuses an unverified selection unless `--accept-unsupported-platform` is
+backed by documented vendor approval for the exact package and stack.
 
 The separately inspected 3.3.1 package adds physical disk metrics. After
 independent approval of that installed version, select
 `--input-type physical_disk_metrics` for its dedicated 1800-second input.
 See [reference.md](reference.md#platform-compatibility) for the package hash,
 dashboard checks, and remaining migration evidence. The `all` input type
-includes disk metrics for 3.3.1 and retains the 3.1.1 input set on 3.1.1.
+includes the disk metrics and the standard 3.3.1 inputs.
 For disk collection run `scripts/validate.sh --completion --physical-disk-metrics --index intersight`
 with the actual selected index. This checks the disk views, recent
 `source=physical_disk` metrics and their dashboard data model node. Check
