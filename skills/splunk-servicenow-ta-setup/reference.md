@@ -1,7 +1,7 @@
 # Splunk Add-on for ServiceNow Reference
 
 Grounded in the `Splunk_TA_snow` package (Splunkbase app `1928`, verified
-version `11.0.2`).
+version `11.3.0`).
 
 ## Package Model
 
@@ -67,3 +67,19 @@ and `filter_data` / `include` / `exclude` to scope columns and rows.
 
 - https://splunkbase.splunk.com/app/1928
 - https://help.splunk.com/en/splunk-cloud-platform/get-data-in/splunk-supported-add-ons/servicenow
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Splunk Add-on for ServiceNow (1928)
+
+Reviewed pin `11.3.0` · Inspected listing `11.3.0` · `Splunk_TA_snow`
+
+Input stanzas observed in defaults or specs, including internal tasks: `script`, `snow`.
+
+Shipped views and panels, including setup screens: `configuration`, `dashboard`, `inputs`, `splunk_ta_snow_redirect`.
+
+Compare a changed record by table and sys_id, then confirm the next poll advances the watermark without replaying unchanged rows.

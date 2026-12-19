@@ -57,3 +57,21 @@ precedence when both variables are set.
 
 Run `python3 skills/splunk-appdynamics-setup/scripts/check_coverage.py` before
 changing ownership or status values.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+Check the [release differences](../../docs/addon-version-drift-review-2026-12-19.md) before migration. A static comparison does not qualify a new release.
+
+### Cisco Splunk Add-on for AppDynamics (3471)
+
+Reviewed pin `3.3.0` · Inspected listing `3.3.1` · `Splunk_TA_AppDynamics`
+
+Related workflow: [cisco-appdynamics-setup](../cisco-appdynamics-setup/SKILL.md).
+
+Input stanzas observed in defaults or specs, including internal tasks: `appdynamics_analytics_api`, `appdynamics_application_snapshots`, `appdynamics_audit`, `appdynamics_custom_metrics`, `appdynamics_database_metrics`, `appdynamics_events_policy`, `appdynamics_hardware_metrics`, `appdynamics_licenses`, `appdynamics_security`, `appdynamics_status`, `appdynamics_topology`.
+
+Shipped views and panels, including setup screens: `audit_log`, `configuration`, `dashboard`, `events`, `home`, `ingestion_statistics`, `inputs`, `license_usage`, `status`, `troubleshooting`.
+
+Validate controller and application identity for each selected input. Check topology records independently of application metrics.

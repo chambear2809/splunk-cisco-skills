@@ -1,0 +1,3066 @@
+{
+  "review_date": "2026-12-18",
+  "scope": "All 90 registry entries whose Splunkbase v2 listing classified them as addon",
+  "limitations": "Static archive inventory and lexical comparison only. Matches are not proof of support or correctness. Unmatched stanza types require manual review. No live ingestion or dashboards were tested.",
+  "packages": [
+    {
+      "splunkbase_id": "742",
+      "label": "Splunk Add-on for Microsoft Windows",
+      "app_name": "Splunk_TA_windows",
+      "skill": "splunk-windows-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/742",
+      "listing_version": "12.0.0",
+      "reviewed_pin": "11.0.2",
+      "sha256": "685971810d9e5dfa0db2b9737feb6aaee07957b79fdd3aef62329c7fdcb49723",
+      "publisher_sha256": "685971810d9e5dfa0db2b9737feb6aaee07957b79fdd3aef62329c7fdcb49723",
+      "archive_bytes": 240062,
+      "roots": [
+        {
+          "root": "Splunk_TA_windows",
+          "app_conf_version": "12.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "12.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_windows/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_windows/default/data/ui/views/microsoft_windows_dashboard.xml"
+      ],
+      "input_stanza_types": [
+        "admon",
+        "monitor",
+        "MonitorNoHandle",
+        "perfmon",
+        "powershell",
+        "script",
+        "WinEventLog",
+        "WinHostMon",
+        "WinNetMon",
+        "WinPrintMon",
+        "WinRegMon"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "833",
+      "label": "Splunk Add-on for Unix and Linux",
+      "app_name": "Splunk_TA_nix",
+      "skill": "splunk-supported-addons-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/833",
+      "listing_version": "10.4.0",
+      "reviewed_pin": "10.3.3",
+      "sha256": "6a62445f1abf2390f946dab0c2d249be2247318ccb5f57eabce4b6996bdde4df",
+      "publisher_sha256": "6a62445f1abf2390f946dab0c2d249be2247318ccb5f57eabce4b6996bdde4df",
+      "archive_bytes": 141527,
+      "roots": [
+        {
+          "root": "Splunk_TA_nix",
+          "app_conf_version": "10.4.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "10.4.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_nix/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_nix/default/data/ui/views/ta_nix_configuration.env_cloud.xml",
+        "Splunk_TA_nix/default/data/ui/views/ta_nix_configuration.xml"
+      ],
+      "input_stanza_types": [
+        "monitor",
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1620",
+      "label": "Splunk Add-on for Cisco ASA",
+      "app_name": "Splunk_TA_cisco-asa",
+      "skill": "cisco-asa-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1620",
+      "listing_version": "6.1.2",
+      "reviewed_pin": "6.1.2",
+      "sha256": "dbe93977b84b05c609665d3ec5db3297aae80f3b2d67b6645c3a763a7257d7fa",
+      "publisher_sha256": "dbe93977b84b05c609665d3ec5db3297aae80f3b2d67b6645c3a763a7257d7fa",
+      "archive_bytes": 71033,
+      "roots": [
+        {
+          "root": "Splunk_TA_cisco-asa",
+          "app_conf_version": "6.1.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "6.1.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_cisco-asa/default/data/ui/views/cisco_asa_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1621",
+      "label": "Splunk Common Information Model (CIM)",
+      "app_name": "Splunk_SA_CIM",
+      "skill": "splunk-cim-data-model-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1621",
+      "listing_version": "8.9.0",
+      "reviewed_pin": "8.5.0",
+      "sha256": "1aa078d2dd43ed8ddc053185a23fec6dc7778486ebe5e7e2a77a4fb48899e5d8",
+      "publisher_sha256": "1aa078d2dd43ed8ddc053185a23fec6dc7778486ebe5e7e2a77a4fb48899e5d8",
+      "archive_bytes": 1135453,
+      "roots": [
+        {
+          "root": "Splunk_SA_CIM",
+          "app_conf_version": "8.9.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_SA_CIM/README/inputs.conf.spec",
+        "Splunk_SA_CIM/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_SA_CIM/default/data/ui/views/cim_setup.xml",
+        "Splunk_SA_CIM/default/data/ui/views/datamodel_audit.xml",
+        "Splunk_SA_CIM/default/data/ui/views/eventtype_tag_center.xml",
+        "Splunk_SA_CIM/default/data/ui/views/modaction_api_key.xml",
+        "Splunk_SA_CIM/default/data/ui/views/modaction_workflow.xml"
+      ],
+      "input_stanza_types": [
+        "batch",
+        "relaymodaction"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "batch",
+        "relaymodaction"
+      ]
+    },
+    {
+      "splunkbase_id": "1747",
+      "label": "Splunk Add-on for Cisco WSA",
+      "app_name": "Splunk_TA_cisco-wsa",
+      "skill": "cisco-secure-email-web-gateway-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1747",
+      "listing_version": "5.0.0",
+      "reviewed_pin": "5.0.0",
+      "sha256": "7656262355aac65d1e5cf4dac3499ca3864b7e90258a82207265db404465454d",
+      "publisher_sha256": "7656262355aac65d1e5cf4dac3499ca3864b7e90258a82207265db404465454d",
+      "archive_bytes": 47988,
+      "roots": [
+        {
+          "root": "Splunk_TA_cisco-wsa",
+          "app_conf_version": "5.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_cisco-wsa/default/data/ui/views/cisco_wsa_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1761",
+      "label": "Splunk Add-on for Cisco ESA",
+      "app_name": "Splunk_TA_cisco-esa",
+      "skill": "cisco-secure-email-web-gateway-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1761",
+      "listing_version": "1.8.0",
+      "reviewed_pin": "1.8.0",
+      "sha256": "486010da6765b8eb63b616912b38a0186c80c95ef7dc3f74e19592346bdb1a5a",
+      "publisher_sha256": "486010da6765b8eb63b616912b38a0186c80c95ef7dc3f74e19592346bdb1a5a",
+      "archive_bytes": 64901,
+      "roots": [
+        {
+          "root": "Splunk_TA_cisco-esa",
+          "app_conf_version": "1.8.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.8.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_cisco-esa/default/data/ui/views/cisco_esa_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1876",
+      "label": "Splunk Add-on for Amazon Web Services (AWS)",
+      "app_name": "Splunk_TA_aws",
+      "skill": "splunk-aws-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1876",
+      "listing_version": "8.3.1",
+      "reviewed_pin": "8.2.2",
+      "sha256": "65050984e991d4992dd4534e86d6b7b5da4d316bc1d13db5be959f628d36df0c",
+      "publisher_sha256": "65050984e991d4992dd4534e86d6b7b5da4d316bc1d13db5be959f628d36df0c",
+      "archive_bytes": 93747459,
+      "roots": [
+        {
+          "root": "Splunk_TA_aws",
+          "app_conf_version": "8.3.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "8.3.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_aws/README/inputs.conf.spec",
+        "Splunk_TA_aws/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_aws/default/data/ui/views/configuration.xml",
+        "Splunk_TA_aws/default/data/ui/views/error_details.xml",
+        "Splunk_TA_aws/default/data/ui/views/health_overview.xml",
+        "Splunk_TA_aws/default/data/ui/views/inputs.xml",
+        "Splunk_TA_aws/default/data/ui/views/kvstore_utilization.xml",
+        "Splunk_TA_aws/default/data/ui/views/resource_utilization.xml",
+        "Splunk_TA_aws/default/data/ui/views/s3_health_details.xml",
+        "Splunk_TA_aws/default/data/ui/views/warning_details.xml"
+      ],
+      "input_stanza_types": [
+        "aws_billing",
+        "aws_billing_cur",
+        "aws_cloudtrail",
+        "aws_cloudtrail_lake",
+        "aws_cloudwatch",
+        "aws_cloudwatch_logs",
+        "aws_config",
+        "aws_config_rule",
+        "aws_description",
+        "aws_inspector",
+        "aws_inspector_v2",
+        "aws_kinesis",
+        "aws_metadata",
+        "aws_s3",
+        "aws_sqs_based_s3",
+        "splunk_ta_aws_logs",
+        "splunk_ta_aws_sqs"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1910",
+      "label": "Splunk Add-on for Oracle Database",
+      "app_name": "Splunk_TA_oracle",
+      "skill": "splunk-database-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1910",
+      "listing_version": "5.0.0",
+      "reviewed_pin": "4.2.0",
+      "sha256": "629d9bb0b12694142aec2652204477a757fddf5d74187d07f78d3581ce704e09",
+      "publisher_sha256": "629d9bb0b12694142aec2652204477a757fddf5d74187d07f78d3581ce704e09",
+      "archive_bytes": 976926,
+      "roots": [
+        {
+          "root": "Splunk_TA_oracle",
+          "app_conf_version": "5.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "1928",
+      "label": "Splunk Add-on for ServiceNow",
+      "app_name": "Splunk_TA_snow",
+      "skill": "splunk-servicenow-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/1928",
+      "listing_version": "11.3.0",
+      "reviewed_pin": "11.0.2",
+      "sha256": "1dfdf75ae03875c90aa0caef735ddd8485043ace5ab30eef836e03cdada29b97",
+      "publisher_sha256": "1dfdf75ae03875c90aa0caef735ddd8485043ace5ab30eef836e03cdada29b97",
+      "archive_bytes": 49495079,
+      "roots": [
+        {
+          "root": "Splunk_TA_snow",
+          "app_conf_version": "11.3.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "11.3.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_snow/README/inputs.conf.spec",
+        "Splunk_TA_snow/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_snow/default/data/ui/views/configuration.xml",
+        "Splunk_TA_snow/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_snow/default/data/ui/views/inputs.xml",
+        "Splunk_TA_snow/default/data/ui/views/splunk_ta_snow_redirect.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "snow"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2648",
+      "label": "Splunk Add-on for Microsoft SQL Server",
+      "app_name": "Splunk_TA_microsoft-sqlserver",
+      "skill": "splunk-database-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2648",
+      "listing_version": "3.1.0",
+      "reviewed_pin": "3.1.0",
+      "sha256": "1fe3cb3191c8353df380701316f2b7b262497035d1687c4ffcf2ba472665dc8e",
+      "publisher_sha256": "1fe3cb3191c8353df380701316f2b7b262497035d1687c4ffcf2ba472665dc8e",
+      "archive_bytes": 44921,
+      "roots": [
+        {
+          "root": "Splunk_TA_microsoft-sqlserver",
+          "app_conf_version": "3.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_microsoft-sqlserver/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "monitor",
+        "perfmon"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2679",
+      "label": "Splunk Add-on for Box",
+      "app_name": "Splunk_TA_box",
+      "skill": "splunk-box-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2679",
+      "listing_version": "5.0.1",
+      "reviewed_pin": "5.0.1",
+      "sha256": "481e0166c48a7ab77b9d02ddb392da5b442be7883c159c9cd8dda991e5e10360",
+      "publisher_sha256": "481e0166c48a7ab77b9d02ddb392da5b442be7883c159c9cd8dda991e5e10360",
+      "archive_bytes": 10913824,
+      "roots": [
+        {
+          "root": "Splunk_TA_box",
+          "app_conf_version": "5.0.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_box/README/inputs.conf.spec",
+        "Splunk_TA_box/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_box/default/data/ui/views/configuration.xml",
+        "Splunk_TA_box/default/data/ui/views/inputs.xml",
+        "Splunk_TA_box/default/data/ui/views/splunk_ta_box_redirect.xml"
+      ],
+      "input_stanza_types": [
+        "box_file_ingestion_service",
+        "box_live_monitoring_service",
+        "box_service"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2680",
+      "label": "Splunk Add-on for F5 BIG-IP",
+      "app_name": "Splunk_TA_f5-bigip",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2680",
+      "listing_version": "7.0.1",
+      "reviewed_pin": "7.0.0",
+      "sha256": "58e944757d21d29376c8bd5d5173c54d21f40faa7a5a3c26a2609af5badc99d9",
+      "publisher_sha256": "58e944757d21d29376c8bd5d5173c54d21f40faa7a5a3c26a2609af5badc99d9",
+      "archive_bytes": 2061141,
+      "roots": [
+        {
+          "root": "Splunk_TA_f5-bigip",
+          "app_conf_version": "7.0.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "7.0.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_f5-bigip/README/inputs.conf.spec",
+        "Splunk_TA_f5-bigip/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_f5-bigip/default/data/ui/views/configuration.xml",
+        "Splunk_TA_f5-bigip/default/data/ui/views/f5bigip_dasboard.xml",
+        "Splunk_TA_f5-bigip/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "f5_task",
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2686",
+      "label": "Splunk DB Connect",
+      "app_name": "splunk_app_db_connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2686",
+      "listing_version": "4.4.0",
+      "reviewed_pin": "4.3.0",
+      "sha256": "ef9d0eab329c29439cf2d9d28f854635b766cc1573329152a7d1804a6d1f50b6",
+      "publisher_sha256": "ef9d0eab329c29439cf2d9d28f854635b766cc1573329152a7d1804a6d1f50b6",
+      "archive_bytes": 135882477,
+      "roots": [
+        {
+          "root": "splunk_app_db_connect",
+          "app_conf_version": "4.4.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "splunk_app_db_connect/README/inputs.conf.spec",
+        "splunk_app_db_connect/default/inputs.conf"
+      ],
+      "view_files": [
+        "splunk_app_db_connect/default/data/ui/views/configuration.xml",
+        "splunk_app_db_connect/default/data/ui/views/data_lab.xml",
+        "splunk_app_db_connect/default/data/ui/views/db_health.xml",
+        "splunk_app_db_connect/default/data/ui/views/ftr.xml",
+        "splunk_app_db_connect/default/data/ui/views/input_health.xml",
+        "splunk_app_db_connect/default/data/ui/views/input_performance.xml"
+      ],
+      "input_stanza_types": [
+        "dbx_db_input",
+        "dbx_db_output",
+        "dbxquery",
+        "server"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "dbx_db_input",
+        "dbx_db_output"
+      ]
+    },
+    {
+      "splunkbase_id": "2729",
+      "label": "Splunk Add-on for Microsoft System Center Operations Manager",
+      "app_name": "Splunk_TA_microsoft-scom",
+      "skill": "splunk-microsoft-scom-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2729",
+      "listing_version": "4.5.2",
+      "reviewed_pin": "4.5.1",
+      "sha256": "138b718e0e1299dc749a810ae7df9195e8309a1121d996963223f5eb3b82b58e",
+      "publisher_sha256": "138b718e0e1299dc749a810ae7df9195e8309a1121d996963223f5eb3b82b58e",
+      "archive_bytes": 10018841,
+      "roots": [
+        {
+          "root": "Splunk_TA_microsoft-scom",
+          "app_conf_version": "4.5.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "4.5.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_microsoft-scom/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_microsoft-scom/default/data/ui/views/configuration.xml",
+        "Splunk_TA_microsoft-scom/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "powershell"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2731",
+      "label": "Splunk Add-on for Cisco UCS",
+      "app_name": "Splunk_TA_cisco-ucs",
+      "skill": "cisco-ucs-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2731",
+      "listing_version": "5.0.0",
+      "reviewed_pin": "5.0.0",
+      "sha256": "dbda2c808b0cd56881e34b43c07ccfb0d6de4ec8623e9ffc6d6356efae181570",
+      "publisher_sha256": "dbda2c808b0cd56881e34b43c07ccfb0d6de4ec8623e9ffc6d6356efae181570",
+      "archive_bytes": 5164878,
+      "roots": [
+        {
+          "root": "Splunk_TA_cisco-ucs",
+          "app_conf_version": "5.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_cisco-ucs/README/inputs.conf.spec",
+        "Splunk_TA_cisco-ucs/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_cisco-ucs/default/data/ui/views/configuration.xml",
+        "Splunk_TA_cisco-ucs/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_cisco-ucs/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_ucs_task",
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2758",
+      "label": "Splunk Add-on for Symantec Blue Coat ProxySG",
+      "app_name": "Splunk_TA_bluecoat-proxysg",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2758",
+      "listing_version": "3.9.0",
+      "reviewed_pin": "3.9.0",
+      "sha256": "d813322ae328b30c9cdb1994c645e3905b4dd5068ad56bb1f184d862df21cb12",
+      "publisher_sha256": "d813322ae328b30c9cdb1994c645e3905b4dd5068ad56bb1f184d862df21cb12",
+      "archive_bytes": 40958,
+      "roots": [
+        {
+          "root": "Splunk_TA_bluecoat-proxysg",
+          "app_conf_version": "3.9.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.9.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_bluecoat-proxysg/default/data/ui/views/bluecoat_proxysg_monitoring_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2770",
+      "label": "Splunk Add-on for Citrix NetScaler",
+      "app_name": "Splunk_TA_citrix-netscaler",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2770",
+      "listing_version": "8.2.5",
+      "reviewed_pin": "8.2.5",
+      "sha256": "48c971024a7d421d913f9c56c5cf4b369d2a9188854f03b3e1f7ce2c80cad917",
+      "publisher_sha256": "48c971024a7d421d913f9c56c5cf4b369d2a9188854f03b3e1f7ce2c80cad917",
+      "archive_bytes": 10312862,
+      "roots": [
+        {
+          "root": "Splunk_TA_citrix-netscaler",
+          "app_conf_version": "8.2.5",
+          "app_conf": "default/app.conf",
+          "VERSION": "8.2.5",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_citrix-netscaler/README/inputs.conf.spec",
+        "Splunk_TA_citrix-netscaler/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_citrix-netscaler/default/data/ui/views/configuration.xml",
+        "Splunk_TA_citrix-netscaler/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "citrix_netscaler"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2772",
+      "label": "Splunk Add-on for Symantec Endpoint Protection",
+      "app_name": "Splunk_TA_symantec-ep",
+      "skill": "splunk-security-appliance-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2772",
+      "listing_version": "4.1.0",
+      "reviewed_pin": "4.0.1",
+      "sha256": "7415d6e5a36103ae79be33d5b1d50b3e64d5b9a15954e60477c172e621bab527",
+      "publisher_sha256": "7415d6e5a36103ae79be33d5b1d50b3e64d5b9a15954e60477c172e621bab527",
+      "archive_bytes": 59718,
+      "roots": [
+        {
+          "root": "Splunk_TA_symantec-ep",
+          "app_conf_version": "4.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "4.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_symantec-ep/default/data/ui/views/symantec_ep_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2790",
+      "label": "Splunk Add-on for Carbon Black",
+      "app_name": "Splunk_TA_bit9-carbonblack",
+      "skill": "splunk-security-appliance-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2790",
+      "listing_version": "3.0.1",
+      "reviewed_pin": "3.0.0",
+      "sha256": "a55119a8f838534c01ed758f1fd62a16378808d4501d64fad41add921f4100f7",
+      "publisher_sha256": "a55119a8f838534c01ed758f1fd62a16378808d4501d64fad41add921f4100f7",
+      "archive_bytes": 47038,
+      "roots": [
+        {
+          "root": "Splunk_TA_bit9-carbonblack",
+          "app_conf_version": "3.0.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.0.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "Splunk_TA_bit9-carbonblack/default/data/ui/views/carbon_black_dashboard.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2848",
+      "label": "Splunk Add-on for MySQL",
+      "app_name": "Splunk_TA_mysql",
+      "skill": "splunk-database-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2848",
+      "listing_version": "3.2.0",
+      "reviewed_pin": "3.2.0",
+      "sha256": "35fb5c496eeb2b847b35ddaedbd40a9c2ba8e180dbee28fcde61fe091168d4c9",
+      "publisher_sha256": "35fb5c496eeb2b847b35ddaedbd40a9c2ba8e180dbee28fcde61fe091168d4c9",
+      "archive_bytes": 104666,
+      "roots": [
+        {
+          "root": "Splunk_TA_mysql",
+          "app_conf_version": "3.2.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.2.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2881",
+      "label": "Python for Scientific Computing (for Mac Intel)",
+      "app_name": "Splunk_SA_Scientific_Python_darwin_x86_64",
+      "skill": "splunk-ai-ml-toolkit-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2881",
+      "listing_version": "4.3.6",
+      "reviewed_pin": "4.3.4",
+      "sha256": "ec92add36d44031b8b2e8f54d9043ac64f6316dd3734da30259af8220282812d",
+      "publisher_sha256": "ec92add36d44031b8b2e8f54d9043ac64f6316dd3734da30259af8220282812d",
+      "archive_bytes": 356156359,
+      "roots": [
+        {
+          "root": "Splunk_SA_Scientific_Python_darwin_x86_64",
+          "app_conf_version": "4.3.6",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_SA_Scientific_Python_darwin_x86_64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2882",
+      "label": "Python for Scientific Computing (for Linux 64-bit)",
+      "app_name": "Splunk_SA_Scientific_Python_linux_x86_64",
+      "skill": "splunk-ai-ml-toolkit-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2882",
+      "listing_version": "4.3.6",
+      "reviewed_pin": "4.3.4",
+      "sha256": "06b9ee3987dbc0154b71be0622d85d5b86b239090aae86c2c5835f8f2ccca4c6",
+      "publisher_sha256": "06b9ee3987dbc0154b71be0622d85d5b86b239090aae86c2c5835f8f2ccca4c6",
+      "archive_bytes": 472156130,
+      "roots": [
+        {
+          "root": "Splunk_SA_Scientific_Python_linux_x86_64",
+          "app_conf_version": "4.3.6",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_SA_Scientific_Python_linux_x86_64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2883",
+      "label": "Python for Scientific Computing (for Windows 64-bit)",
+      "app_name": "Splunk_SA_Scientific_Python_windows_x86_64",
+      "skill": "splunk-ai-ml-toolkit-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2883",
+      "listing_version": "4.3.6",
+      "reviewed_pin": "4.3.4",
+      "sha256": "9c36efdd0e9571b7447b764a9c4b798098c7917012df2dbd08775b5133246042",
+      "publisher_sha256": "9c36efdd0e9571b7447b764a9c4b798098c7917012df2dbd08775b5133246042",
+      "archive_bytes": 416258983,
+      "roots": [
+        {
+          "root": "Splunk_SA_Scientific_Python_windows_x86_64",
+          "app_conf_version": "4.3.6",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_SA_Scientific_Python_windows_x86_64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2884",
+      "label": "Python for Scientific Computing (for Linux 32-bit)",
+      "app_name": "Splunk_SA_Scientific_Python_linux_x86",
+      "skill": "splunk-ai-ml-toolkit-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2884",
+      "listing_version": "1.3",
+      "reviewed_pin": "1.3",
+      "sha256": "3b3f9efdf12d4556b5460ca9eef66e15329e6a1c3a959f53dc918afb576ed475",
+      "publisher_sha256": "3b3f9efdf12d4556b5460ca9eef66e15329e6a1c3a959f53dc918afb576ed475",
+      "archive_bytes": 73136135,
+      "roots": [
+        {
+          "root": "Splunk_SA_Scientific_Python_linux_x86",
+          "app_conf_version": "1.3",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2891",
+      "label": "Splunk Add-on for CyberArk",
+      "app_name": "Splunk_TA_cyberark",
+      "skill": "splunk-cyberark-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2891",
+      "listing_version": "2.0.0",
+      "reviewed_pin": "1.2.0",
+      "sha256": "85e0d4ad06698bb15af3b71592b5afde5675df0358ead9042df0d7982d2718a8",
+      "publisher_sha256": "85e0d4ad06698bb15af3b71592b5afde5675df0358ead9042df0d7982d2718a8",
+      "archive_bytes": 47830,
+      "roots": [
+        {
+          "root": "Splunk_TA_cyberark",
+          "app_conf_version": "2.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2911",
+      "label": "Splunk Add-on for Tomcat",
+      "app_name": "Splunk_TA_tomcat",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2911",
+      "listing_version": "4.0.4",
+      "reviewed_pin": "4.0.4",
+      "sha256": "1a9ab1fb712698a6567fd7e18775d96169d86bd813f313921a184759fedc8345",
+      "publisher_sha256": "1a9ab1fb712698a6567fd7e18775d96169d86bd813f313921a184759fedc8345",
+      "archive_bytes": 15569156,
+      "roots": [
+        {
+          "root": "Splunk_TA_tomcat",
+          "app_conf_version": "4.0.4",
+          "app_conf": "default/app.conf",
+          "VERSION": "4.0.4",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_tomcat/README/inputs.conf.spec",
+        "Splunk_TA_tomcat/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_tomcat/default/data/ui/views/configuration.xml",
+        "Splunk_TA_tomcat/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "tomcat"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2934",
+      "label": "Splunk Add-on for Infoblox",
+      "app_name": "Splunk_TA_infoblox",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2934",
+      "listing_version": "2.2.1",
+      "reviewed_pin": "2.2.0",
+      "sha256": "cef4c3e3001bde1045c50616fbd289f1f11a7ca35045384e3dcc7ca5daf907dd",
+      "publisher_sha256": "cef4c3e3001bde1045c50616fbd289f1f11a7ca35045384e3dcc7ca5daf907dd",
+      "archive_bytes": 43332,
+      "roots": [
+        {
+          "root": "Splunk_TA_infoblox",
+          "app_conf_version": "2.2.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.2.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2958",
+      "label": "Splunk Add-on for RSA SecurID",
+      "app_name": "Splunk_TA_rsa-securid",
+      "skill": "splunk-rsa-securid-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2958",
+      "listing_version": "1.5.0",
+      "reviewed_pin": "1.5.0",
+      "sha256": "c426dde4797c7a6563fbbf1c14fd4aed467f6b47ae3e9f817330cd2d6bb8c006",
+      "publisher_sha256": "c426dde4797c7a6563fbbf1c14fd4aed467f6b47ae3e9f817330cd2d6bb8c006",
+      "archive_bytes": 889660,
+      "roots": [
+        {
+          "root": "Splunk_TA_rsa-securid",
+          "app_conf_version": "1.5.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.5.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2965",
+      "label": "Splunk Add-on for Squid Proxy",
+      "app_name": "Splunk_TA_squid",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2965",
+      "listing_version": "2.1.0",
+      "reviewed_pin": "2.1.0",
+      "sha256": "f9588b6d427616370628f29c481538c4e7b48d3686dd2db2e013605cd2018030",
+      "publisher_sha256": "f9588b6d427616370628f29c481538c4e7b48d3686dd2db2e013605cd2018030",
+      "archive_bytes": 37500,
+      "roots": [
+        {
+          "root": "Splunk_TA_squid",
+          "app_conf_version": "2.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "2966",
+      "label": "Splunk Add-on for Forcepoint Web Security",
+      "app_name": "Splunk_TA_websense-cg",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/2966",
+      "listing_version": "1.1.0",
+      "reviewed_pin": "1.1.0",
+      "sha256": "215d7eb135746d0b6e0f9892c0c12f500026318ddbb6e8c1312e3b0b3a5eff70",
+      "publisher_sha256": "215d7eb135746d0b6e0f9892c0c12f500026318ddbb6e8c1312e3b0b3a5eff70",
+      "archive_bytes": 54331,
+      "roots": [
+        {
+          "root": "Splunk_TA_websense-cg",
+          "app_conf_version": "1.1.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3088",
+      "label": "Splunk Add-on for Google Cloud Platform",
+      "app_name": "Splunk_TA_google-cloudplatform",
+      "skill": "splunk-observability-gcp-integration",
+      "listing_url": "https://splunkbase.splunk.com/app/3088",
+      "listing_version": "5.2.0",
+      "reviewed_pin": "5.1.1",
+      "sha256": "9950029e45f44c7bcfcbc479ad702a8e55efd897a4ab7b2342f59e77de880223",
+      "publisher_sha256": "9950029e45f44c7bcfcbc479ad702a8e55efd897a4ab7b2342f59e77de880223",
+      "archive_bytes": 81251296,
+      "roots": [
+        {
+          "root": "Splunk_TA_google-cloudplatform",
+          "app_conf_version": "5.2.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.2.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_google-cloudplatform/README/inputs.conf.spec",
+        "Splunk_TA_google-cloudplatform/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_google-cloudplatform/default/data/ui/views/configuration.xml",
+        "Splunk_TA_google-cloudplatform/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "google_cloud_billing",
+        "google_cloud_bucket_metadata",
+        "google_cloud_monitor",
+        "google_cloud_pubsub",
+        "google_cloud_pubsub_based_bucket",
+        "google_cloud_pubsub_lite",
+        "google_cloud_resource_metadata",
+        "google_cloud_resource_metadata_cloud_storage",
+        "google_cloud_resource_metadata_kubernetes",
+        "google_cloud_resource_metadata_vpc_access",
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "google_cloud_billing",
+        "google_cloud_bucket_metadata",
+        "google_cloud_monitor",
+        "google_cloud_pubsub",
+        "google_cloud_pubsub_based_bucket",
+        "google_cloud_pubsub_lite",
+        "google_cloud_resource_metadata",
+        "google_cloud_resource_metadata_cloud_storage",
+        "google_cloud_resource_metadata_kubernetes",
+        "google_cloud_resource_metadata_vpc_access"
+      ]
+    },
+    {
+      "splunkbase_id": "3110",
+      "label": "Splunk Add-on for Microsoft Cloud Services",
+      "app_name": "Splunk_TA_microsoft-cloudservices",
+      "skill": "splunk-observability-azure-integration",
+      "listing_url": "https://splunkbase.splunk.com/app/3110",
+      "listing_version": "6.3.5",
+      "reviewed_pin": "6.3.1",
+      "sha256": "00ee049b9e2c176602c0ce7a8b8b3172c9e371384491bb9525bb4cd6dbdec79f",
+      "publisher_sha256": "00ee049b9e2c176602c0ce7a8b8b3172c9e371384491bb9525bb4cd6dbdec79f",
+      "archive_bytes": 47515803,
+      "roots": [
+        {
+          "root": "Splunk_TA_microsoft-cloudservices",
+          "app_conf_version": "6.3.5",
+          "app_conf": "default/app.conf",
+          "VERSION": "6.3.5",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_microsoft-cloudservices/README/inputs.conf.spec",
+        "Splunk_TA_microsoft-cloudservices/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/configuration.xml",
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/error_details.xml",
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/health_overview.xml",
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/inputs.xml",
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/resource_utilization.xml",
+        "Splunk_TA_microsoft-cloudservices/default/data/ui/views/warning_details.xml"
+      ],
+      "input_stanza_types": [
+        "mscs_azure_audit",
+        "mscs_azure_consumption",
+        "mscs_azure_event_hub",
+        "mscs_azure_kql",
+        "mscs_azure_metrics",
+        "mscs_azure_resource",
+        "mscs_storage_blob",
+        "mscs_storage_table"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "mscs_azure_audit",
+        "mscs_azure_consumption",
+        "mscs_azure_event_hub",
+        "mscs_azure_kql",
+        "mscs_azure_metrics",
+        "mscs_azure_resource",
+        "mscs_storage_blob",
+        "mscs_storage_table"
+      ]
+    },
+    {
+      "splunkbase_id": "3135",
+      "label": "Splunk Add-on for HAProxy",
+      "app_name": "Splunk_TA_haproxy",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3135",
+      "listing_version": "2.0.0",
+      "reviewed_pin": "2.0.0",
+      "sha256": "108d3b140af3ef649e4fc6bf9bde714e2e64ea8162de0738cf98716b4ffd83be",
+      "publisher_sha256": "108d3b140af3ef649e4fc6bf9bde714e2e64ea8162de0738cf98716b4ffd83be",
+      "archive_bytes": 40585,
+      "roots": [
+        {
+          "root": "Splunk_TA_haproxy",
+          "app_conf_version": "2.0.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3172",
+      "label": "SSL Certificate Checker",
+      "app_name": "ssl_certificate_checker",
+      "skill": "splunk-platform-pki-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3172",
+      "listing_version": "4.3.0",
+      "reviewed_pin": "4.2.0",
+      "sha256": "759cc1e91f198dc3c96284d08e18b5a3ca4145a3b29caa36472a83b7da7209c3",
+      "publisher_sha256": "759cc1e91f198dc3c96284d08e18b5a3ca4145a3b29caa36472a83b7da7209c3",
+      "archive_bytes": 5017,
+      "roots": [
+        {
+          "root": "ssl_checker",
+          "app_conf_version": "4.3.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "ssl_checker/default/inputs.conf"
+      ],
+      "view_files": [
+        "ssl_checker/default/data/ui/views/certificate_expiration_overview.xml"
+      ],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3185",
+      "label": "Splunk Add-on for Microsoft IIS",
+      "app_name": "Splunk_TA_microsoft-iis",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3185",
+      "listing_version": "2.0.0",
+      "reviewed_pin": "2.0.0",
+      "sha256": "dba33fc04f52faaacc876831b95d9773da888d0a8c848524319292215a18b1f9",
+      "publisher_sha256": "dba33fc04f52faaacc876831b95d9773da888d0a8c848524319292215a18b1f9",
+      "archive_bytes": 41199,
+      "roots": [
+        {
+          "root": "Splunk_TA_microsoft-iis",
+          "app_conf_version": "2.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_microsoft-iis/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_microsoft-iis/default/data/ui/views/microsoft_iis_dashboard.xml"
+      ],
+      "input_stanza_types": [
+        "powershell"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3186",
+      "label": "Splunk Add-on for Apache Web Server",
+      "app_name": "Splunk_TA_apache",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3186",
+      "listing_version": "3.0.0",
+      "reviewed_pin": "3.0.0",
+      "sha256": "cd9b7b0f4aaddcae1a777055e6e9174fb27f651868df1e3a2039360239146852",
+      "publisher_sha256": "cd9b7b0f4aaddcae1a777055e6e9174fb27f651868df1e3a2039360239146852",
+      "archive_bytes": 224485,
+      "roots": [
+        {
+          "root": "Splunk_TA_apache",
+          "app_conf_version": "3.0.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.0.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3215",
+      "label": "Splunk Add-on for VMware",
+      "app_name": "Splunk_TA_vmware",
+      "skill": "splunk-vmware-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3215",
+      "listing_version": "4.2.2",
+      "reviewed_pin": "4.2.1",
+      "sha256": "803f0ae94364ef942f21856a59e76c85ef1ff6ad10cbbd244261fb7e3e355470",
+      "publisher_sha256": "803f0ae94364ef942f21856a59e76c85ef1ff6ad10cbbd244261fb7e3e355470",
+      "archive_bytes": 2440190,
+      "roots": [
+        {
+          "root": "SA-Hydra",
+          "app_conf_version": "4.3.0",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "Splunk_TA_vmware",
+          "app_conf_version": "4.2.2",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "SA-Hydra/default/inputs.conf",
+        "Splunk_TA_vmware/README/inputs.conf.spec",
+        "Splunk_TA_vmware/default/inputs.conf"
+      ],
+      "view_files": [
+        "SA-Hydra/default/data/ui/views/hydra_framework_status.xml",
+        "SA-Hydra/default/data/ui/views/hydra_scheduler_status.xml",
+        "Splunk_TA_vmware/default/data/ui/views/collection_config.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "ta_vmware_collection_scheduler",
+        "ta_vmware_collection_worker"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "ta_vmware_collection_scheduler",
+        "ta_vmware_collection_worker"
+      ]
+    },
+    {
+      "splunkbase_id": "3225",
+      "label": "Splunk Add-on for Microsoft Exchange",
+      "app_name": "TA-Exchange-ClientAccess",
+      "skill": "splunk-microsoft-exchange-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3225",
+      "listing_version": "4.1.1",
+      "reviewed_pin": "4.1.1",
+      "sha256": "01c287b78746dc2a335b2012f2387b02393d00ef0b00af45925664d53dc363bb",
+      "publisher_sha256": "01c287b78746dc2a335b2012f2387b02393d00ef0b00af45925664d53dc363bb",
+      "archive_bytes": 870845,
+      "roots": [
+        {
+          "root": "TA-Exchange-ClientAccess",
+          "app_conf_version": "4.1.1",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "TA-Exchange-Mailbox",
+          "app_conf_version": "4.1.1",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "TA-SMTP-Reputation",
+          "app_conf_version": "4.1.1",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "TA-Windows-Exchange-IIS",
+          "app_conf_version": "4.1.1",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "TA-Exchange-ClientAccess/default/inputs.conf",
+        "TA-Exchange-Mailbox/default/inputs.conf",
+        "TA-SMTP-Reputation/default/inputs.conf",
+        "TA-Windows-Exchange-IIS/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "monitor",
+        "perfmon",
+        "script",
+        "WinEventLog",
+        "WinHostMon"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "WinHostMon"
+      ]
+    },
+    {
+      "splunkbase_id": "3258",
+      "label": "Splunk Add-on for NGINX",
+      "app_name": "Splunk_TA_nginx",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3258",
+      "listing_version": "3.3.2",
+      "reviewed_pin": "3.3.2",
+      "sha256": "b52abbab26b3feabf38b6681d11eacc9809a384ec8702a7c18bf216705899101",
+      "publisher_sha256": "b52abbab26b3feabf38b6681d11eacc9809a384ec8702a7c18bf216705899101",
+      "archive_bytes": 9758849,
+      "roots": [
+        {
+          "root": "Splunk_TA_nginx",
+          "app_conf_version": "3.3.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.3.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_nginx/README/inputs.conf.spec",
+        "Splunk_TA_nginx/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_nginx/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "nginx_status"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3412",
+      "label": "Splunk Add-on for Linux",
+      "app_name": "Splunk_TA_Linux",
+      "skill": "splunk-supported-addons-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3412",
+      "listing_version": "2.1.1",
+      "reviewed_pin": "2.1.1",
+      "sha256": "5175ebbfcc33e10229501d5018fda51f3921ce4b6cd791209bf80ff352e63d5d",
+      "publisher_sha256": "5175ebbfcc33e10229501d5018fda51f3921ce4b6cd791209bf80ff352e63d5d",
+      "archive_bytes": 100214,
+      "roots": [
+        {
+          "root": "Splunk_TA_linux",
+          "app_conf_version": "2.1.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.1.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3418",
+      "label": "Splunk Add-on for NetApp Data ONTAP",
+      "app_name": "Splunk_TA_ontap",
+      "skill": "splunk-netapp-ontap-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3418",
+      "listing_version": "3.2.1",
+      "reviewed_pin": "3.2.1",
+      "sha256": "684dc6d54f1b08e152aade1e02286024505bacf241e0dd6801814d24b2731a9d",
+      "publisher_sha256": "684dc6d54f1b08e152aade1e02286024505bacf241e0dd6801814d24b2731a9d",
+      "archive_bytes": 2563261,
+      "roots": [
+        {
+          "root": "SA-Hydra",
+          "app_conf_version": "4.3.1",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "Splunk_TA_ontap",
+          "app_conf_version": "3.2.1",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "SA-Hydra/default/inputs.conf",
+        "Splunk_TA_ontap/README/inputs.conf.spec",
+        "Splunk_TA_ontap/default/inputs.conf"
+      ],
+      "view_files": [
+        "SA-Hydra/default/data/ui/views/hydra_framework_status.xml",
+        "SA-Hydra/default/data/ui/views/hydra_scheduler_status.xml",
+        "Splunk_TA_ontap/default/data/ui/views/ta_ontap_collection_config.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "ta_ontap_collection_scheduler",
+        "ta_ontap_collection_worker"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3449",
+      "label": "Splunk ES Content Update",
+      "app_name": "DA-ESS-ContentUpdate",
+      "skill": "splunk-security-content-update-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3449",
+      "listing_version": "6.13.0",
+      "reviewed_pin": "6.4.0",
+      "sha256": "4d73e8aff2a4ffe9a2f94dd23ee76da19de36b72736bd1bad2a57223b80c4b93",
+      "publisher_sha256": "4d73e8aff2a4ffe9a2f94dd23ee76da19de36b72736bd1bad2a57223b80c4b93",
+      "archive_bytes": 3074161,
+      "roots": [
+        {
+          "root": "DA-ESS-ContentUpdate",
+          "app_conf_version": "6.13.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu__applocker.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu__cisco_ai_defense_threat_operations.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu__es_content_update_deprecation_assistant.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu__nist_ai_rmf_control_coverage.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu__rmm_software_tracking.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/escu_summary.xml",
+        "DA-ESS-ContentUpdate/default/data/ui/views/feedback.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3471",
+      "label": "Cisco Splunk Add-on for AppDynamics",
+      "app_name": "Splunk_TA_AppDynamics",
+      "skill": "cisco-appdynamics-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3471",
+      "listing_version": "3.3.1",
+      "reviewed_pin": "3.3.0",
+      "sha256": "ee25d3d086a539fc4b95e41e9b1c0d494c85d2ec826952fac3ba1c8106787e4b",
+      "publisher_sha256": "ee25d3d086a539fc4b95e41e9b1c0d494c85d2ec826952fac3ba1c8106787e4b",
+      "archive_bytes": 6564511,
+      "roots": [
+        {
+          "root": "Splunk_TA_AppDynamics",
+          "app_conf_version": "3.3.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.3.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_AppDynamics/README/inputs.conf.spec",
+        "Splunk_TA_AppDynamics/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_AppDynamics/default/data/ui/views/audit_log.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/configuration.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/events.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/home.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/ingestion_statistics.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/inputs.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/license_usage.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/status.xml",
+        "Splunk_TA_AppDynamics/default/data/ui/views/troubleshooting.xml"
+      ],
+      "input_stanza_types": [
+        "appdynamics_analytics_api",
+        "appdynamics_application_snapshots",
+        "appdynamics_audit",
+        "appdynamics_custom_metrics",
+        "appdynamics_database_metrics",
+        "appdynamics_events_policy",
+        "appdynamics_hardware_metrics",
+        "appdynamics_licenses",
+        "appdynamics_security",
+        "appdynamics_status",
+        "appdynamics_topology"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "3549",
+      "label": "Splunk Add-on for Salesforce",
+      "app_name": "Splunk_TA_salesforce",
+      "skill": "splunk-salesforce-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/3549",
+      "listing_version": "7.0.2",
+      "reviewed_pin": "7.0.0",
+      "sha256": "06c924a97ced19782f885e814759cf7cfb64bfbd7d4055e34a8c2e04dba176d8",
+      "publisher_sha256": "06c924a97ced19782f885e814759cf7cfb64bfbd7d4055e34a8c2e04dba176d8",
+      "archive_bytes": 49178802,
+      "roots": [
+        {
+          "root": "Splunk_TA_salesforce",
+          "app_conf_version": "7.0.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "7.0.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_salesforce/README/inputs.conf.spec",
+        "Splunk_TA_salesforce/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_salesforce/default/data/ui/views/configuration.xml",
+        "Splunk_TA_salesforce/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_salesforce/default/data/ui/views/inputs.xml",
+        "Splunk_TA_salesforce/default/data/ui/views/splunk_ta_salesforce_redirect.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "sfdc_event_log",
+        "sfdc_object"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "4055",
+      "label": "Splunk Add-on for Microsoft Office 365",
+      "app_name": "splunk_ta_o365",
+      "skill": "splunk-microsoft-cloud-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/4055",
+      "listing_version": "6.1.2",
+      "reviewed_pin": "6.1.0",
+      "sha256": "ba5bdeaf58caff85ba2b2089a73243086f53aa8b3abf224e01601f70acf4212e",
+      "publisher_sha256": "ba5bdeaf58caff85ba2b2089a73243086f53aa8b3abf224e01601f70acf4212e",
+      "archive_bytes": 46345973,
+      "roots": [
+        {
+          "root": "splunk_ta_o365",
+          "app_conf_version": "6.1.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "6.1.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "splunk_ta_o365/README/inputs.conf.spec",
+        "splunk_ta_o365/default/inputs.conf"
+      ],
+      "view_files": [
+        "splunk_ta_o365/default/data/ui/views/configuration.xml",
+        "splunk_ta_o365/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "splunk_ta_o365_cloud_app_security",
+        "splunk_ta_o365_graph_api",
+        "splunk_ta_o365_management_activity",
+        "splunk_ta_o365_message_trace",
+        "splunk_ta_o365_microsoft_entra_id_metadata",
+        "splunk_ta_o365_service_message",
+        "splunk_ta_o365_service_status"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "4603",
+      "label": "Splunk Health Assistant Add-on",
+      "app_name": "splunk_health_assistant_addon",
+      "skill": "splunk-platform-pki-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/4603",
+      "listing_version": "2026.11.2",
+      "reviewed_pin": "2026.5.23",
+      "sha256": "f07ec09ae9c61687fb2eaa05207de31dfee8eb57af9cf4ee42070be5d5e02264",
+      "publisher_sha256": "f07ec09ae9c61687fb2eaa05207de31dfee8eb57af9cf4ee42070be5d5e02264",
+      "archive_bytes": 16369,
+      "roots": [
+        {
+          "root": "splunk_health_assistant_addon",
+          "app_conf_version": "2026.11.2",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "4886",
+      "label": "Splunk Add-on for On-Call (VictorOps)",
+      "app_name": "TA-splunk-add-on-for-victorops",
+      "skill": "splunk-oncall-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/4886",
+      "listing_version": "2.1.0",
+      "reviewed_pin": "2.1.0",
+      "sha256": "93d932b27909e16eb7c2a8f0558047ea924a738ec215d047e4bff0691fcbbaf5",
+      "publisher_sha256": "93d932b27909e16eb7c2a8f0558047ea924a738ec215d047e4bff0691fcbbaf5",
+      "archive_bytes": 6297194,
+      "roots": [
+        {
+          "root": "TA-splunk-add-on-for-victorops",
+          "app_conf_version": "2.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "TA-splunk-add-on-for-victorops/README/inputs.conf.spec",
+        "TA-splunk-add-on-for-victorops/default/inputs.conf"
+      ],
+      "view_files": [
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/configuration.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/inputs.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_incidents.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_incidents_analysis.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_noc.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_oncall.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_proxy.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_sla.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_sla_config.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_team_oncall_calendar.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_teams.xml",
+        "TA-splunk-add-on-for-victorops/default/data/ui/views/vo_user_oncall_calendar.xml"
+      ],
+      "input_stanza_types": [
+        "victorops_incidents",
+        "victorops_oncall",
+        "victorops_teams",
+        "victorops_user"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5089",
+      "label": "Splunk Add-on for VMware Metrics",
+      "app_name": "Splunk_TA_vmware_inframon",
+      "skill": "splunk-vmware-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5089",
+      "listing_version": "5.0.2",
+      "reviewed_pin": "5.0.1",
+      "sha256": "70113f7d16be0d133eac59ebd2481bd1bfaf8e84018857d7406fcf7431eebff6",
+      "publisher_sha256": "70113f7d16be0d133eac59ebd2481bd1bfaf8e84018857d7406fcf7431eebff6",
+      "archive_bytes": 2791175,
+      "roots": [
+        {
+          "root": "SA-Hydra-inframon",
+          "app_conf_version": "5.0.1",
+          "app_conf": "default/app.conf"
+        },
+        {
+          "root": "Splunk_TA_vmware_inframon",
+          "app_conf_version": "5.0.2",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "SA-Hydra-inframon/default/inputs.conf",
+        "Splunk_TA_vmware_inframon/README/inputs.conf.spec",
+        "Splunk_TA_vmware_inframon/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_vmware_inframon/default/data/ui/views/collection_config_inframon.xml"
+      ],
+      "input_stanza_types": [
+        "script",
+        "ta_vmware_collection_scheduler_inframon",
+        "ta_vmware_collection_worker_inframon"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "ta_vmware_collection_scheduler_inframon",
+        "ta_vmware_collection_worker_inframon"
+      ]
+    },
+    {
+      "splunkbase_id": "5160",
+      "label": "Splunk Add-on for CyberArk EPM",
+      "app_name": "Splunk_TA_cyberark_epm",
+      "skill": "splunk-cyberark-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5160",
+      "listing_version": "5.0.1",
+      "reviewed_pin": "5.0.0",
+      "sha256": "a88c8e3d4c1f1364aa8b51ce6c21f74772a7d3866598945fa2311561e19a8540",
+      "publisher_sha256": "a88c8e3d4c1f1364aa8b51ce6c21f74772a7d3866598945fa2311561e19a8540",
+      "archive_bytes": 5170358,
+      "roots": [
+        {
+          "root": "Splunk_TA_cyberark_epm",
+          "app_conf_version": "5.0.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_cyberark_epm/README/inputs.conf.spec",
+        "Splunk_TA_cyberark_epm/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_cyberark_epm/default/data/ui/views/configuration.xml",
+        "Splunk_TA_cyberark_epm/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_cyberark_epm/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "account_admin_audit_logs",
+        "admin_audit_logs",
+        "inbox_events",
+        "policies_and_computers",
+        "policy_audit_events"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5210",
+      "label": "Splunk Add-on for RSA SecurID CAS",
+      "app_name": "Splunk_TA_rsa_securid_cas",
+      "skill": "splunk-rsa-securid-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5210",
+      "listing_version": "1.2.3",
+      "reviewed_pin": "1.2.3",
+      "sha256": "51161ea846cbe0f14b3a86cf4ebdc5da91b730f1992583d03d3b2bfe295747f0",
+      "publisher_sha256": "51161ea846cbe0f14b3a86cf4ebdc5da91b730f1992583d03d3b2bfe295747f0",
+      "archive_bytes": 24842236,
+      "roots": [
+        {
+          "root": "Splunk_TA_rsa_securid_cas",
+          "app_conf_version": "1.2.3",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.2.3",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_rsa_securid_cas/README/inputs.conf.spec",
+        "Splunk_TA_rsa_securid_cas/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_rsa_securid_cas/default/data/ui/views/configuration.xml",
+        "Splunk_TA_rsa_securid_cas/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "cloud_administration_api"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5234",
+      "label": "Splunk Add-on for Stream Wire Data",
+      "app_name": "Splunk_TA_stream_wire_data",
+      "skill": "splunk-stream-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5234",
+      "listing_version": "8.1.7",
+      "reviewed_pin": "8.1.6",
+      "sha256": "2734916023b526d49a37977219e2c309cfe60231f4383ebd3a5814abfa904d6e",
+      "publisher_sha256": "2734916023b526d49a37977219e2c309cfe60231f4383ebd3a5814abfa904d6e",
+      "archive_bytes": 30704,
+      "roots": [
+        {
+          "root": "Splunk_TA_stream_wire_data",
+          "app_conf_version": "8.1.7",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5238",
+      "label": "Splunk Add-on for Stream Forwarders",
+      "app_name": "Splunk_TA_stream",
+      "skill": "splunk-stream-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5238",
+      "listing_version": "8.1.8",
+      "reviewed_pin": "8.1.6",
+      "sha256": "9f529b6940786ada64281a481e0c0e74d4a7d1653321dc06a3548602b2b65bba",
+      "publisher_sha256": "9f529b6940786ada64281a481e0c0e74d4a7d1653321dc06a3548602b2b65bba",
+      "archive_bytes": 106673069,
+      "roots": [
+        {
+          "root": "Splunk_TA_stream",
+          "app_conf_version": "8.1.8",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_stream/README/inputs.conf.spec",
+        "Splunk_TA_stream/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "streamfwd"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5247",
+      "label": "Splunk Infrastructure Monitoring Add-on",
+      "app_name": "Splunk_TA_sim",
+      "skill": "splunk-observability-cloud-integration-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5247",
+      "listing_version": "1.3.2",
+      "reviewed_pin": "1.3.1",
+      "sha256": "5132f27416d73896cee9322b74b65be563c4640bfc1e1f203c33755fe5292a5d",
+      "publisher_sha256": "5132f27416d73896cee9322b74b65be563c4640bfc1e1f203c33755fe5292a5d",
+      "archive_bytes": 2926382,
+      "roots": [
+        {
+          "root": "splunk_ta_sim",
+          "app_conf_version": "1.3.2",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "splunk_ta_sim/README/inputs.conf.spec",
+        "splunk_ta_sim/default/inputs.conf"
+      ],
+      "view_files": [
+        "splunk_ta_sim/default/data/ui/views/configuration.xml",
+        "splunk_ta_sim/default/data/ui/views/sim_command_health_check.xml",
+        "splunk_ta_sim/default/data/ui/views/sim_modular_input_health_check.xml",
+        "splunk_ta_sim/default/data/ui/views/welcome.xml"
+      ],
+      "input_stanza_types": [
+        "sim_modular_input"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "sim_modular_input"
+      ]
+    },
+    {
+      "splunkbase_id": "5478",
+      "label": "Splunk Add-on for Check Point Log Exporter",
+      "app_name": "Splunk_TA_checkpoint_log_exporter",
+      "skill": "splunk-syslog-web-proxy-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5478",
+      "listing_version": "1.2.1",
+      "reviewed_pin": "1.2.0",
+      "sha256": "bd04f75387b47cef3703fdde896f044cbec327be3a9ec1ee3c3db1a85f35d1ca",
+      "publisher_sha256": "bd04f75387b47cef3703fdde896f044cbec327be3a9ec1ee3c3db1a85f35d1ca",
+      "archive_bytes": 48247,
+      "roots": [
+        {
+          "root": "Splunk_TA_checkpoint_log_exporter",
+          "app_conf_version": "1.2.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.2.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5556",
+      "label": "Splunk Add-on for Google Workspace",
+      "app_name": "Splunk_TA_Google_Workspace",
+      "skill": "splunk-google-workspace-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5556",
+      "listing_version": "5.1.0",
+      "reviewed_pin": "4.0.0",
+      "sha256": "7858530f1ed7e3aa1b49e4b8e1ddf51401968a2407e5ea099cfceeae02b3eeee",
+      "publisher_sha256": "7858530f1ed7e3aa1b49e4b8e1ddf51401968a2407e5ea099cfceeae02b3eeee",
+      "archive_bytes": 47936017,
+      "roots": [
+        {
+          "root": "Splunk_TA_Google_Workspace",
+          "app_conf_version": "5.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_Google_Workspace/README/inputs.conf.spec",
+        "Splunk_TA_Google_Workspace/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_Google_Workspace/default/data/ui/views/configuration.xml",
+        "Splunk_TA_Google_Workspace/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_Google_Workspace/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "activity_report",
+        "gws_alert_center",
+        "gws_gmail_logs",
+        "gws_gmail_logs_migrated",
+        "gws_usage_report",
+        "gws_user_identity"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5580",
+      "label": "Cisco Meraki Add-on for Splunk",
+      "app_name": "Splunk_TA_cisco_meraki",
+      "skill": "cisco-meraki-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5580",
+      "listing_version": "3.5.10",
+      "reviewed_pin": "3.5.0",
+      "sha256": "851652e2bc6bb730e553bacb5837393317182414adaafd4cdaede4fbc498c5bf",
+      "publisher_sha256": "851652e2bc6bb730e553bacb5837393317182414adaafd4cdaede4fbc498c5bf",
+      "archive_bytes": 30440359,
+      "roots": [
+        {
+          "root": "Splunk_TA_cisco_meraki",
+          "app_conf_version": "3.5.10",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_cisco_meraki/README/inputs.conf.spec",
+        "Splunk_TA_cisco_meraki/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_cisco_meraki/default/data/ui/views/access_points.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/air_marshal.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/api_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/api_request_history.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/appliance_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/appliance_vpn_stats.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/appliance_vpn_statuses.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/assurance_alerts.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/assurance_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/audit.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/camera_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/cameras.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/configuration.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/data_collection_health.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/data_collection_health_v1.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/device_availabilities_change_history.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/device_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/device_uplink_addresses_by_device.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/firmware_upgrades.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/home.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/home_v1.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/inputs.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/licenses_coterm_licenses.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/licenses_subscription_entitlements.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/licenses_subscriptions.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/licensing_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/organization_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/organization_networks.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/organizations.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/organizations_security.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/request_overview.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/request_response_code.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/security_appliances.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/sensor_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/sensor_reading_history.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/splunk_ta_cisco_meraki_redirect.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/summary_appliances_top_by_utilization.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/summary_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/summary_top_clients_by_usage.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/summary_top_devices_by_usage.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/summary_top_switches_by_energy_usage.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/switch_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/switch_port_overview.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/switches.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/user_guide.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/wireless_data.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/wireless_devices_ethernet_statuses.xml",
+        "Splunk_TA_cisco_meraki/default/data/ui/views/wireless_packet_loss_by_device.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_meraki_accesspoints",
+        "cisco_meraki_airmarshal",
+        "cisco_meraki_api_request_history",
+        "cisco_meraki_api_request_overview",
+        "cisco_meraki_api_request_response_code",
+        "cisco_meraki_appliance_vpn_stats",
+        "cisco_meraki_appliance_vpn_statuses",
+        "cisco_meraki_assurance_alerts",
+        "cisco_meraki_audit",
+        "cisco_meraki_cameras",
+        "cisco_meraki_custom_api",
+        "cisco_meraki_device_availabilities_change_history",
+        "cisco_meraki_device_uplink_addresses_by_device",
+        "cisco_meraki_devices",
+        "cisco_meraki_devices_availabilities",
+        "cisco_meraki_devices_uplinks_loss_and_latency",
+        "cisco_meraki_firmware_upgrades",
+        "cisco_meraki_licenses_coterm_licenses",
+        "cisco_meraki_licenses_overview",
+        "cisco_meraki_licenses_subscription_entitlements",
+        "cisco_meraki_licenses_subscriptions",
+        "cisco_meraki_organization_networks",
+        "cisco_meraki_organizations",
+        "cisco_meraki_organizationsecurity",
+        "cisco_meraki_power_modules_statuses_by_device",
+        "cisco_meraki_securityappliances",
+        "cisco_meraki_sensor_readings_history",
+        "cisco_meraki_summary_appliances_top_by_utilization",
+        "cisco_meraki_summary_switch_power_history",
+        "cisco_meraki_summary_top_clients_by_usage",
+        "cisco_meraki_summary_top_devices_by_usage",
+        "cisco_meraki_summary_top_switches_by_energy_usage",
+        "cisco_meraki_switch_port_overview",
+        "cisco_meraki_switch_ports_by_switch",
+        "cisco_meraki_switch_ports_transceivers_readings_history_by_switch",
+        "cisco_meraki_switch_xcvr_readings_history",
+        "cisco_meraki_switches",
+        "cisco_meraki_webhook",
+        "cisco_meraki_webhook_logs",
+        "cisco_meraki_wireless_controller_availabilities_change_history",
+        "cisco_meraki_wireless_controller_devices_interfaces_packets_overview_by_device",
+        "cisco_meraki_wireless_controller_devices_interfaces_usage_history_by_interval",
+        "cisco_meraki_wireless_devices_by_wlc",
+        "cisco_meraki_wireless_devices_ethernet_statuses",
+        "cisco_meraki_wireless_devices_wireless_controllers_by_device",
+        "cisco_meraki_wireless_packet_loss_by_device",
+        "cisco_meraki_wlc_avail_change_history",
+        "cisco_meraki_wlc_iface_pkts_overview",
+        "cisco_meraki_wlc_iface_usage_history"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5608",
+      "label": "Splunk Synthetic Monitoring Add-on",
+      "app_name": "splunk_synthetic_monitoring",
+      "skill": "splunk-observability-cloud-integration-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5608",
+      "listing_version": "1.1.0",
+      "reviewed_pin": "1.1.0",
+      "sha256": "4337a4054d80e357a86a2869cc5def963518e6d81cc53a3d9e13bbcd6267df96",
+      "publisher_sha256": "4337a4054d80e357a86a2869cc5def963518e6d81cc53a3d9e13bbcd6267df96",
+      "archive_bytes": 327358,
+      "roots": [
+        {
+          "root": "sa_ssm",
+          "app_conf_version": "1.1.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "sa_ssm/default/data/ui/views/api_check_detail.xml",
+        "sa_ssm/default/data/ui/views/benchmark_check_detail.xml",
+        "sa_ssm/default/data/ui/views/check_detail.xml",
+        "sa_ssm/default/data/ui/views/configuration.xml",
+        "sa_ssm/default/data/ui/views/content_check_detail.xml",
+        "sa_ssm/default/data/ui/views/http_check_detail.xml",
+        "sa_ssm/default/data/ui/views/improve.xml",
+        "sa_ssm/default/data/ui/views/kpi_browser.xml",
+        "sa_ssm/default/data/ui/views/kpi_comparison.xml",
+        "sa_ssm/default/data/ui/views/page_avgs.xml",
+        "sa_ssm/default/data/ui/views/policy_configs.xml",
+        "sa_ssm/default/data/ui/views/scores.xml",
+        "sa_ssm/default/data/ui/views/welcome.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5615",
+      "label": "Splunk Add-on for NetApp Data ONTAP Extractions",
+      "app_name": "TA-ONTAP-FieldExtractions",
+      "skill": "splunk-netapp-ontap-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5615",
+      "listing_version": "3.0.3",
+      "reviewed_pin": "3.0.3",
+      "sha256": "024d9facf59b07070317ab909abd858d71bb1acfe9efcda1e368a2873808196d",
+      "publisher_sha256": "024d9facf59b07070317ab909abd858d71bb1acfe9efcda1e368a2873808196d",
+      "archive_bytes": 173095,
+      "roots": [
+        {
+          "root": "TA-ONTAP-FieldExtractions",
+          "app_conf_version": "3.0.3",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "TA-ONTAP-FieldExtractions/default/data/ui/views/hydra_framework_status.xml",
+        "TA-ONTAP-FieldExtractions/default/data/ui/views/hydra_scheduler_status.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5616",
+      "label": "Splunk Add-on for NetApp Data ONTAP Indexes",
+      "app_name": "SA-ONTAPIndex",
+      "skill": "splunk-netapp-ontap-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5616",
+      "listing_version": "3.0.3",
+      "reviewed_pin": "3.0.3",
+      "sha256": "efe32445603ba348f1e4599975c2e43fcff3e8db97f98ea495532659856070ba",
+      "publisher_sha256": "efe32445603ba348f1e4599975c2e43fcff3e8db97f98ea495532659856070ba",
+      "archive_bytes": 167907,
+      "roots": [
+        {
+          "root": "SA-ONTAPIndex",
+          "app_conf_version": "3.0.3",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5663",
+      "label": "Splunk Add-on for Microsoft Exchange Indexes",
+      "app_name": "SA-ExchangeIndex",
+      "skill": "splunk-microsoft-exchange-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5663",
+      "listing_version": "4.0.4",
+      "reviewed_pin": "4.0.4",
+      "sha256": "3e88449c3d47ae9a6ce7404ec733fe143f2801f7b12e4b315571dfb26f389a4b",
+      "publisher_sha256": "3e88449c3d47ae9a6ce7404ec733fe143f2801f7b12e4b315571dfb26f389a4b",
+      "archive_bytes": 167081,
+      "roots": [
+        {
+          "root": "SA-ExchangeIndex",
+          "app_conf_version": "4.0.4",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "5709",
+      "label": "Splunk Add-on for Sysmon",
+      "app_name": "Splunk_TA_microsoft_sysmon",
+      "skill": "splunk-sysmon-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/5709",
+      "listing_version": "5.0.2",
+      "reviewed_pin": "5.0.1",
+      "sha256": "91f7e88acc48e6b8786f5a39b13a56969d5d8d918c3feca11547c28f43c1d9b2",
+      "publisher_sha256": "91f7e88acc48e6b8786f5a39b13a56969d5d8d918c3feca11547c28f43c1d9b2",
+      "archive_bytes": 42120,
+      "roots": [
+        {
+          "root": "Splunk_TA_microsoft_sysmon",
+          "app_conf_version": "5.0.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.0.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_microsoft_sysmon/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "WinEventLog"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6149",
+      "label": "Splunk DBX Add-on for RedShift JDBC",
+      "app_name": "Amazon Redshift JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6149",
+      "listing_version": "1.2.3",
+      "reviewed_pin": "1.2.2",
+      "sha256": "5f5360743207be791debd9fa7073c921d148722ad2121fd0ede9af4a6a299d14",
+      "publisher_sha256": "5f5360743207be791debd9fa7073c921d148722ad2121fd0ede9af4a6a299d14",
+      "archive_bytes": 1070957,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_redshift",
+          "app_conf_version": "1.2.3",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.2.3",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6150",
+      "label": "Splunk DBX Add-on for Microsoft SQL Server JDBC",
+      "app_name": "Microsoft SQL Server JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6150",
+      "listing_version": "1.3.2",
+      "reviewed_pin": "1.3.2",
+      "sha256": "bd35b20798a5265bb4aca8187fde98f38575761065cebdff8309740209097bd8",
+      "publisher_sha256": "bd35b20798a5265bb4aca8187fde98f38575761065cebdff8309740209097bd8",
+      "archive_bytes": 6001516,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_mssql",
+          "app_conf_version": "1.3.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.3.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6151",
+      "label": "Splunk DBX Add-on for Oracle JDBC",
+      "app_name": "Oracle JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6151",
+      "listing_version": "2.2.2",
+      "reviewed_pin": "2.2.2",
+      "sha256": "38f19d862108316c7c790b7e65decb6a1db03d435e3e2a79392cc9a3023f56cd",
+      "publisher_sha256": "38f19d862108316c7c790b7e65decb6a1db03d435e3e2a79392cc9a3023f56cd",
+      "archive_bytes": 6827238,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_oracle",
+          "app_conf_version": "2.2.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "2.2.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6152",
+      "label": "Splunk DBX Add-on for Postgres JDBC",
+      "app_name": "PostgreSQL JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6152",
+      "listing_version": "1.2.2",
+      "reviewed_pin": "1.2.2",
+      "sha256": "857682e2a1eb5e4ce2211931272bd13170fd1069ba6ed74d48b6ad81b3782139",
+      "publisher_sha256": "857682e2a1eb5e4ce2211931272bd13170fd1069ba6ed74d48b6ad81b3782139",
+      "archive_bytes": 1224481,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_postgress",
+          "app_conf_version": "1.2.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.2.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6153",
+      "label": "Splunk DBX Add-on for Snowflake JDBC",
+      "app_name": "Snowflake JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6153",
+      "listing_version": "1.2.4",
+      "reviewed_pin": "1.2.4",
+      "sha256": "8dab9b3cd22442c1ef7f3dbf4541ab8a0aa2c286094eb33a557ca0bf3ea4cb49",
+      "publisher_sha256": "8dab9b3cd22442c1ef7f3dbf4541ab8a0aa2c286094eb33a557ca0bf3ea4cb49",
+      "archive_bytes": 76403487,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_snowflake",
+          "app_conf_version": "1.2.4",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.2.4",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6154",
+      "label": "Splunk DBX Add-on for MySQL JDBC",
+      "app_name": "MySQL JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6154",
+      "listing_version": "1.1.3",
+      "reviewed_pin": "1.1.3",
+      "sha256": "171078377014cfde832edb729a721b56647d5a53f4307c2c59fd1904ca956bf9",
+      "publisher_sha256": "171078377014cfde832edb729a721b56647d5a53f4307c2c59fd1904ca956bf9",
+      "archive_bytes": 4287769,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_mysql",
+          "app_conf_version": "1.1.3",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.1.3",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6207",
+      "label": "Splunk Add-on for Microsoft Security",
+      "app_name": "Splunk_TA_MS_Security",
+      "skill": "splunk-microsoft-security-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6207",
+      "listing_version": "5.1.0",
+      "reviewed_pin": "4.0.0",
+      "sha256": "a4d3e64cdafffea27e2efe3befa47f429a276ef076697dde86cdcb708da19c5f",
+      "publisher_sha256": "a4d3e64cdafffea27e2efe3befa47f429a276ef076697dde86cdcb708da19c5f",
+      "archive_bytes": 49797292,
+      "roots": [
+        {
+          "root": "Splunk_TA_MS_Security",
+          "app_conf_version": "5.1.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.1.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_MS_Security/README/inputs.conf.spec",
+        "Splunk_TA_MS_Security/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_MS_Security/default/data/ui/views/configuration.xml",
+        "Splunk_TA_MS_Security/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_MS_Security/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "batch",
+        "microsoft_365_defender_endpoint_incidents",
+        "microsoft_defender_endpoint_atp_alerts",
+        "microsoft_defender_endpoint_machines",
+        "microsoft_defender_endpoint_simulations",
+        "microsoft_defender_event_hub",
+        "microsoft_defender_threat_intelligence_datasets",
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "batch"
+      ]
+    },
+    {
+      "splunkbase_id": "6254",
+      "label": "Splunk Add-on for Github",
+      "app_name": "Splunk_TA_github",
+      "skill": "splunk-github-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6254",
+      "listing_version": "4.0.2",
+      "reviewed_pin": "4.0.0",
+      "sha256": "a90d0f081dce87c1b486ff49861434ba4f77a7ce2469aee743e384160abdc9a7",
+      "publisher_sha256": "a90d0f081dce87c1b486ff49861434ba4f77a7ce2469aee743e384160abdc9a7",
+      "archive_bytes": 5087932,
+      "roots": [
+        {
+          "root": "Splunk_TA_github",
+          "app_conf_version": "4.0.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "4.0.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_github/README/inputs.conf.spec",
+        "Splunk_TA_github/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_github/default/data/ui/views/configuration.xml",
+        "Splunk_TA_github/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_github/default/data/ui/views/inputs.xml"
+      ],
+      "input_stanza_types": [
+        "github_alerts_input",
+        "github_audit_input",
+        "github_user_input"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6332",
+      "label": "Splunk DBX Add-on for DB2 JDBC",
+      "app_name": "IBM DB2 JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6332",
+      "listing_version": "1.1.1",
+      "reviewed_pin": "1.1.1",
+      "sha256": "b0d9c9d5601dac06bcb3c8f9748289b41830e5bb6da24f18c20c3ada7a203a51",
+      "publisher_sha256": "b0d9c9d5601dac06bcb3c8f9748289b41830e5bb6da24f18c20c3ada7a203a51",
+      "archive_bytes": 6297932,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_db2",
+          "app_conf_version": "1.1.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.1.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6553",
+      "label": "Splunk Add-on for Okta Identity Cloud",
+      "app_name": "Splunk_TA_okta_identity_cloud",
+      "skill": "splunk-okta-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6553",
+      "listing_version": "5.1.1",
+      "reviewed_pin": "5.1.0",
+      "sha256": "e00e9e32e8f8f400b9caad714d1e6770064657ec8ee9c715a0e6b1bcc8572b39",
+      "publisher_sha256": "e00e9e32e8f8f400b9caad714d1e6770064657ec8ee9c715a0e6b1bcc8572b39",
+      "archive_bytes": 13014999,
+      "roots": [
+        {
+          "root": "Splunk_TA_okta_identity_cloud",
+          "app_conf_version": "5.1.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "5.1.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_okta_identity_cloud/README/inputs.conf.spec",
+        "Splunk_TA_okta_identity_cloud/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_okta_identity_cloud/default/data/ui/views/configuration.xml",
+        "Splunk_TA_okta_identity_cloud/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_okta_identity_cloud/default/data/ui/views/inputs.xml",
+        "Splunk_TA_okta_identity_cloud/default/data/ui/views/okta_dashboard.xml",
+        "Splunk_TA_okta_identity_cloud/default/data/ui/views/splunk_ta_okta_identity_cloud_redirect.xml"
+      ],
+      "input_stanza_types": [
+        "okta_identity_cloud"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6785",
+      "label": "Python for Scientific Computing (for Mac Apple Silicon)",
+      "app_name": "Splunk_SA_Scientific_Python_darwin_arm64",
+      "skill": "splunk-ai-ml-toolkit-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6785",
+      "listing_version": "4.3.6",
+      "reviewed_pin": "4.3.4",
+      "sha256": "b0eae4beb55f617d30e17e1804419a604b3dba51e1265dbd3d4a39fb803482fd",
+      "publisher_sha256": "b0eae4beb55f617d30e17e1804419a604b3dba51e1265dbd3d4a39fb803482fd",
+      "archive_bytes": 307673828,
+      "roots": [
+        {
+          "root": "Splunk_SA_Scientific_Python_darwin_arm64",
+          "app_conf_version": "4.3.6",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_SA_Scientific_Python_darwin_arm64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6841",
+      "label": "OCSF-CIM Add-On for Splunk",
+      "app_name": "ocsf_cim_addon_for_splunk",
+      "skill": "splunk-data-source-readiness-doctor",
+      "listing_url": "https://splunkbase.splunk.com/app/6841",
+      "listing_version": "1.1.0",
+      "reviewed_pin": "1.1.0",
+      "sha256": "9d9a0413cace5af9566c4ca7588b28b2082ce0bd57096b69de4081ad80c65222",
+      "publisher_sha256": "9d9a0413cace5af9566c4ca7588b28b2082ce0bd57096b69de4081ad80c65222",
+      "archive_bytes": 1453064,
+      "roots": [
+        {
+          "root": "ocsf_cim_addon_for_splunk",
+          "app_conf_version": "1.1.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "ocsf_cim_addon_for_splunk/default/data/ui/views/configuration.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6872",
+      "label": "Cisco Enterprise Networking NetFlow Add-on for Splunk",
+      "app_name": "splunk_app_stream_ipfix_cisco_hsl",
+      "skill": "cisco-catalyst-enhanced-netflow-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6872",
+      "listing_version": "4.0.0",
+      "reviewed_pin": "2.1.0",
+      "sha256": "94722579e0f120e0b5c93c9eac2873fb94f4749134b08652f578bb398803fc52",
+      "publisher_sha256": "94722579e0f120e0b5c93c9eac2873fb94f4749134b08652f578bb398803fc52",
+      "archive_bytes": 40511,
+      "roots": [
+        {
+          "root": "splunk_app_stream_ipfix_cisco_hsl",
+          "app_conf_version": "4.0.0",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [
+        "splunk_app_stream_ipfix_cisco_hsl/default/data/ui/views/home.xml"
+      ],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "6999",
+      "label": "Splunk Add-On for Splunk Attack Analyzer",
+      "app_name": "Splunk_TA_SAA",
+      "skill": "splunk-attack-analyzer-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/6999",
+      "listing_version": "1.3.2",
+      "reviewed_pin": "1.3.0",
+      "sha256": "7f4420ea3fa1d70d39eafb8bd18bbda1a68ada1d1de61a781f613a25d54ca006",
+      "publisher_sha256": "7f4420ea3fa1d70d39eafb8bd18bbda1a68ada1d1de61a781f613a25d54ca006",
+      "archive_bytes": 5693604,
+      "roots": [
+        {
+          "root": "Splunk_TA_SAA",
+          "app_conf_version": "1.3.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.3.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_SAA/README/inputs.conf.spec",
+        "Splunk_TA_SAA/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_SAA/default/data/ui/views/configuration.xml",
+        "Splunk_TA_SAA/default/data/ui/views/dashboard.xml",
+        "Splunk_TA_SAA/default/data/ui/views/inputs.xml",
+        "Splunk_TA_SAA/default/data/ui/views/operations.xml"
+      ],
+      "input_stanza_types": [
+        "jobs_input"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7095",
+      "label": "Splunk DBX Add-on for MongoDB JDBC",
+      "app_name": "MongoDB JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7095",
+      "listing_version": "1.3.0",
+      "reviewed_pin": "1.3.0",
+      "sha256": "a25e92a3bfd4e5f884a44e20f8bd91237194081ca111c56c44650291247e0441",
+      "publisher_sha256": "a25e92a3bfd4e5f884a44e20f8bd91237194081ca111c56c44650291247e0441",
+      "archive_bytes": 2208726,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_mongodb",
+          "app_conf_version": "1.3.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.3.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7125",
+      "label": "Splunk Add-On for OpenTelemetry Collector",
+      "app_name": "Splunk_TA_otel",
+      "skill": "splunk-observability-otel-collector-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7125",
+      "listing_version": "0.167.0",
+      "reviewed_pin": "0.158.0",
+      "sha256": "5ecbf7da79f7ca28246dccf361ad6cc46fcbc5326345745d48222fca5db4f93a",
+      "publisher_sha256": "5ecbf7da79f7ca28246dccf361ad6cc46fcbc5326345745d48222fca5db4f93a",
+      "archive_bytes": 327384910,
+      "roots": [
+        {
+          "root": "Splunk_TA_otel",
+          "app_conf_version": "0.167.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_otel/README/inputs.conf.spec",
+        "Splunk_TA_otel/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "Splunk_TA_otel"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7214",
+      "label": "Splunk Asset and Risk Intelligence Technical Add-on For Windows",
+      "app_name": "Splunk Asset and Risk Intelligence Technical Add-on For Windows",
+      "skill": "splunk-asset-risk-intelligence-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7214",
+      "listing_version": "1.2.0",
+      "reviewed_pin": "1.2.0",
+      "sha256": "ca508b1de7803b95da59b8009b809de9433a65400287edf6d9df6cfe8d22e866",
+      "publisher_sha256": "ca508b1de7803b95da59b8009b809de9433a65400287edf6d9df6cfe8d22e866",
+      "archive_bytes": 21260,
+      "roots": [
+        {
+          "root": "Splunk_TA_ari_win",
+          "app_conf_version": "1.2.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_ari_win/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7404",
+      "label": "Cisco Security Cloud",
+      "app_name": "CiscoSecurityCloud",
+      "skill": "cisco-security-cloud-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7404",
+      "listing_version": "4.2.0",
+      "reviewed_pin": "3.6.10",
+      "sha256": "cf6cb041830c232644927cc8bc1e8053ebd4610eba8f9701def78cf3b19b28c2",
+      "publisher_sha256": "cf6cb041830c232644927cc8bc1e8053ebd4610eba8f9701def78cf3b19b28c2",
+      "archive_bytes": 37195794,
+      "roots": [
+        {
+          "root": "CiscoSecurityCloud",
+          "app_conf_version": "4.2.0",
+          "app_conf": "default/app.conf",
+          "VERSION": "4.2.0",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "CiscoSecurityCloud/README/inputs.conf.spec",
+        "CiscoSecurityCloud/default/inputs.conf"
+      ],
+      "view_files": [
+        "CiscoSecurityCloud/default/data/ui/views/add_input.xml",
+        "CiscoSecurityCloud/default/data/ui/views/advanced_logging_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/aid_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/alerts_detection.xml",
+        "CiscoSecurityCloud/default/data/ui/views/application_setup.xml",
+        "CiscoSecurityCloud/default/data/ui/views/asa_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/cii_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/cse_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/csw_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/cvi_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/cvi_details.xml",
+        "CiscoSecurityCloud/default/data/ui/views/data_integrity_overview.xml",
+        "CiscoSecurityCloud/default/data/ui/views/duo_overview.xml",
+        "CiscoSecurityCloud/default/data/ui/views/edit_input.xml",
+        "CiscoSecurityCloud/default/data/ui/views/etd_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/irs_alert_detail.xml",
+        "CiscoSecurityCloud/default/data/ui/views/irs_assets_details.xml",
+        "CiscoSecurityCloud/default/data/ui/views/irs_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/mcd_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/nvm_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/resource_utilization.xml",
+        "CiscoSecurityCloud/default/data/ui/views/secure_firewall_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/sma_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/sna_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/xdr_dashboard.xml",
+        "CiscoSecurityCloud/default/data/ui/views/xdr_detections_findings_dashboard.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_sma_input",
+        "sbg_ai_defense_input",
+        "sbg_cii_aws_s3_input",
+        "sbg_cii_input",
+        "sbg_cvi_input",
+        "sbg_duo_input",
+        "sbg_etd_input",
+        "sbg_fw_estreamer_input",
+        "sbg_isovalent_edge_processor_input",
+        "sbg_isovalent_input",
+        "sbg_multicloud_defense_input",
+        "sbg_nvm_input",
+        "sbg_se_input",
+        "sbg_sfw_api_input",
+        "sbg_sfw_asa_syslog_input",
+        "sbg_sfw_json_syslog_input",
+        "sbg_sfw_syslog_input",
+        "sbg_sna_input",
+        "sbg_sw_input",
+        "sbg_xdr_input"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "sbg_sfw_json_syslog_input"
+      ]
+    },
+    {
+      "splunkbase_id": "7416",
+      "label": "Splunk Asset and Risk Intelligence Technical Add-on For Linux",
+      "app_name": "Splunk Asset and Risk Intelligence Technical Add-on For Linux",
+      "skill": "splunk-asset-risk-intelligence-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7416",
+      "listing_version": "1.2.0",
+      "reviewed_pin": "1.2.0",
+      "sha256": "5bdc466e18fdb68d0551012840af35b1ebe7ea99cae381beda154c53670f8b92",
+      "publisher_sha256": "5bdc466e18fdb68d0551012840af35b1ebe7ea99cae381beda154c53670f8b92",
+      "archive_bytes": 16073,
+      "roots": [
+        {
+          "root": "Splunk_TA_ari_linux",
+          "app_conf_version": "1.2.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_ari_linux/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7417",
+      "label": "Splunk Asset and Risk Intelligence Technical Add-on For macOS",
+      "app_name": "Splunk Asset and Risk Intelligence Technical Add-on For macOS",
+      "skill": "splunk-asset-risk-intelligence-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7417",
+      "listing_version": "1.2.0",
+      "reviewed_pin": "1.2.0",
+      "sha256": "b68b31a5299e9197b052c7761af2b3538b927ee7adb88c768e0962a35031ea28",
+      "publisher_sha256": "b68b31a5299e9197b052c7761af2b3538b927ee7adb88c768e0962a35031ea28",
+      "archive_bytes": 16757,
+      "roots": [
+        {
+          "root": "Splunk_TA_ari_mac",
+          "app_conf_version": "1.2.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_ari_mac/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "script"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7538",
+      "label": "Cisco Enterprise Networking Add-on for Splunk",
+      "app_name": "TA_cisco_catalyst",
+      "skill": "cisco-catalyst-ta-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7538",
+      "listing_version": "4.0.80",
+      "reviewed_pin": "3.2.44",
+      "sha256": "06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41",
+      "publisher_sha256": "06c564b7a4b0cd6dbdc191fadb19746f225b481d3ea856e3e3e7bf0a26705e41",
+      "archive_bytes": 52838799,
+      "roots": [
+        {
+          "root": "TA_cisco_catalyst",
+          "app_conf_version": "4.0.80",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "TA_cisco_catalyst/README/inputs.conf.spec",
+        "TA_cisco_catalyst/default/inputs.conf"
+      ],
+      "view_files": [
+        "TA_cisco_catalyst/default/data/ui/views/add_input.xml",
+        "TA_cisco_catalyst/default/data/ui/views/application_setup.xml",
+        "TA_cisco_catalyst/default/data/ui/views/data_collection_health.xml",
+        "TA_cisco_catalyst/default/data/ui/views/user_guide.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_catalyst_center_reports",
+        "cisco_catalyst_cybervision_activities",
+        "cisco_catalyst_cybervision_api",
+        "cisco_catalyst_cybervision_components",
+        "cisco_catalyst_cybervision_devices",
+        "cisco_catalyst_cybervision_events",
+        "cisco_catalyst_cybervision_flows",
+        "cisco_catalyst_cybervision_vulnerabilities",
+        "cisco_catalyst_dnac_ap_positions",
+        "cisco_catalyst_dnac_api",
+        "cisco_catalyst_dnac_application_traffic",
+        "cisco_catalyst_dnac_audit_logs",
+        "cisco_catalyst_dnac_client",
+        "cisco_catalyst_dnac_clienthealth",
+        "cisco_catalyst_dnac_compliance",
+        "cisco_catalyst_dnac_devicehealth",
+        "cisco_catalyst_dnac_events",
+        "cisco_catalyst_dnac_interface_stats",
+        "cisco_catalyst_dnac_issue",
+        "cisco_catalyst_dnac_networkhealth",
+        "cisco_catalyst_dnac_securityadvisory",
+        "cisco_catalyst_dnac_site_topology",
+        "cisco_catalyst_dnac_sitehealth",
+        "cisco_catalyst_dnac_swim",
+        "cisco_catalyst_ise_administrative_input",
+        "cisco_catalyst_ise_analytics_reports",
+        "cisco_catalyst_ise_api",
+        "cisco_catalyst_ise_data_connect",
+        "cisco_catalyst_ise_endpoint_context",
+        "cisco_catalyst_ise_ers",
+        "cisco_catalyst_ise_guest",
+        "cisco_catalyst_ise_monitoring",
+        "cisco_catalyst_ise_pxgrid",
+        "cisco_catalyst_ise_threat",
+        "cisco_catalyst_ise_vulnerability",
+        "cisco_catalyst_sdwan_api",
+        "cisco_catalyst_sdwan_audit_logs",
+        "cisco_catalyst_sdwan_energy_stats",
+        "cisco_catalyst_sdwan_health",
+        "cisco_catalyst_sdwan_insecure_config",
+        "cisco_catalyst_sdwan_interface_mappings",
+        "cisco_catalyst_sdwan_realtime",
+        "cisco_catalyst_sdwan_security_advisory",
+        "cisco_catalyst_sdwan_site_and_tunnel_health"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "7569",
+      "label": "Cisco Secure Access Add-on for Splunk",
+      "app_name": "TA-cisco-cloud-security-addon",
+      "skill": "cisco-secure-access-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7569",
+      "listing_version": "1.0.57",
+      "reviewed_pin": "1.0.57",
+      "sha256": "1c7811dd49976f4a923321f3c02a0dfd04dca1411d66f4c846750f5dffdf13f9",
+      "publisher_sha256": "1c7811dd49976f4a923321f3c02a0dfd04dca1411d66f4c846750f5dffdf13f9",
+      "archive_bytes": 20337207,
+      "roots": [
+        {
+          "root": "TA-cisco-cloud-security-addon",
+          "app_conf_version": "1.0.57",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.0.57",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "TA-cisco-cloud-security-addon/README/inputs.conf.spec",
+        "TA-cisco-cloud-security-addon/default/inputs.conf"
+      ],
+      "view_files": [
+        "TA-cisco-cloud-security-addon/default/data/ui/views/app_linker.xml",
+        "TA-cisco-cloud-security-addon/default/data/ui/views/configuration.xml",
+        "TA-cisco-cloud-security-addon/default/data/ui/views/inputs.xml",
+        "TA-cisco-cloud-security-addon/default/data/ui/views/ta_app_settings.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_cloud_security_addon",
+        "granular_event_processing",
+        "migration",
+        "s3_auto_cronjob"
+      ],
+      "input_types_not_named_in_owning_skill": [
+        "cisco_cloud_security_addon",
+        "granular_event_processing",
+        "s3_auto_cronjob"
+      ]
+    },
+    {
+      "splunkbase_id": "7828",
+      "label": "Cisco Intersight Add-on for Splunk",
+      "app_name": "Splunk_TA_Cisco_Intersight",
+      "skill": "cisco-intersight-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/7828",
+      "listing_version": "3.3.1",
+      "reviewed_pin": "3.1.1",
+      "sha256": "e09739a0aae624b8fc7563badf35f67e8dfa3de171df5c35634e9ee0228b7e12",
+      "publisher_sha256": "e09739a0aae624b8fc7563badf35f67e8dfa3de171df5c35634e9ee0228b7e12",
+      "archive_bytes": 3961871,
+      "roots": [
+        {
+          "root": "Splunk_TA_Cisco_Intersight",
+          "app_conf_version": "3.3.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "3.3.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_Cisco_Intersight/README/inputs.conf.spec",
+        "Splunk_TA_Cisco_Intersight/default/inputs.conf"
+      ],
+      "view_files": [
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/activity_monitor.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/advisory_insights.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/alarms_overview.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/chassis_network_troubleshooting.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/configuration.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/disk_health_overview.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/domain_network_troubleshooting.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/error_insights.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/inputs.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/pool_insights.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/reports.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/selection_view.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/server_disk_troubleshooting.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/server_network_troubleshooting.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/server_profile_health_monitoring.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/slots_and_cpu_insights.xml",
+        "Splunk_TA_Cisco_Intersight/default/data/ui/views/tree_view_browsing.xml"
+      ],
+      "input_stanza_types": [
+        "audit_alarms",
+        "custom_input",
+        "inventory",
+        "metrics"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8133",
+      "label": "Splunk DBX Add-on for Athena JDBC",
+      "app_name": "Amazon Athena JDBC Driver Add-on for Splunk DB Connect",
+      "skill": "splunk-db-connect-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8133",
+      "listing_version": "1.0.2",
+      "reviewed_pin": "1.0.1",
+      "sha256": "d0cec9f77a092b0cbdd69ce6412119557b05d751e3ed21d1bbed80a7d6a1b51f",
+      "publisher_sha256": "d0cec9f77a092b0cbdd69ce6412119557b05d751e3ed21d1bbed80a7d6a1b51f",
+      "archive_bytes": 37911254,
+      "roots": [
+        {
+          "root": "Splunk_JDBC_athena",
+          "app_conf_version": "1.0.2",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.0.2",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [],
+      "view_files": [],
+      "input_stanza_types": [],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8365",
+      "label": "Webex Add-on for Splunk",
+      "app_name": "ta_cisco_webex_add_on_for_splunk",
+      "skill": "cisco-webex-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8365",
+      "listing_version": "1.6.1",
+      "reviewed_pin": "1.4.3",
+      "sha256": "8bfcb4f0c827544a1e21894069f4d2bd9a33c9e876f9e4c65319b9ce984f42ee",
+      "publisher_sha256": "8bfcb4f0c827544a1e21894069f4d2bd9a33c9e876f9e4c65319b9ce984f42ee",
+      "archive_bytes": 9753936,
+      "roots": [
+        {
+          "root": "ta_cisco_webex_add_on_for_splunk",
+          "app_conf_version": "1.6.1",
+          "app_conf": "default/app.conf",
+          "VERSION": "1.6.1",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "ta_cisco_webex_add_on_for_splunk/README/inputs.conf.spec",
+        "ta_cisco_webex_add_on_for_splunk/default/inputs.conf"
+      ],
+      "view_files": [
+        "ta_cisco_webex_add_on_for_splunk/default/data/ui/views/configuration.xml",
+        "ta_cisco_webex_add_on_for_splunk/default/data/ui/views/inputs.xml",
+        "ta_cisco_webex_add_on_for_splunk/default/data/ui/views/ta_cisco_webex_add_on_for_splunk_redirect.xml"
+      ],
+      "input_stanza_types": [
+        "webex_admin_audit_events",
+        "webex_contact_center_search",
+        "webex_detailed_call_history",
+        "webex_generic_endpoint",
+        "webex_meeting_qualities",
+        "webex_meetings",
+        "webex_meetings_summary_report",
+        "webex_security_audit_events"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8485",
+      "label": "Spaces Add-On for Splunk",
+      "app_name": "ta_cisco_spaces",
+      "skill": "cisco-spaces-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8485",
+      "listing_version": "2.0.20",
+      "reviewed_pin": "2.0.20",
+      "sha256": "b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e",
+      "publisher_sha256": "b98bb349568eeae3df9b27ccedbaca06374386b99dcfcb87e8a2f6456a7fd07e",
+      "archive_bytes": 3983556,
+      "roots": [
+        {
+          "root": "ta_cisco_spaces",
+          "app_conf_version": "2.0.20",
+          "app_conf": "default/app.conf",
+          "app_manifest": "app.manifest"
+        }
+      ],
+      "input_files": [
+        "ta_cisco_spaces/README/inputs.conf.spec",
+        "ta_cisco_spaces/default/inputs.conf"
+      ],
+      "view_files": [
+        "ta_cisco_spaces/default/data/ui/views/about.xml",
+        "ta_cisco_spaces/default/data/ui/views/configuration.xml",
+        "ta_cisco_spaces/default/data/ui/views/inputs.xml",
+        "ta_cisco_spaces/default/data/ui/views/troubleshooting.xml"
+      ],
+      "input_stanza_types": [
+        "cisco_spaces_firehose"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8698",
+      "label": "Splunk Add-On for OpenTelemetry Collector (for Linux x86_64)",
+      "app_name": "Splunk_TA_otel_linux_x86_64",
+      "skill": "splunk-observability-otel-collector-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8698",
+      "listing_version": "0.167.0",
+      "reviewed_pin": "0.158.0",
+      "sha256": "6cde899371fd4eba35c094df9969dede07be6375021d381b1d9b25dfa443295c",
+      "publisher_sha256": "6cde899371fd4eba35c094df9969dede07be6375021d381b1d9b25dfa443295c",
+      "archive_bytes": 163839664,
+      "roots": [
+        {
+          "root": "Splunk_TA_otel_linux_x86_64",
+          "app_conf_version": "0.167.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_otel_linux_x86_64/README/inputs.conf.spec",
+        "Splunk_TA_otel_linux_x86_64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "Splunk_TA_otel"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8699",
+      "label": "Splunk Add-On for OpenTelemetry Collector (for Windows x86_64)",
+      "app_name": "Splunk_TA_otel_windows_x86_64",
+      "skill": "splunk-observability-otel-collector-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8699",
+      "listing_version": "0.167.0",
+      "reviewed_pin": "0.158.0",
+      "sha256": "608620a566c4b4461435863933dba568adc12ad4129cda16c0b4b38e23cb068a",
+      "publisher_sha256": "608620a566c4b4461435863933dba568adc12ad4129cda16c0b4b38e23cb068a",
+      "archive_bytes": 163552462,
+      "roots": [
+        {
+          "root": "Splunk_TA_otel_windows_x86_64",
+          "app_conf_version": "0.167.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "Splunk_TA_otel_windows_x86_64/README/inputs.conf.spec",
+        "Splunk_TA_otel_windows_x86_64/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "Splunk_TA_otel"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    },
+    {
+      "splunkbase_id": "8704",
+      "label": "Splunk Connect for OTLP",
+      "app_name": "splunk-connect-for-otlp",
+      "skill": "splunk-connect-for-otlp-setup",
+      "listing_url": "https://splunkbase.splunk.com/app/8704",
+      "listing_version": "0.167.0",
+      "reviewed_pin": "0.4.1",
+      "sha256": "b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e",
+      "publisher_sha256": "b8d41de639847f19312d1ee04c4e078cdae504b412dee96a3d99bcc2c4a80d8e",
+      "archive_bytes": 36511326,
+      "roots": [
+        {
+          "root": "splunk-connect-for-otlp",
+          "app_conf_version": "0.167.0",
+          "app_conf": "default/app.conf"
+        }
+      ],
+      "input_files": [
+        "splunk-connect-for-otlp/README/inputs.conf.spec",
+        "splunk-connect-for-otlp/default/inputs.conf"
+      ],
+      "view_files": [],
+      "input_stanza_types": [
+        "splunk-connect-for-otlp"
+      ],
+      "input_types_not_named_in_owning_skill": []
+    }
+  ]
+}

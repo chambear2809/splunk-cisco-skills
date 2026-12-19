@@ -123,6 +123,9 @@ if not isinstance(matrix, list) or len(matrix) < 37:
     raise SystemExit("product-gap-matrix.json does not contain expected coverage rows")
 areas = {row.get("area") for row in matrix}
 required_areas = {
+    "Alert history and evaluation windows",
+    "Dashboard sharing and editor permissions",
+    "Distributed tracing GA",
     "AI Assistant beta, evidence-linked investigation, criticality, and organization-wide debugging",
     "Splunk Agent Observability naming and pre-/post-August 7 documentation epoch",
     "Annotation Queues GA, templates, users, records, and human-feedback operations",

@@ -17,7 +17,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ENGINE_PATH = REPO_ROOT / "skills/splunk-enterprise-security-config/scripts/es_config_engine.py"
 EXAMPLE_SPEC = REPO_ROOT / "skills/splunk-enterprise-security-config/templates/es-config.example.yaml"
-ES_PACKAGE = REPO_ROOT / "splunk-ta/splunk-enterprise-security_851.spl"
+ES_PACKAGE = REPO_ROOT / "splunk-ta/splunk-enterprise-security_890.spl"
 
 
 def load_engine():
@@ -1793,7 +1793,12 @@ def test_local_es_package_exposure_indexes_match_engine_truth() -> None:
         pytest.skip("Local ES package is not present.")
 
     with tarfile.open(ES_PACKAGE) as outer:
-        nested = outer.extractfile("SplunkEnterpriseSecuritySuite/install/exposure-analytics_8.5.0-1462.tgz")
+        nested_name = next(
+            name for name in outer.getnames()
+            if name.startswith("SplunkEnterpriseSecuritySuite/install/exposure-analytics_")
+            and name.endswith(".tgz")
+        )
+        nested = outer.extractfile(nested_name)
         assert nested is not None
         nested_bytes = nested.read()
 

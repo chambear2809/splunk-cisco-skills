@@ -95,12 +95,10 @@ on a single node to avoid duplicate collection.
 
 ## Package Verification Boundary
 
-This skill's package-derived inputs and handlers were verified against
-`11.0.2`, the current public release, which advertises Splunk 10.5. The package
-was downloaded, unpacked, and inspected here, so the shared installer's default
-pin needs no review override. When Splunkbase publishes a newer release, inspect
-its input/account schema and repeat the completion-gate validation before
-advancing the pin.
+This skill's package-derived inputs and handlers were verified against the
+selected release `11.3.0`, which advertises Splunk 10.5. The December 18, 2026
+Splunkbase inventory confirms this current listing. Inspect its input/account schema and repeat the completion-gate
+validation before deployment.
 
 ## Tables And Source Types
 

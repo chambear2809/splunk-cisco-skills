@@ -85,7 +85,7 @@ class SplunkDbConnectSetupTests(unittest.TestCase):
             self.assertEqual(metadata["app"]["splunkbase_id"], "2686")
             self.assertIn("6150", metadata["install_ids"])
             self.assertIn("6152", metadata["install_ids"])
-            self.assertEqual(inventory["db_connect"]["latest_verified_version"], "4.3.0")
+            self.assertEqual(inventory["db_connect"]["latest_verified_version"], "4.4.0")
             self.assertIn("skills/splunk-app-install/scripts/install_app.sh", install_script)
             self.assertIn("--app-id 2686", install_script)
             self.assertIn("--app-id 6150", install_script)
@@ -315,6 +315,10 @@ class SplunkDbConnectSetupTests(unittest.TestCase):
                 0,
             )
 
+            java_11.write_text(java_11.read_text().replace('version: "11"', 'version: "25"'))
+            supported = run_cmd(["bash", str(SETUP), "--preflight", "--spec", str(java_11)])
+            self.assertEqual(supported.returncode, 0, supported.stdout + supported.stderr)
+
             shc_missing_deployer = write_spec(
                 tmp,
                 """
@@ -467,7 +471,7 @@ class SplunkDbConnectSetupTests(unittest.TestCase):
     def test_driver_catalog_and_registry_coverage(self) -> None:
         module = load_renderer_module()
         expected = {
-            "6149": ("1.2.2", "September 3, 2025"),
+            "6149": ("1.2.3", "September 16, 2026"),
             "6150": ("1.3.2", "August 8, 2025"),
             "6151": ("2.2.2", "September 3, 2025"),
             "6152": ("1.2.2", "September 3, 2025"),
@@ -475,7 +479,7 @@ class SplunkDbConnectSetupTests(unittest.TestCase):
             "6154": ("1.1.3", "September 3, 2025"),
             "6332": ("1.1.1", "September 22, 2025"),
             "7095": ("1.3.0", "September 3, 2025"),
-            "8133": ("1.0.1", "December 16, 2025"),
+            "8133": ("1.0.2", "September 23, 2026"),
         }
         for app_id, (version, release_date) in expected.items():
             with self.subTest(app_id=app_id):
@@ -491,7 +495,7 @@ class SplunkDbConnectSetupTests(unittest.TestCase):
         registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
         apps_by_id = {app["splunkbase_id"]: app for app in registry["apps"]}
         self.assertEqual(apps_by_id["2686"]["app_name"], "splunk_app_db_connect")
-        self.assertEqual(apps_by_id["2686"]["latest_verified_version"], "4.3.0")
+        self.assertEqual(apps_by_id["2686"]["latest_verified_version"], "4.4.0")
         self.assertNotIn("6759", apps_by_id)
 
         topology = next(item for item in registry["skill_topologies"] if item["skill"] == "splunk-db-connect-setup")

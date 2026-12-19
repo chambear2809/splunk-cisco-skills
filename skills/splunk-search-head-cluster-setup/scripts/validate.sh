@@ -90,12 +90,12 @@ done
 inline_pass4=false
 # shellcheck disable=SC2016  # Literal $SHC_SECRET patterns must not expand here.
 if grep -rInE '^[[:space:]]*pass4SymmKey[[:space:]]*=' "${OUTPUT_DIR}" 2>/dev/null | \
-    grep -Ev '=[[:space:]]*(\$SHC_SECRET|\$\{SHC_SECRET\}|YOUR_|.*cat[[:space:]].*splunk_shc_secret)' | grep -q .; then
+    grep -Ev '=[[:space:]]*(\$SHC_SECRET|\$\{SHC_SECRET\}|YOUR_|.*cat[[:space:]].*splunk_shc_secret)' >/dev/null; then
     inline_pass4=true
 fi
 # shellcheck disable=SC2016  # Literal $SHC_SECRET patterns must not expand here.
 if grep -rIn -- '--pass4SymmKey' "${OUTPUT_DIR}" 2>/dev/null | \
-    grep -Ev '(\$SHC_SECRET|\$\{SHC_SECRET\}|YOUR_|cat[[:space:]].*splunk_shc_secret)' | grep -q .; then
+    grep -Ev '(\$SHC_SECRET|\$\{SHC_SECRET\}|YOUR_|cat[[:space:]].*splunk_shc_secret)' >/dev/null; then
     inline_pass4=true
 fi
 if [[ "${inline_pass4}" == "true" ]]; then
@@ -104,7 +104,7 @@ if [[ "${inline_pass4}" == "true" ]]; then
 fi
 
 # Replication factor sanity
-if grep -rn "replication_factor" "${OUTPUT_DIR}" 2>/dev/null | grep -E "= [12]$" | grep -q .; then
+if grep -rn "replication_factor" "${OUTPUT_DIR}" 2>/dev/null | grep -E "= [12]$" >/dev/null; then
     echo "WARN: replication_factor < 3 found; minimum recommended value is 3."
     WARNINGS=$((WARNINGS + 1))
 fi
@@ -112,7 +112,8 @@ fi
 # Live checks
 if [[ "${LIVE}" == "true" ]]; then
     if [[ -z "${SHC_URI}" ]]; then
-        echo "WARN: --live specified but --shc-uri not provided; skipping live checks." >&2
+        echo "FAIL: --live requires --shc-uri." >&2
+        ERRORS=$((ERRORS + 1))
     else
         if [[ ! -s "${ADMIN_PASSWORD_FILE}" ]]; then
             echo "FAIL: --live requires a non-empty --admin-password-file." >&2
@@ -120,7 +121,7 @@ if [[ "${LIVE}" == "true" ]]; then
         else
             echo "Live check: ${SHC_URI}/services/shcluster/captain/info"
             if SK="$(get_session_key_from_password_file "${SHC_URI}" "${ADMIN_PASSWORD_FILE}" "${SPLUNK_AUTH_USER:-admin}")" && \
-               splunk_curl "${SK}" --fail-with-body --show-error \
+               splunk_curl "${SK}" --fail --show-error \
                  -o /dev/null "${SHC_URI}/services/shcluster/captain/info"; then
                 echo "OK: SHC captain info endpoint reachable"
             else
@@ -143,3 +144,6 @@ else
         exit 1
     fi
 fi
+
+# Output formatting must not turn a failed check into a successful exit.
+[[ "${ERRORS}" -eq 0 ]]

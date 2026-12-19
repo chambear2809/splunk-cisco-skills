@@ -879,6 +879,7 @@ def test_global_toggle_refuses_unverified_disabled_contract(
             self.wfile.write(body)
 
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             post_paths.append(self.path)
             self.send_response(200)
             self.end_headers()
@@ -1050,6 +1051,7 @@ def test_apply_rest_existing_disabled_provider_refreshes_state_after_enable(
             self.wfile.write(body)
 
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             requests.append(("POST", self.path))
             status = 409 if self.path.endswith("/federated/provider") else 200
             self.send_response(status)
@@ -1092,6 +1094,7 @@ def test_apply_rest_rejects_structured_provider_error_without_index_post(
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             post_paths.append(self.path)
             self.send_response(200)
             self.send_header("Content-Length", str(len(error_body)))
@@ -1157,6 +1160,7 @@ def test_apply_rest_index_existing_verifies_exact_entity_before_keyed_update(
             self.wfile.write(body)
 
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             requests.append(("POST", self.path))
             if self.path.endswith("/federated/index"):
                 body = b"<response><messages><msg type=\"ERROR\">already exists</msg></messages></response>"
@@ -1201,6 +1205,7 @@ def test_apply_rest_rejects_disabled_index_before_any_post(tmp_path: Path) -> No
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             requests.append(self.path)
             self.send_response(200)
             self.end_headers()
@@ -1246,6 +1251,7 @@ def test_apply_rest_refuses_redirect_without_forwarding_credentials(tmp_path: Pa
             self.end_headers()
 
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             self.do_GET()
 
         def log_message(self, _format: str, *_args: object) -> None:
@@ -1255,6 +1261,7 @@ def test_apply_rest_refuses_redirect_without_forwarding_credentials(tmp_path: Pa
 
     class RedirectHandler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:  # noqa: N802
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
             self.send_response(302)
             self.send_header(
                 "Location",

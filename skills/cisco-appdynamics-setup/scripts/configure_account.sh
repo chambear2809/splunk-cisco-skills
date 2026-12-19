@@ -9,6 +9,7 @@ SETUP_SCRIPT="${SCRIPT_DIR}/setup.sh"
 
 ACCT_NAME=""
 CONTROLLER_URL=""
+CONTROLLER_ACCOUNT=""
 CLIENT_NAME=""
 CLIENT_SECRET=""
 CREATE_INPUTS=""
@@ -28,6 +29,7 @@ Required:
   --client-secret-file FILE  Read client secret from FILE
 
 Optional:
+  --controller-account NAME  Override the controller account name (3.3.1)
   --create-inputs TYPE       Immediately create inputs: recommended, all,
                              status, database, hardware, snapshots, security,
                              events, audit, licenses, custom
@@ -51,6 +53,7 @@ while [[ $# -gt 0 ]]; do
     case "$1" in
         --name) require_arg "$1" $# || exit 1; ACCT_NAME="$2"; shift 2 ;;
         --controller-url) require_arg "$1" $# || exit 1; CONTROLLER_URL="$2"; shift 2 ;;
+        --controller-account) require_arg "$1" $# || exit 1; CONTROLLER_ACCOUNT="$2"; shift 2 ;;
         --client-name) require_arg "$1" $# || exit 1; CLIENT_NAME="$2"; shift 2 ;;
         --client-secret) require_arg "$1" $# || exit 1; reject_secret_arg "$1" "--client-secret-file" || exit 1 ;;
         --client-secret-file) require_arg "$1" $# || exit 1; CLIENT_SECRET=$(read_secret_file "$2"); shift 2 ;;
@@ -87,18 +90,18 @@ fi
 local_endpoint="${SPLUNK_URI}/servicesNS/nobody/${APP_NAME}/Splunk_TA_AppDynamics_account"
 log "Creating AppDynamics controller connection '${ACCT_NAME}'..."
 
-create_body=$(form_urlencode_pairs \
-    name "${ACCT_NAME}" \
-    appd_controller_url "${CONTROLLER_URL}" \
-    appd_client_name "${CLIENT_NAME}" \
-    appd_client_secret "${CLIENT_SECRET}" \
-    authentication "oauth") || exit 1
-
-update_body=$(form_urlencode_pairs \
-    appd_controller_url "${CONTROLLER_URL}" \
-    appd_client_name "${CLIENT_NAME}" \
-    appd_client_secret "${CLIENT_SECRET}" \
-    authentication "oauth") || exit 1
+account_fields=(
+    appd_controller_url "${CONTROLLER_URL}"
+    appd_client_name "${CLIENT_NAME}"
+    appd_client_secret "${CLIENT_SECRET}"
+    authentication "oauth"
+)
+# Omit an unspecified override on updates to preserve the existing setting.
+if [[ -n "${CONTROLLER_ACCOUNT}" ]]; then
+    account_fields+=(appd_account_name "${CONTROLLER_ACCOUNT}")
+fi
+create_body=$(form_urlencode_pairs name "${ACCT_NAME}" "${account_fields[@]}") || exit 1
+update_body=$(form_urlencode_pairs "${account_fields[@]}") || exit 1
 
 http_code=$(rest_create_or_update_account "${SK}" "${local_endpoint}" "${ACCT_NAME}" "${create_body}" "${update_body}") || exit 1
 log "  SUCCESS: AppDynamics controller connection '${ACCT_NAME}' configured (HTTP ${http_code})"

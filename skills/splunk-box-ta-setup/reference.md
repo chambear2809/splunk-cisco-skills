@@ -1,6 +1,6 @@
 # Splunk_TA_box Reference
 
-Package source of truth: `splunk-ta/_unpacked/Splunk_TA_box-5.0.0/Splunk_TA_box`.
+Reviewed package [Splunkbase 2679](https://splunkbase.splunk.com/app/2679) version `5.0.1`.
 
 ## Package Identity
 
@@ -8,7 +8,7 @@ Package source of truth: `splunk-ta/_unpacked/Splunk_TA_box-5.0.0/Splunk_TA_box`
 | --- | --- |
 | Splunkbase | `2679` |
 | App directory | `Splunk_TA_box` |
-| Verified version | `5.0.0` |
+| Verified version | `5.0.1` |
 
 ## Inputs And Source Types
 
@@ -37,3 +37,17 @@ Package source types include `box:events`, `box:users`, `box:groups`,
 - Run the historical and live inputs on one collector node per Box enterprise.
 - Keep Box file ingestion scoped to approved folders and file types before
   enabling broad content collection.
+
+## Add-on package checks · December 2026
+
+Use the reviewed pin for planning. The [December 18 archive inventory](../../docs/splunkbase-addon-archive-inventory-2026-12-18.json) describes the listing release. Confirm the installed build before using its inputs or views. Follow the [TA completion gate](../shared/ta_completion_gate.md) for ingest, dashboard visibility, macros and search results. Record the consuming workflow when no operational dashboard ships.
+
+### Splunk Add-on for Box (2679)
+
+Reviewed pin `5.0.1` · Inspected listing `5.0.1` · `Splunk_TA_box`
+
+Input stanzas observed in defaults or specs, including internal tasks: `box_file_ingestion_service`, `box_live_monitoring_service`, `box_service`.
+
+Shipped views and panels, including setup screens: `configuration`, `inputs`, `splunk_ta_box_redirect`.
+
+Match an authorized Box event to its user and item ID and check each configured file or monitoring feed separately.

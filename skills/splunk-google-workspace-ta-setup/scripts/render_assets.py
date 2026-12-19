@@ -19,7 +19,7 @@ DEFAULT_OUTPUT = REPO_ROOT / "splunk-google-workspace-ta-rendered"
 
 APP_NAME = "Splunk_TA_Google_Workspace"
 SPLUNKBASE_ID = "5556"
-LATEST_VERIFIED_VERSION = "4.0.0"
+LATEST_VERIFIED_VERSION = "5.1.0"
 
 REPORT_APPLICATIONS = [
     "admin",
@@ -37,6 +37,8 @@ REPORT_APPLICATIONS = [
     "data_studio",
     "gemini_in_workspace_apps",
     "access_transparency",
+    "meet",
+    "ldap",
 ]
 
 INPUT_FAMILIES = {
@@ -64,6 +66,8 @@ SOURCETYPES = [
     "gws:reports:data_studio",
     "gws:reports:gemini_in_workspace_apps",
     "gws:reports:access_transparency",
+    "gws:reports:meet",
+    "gws:reports:ldap",
     "gws:gmail",
     "gws:alerts",
     "gws:users:identity",
@@ -97,7 +101,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--usage-endpoint", default="user", help="Usage report endpoint: user,customer,entity.")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
-    return parser.parse_args()
+    parser.add_argument("--gmail-lookback-offset", type=int, default=600)
+    args = parser.parse_args()
+    if not 600 <= args.gmail_lookback_offset <= 216000:
+        parser.error("--gmail-lookback-offset must be between 600 and 216000 seconds")
+    return args
 
 
 def parse_csv(raw: str, allowed: set[str] | None = None, label: str = "value") -> list[str]:
@@ -156,6 +164,7 @@ def render_inputs(args: argparse.Namespace, families: list[str], applications: l
             f"dataset_name = {args.dataset_name}",
             f"dataset_location = {args.dataset_location}",
             "table_name = activity",
+            f"lookback_offset = {args.gmail_lookback_offset}",
             "interval = 300",
             f"index = {args.index}",
             "",

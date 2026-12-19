@@ -109,15 +109,15 @@ automatically; a missing-product finding is an explicit user-visible handoff.
 
 ## Package Model
 
-**Pull from Splunkbase first, fall back to `splunk-ta/`.** Use
-`splunk-app-install` with `--source splunkbase --app-id 1841`; the shared
-installer pins the repository-verified release by default. If Splunkbase is
-unavailable, fall back to the local package in `splunk-ta/`.
+Obtain the entitled archive from Splunkbase or use a verified local copy.
+The setup wrapper supplies the selected version and expected SHA-256 to the
+shared installer. Generic bundle and REST upload stop at the 19-app handoff
+because they would stage only `SA-ITOA`. This is not a successful install.
 
-The shared package registry pins ITSI `5.0.2`. Splunkbase lists Enterprise
-10.6, 10.5, 10.4, 10.3, and 10.2 for this release. The locally obtained package
-was identified as `SA-ITOA` 5.0.2 build 117138 and checksum-verified
-(`88cc12d00bcb114d626cc312db2eb5eb1aabcb51cfa44245e8abb6ec465b116b`). This
+The shared package registry pins ITSI `5.0.3`. Splunkbase lists Enterprise
+10.4 through 10.9 for this release. The locally obtained package
+was identified as `SA-ITOA` 5.0.3 build 121206 and checksum-verified
+(`87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219`). This
 supports package identity and platform selection; it does not automatically
 validate every ITSI native-object or content-pack workflow. Review ITSI 5.0
 object contracts before using `splunk-itsi-config`.
@@ -166,23 +166,22 @@ export SPLUNK_SEARCH_API_URI="https://splunk-host:8089"
 
 ## Setup Workflow
 
-### Step 1: Install ITSI
+### Step 1: Verify the bundle and plan the installation
 
 ```bash
-bash skills/splunk-app-install/scripts/install_app.sh \
-  --source splunkbase --app-id 1841
+bash skills/splunk-itsi-setup/scripts/setup.sh --dry-run --json \
+  --source local --file splunk-ta/splunk-it-service-intelligence_503.spl
 ```
 
-That command defaults to the registry-pinned `5.0.2` package. Review the
-ITSI 5.0 native-object contract before applying configuration through the
-separate `splunk-itsi-config` skill.
-
-If Splunkbase is unavailable, fall back to a local package:
-
-```bash
-bash skills/splunk-app-install/scripts/install_app.sh \
-  --source local --file splunk-ta/itsi_package.spl
-```
+A dry run shows the expected digest and command. It does not read the archive.
+Verify the digest and member identities before staging. Follow the supported
+ITSI installation procedure for the target. For an approved standalone
+installation, stop Splunk, back up existing ITSI apps, extract the verified
+archive into `SPLUNK_HOME/etc/apps`, restore reviewed local configuration,
+and start Splunk as its service owner. Validate
+all 19 app identities and versions before configuration. Use the SHC deployer
+workflow for clustered search heads and coordinate Cloud installs with Splunk
+Support.
 
 ITSI installs multiple apps including `SA-ITOA`, `itsi`, `SA-UserAccess`, and
 supporting components. The Splunkbase package bundles all of them.
