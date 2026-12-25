@@ -12,4 +12,4 @@ python-multipart==0.0.32; python_version < "3.11"
 python-multipart==0.0.34; python_version >= "3.11"
 # Starlette 1.8+ requires Python 3.11; retain the supported 3.10 runtime.
 starlette==1.7.0; python_version < "3.11"
-starlette==1.10.0; python_version >= "3.11"
+starlette==1.11.2; python_version >= "3.11"
