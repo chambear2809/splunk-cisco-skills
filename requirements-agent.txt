@@ -1,6 +1,8 @@
 # MCP SDK 2.x is the supported local skills MCP runtime.
 pip==26.3.1
-mcp>=2.3.0,<3
+# MCP SDK 2.4+ requires Python 3.11; retain 2.3.x for the supported 3.10 runtime.
+mcp>=2.3.0,<2.4; python_version < "3.11"
+mcp>=2.4.0,<3; python_version >= "3.11"
 PyYAML==6.0.5
 # Security-reviewed MCP runtime transitive floor, pinned after pip-audit.
 cryptography==51.0.1
@@ -9,7 +11,7 @@ pydantic-settings==2.15.0; python_version < "3.11"
 pydantic-settings==2.16.4; python_version >= "3.11"
 PyJWT[crypto]==2.15.1
 python-multipart==0.0.32; python_version < "3.11"
-python-multipart==0.0.34; python_version >= "3.11"
+python-multipart==0.0.37; python_version >= "3.11"
 # Starlette 1.8+ requires Python 3.11; retain the supported 3.10 runtime.
 starlette==1.7.0; python_version < "3.11"
-starlette==1.10.0; python_version >= "3.11"
+starlette==1.11.2; python_version >= "3.11"
