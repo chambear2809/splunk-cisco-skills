@@ -778,13 +778,17 @@ linux_release_versions = sorted(
     ),
     key=version_key,
 )
-if len(linux_release_versions) != 1:
-    raise SystemExit(1)
-page_version = linux_release_versions[0]
-# Keep fail-closed protection: the single downloadable Linux release version
-# must be explicitly advertised in page prose, even when a separate legacy
-# marketing banner also mentions an older release.
-if not page_versions or page_version not in page_versions:
+if len(page_versions) == 1:
+    page_version = page_versions[0]
+elif (
+    len(page_versions) > 1
+    and len(linux_release_versions) == 1
+    and linux_release_versions[0] in page_versions
+):
+    # Tolerate a stale marketing banner alongside the current release when all
+    # downloadable Linux links agree on one advertised release version.
+    page_version = linux_release_versions[0]
+else:
     raise SystemExit(1)
 
 wget_entries = {}

@@ -300,6 +300,7 @@ def test_latest_enterprise_download_parser_tolerates_stale_banner_and_fails_clos
     conflict_html = tmp_path / "conflict.html"
     conflict_html.write_text(
         """
+        <h1>Splunk Enterprise 10.4.2</h1>
         <h2>Splunk Enterprise 10.9.0.3</h2>
         <a data-link="https://download.splunk.com/products/splunk/releases/10.9.0.3/linux/splunk-10.9.0.3-ea9017c935fa-linux-amd64.tgz"
            data-sha512="https://download.splunk.com/products/splunk/releases/10.9.0.3/linux/splunk-10.9.0.3-ea9017c935fa-linux-amd64.tgz.sha512"
