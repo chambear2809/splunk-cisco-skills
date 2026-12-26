@@ -203,6 +203,38 @@ repos:
             skills/shared/scripts/audit_splunk_enterprise_10_6_compatibility\.py
           )$
 
+      - id: enterprise-10-9-compatibility-fresh
+        name: Splunk Enterprise 10.9 compatibility matrix freshness
+        entry: python3 skills/shared/scripts/audit_splunk_enterprise_10_9_compatibility.py --check
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+            SPLUNK_ENTERPRISE_10_9_COMPATIBILITY\.md|
+            skills/catalog\.yaml|
+            skills/[^/]+/SKILL\.md|
+            skills/shared/app_registry\.json|
+            skills/shared/references/splunk_platform_versions\.json|
+            skills/shared/scripts/audit_splunk_enterprise_10_9_compatibility\.py
+          )$
+
+      - id: enterprise-10-9-ledger-fresh
+        name: Splunk Enterprise 10.9 validation ledger freshness
+        entry: python3 skills/shared/scripts/generate_enterprise_10_9_validation_ledger.py --check
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+            SPLUNK_ENTERPRISE_10_9_VALIDATION_LEDGER\.md|
+            skills/shared/references/splunk_enterprise_10_9_validation_ledger\.json|
+            skills/shared/references/splunk_enterprise_10_9_0_3_validation_evidence\.json|
+            skills/shared/app_registry\.json|
+            skills/shared/skill_validation_registry\.json|
+            skills/catalog\.yaml|
+            skills/[^/]+/SKILL\.md|
+            skills/shared/scripts/generate_enterprise_10_9_validation_ledger\.py
+          )$
+
       - id: ruff-lint
         name: ruff (Python lint)
         entry: ruff check

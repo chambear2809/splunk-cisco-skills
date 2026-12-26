@@ -8,8 +8,10 @@ description: "Use when the user asks to manage Splunk Cloud ACS, acs admin, ACS 
   permissions, private connectivity, outbound ports, DDSS self-storage, limits.conf settings, maintenance
   windows, restarts, apps, authentication tokens, deployment task status, license state, and Observability
   pairing handoffs."
-compatibility: "Splunk Cloud Platform 10.5.2605: supported. Self-managed paths retain separate Enterprise version and package evidence; see the Enterprise 10.6 matrix."
+compatibility: "Splunk Cloud Platform 10.5.2605: supported. Self-managed paths retain separate Enterprise version and package evidence; see the Enterprise 10.9 matrix."
 metadata:
+  splunk_enterprise_10_9: "not-applicable"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "not-applicable"
   enterprise_compatibility_verified: "2026-10-08"
   splunk_cloud_10_5: "supported"

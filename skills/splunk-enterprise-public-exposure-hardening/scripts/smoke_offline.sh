@@ -71,7 +71,7 @@ if python3 "$RENDERER" \
     --output-dir "$tmp/old" \
     --public-fqdn splunk.example.com \
     --proxy-cidr 10.0.10.0/24 \
-    --splunk-version 9.4.5 \
+    --splunk-version 10.2.1 \
     >/dev/null 2>"$tmp/svd-err"; then
     fail "SVD-floor refusal did not trigger"
 else
@@ -367,8 +367,9 @@ else
 fi
 
 # --- 24. Federation rotate helper present and reads from a file
+# Check mode bit directly so the check stays accurate on hardened noexec /tmp mounts.
 fed_rotate="$tmp/full/public-exposure/splunk/rotate-federation-service-account.sh"
-if [[ -x "$fed_rotate" ]] \
+if python3 -c 'import os, stat, sys; sys.exit(0 if os.path.isfile(sys.argv[1]) and (os.stat(sys.argv[1]).st_mode & stat.S_IXUSR) else 1)' "$fed_rotate" \
    && grep -q 'federated' "$fed_rotate" \
    && grep -q 'service_account' "$fed_rotate" \
    && grep -q 'new_password_file' "$fed_rotate" \

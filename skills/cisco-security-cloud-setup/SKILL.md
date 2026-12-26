@@ -1,11 +1,10 @@
 ---
 name: cisco-security-cloud-setup
 description: Use when configuring Cisco Security Cloud API inputs, product flows, indexes, or dashboards in Splunk.
-compatibility: >-
-  Splunk Cloud Platform 10.5.2605: conditional. Follow documented package,
-  entitlement, topology, and customer-managed runtime guardrails; self-managed
-  paths use the separate Enterprise 10.6 compatibility contract.
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"

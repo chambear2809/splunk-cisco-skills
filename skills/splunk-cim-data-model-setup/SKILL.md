@@ -7,8 +7,10 @@ description: "Use when the user asks to accelerate a CIM data model, constrain C
   for the CIM add-on (Splunk_SA_CIM), data model acceleration settings, allowed-index constraint macros
   (cim_<model>_indexes), and CIM eventtype/tag mapping to make sourcetypes CIM-compliant, with tstats
   validation."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -127,6 +129,14 @@ bash skills/splunk-cim-data-model-setup/scripts/setup.sh --phase apply \
 - `macros.conf` - `cim_<model>_indexes` allowed-index constraint
 - `eventtypes.conf` + `tags.conf` - CIM compliance mapping
 - `validate-tstats.sh` - `| tstats ... from datamodel=<model>` check
+
+## Enterprise 10.9 DMA self-service updates
+
+Splunk Enterprise 10.9 adds self-service **Upload Definition** in the Data
+Model Editor (replace a data model definition from JSON to keep definitions
+aligned across search heads/SHCs for summary sharing) and self-service WebUI /
+REST control for `acceleration.allow_old_summaries = true` (in addition to
+`limits.conf`).
 
 ## Boundaries
 

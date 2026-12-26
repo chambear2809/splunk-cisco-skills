@@ -9,7 +9,7 @@ import pytest
 
 from tests.local_splunk import IMAGE, LAB, ROOT, enterprise, local_docker
 
-LEDGER = ROOT / "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json"
+LEDGER = ROOT / "skills/shared/references/splunk_enterprise_10_9_validation_ledger.json"
 
 
 def validators():

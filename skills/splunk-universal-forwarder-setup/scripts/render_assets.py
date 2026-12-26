@@ -42,6 +42,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--phone-home-interval", default="60")
     parser.add_argument("--tcpout-group", default="default-autolb-group")
     parser.add_argument("--use-ack", choices=("true", "false"), default="true")
+    parser.add_argument("--s2s-auth-mode", choices=("", "audit", "auto", "disabled", "strict"), default="")
     parser.add_argument("--mgmt-port", default="8089")
     parser.add_argument("--ipc-port", "--ipc-broker-port", dest="ipc_port", default="8194")
     parser.add_argument("--source-command", default="")
@@ -312,11 +313,15 @@ def render_deploymentclient(args: argparse.Namespace) -> str:
 
 def render_outputs(args: argparse.Namespace) -> str:
     servers = ",".join(server_list(args.server_list, "--server-list"))
-    return "\n".join(
+    lines = [
+        "# Rendered by splunk-universal-forwarder-setup. Review before applying.",
+        "[tcpout]",
+        f"defaultGroup = {args.tcpout_group}",
+    ]
+    if args.s2s_auth_mode:
+        lines.append(f"s2sAuthMode = {args.s2s_auth_mode}")
+    lines.extend(
         [
-            "# Rendered by splunk-universal-forwarder-setup. Review before applying.",
-            "[tcpout]",
-            f"defaultGroup = {args.tcpout_group}",
             "",
             f"[tcpout:{args.tcpout_group}]",
             f"server = {servers}",
@@ -326,6 +331,7 @@ def render_outputs(args: argparse.Namespace) -> str:
             "",
         ]
     )
+    return "\n".join(lines)
 
 
 def render_windows_script(args: argparse.Namespace) -> str:
@@ -338,6 +344,7 @@ def render_windows_script(args: argparse.Namespace) -> str:
     phone_home = positive_int(args.phone_home_interval, "--phone-home-interval")
     use_ack = args.use_ack
     tcpout_group = args.tcpout_group
+    s2s_auth_mode = args.s2s_auth_mode
     return f"""# Rendered by splunk-universal-forwarder-setup.
 # Run from an elevated PowerShell session on the Windows target.
 param(
@@ -355,7 +362,9 @@ param(
     [int]$PhoneHomeInterval = {phone_home},
     [string]$TcpoutGroup = {ps_quote(tcpout_group)},
     [ValidateSet('true','false')]
-    [string]$UseAck = {ps_quote(use_ack)}
+    [string]$UseAck = {ps_quote(use_ack)},
+    [ValidateSet('','audit','auto','disabled','strict')]
+    [string]$S2sAuthMode = {ps_quote(s2s_auth_mode)}
 )
 
 $ErrorActionPreference = 'Stop'
@@ -434,7 +443,8 @@ if ($Enroll -eq 'deployment-server') {{
 }}
 elseif ($Enroll -eq 'enterprise-indexers') {{
     if ([string]::IsNullOrWhiteSpace($ServerList)) {{ throw 'ServerList is required.' }}
-    Write-TextFile (Join-Path $localDir 'outputs.conf') "[tcpout]`ndefaultGroup = $TcpoutGroup`n`n[tcpout:$TcpoutGroup]`nserver = $ServerList`nuseACK = $UseAck`nautoLBFrequency = 30`nforceTimebasedAutoLB = true`n"
+    $s2sLine = if ([string]::IsNullOrWhiteSpace($S2sAuthMode)) {{ '' }} else {{ "s2sAuthMode = $S2sAuthMode`n" }}
+    Write-TextFile (Join-Path $localDir 'outputs.conf') "[tcpout]`ndefaultGroup = $TcpoutGroup`n$s2sLine`n[tcpout:$TcpoutGroup]`nserver = $ServerList`nuseACK = $UseAck`nautoLBFrequency = 30`nforceTimebasedAutoLB = true`n"
 }}
 elseif ($Enroll -eq 'splunk-cloud') {{
     Require-File $CloudCredentialsPackage 'Splunk Cloud UF credentials package'
@@ -584,6 +594,7 @@ def metadata(args: argparse.Namespace, files: list[str]) -> dict[str, object]:
         "server_list": server_list(args.server_list, "--server-list") if args.enroll == "enterprise-indexers" else [],
         "client_name": args.client_name,
         "phone_home_interval": positive_int(args.phone_home_interval, "--phone-home-interval"),
+        "s2s_auth_mode": args.s2s_auth_mode,
         "mgmt_port": port(args.mgmt_port, "--mgmt-port"),
         "ipc_port": port(args.ipc_port, "--ipc-port", 1025),
         "ipc_broker_port": port(args.ipc_port, "--ipc-broker-port", 1025),

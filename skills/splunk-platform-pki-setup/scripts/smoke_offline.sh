@@ -124,8 +124,9 @@ fi
 
 # Standalone bundle is only emitted when target includes a standalone role; for
 # pure indexer-cluster target the launch conf goes via the install helper.
+# Check mode bit directly so the check stays accurate on hardened noexec /tmp mounts.
 fips_install="$tmp/fips/platform-pki/pki/install/install-fips-launch-conf.sh"
-if [[ -x "$fips_install" ]]; then
+if python3 -c 'import os, stat, sys; sys.exit(0 if os.path.isfile(sys.argv[1]) and (os.stat(sys.argv[1]).st_mode & stat.S_IXUSR) else 1)' "$fips_install"; then
     ok "install-fips-launch-conf.sh emitted under --fips-mode 140-3"
 else
     fail "install-fips-launch-conf.sh missing under --fips-mode 140-3"
@@ -409,7 +410,7 @@ fi
 
 # --- 19. KV-Store EKU check script is present and matches the documented openssl cmd
 kv_check="$tmp/full-private/platform-pki/pki/install/kv-store-eku-check.sh"
-if [[ -x "$kv_check" ]] \
+if python3 -c 'import os, stat, sys; sys.exit(0 if os.path.isfile(sys.argv[1]) and (os.stat(sys.argv[1]).st_mode & stat.S_IXUSR) else 1)' "$kv_check" \
    && grep -q 'openssl verify' "$kv_check" \
    && grep -q 'x509_strict' "$kv_check" \
    && grep -q 'TLSWebServerAuthentication' "$kv_check" \

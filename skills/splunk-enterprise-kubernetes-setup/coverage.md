@@ -304,10 +304,23 @@ Regardless of target, a production handoff should include:
 - Troubleshoot: <https://help.splunk.com/en/splunk-enterprise/splunk-pod-guide/10.4/troubleshoot-splunk-pod>
 - Cisco CVD: <https://www.cisco.com/c/en/us/td/docs/unified_computing/ucs/UCS_CVDs/cisco_ucs_splunk_pod.html>
 
-## Enterprise 10.6 compatibility gate
+## Enterprise 10.6 and 10.9 compatibility gate
 
 SOK Operator 3.2.0 explicitly supports Splunk Enterprise 9.4.15 through 10.6.0
-and Kubernetes 1.32 through 1.36. The renderer accepts only that exact tuple,
-with four-part `10.6.0.5` tags supported for image compatibility checks.
-POD `10.4.0_1.6.0` remains a separate coupled runtime and does not inherit this
-SOK release evidence.
+and Kubernetes 1.32 through 1.36 (updated to 1.37 in the published SOK matrix).
+The renderer accepts only that verified 3.2.0 tuple, with four-part `10.6.0.5`
+tags supported for image compatibility checks.
+
+Splunk's SOK 3.3.0 documentation (2026-12-16) lists Splunk Enterprise `10.6`
+through `10.9` on Kubernetes `1.35` through `1.37` and adds **KVService (Beta)**
+(PostgreSQL-backed KV Store on Kubernetes requiring SOK 3.3+ and Enterprise
+10.9+). However, as of 2026-12-25 only the `3.3.0` Helm charts are published on
+`splunk.github.io/splunk-operator`; `docker.io/splunk/splunk-operator:3.3.0` and
+the GitHub `3.3.0` `splunk-operator-crds.yaml` release artifact are not yet
+published. Enterprise 10.9 SOK automation therefore remains **blocked** (fail
+closed) until the official `3.3.0` Operator image and CRD release manifest are
+published and digest-verified.
+
+POD `10.4.0_1.6.0` (and POD 2.0 `10.4.2_2.0.0`, which supports Enterprise 10.4.2
+and 10.2.7) remains a separate coupled runtime and does not support Enterprise
+10.6 or 10.9.

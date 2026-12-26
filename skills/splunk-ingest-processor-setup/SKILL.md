@@ -8,8 +8,10 @@ description: "Use when the user asks to configure Ingest Processor, author Inges
   types, destinations, lifecycle handoffs, queue and monitoring searches, metrics, OCSF, decrypt, S3
   archive, custom pipeline templates, AI-powered data management readiness, Automated Field Extraction,
   Guided Onboarding with Auto-Schematization, and downstream readiness checks."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "not-applicable"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "not-applicable"
   enterprise_compatibility_verified: "2026-10-08"
   splunk_cloud_10_5: "conditional"

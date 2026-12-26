@@ -4,8 +4,10 @@ description: "Use when the outcome is ITSI product/package installation, upgrade
   health, or installation validation; route post-install entities, services, KPIs, dependencies, Event
   Analytics configuration, and content-pack import to splunk-itsi-config. Install and validate Splunk IT
   Service Intelligence (ITSI) on Splunk Cloud or Splunk Enterprise."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -114,8 +116,11 @@ The setup wrapper supplies the selected version and expected SHA-256 to the
 shared installer. Generic bundle and REST upload stop at the 19-app handoff
 because they would stage only `SA-ITOA`. This is not a successful install.
 
-The shared package registry pins ITSI `5.0.3`. Splunkbase lists Enterprise
-10.4 through 10.9 for this release. The locally obtained package
+The shared package registry pins ITSI `5.0.3`. Splunkbase and the official
+Splunk product compatibility matrix list Enterprise 10.4 through 10.9 (including
+`10.9.0`) for ITSI `5.0.x` — on Enterprise 10.6 and 10.9, ITSI `5.0.x` still
+requires postponing the cohosted PostgreSQL KV Store migration via
+`[kvstore] postgresMigrateOnStartup = false`. The locally obtained package
 was identified as `SA-ITOA` 5.0.3 build 121206 and checksum-verified
 (`87d55ae8eb854893b18fbd2c863641054238eebd456c9a6c87299653b772b219`). This
 supports package identity and platform selection; it does not automatically

@@ -292,7 +292,7 @@ wait_for_kvstore_ready() {
         elapsed=$((SECONDS - started))
         if (( elapsed >= timeout_seconds )); then
             log "ERROR: KV Store did not become ready within ${timeout_seconds}s (member=${member_status:-unknown}, cohosted=${cohosted_status:-unknown}, type=${cohosted_type:-unknown}, migration=${migration_status:-unknown})."
-            log "Inspect ${SPLUNK_HOME}/var/log/splunk/splunkd.log and, on Enterprise 10.6 cohosted KV Store, sup-pkg-kvstore-pdl.log and sup-pkg-kvstore-pdl-stdout.log."
+            log "Inspect ${SPLUNK_HOME}/var/log/splunk/splunkd.log and, on Enterprise 10.6+ cohosted KV Store, sup-pkg-kvstore-pdl.log and sup-pkg-kvstore-pdl-stdout.log."
             return 1
         fi
 

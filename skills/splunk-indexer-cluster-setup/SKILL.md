@@ -7,8 +7,10 @@ description: "Use when the user asks to bootstrap an indexer cluster, configure 
   site and multisite bootstrap, cluster manager redundancy, bundle validate/apply/rollback, rolling
   restart modes, peer offline/removal, maintenance mode, site migration, non-clustered indexer migration,
   and indexer-discovery output snippets."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"
@@ -233,6 +235,19 @@ Under `splunk-indexer-cluster-rendered/cluster/`:
 - `migration/{single-to-multisite.sh, replace-manager.sh, decommission-site.sh, move-peer-to-site.sh, migrate-non-clustered.sh}`.
 - `forwarder-outputs/<host>/outputs.conf` — indexer-discovery snippets for HF/UF.
 - `validate.sh` — REST cluster-manager audit snapshot (info/health/peers/sites/buckets/generation/status + bundle status) saved under `audit/<timestamp>/`, then gates on the `/services/cluster/manager/info` `preflight_check_passed` field (PASS/FAIL).
+
+## Enterprise 10.9 cluster notes
+
+- **Non-root Linux**: Enterprise 10.9 removes running as `root` and ignores
+  `--run-as-root`; ensure all cluster managers and peers run under a non-root
+  service user before upgrading.
+- **S2S application-layer authentication**: Cooked `[splunktcp]` and
+  `[splunktcp-ssl:<port>]` stanzas support `s2sAuthMode` (`audit` default,
+  `auto`, `disabled`, `strict`). Verify `s2s_auth` metrics across all forwarders
+  before enabling `strict`; this handshake does not replace TLS peer identity
+  verification.
+- **PostgreSQL sidecar ports**: Keep PostgreSQL network ports open between
+  cluster members so SPL2 remains available on Enterprise 10.6+.
 
 ## Hand-off Contracts
 

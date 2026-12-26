@@ -769,9 +769,27 @@ def extract_filename_version(filename):
     return match.group(1) if match else None
 
 page_versions = sorted(set(re.findall(r"Splunk Enterprise\s+(\d+(?:\.\d+)+)", text)), key=version_key)
-if len(page_versions) != 1:
+linux_release_versions = sorted(
+    set(
+        re.findall(
+            r"https://download\.splunk\.com/products/splunk/releases/(\d+(?:\.\d+)+)/linux/splunk-[^\"\s<>]+?(?:\.tgz|\.deb|\.x86_64\.rpm)",
+            text,
+        )
+    ),
+    key=version_key,
+)
+if len(page_versions) == 1:
+    page_version = page_versions[0]
+elif (
+    len(page_versions) > 1
+    and len(linux_release_versions) == 1
+    and linux_release_versions[0] in page_versions
+):
+    # Tolerate a stale marketing banner alongside the current release when all
+    # downloadable Linux links agree on one advertised release version.
+    page_version = linux_release_versions[0]
+else:
     raise SystemExit(1)
-page_version = page_versions[0]
 
 wget_entries = {}
 for match in wget_pattern.finditer(text):
@@ -1003,11 +1021,13 @@ def normalize_arch(value, target_os):
             "x86_64": "intel",
             "amd64": "intel",
             "intel": "intel",
-            "arm64": "universal2",
-            "aarch64": "universal2",
-            "m1": "universal2",
-            "m2": "universal2",
-            "m3": "universal2",
+            "arm": "arm64",
+            "arm64": "arm64",
+            "aarch64": "arm64",
+            "m1": "arm64",
+            "m2": "arm64",
+            "m3": "arm64",
+            "m4": "arm64",
             "universal": "universal2",
             "universal2": "universal2",
         }.get(value, value)
@@ -1080,6 +1100,8 @@ def infer_arch(filename, target_os, package_type, data_arch=""):
     if target_os == "macos":
         if "universal2" in lower:
             return "universal2"
+        if "darwin-arm64" in lower or "-arm64." in lower:
+            return "arm64"
         if "intel" in lower:
             return "intel"
         return normalize_arch(data_arch, target_os)
@@ -1247,6 +1269,8 @@ def arch_score(item):
     arch = item["target_arch"]
     if arch == target_arch:
         return 0
+    if target_os == "macos" and {arch, target_arch} == {"arm64", "universal2"}:
+        return 1
     if target_os == "freebsd" and target_arch == "amd64" and arch.endswith("-amd64"):
         return 1
     return 99

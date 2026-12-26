@@ -153,12 +153,12 @@ invalid, or unverifiable bundles.
 
 ## Current Platform Corrections
 
-- As of 2026-07-02, the shared Enterprise support contract lists 9.3, 9.4,
-  10.0, 10.2, and 10.4. Enterprise 9.2 and older are EOS; 10.1 and 10.3 were
-  Cloud-only trains. Current Cloud train 10.5 is not in the public Enterprise
-  download or release-manual contract yet, so the doctor retains the verified
-  10.4 self-managed baseline. The doctor derives lifecycle findings from
-  `server.version` and the shared version contract.
+- As of 2026-12-25, the shared Enterprise support contract lists 9.3 (EOS
+  2026-07-24), 9.4 (EOS 2026-12-16), 10.0, 10.2, 10.4, 10.6, and 10.9
+  (`10.9.0.3` baseline). Enterprise 9.4 and older are EOS; 10.1, 10.3, 10.7,
+  and 10.8 are Cloud-only trains (`Not Released` on Enterprise), and 10.5 was
+  not publicly released on Enterprise. The doctor derives lifecycle findings
+  from `server.version` and the shared version contract.
 - Cloud 10.3.2512+ supports configuration validation through the btool REST
   API; it is not `not_applicable`.
 - Cloud administrators can manage workload rules, admission rules, and pool
@@ -221,9 +221,9 @@ Do not change `apply` to execute another skill or Splunk command unless the
 operation is separately designed, tested, gated by explicit flags, classified
 in the MCP safety map, and documented here.
 
-## Splunk 10.4 enterprise deployment notes
+## Splunk Enterprise 10.9 and Cloud deployment notes
 
-For Splunk Enterprise `10.6.0.5`, Splunk Cloud Platform `10.5.2605`, and the
+For Splunk Enterprise `10.9.0.3`, Splunk Cloud Platform `10.5.2605`, and the
 previous Cloud documentation train `10.4.2604` planning,
 read this skill alongside
 [`../shared/splunk_10_4_enterprise_deployment_notes.md`](../shared/splunk_10_4_enterprise_deployment_notes.md),

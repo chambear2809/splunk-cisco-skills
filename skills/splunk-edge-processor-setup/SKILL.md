@@ -7,8 +7,10 @@ description: "Use when installing Edge Processor, managing EP pipelines, routing
   Covers EP objects, TLS / mTLS, Linux or Docker instances, multi-instance scale-out, source types,
   destinations, SPL2 pipelines with splunk-spl2-pipeline-kit linting, apply handoffs, default destination
   guardrails, ACS allowlist stubs, and AI-powered data management readiness handoffs."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -206,6 +208,14 @@ Under `splunk-edge-processor-rendered/`:
   `splunk-spl2-pipeline-kit` for the `edgeProcessor` profile.
 - `validate.sh` — control-plane health and default-destination guard.
 - `handoffs/acs-allowlist.json` — ACS allowlist plan stub for `s2s` + `hec` features.
+
+## Enterprise 10.9 Edge Processor enhancements
+
+Splunk Enterprise 10.9 adds **Hybrid Mode** (combining Heavy Forwarder and Edge
+Processor capabilities in one IFT on CMP), **Indexer ACK** for CMP indexer
+destinations (standalone and Hybrid EP), **TLS support** alongside mTLS for
+Edge Processor setup, and **S3 Compatible Storage** as a CMP destination on
+Enterprise.
 
 ## Out of Scope
 

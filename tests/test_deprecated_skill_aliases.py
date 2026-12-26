@@ -104,6 +104,7 @@ STRUCTURED_REGISTRIES = {
     "skills/shared/skill_product_registry.json",
     "skills/shared/skill_validation_registry.json",
     "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json",
+    "skills/shared/references/splunk_enterprise_10_9_validation_ledger.json",
 }
 GENERATED_ROW_DOCS = {
     "SKILL_REQUIREMENTS.md",
@@ -112,6 +113,8 @@ GENERATED_ROW_DOCS = {
     "SPLUNK_10_5_COMPATIBILITY.md",
     "SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md",
     "SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md",
+    "SPLUNK_ENTERPRISE_10_9_COMPATIBILITY.md",
+    "SPLUNK_ENTERPRISE_10_9_VALIDATION_LEDGER.md",
     "DEPLOYMENT_ROLE_MATRIX.md",
     "skills/shared/deprecated_skill_aliases.md",
 }
@@ -230,6 +233,20 @@ def _expected_alias_rows(relative: str) -> dict[str, str]:
         rendered = render(audit())
     elif relative == "SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md":
         from skills.shared.scripts.generate_enterprise_10_6_validation_ledger import (
+            build,
+            markdown,
+        )
+
+        rendered = markdown(build())
+    elif relative == "SPLUNK_ENTERPRISE_10_9_COMPATIBILITY.md":
+        from skills.shared.scripts.audit_splunk_enterprise_10_9_compatibility import (
+            audit,
+            render,
+        )
+
+        rendered = render(audit())
+    elif relative == "SPLUNK_ENTERPRISE_10_9_VALIDATION_LEDGER.md":
+        from skills.shared.scripts.generate_enterprise_10_9_validation_ledger import (
             build,
             markdown,
         )
@@ -364,7 +381,10 @@ def _structured_registry_offenders(
                 and path[0] == "skills"
                 and isinstance(path[1], int)
             )
-        elif relative == "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json":
+        elif relative in {
+            "skills/shared/references/splunk_enterprise_10_6_validation_ledger.json",
+            "skills/shared/references/splunk_enterprise_10_9_validation_ledger.json",
+        }:
             if (
                 len(path) == 3
                 and path[0] == "workflows"

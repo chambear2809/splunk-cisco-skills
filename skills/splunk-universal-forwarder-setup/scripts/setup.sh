@@ -35,6 +35,7 @@ CLIENT_NAME=""
 PHONE_HOME_INTERVAL="60"
 TCPOUT_GROUP="default-autolb-group"
 USE_ACK="true"
+S2S_AUTH_MODE=""
 MGMT_PORT="${SPLUNK_MGMT_PORT:-8089}"
 IPC_PORT="${SPLUNK_IPC_BROKER_PORT:-${SPLUNK_IPC_PORT:-8194}}"
 BOOT_START=true
@@ -91,6 +92,8 @@ Enrollment:
   --client-name NAME
   --phone-home-interval SECONDS
   --use-ack true|false
+  --s2s-auth-mode audit|auto|disabled|strict
+                         Optional S2S application-layer authentication mode (Enterprise 10.9+)
 
 Security:
   --admin-user USER
@@ -211,7 +214,7 @@ validate_conf_stanza_token() {
 validate_target_arch() {
     case "${TARGET_OS}:${TARGET_ARCH}" in
         linux:amd64|linux:arm64|linux:ppc64le|linux:s390x) ;;
-        macos:intel|macos:universal2) ;;
+        macos:intel|macos:arm64|macos:universal2) ;;
         windows:x64|windows:x86) ;;
         freebsd:freebsd13-amd64|freebsd:freebsd14-amd64) ;;
         solaris:amd64|solaris:sparc) ;;
@@ -362,7 +365,8 @@ normalize_target_arch() {
         linux:x86_64|linux:x64) TARGET_ARCH="amd64" ;;
         linux:aarch64) TARGET_ARCH="arm64" ;;
         macos:x86_64|macos:amd64|macos:x64) TARGET_ARCH="intel" ;;
-        macos:arm64|macos:aarch64|macos:universal) TARGET_ARCH="universal2" ;;
+        macos:aarch64) TARGET_ARCH="arm64" ;;
+        macos:universal) TARGET_ARCH="universal2" ;;
         freebsd:amd64|freebsd:x86_64|freebsd:x64) TARGET_ARCH="freebsd14-amd64" ;;
         freebsd:freebsd13-amd64|freebsd:freebsd14-amd64) TARGET_ARCH="${arch}" ;;
         solaris:x86_64|solaris:x64) TARGET_ARCH="amd64" ;;
@@ -497,6 +501,11 @@ render_outputs_conf() {
 # Rendered by splunk-universal-forwarder-setup. Review before applying.
 [tcpout]
 defaultGroup = ${TCPOUT_GROUP}
+EOF
+    if [[ -n "${S2S_AUTH_MODE}" ]]; then
+        printf 's2sAuthMode = %s\n' "${S2S_AUTH_MODE}"
+    fi
+    cat <<EOF
 
 [tcpout:${TCPOUT_GROUP}]
 server = ${SERVER_LIST}
@@ -542,6 +551,7 @@ build_apply_source_command() {
     [[ -n "${PHONE_HOME_INTERVAL}" ]] && apply_cmd+=(--phone-home-interval "${PHONE_HOME_INTERVAL}")
     [[ -n "${TCPOUT_GROUP}" ]] && apply_cmd+=(--tcpout-group "${TCPOUT_GROUP}")
     [[ -n "${USE_ACK}" ]] && apply_cmd+=(--use-ack "${USE_ACK}")
+    [[ -n "${S2S_AUTH_MODE}" ]] && apply_cmd+=(--s2s-auth-mode "${S2S_AUTH_MODE}")
 
     hbs_shell_join "${apply_cmd[@]}"
 }
@@ -567,6 +577,7 @@ build_renderer_args() {
         --phone-home-interval "${PHONE_HOME_INTERVAL}"
         --tcpout-group "${TCPOUT_GROUP}"
         --use-ack "${USE_ACK}"
+        --s2s-auth-mode "${S2S_AUTH_MODE}"
         --mgmt-port "${MGMT_PORT}"
         --ipc-port "${IPC_PORT}"
     )
@@ -625,6 +636,9 @@ validate_inputs() {
     validate_choice "${PACKAGE_TYPE}" auto tgz rpm deb msi dmg pkg txz p5p tar-z
     validate_choice "${ENROLL_MODE}" none deployment-server enterprise-indexers splunk-cloud
     validate_choice "${USE_ACK}" true false
+    if [[ -n "${S2S_AUTH_MODE}" ]]; then
+        validate_choice "${S2S_AUTH_MODE}" audit auto disabled strict
+    fi
     validate_target_arch
     validate_target_package_type "${PACKAGE_TYPE}"
 
@@ -855,6 +869,9 @@ pick_package_path() {
         exit 1
     fi
     spv_require_supported_enterprise_version "${PACKAGE_VERSION}" || exit 1
+    if [[ "${PACKAGE_VERSION}" == 10.6.0* && "${USE_ACK}" == "true" ]]; then
+        log "WARN: Splunk advises against upgrading Universal Forwarders to 10.6.0 when useACK=true due to a known tcpout pipeline-blockage issue; prefer UF 10.6.1+ or 10.9.0.3."
+    fi
 }
 
 splunk_cli_cmd() {
@@ -1368,6 +1385,7 @@ while [[ $# -gt 0 ]]; do
         --phone-home-interval) require_arg "$1" $# || exit 1; PHONE_HOME_INTERVAL="$2"; shift 2 ;;
         --tcpout-group) require_arg "$1" $# || exit 1; TCPOUT_GROUP="$2"; shift 2 ;;
         --use-ack) require_arg "$1" $# || exit 1; USE_ACK="$2"; shift 2 ;;
+        --s2s-auth-mode) require_arg "$1" $# || exit 1; S2S_AUTH_MODE="$2"; shift 2 ;;
         --accept-forwarder-mutation) ACCEPT_FORWARDER_MUTATION=true; shift ;;
         --dry-run) DRY_RUN=true; shift ;;
         --json) JSON_OUTPUT=true; shift ;;

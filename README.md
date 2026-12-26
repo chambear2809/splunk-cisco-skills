@@ -18,14 +18,17 @@ review artifacts rather than source files.
 
 Current Cloud documentation train: Splunk Cloud Platform `10.5.2605`, with
 `10.4.2604` retained as the previous Cloud train. The self-managed Enterprise
-baseline is Splunk Enterprise `10.6.0.5` (train `10.6`). Cloud compatibility
-and self-managed Enterprise compatibility are separate contracts. Splunkbase
-package compatibility is evaluated per exact release; a selected release with
-no explicit Enterprise 10.6 evidence remains conditional or blocked and cannot
-inherit support from Cloud 10.5 or another package release.
-The [validation ledger](SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md) records
-[local 10.6.2.5 tests](docs/enterprise-10.6.2.5-local-validation.md) separately
-from the deployment baseline and historical evidence.
+baseline is Splunk Enterprise `10.9.0.3` (train `10.9`, released December 18,
+2026). Cloud compatibility and self-managed Enterprise compatibility are
+separate contracts. Splunkbase package compatibility is evaluated per exact
+release; a selected release with no explicit Enterprise 10.9 evidence remains
+conditional or blocked and cannot inherit support from Cloud 10.5, Enterprise
+10.6, or another package release.
+The [Enterprise 10.9 validation ledger](SPLUNK_ENTERPRISE_10_9_VALIDATION_LEDGER.md)
+records [local 10.9.0.3 tests](docs/enterprise-10.9.0.3-local-validation.md)
+separately from the historical
+[Enterprise 10.6 validation ledger](SPLUNK_ENTERPRISE_10_6_VALIDATION_LEDGER.md)
+and [local 10.6.2.5 tests](docs/enterprise-10.6.2.5-local-validation.md).
 
 The numeric app registry is also bound to a tracked public-listing/release-API
 [metadata provenance snapshot](skills/shared/references/splunkbase_registry_evidence.md).
@@ -39,12 +42,13 @@ records the inspected version in `listing_version` and the earlier baseline in
 `reviewed_pin`. The [current registry](skills/shared/app_registry.json)
 selects the inspected version. Historical archives are optional for migration studies.
 
-Every skill declares separate machine-readable Cloud 10.5 and Enterprise 10.6
-statuses in its `SKILL.md` frontmatter. See the generated
-[`SPLUNK_10_5_COMPATIBILITY.md`](SPLUNK_10_5_COMPATIBILITY.md) and
-[`SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md`](SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md)
+Every skill declares separate machine-readable Cloud 10.5, Enterprise 10.6, and
+Enterprise 10.9 statuses in its `SKILL.md` frontmatter. See the generated
+[`SPLUNK_10_5_COMPATIBILITY.md`](SPLUNK_10_5_COMPATIBILITY.md),
+[`SPLUNK_ENTERPRISE_10_9_COMPATIBILITY.md`](SPLUNK_ENTERPRISE_10_9_COMPATIBILITY.md),
+and historical [`SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md`](SPLUNK_ENTERPRISE_10_6_COMPATIBILITY.md)
 matrices for each platform's classifications and package evidence. Enterprise
-10.6 status remains conditional or blocked until explicit evidence is recorded.
+10.9 status remains conditional or blocked until explicit evidence is recorded.
 
 ## Start Here
 

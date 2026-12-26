@@ -60,7 +60,7 @@ Options:
   --storage-engine wiredTiger|mmapv1
   --migrate-dry-run true|false
   --target-kvstore-version VERSION  (required for SHC upgrade, e.g. 7.0)
-  --enterprise-version VERSION      (expected live version; offline default is shared 10.6.0.5)
+  --enterprise-version VERSION      (expected live version; offline default is shared 10.9.0.3)
   --disable-startup-upgrade true|false
   --defer-postgres-migration true|false
   --collection-name NAME
@@ -149,7 +149,7 @@ validate_args() {
     validate_choice "${DISABLE_STARTUP_UPGRADE}" true false
     validate_choice "${DEFER_POSTGRES_MIGRATION}" true false
     if [[ -n "${ENTERPRISE_VERSION}" && ! "${ENTERPRISE_VERSION}" =~ ^[0-9]+\.[0-9]+(\.[0-9]+){0,2}$ ]]; then
-        log "ERROR: --enterprise-version must be a numeric Enterprise version (for example 10.6.0.5)."
+        log "ERROR: --enterprise-version must be a numeric Enterprise version (for example 10.9.0.3)."
         exit 1
     fi
     if [[ "${DISABLE_STARTUP_UPGRADE}" == "true" && -n "${ENTERPRISE_VERSION}" ]]; then

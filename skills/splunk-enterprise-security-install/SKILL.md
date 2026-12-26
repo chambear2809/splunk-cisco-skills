@@ -4,8 +4,10 @@ description: "Use when the user asks to install, upgrade, bootstrap, post-instal
   Security. Install, post-install, and validate Splunk Enterprise Security (ES), including
   SplunkEnterpriseSecuritySuite, essinstall, standalone search-head and SHC deployer workflows, required
   ES framework apps, local splunk-ta packages, and Splunkbase app 263 fallback."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -99,17 +101,18 @@ For Splunk Cloud Platform, do not self-service install ES unless the customer
 has an explicitly supported ACS/support process. Splunk Cloud customers usually
 coordinate ES search-head access and installation with Splunk Support.
 
-The reviewed ES `8.9.0` archive includes the Enterprise 10.6 package contract.
-Splunk Cloud placement and entitlement remain separate checks. Confirm the
-target-specific ES compatibility matrix and supported Cloud installation
-process before applying the package.
+The reviewed ES `8.9.0` archive includes the Enterprise 10.6 and 10.9 package
+contract. Splunk's official compatibility matrix lists ES `8.7.2`, `8.8.0`, and
+`8.9.0` for Splunk Enterprise `10.9.0`. Splunk Cloud placement and entitlement
+remain separate checks. Confirm the target-specific ES compatibility matrix and
+supported Cloud installation process before applying the package.
 
 ### Package Verification Boundary
 
 The reviewed package is `8.9.0`, downloaded and inspected locally. Its
 top-level app, framework bundle, Exposure Analytics package and
 `Splunk_TA_ForIndexers` handoff were re-derived from the archive. Use the
-current package contract for Enterprise 10.6 validation and retain the
+current package contract for Enterprise 10.6/10.9 validation and retain the
 entitlement and Cloud placement gates.
 
 The package lists Enterprise trains `10.2`, `10.4` through `10.9`. The

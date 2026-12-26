@@ -3,6 +3,8 @@ name: splunk-observability-mts-audit
 description: "Use when the user asks to audit Splunk Observability Cloud MTS growth, custom metric usage, ingest token metric attribution, unutilized metrics, high-cardinality dimensions, or MPM ruleset gaps, and generate Markdown or Word (.docx) optimization reports. Strictly read-only."
 compatibility: "No direct Splunk Platform runtime dependency. This workflow can be used alongside Splunk Cloud Platform 10.5.2605 through its documented external APIs or handoffs."
 metadata:
+  splunk_enterprise_10_9: "not-applicable"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "not-applicable"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "not-applicable"

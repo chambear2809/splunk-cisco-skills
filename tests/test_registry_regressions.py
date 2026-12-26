@@ -912,25 +912,32 @@ class RegistryRegressionTests(ShellScriptRegressionBase):
 
 
 class PlatformVersionsContractTests(ShellScriptRegressionBase):
-    def test_shared_platform_versions_distinguish_cloud_10_5_from_enterprise_10_6(self):
+    def test_shared_platform_versions_distinguish_cloud_10_5_from_enterprise_10_9(self):
         path = REPO_ROOT / "skills/shared/references/splunk_platform_versions.json"
         payload = json.loads(path.read_text(encoding="utf-8"))
         defaults = payload["defaults"]
-        self.assertEqual(defaults["enterprise_version"], "10.6.0.5")
-        self.assertEqual(defaults["enterprise_image"], "splunk/splunk:10.6.0.5")
+        self.assertEqual(defaults["enterprise_version"], "10.9.0.3")
+        self.assertEqual(defaults["enterprise_image"], "splunk/splunk:10.9.0.3")
+        self.assertEqual(defaults["enterprise_doc_train"], "10.9")
         self.assertEqual(defaults["cloud_doc_train"], "10.5.2605")
         self.assertEqual(defaults["cloud_doc_train_previous"], "10.4.2604")
         self.assertEqual(defaults["splunkbase_compatibility_target"], "10.5")
         self.assertIn("10.4", payload["enterprise_platform_versions"])
         self.assertIn("10.6", payload["enterprise_platform_versions"])
+        self.assertIn("10.9", payload["enterprise_platform_versions"])
         self.assertNotIn("10.5", payload["enterprise_platform_versions"])
         self.assertNotIn("10.1", payload["enterprise_platform_versions"])
+        self.assertNotIn("10.7", payload["enterprise_platform_versions"])
+        self.assertNotIn("10.8", payload["enterprise_platform_versions"])
         self.assertNotIn("9.2", payload["enterprise_platform_versions"])
         self.assertNotIn("10.5", payload["enterprise_cloud_only_trains"])
+        self.assertIn("10.7", payload["enterprise_cloud_only_trains"])
+        self.assertIn("10.8", payload["enterprise_cloud_only_trains"])
         self.assertIn("10.5", payload["enterprise_not_publicly_released_trains"])
         self.assertNotIn("10.4.2603", payload["cloud_doc_trains"])
         self.assertIn("10.4", payload["svd_enterprise_floors"])
         self.assertEqual(payload["svd_enterprise_floors"]["10.4"], "10.4.0")
+        self.assertEqual(payload["svd_enterprise_floors"]["10.9"], "10.9.0")
         pins = payload["splunkbase_pins"]
         apps = json.loads((REPO_ROOT / "skills/shared/app_registry.json").read_text())["apps"]
         registered = {app["splunkbase_id"]: app for app in apps}
@@ -955,19 +962,24 @@ class PlatformVersionsContractTests(ShellScriptRegressionBase):
         )
 
         loaded = load_platform_versions(path)
-        self.assertEqual(loaded["defaults"]["enterprise_version"], "10.6.0.5")
-        self.assertEqual(platform_default("enterprise_version", path=path), "10.6.0.5")
+        self.assertEqual(loaded["defaults"]["enterprise_version"], "10.9.0.3")
+        self.assertEqual(platform_default("enterprise_version", path=path), "10.9.0.3")
         self.assertEqual(svd_enterprise_floors(path=path)["10.4"], "10.4.0")
+        self.assertEqual(svd_enterprise_floors(path=path)["10.9"], "10.9.0")
         self.assertEqual(classify_enterprise_version("10.4.1", path=path), "supported")
         self.assertEqual(classify_enterprise_version("10.6.0.5", path=path), "supported")
+        self.assertEqual(classify_enterprise_version("10.9.0.3", path=path), "supported")
         self.assertEqual(
             classify_enterprise_version("10.5.0", path=path),
             "not-publicly-released",
         )
         self.assertEqual(classify_enterprise_version("10.3.0", path=path), "cloud-only")
+        self.assertEqual(classify_enterprise_version("10.7.0", path=path), "cloud-only")
+        self.assertEqual(classify_enterprise_version("10.8.0", path=path), "cloud-only")
         self.assertEqual(classify_enterprise_version("11.0.0", path=path), "unsupported")
         self.assertEqual(require_supported_enterprise_version("10.4.1", path=path), "10.4")
         self.assertEqual(require_supported_enterprise_version("10.6.0.5", path=path), "10.6")
+        self.assertEqual(require_supported_enterprise_version("10.9.0.3", path=path), "10.9")
         with self.assertRaises(ValueError):
             require_supported_enterprise_version("10.5.0", path=path)
 

@@ -1,0 +1,608 @@
+{
+  "schema_version": 1,
+  "enterprise_version": "10.9.0.3",
+  "assessment_date": "2026-12-25",
+  "sanitization": "Only synthetic data and aggregate results are recorded.",
+  "workflows": {
+    "cisco-appdynamics-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 10 registered XML views. See the package table for scope."
+    },
+    "cisco-asa-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_parsers.py",
+        "tests/test_local_splunk_extractions.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Strict dashboard validation passed with synthetic traffic and scoped macros. The reviewed ASA rules extracted message ID and log level."
+    },
+    "cisco-catalyst-enhanced-netflow-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope."
+    },
+    "cisco-catalyst-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_extractions.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. The 4.0.80 JSON parser and BFD search returned three synthetic endpoints and excluded an unrelated event. No controller was connected."
+    },
+    "cisco-intersight-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 17 registered XML views. See the package table for scope."
+    },
+    "cisco-meraki-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 48 registered XML views. See the package table for scope."
+    },
+    "cisco-secure-access-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
+    },
+    "cisco-secure-email-web-gateway-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_gateways.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope. The validator rejected missing web data and passed with both datasets."
+    },
+    "cisco-security-cloud-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 26 registered XML views. See the package table for scope."
+    },
+    "cisco-spaces-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
+    },
+    "cisco-ucs-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
+    },
+    "cisco-webex-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-admin-doctor": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Authenticated server info confirmed version 10.9.0.3. Full health diagnosis remains untested."
+    },
+    "splunk-agent-management-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_topology.py"
+      ],
+      "notes": "The client enrolled and reported the delivered test app at version 1.0.0."
+    },
+    "splunk-ai-ml-toolkit-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 5 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-asset-risk-intelligence-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-attack-analyzer-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
+    },
+    "splunk-aws-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 8 registered XML views. See the package table for scope."
+    },
+    "splunk-box-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-cim-data-model-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_parsers.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope. Seven ASA pivot roots matched synthetic tagged data with acceleration disabled."
+    },
+    "splunk-connect-for-otlp-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope. Receiver and HEC transport remain untested."
+    },
+    "splunk-cyberark-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-dashboard-studio-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Verified the dashboard definition by REST. Browser rendering remains untested."
+    },
+    "splunk-data-source-readiness-doctor": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_sources.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope. Verified 65 searches across 59 packs using 274 synthetic events with lab extraction rules."
+    },
+    "splunk-database-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-db-connect-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 10 primary app versions and 6 registered XML views. See the package table for scope."
+    },
+    "splunk-deployment-server-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_topology.py"
+      ],
+      "notes": "The clients endpoint listed the test client and the skill's live validator passed."
+    },
+    "splunk-enterprise-host-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_splunk_enterprise_10_9_compatibility.py"
+      ],
+      "notes": "Live splunk.com resolver returned Enterprise 10.9.0.3 tgz/deb/rpm metadata and official SHA-512 checksums; --service-user root fails closed for 10.9 Linux non-root requirement. Live host OS install/upgrade remains untested."
+    },
+    "splunk-enterprise-kubernetes-setup": {
+      "status": "blocked",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "skills/splunk-enterprise-kubernetes-setup/coverage.md"
+      ],
+      "impact": "Enterprise 10.9 on Kubernetes requires Splunk Operator for Kubernetes (SOK) 3.3.0; SOK 3.2.0 supports up to 10.6.0.",
+      "owner": "Splunk Operator release / skill maintainer",
+      "next_action": "Publish and digest-verify docker.io/splunk/splunk-operator:3.3.0 and GitHub 3.3.0 splunk-operator-crds.yaml, then update compatibility.py and run live SOK 3.3.0 validation on Kubernetes 1.35-1.37.",
+      "notes": "SOK 3.3.0 docs and Helm charts are published, but docker.io/splunk/splunk-operator:3.3.0 and the 3.3.0 CRD release manifest returned not found / HTTP 404 on 2026-12-25."
+    },
+    "splunk-enterprise-security-config": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_premium.py",
+        "tests/test_splunk_enterprise_security_config.py"
+      ],
+      "notes": "Offline checks classified the package configuration families and confirmed Exposure Analytics index names. The 82 ES 8.9.0 outer-app XML views registered. No live configuration or panel results were verified."
+    },
+    "splunk-enterprise-security-install": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_premium.py",
+        "tests/test_flag_parsing.bats"
+      ],
+      "notes": "Both offline indexer TA generation paths passed. ES 8.9.0 matched its publisher digest. Archive inspection and REST readback of the outer app and 82 XML views passed. Licensed post-install steps remain untested."
+    },
+    "splunk-gcp-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed GCP 5.2.0 (3088) under the Observability GCP registry owner. Collection and authentication remain untested."
+    },
+    "splunk-github-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_collector.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope. The 4.0.2 collector resumed after a simulated API failure. Live authentication and persistent checkpoints remain untested."
+    },
+    "splunk-google-workspace-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-hec-service-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Indexed one synthetic event through HEC and verified its count."
+    },
+    "splunk-index-lifecycle-smartstore-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Created a local test index. Remote storage and lifecycle transitions remain untested."
+    },
+    "splunk-indexer-cluster-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_topology.py"
+      ],
+      "notes": "Two peers held complete searchable copies after a synthetic event and hot bucket roll. Failover remains untested."
+    },
+    "splunk-itsi-config": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_premium.py"
+      ],
+      "notes": "The 19 staged ITSI app identities and 96 XML views matched. Native objects and content-pack operations require a licensed environment."
+    },
+    "splunk-itsi-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_premium.py"
+      ],
+      "notes": "ITSI 5.0.3 matched its publisher digest and 19-root installer contract. REST returned all 19 component versions and 96 XML views. No licensed deployment was installed."
+    },
+    "splunk-knowledge-objects-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Verified a saved search by REST."
+    },
+    "splunk-kvstore-admin-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_platform.py"
+      ],
+      "notes": "Read back ready status. Backup and recovery remain untested."
+    },
+    "splunk-microsoft-cloud-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope."
+    },
+    "splunk-microsoft-exchange-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-microsoft-scom-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 2 registered XML views. See the package table for scope."
+    },
+    "splunk-microsoft-security-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-netapp-ontap-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 3 primary app versions and 3 registered XML views. See the package table for scope."
+    },
+    "splunk-observability-cloud-integration-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 17 registered XML views. See the package table for scope."
+    },
+    "splunk-observability-otel-collector-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 3 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-okta-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 5 registered XML views. See the package table for scope."
+    },
+    "splunk-oncall-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 12 registered XML views. See the package table for scope."
+    },
+    "splunk-platform-pki-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope."
+    },
+    "splunk-rsa-securid-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
+    },
+    "splunk-salesforce-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
+    },
+    "splunk-search-head-cluster-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_topology.py"
+      ],
+      "notes": "A captain reported ready and all three members reported Up. Failover and bundle rollout remain untested."
+    },
+    "splunk-security-appliance-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
+    },
+    "splunk-security-content-update-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 7 registered XML views. See the package table for scope. Detection activation requires licensed Enterprise Security."
+    },
+    "splunk-servicenow-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 4 registered XML views. See the package table for scope."
+    },
+    "splunk-soar-setup": {
+      "status": "blocked",
+      "notes": "No isolated SOAR endpoint was available.",
+      "owner": "Lab administrator",
+      "next_action": "Provision an isolated SOAR test instance.",
+      "impact": "End-to-end workflow remains unverified on 10.6.2.5.",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md"
+      ]
+    },
+    "splunk-stream-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-supported-addons-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 1 registered XML view. See the package table for scope."
+    },
+    "splunk-syslog-web-proxy-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py",
+        "tests/test_local_splunk_parsers.py",
+        "tests/test_local_splunk_extractions.py"
+      ],
+      "notes": "REST confirmed 12 primary app versions and 10 registered XML views. See the package table for scope. The validator found all twelve selected apps and their synthetic events. Apache, NGINX and Squid rules extracted the expected client and request fields."
+    },
+    "splunk-sysmon-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 0 registered XML views. See the package table for scope."
+    },
+    "splunk-universal-forwarder-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_splunk_enterprise_10_9_compatibility.py"
+      ],
+      "notes": "Live splunk.com resolver returned UF 10.9.0.3 linux/amd64, linux/arm64, macos/arm64 (darwin-arm64), macos/universal2, and windows/x64 metadata; s2sAuthMode outputs.conf rendering passed unit checks. Live forwarder enrollment remains untested."
+    },
+    "splunk-vmware-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 2 primary app versions and 2 registered XML views. See the package table for scope."
+    },
+    "splunk-windows-ta-setup": {
+      "status": "partial",
+      "last_verified": "2026-12-25",
+      "evidence": [
+        "docs/enterprise-10.9.0.3-local-validation.md",
+        "tests/test_local_splunk_packages.py"
+      ],
+      "notes": "REST confirmed 1 primary app version and 1 registered XML view. See the package table for scope."
+    }
+  }
+}
