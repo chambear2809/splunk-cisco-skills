@@ -6,8 +6,10 @@ description: "Use when the user asks to bootstrap a Splunk host, install a heavy
   indexer peer, search head cluster deployer, or search head cluster member. Supports local or SSH
   execution, official URL or local package sources, role-aware forwarding, and single-site clustered
   topologies."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"
@@ -239,33 +241,53 @@ bash skills/splunk-enterprise-host-setup/scripts/smoke_latest_resolution.sh \
 - SHC member adds require `--current-shc-member-uri` unless `--bootstrap-shc`
   is used to create a brand-new cluster
 
-## Enterprise upgrade ladder (10.6)
+## Enterprise upgrade ladder (10.9)
 
-Splunk Enterprise has no 10.3 or 10.5 self-managed release train. The current
-baseline is **10.6.0.5**. Splunk documents direct upgrades from Enterprise
-10.4.x, 10.2.x, and 10.0.x to 10.6.x; therefore **10.4.3 → 10.6** is a
-supported version path. All application, topology, backup, and KV Store gates
-must still pass before apply. Enterprise 9.4.x must first upgrade to 10.0.x or
-10.2.x; older unsupported trains need a separately verified upgrade plan.
+Splunk Enterprise has no 10.3, 10.5, 10.7, or 10.8 self-managed release train.
+The current baseline is **10.9.0.3**. Splunk documents direct upgrades from
+Enterprise 10.6.x, 10.4.x, and 10.2.x to 10.9.x; therefore **10.6.x → 10.9**
+and **10.4.3 → 10.9** are supported version paths. Enterprise 10.0.x must first
+upgrade to 10.2.x, 10.4.x, or 10.6.x before 10.9.x. Enterprise 9.4 reached End
+of Support on **2026-12-16** and must first upgrade through 10.0.x or 10.2.x;
+older unsupported trains need a separately verified upgrade plan. All
+application, topology, backup, non-root, Python 3.13+, and KV Store gates must
+still pass before apply.
 
 Invalid or high-risk jumps this skill should warn about during planning:
 
-- **9.x → 10.4** without an intermediate **10.0** or **10.2** stop (KV Store
+- **10.0.x → 10.9.x** directly (must stop on 10.2.x, 10.4.x, or 10.6.x first).
+- **9.x → 10.4+** without an intermediate **10.0** or **10.2** stop (KV Store
   MongoDB 7+ prerequisite).
 - Any upgrade target below the SVD floor for the selected train (see
   `splunk-enterprise-public-exposure-hardening` or
   `skills/shared/references/splunk_platform_versions.json`).
 
-Enterprise 10.6 automatically migrates the MongoDB-backed KV Store to the
-cohosted PostgreSQL storage sidecar. Before upgrading, require KV Store server
-7.0 or higher, more than 50% free space on the KV Store data filesystem, an
-authenticated `splunk show kvstore-status` health check, a parallel backup,
+**Enterprise 10.9 breaking changes to gate before apply:**
+
+- **No root execution on Linux**: Splunk Enterprise 10.9 removes running as
+  `root` and ignores `--run-as-root` with a warning. Migrate any root-running
+  instance to a dedicated non-root user (such as `splunk`) and remove
+  `--run-as-root` from scripts and service definitions before upgrading.
+- **Python 3.9 removed**: Python 3.13 is the default interpreter and Python 3.14
+  is opt-in (`python.required = 3.14`). Verify all apps and add-ons run on
+  Python 3.13 or 3.14 before upgrading.
+- **Case-insensitive federated provider names**: Audit `federated.conf` for
+  case-only duplicate provider names before upgrading.
+- **S2S application-layer authentication**: Enterprise 10.9 defaults
+  `s2sAuthMode = audit` on cooked `[splunktcp]` receivers and `[tcpout]`
+  forwarders; validate `s2s_auth` metrics across all forwarders before switching
+  a receiver to `strict`.
+
+Enterprise 10.6 and 10.9 automatically migrate the MongoDB-backed KV Store to
+the cohosted PostgreSQL storage sidecar. Before upgrading, require KV Store
+server 7.0 or higher, more than 50% free space on the KV Store data filesystem,
+an authenticated `splunk show kvstore-status` health check, a parallel backup,
 confirmed restore evidence, application compatibility review, and a maintenance
 window that allows KV Store read-only operation. On SHCs, verify stable captain
 and healthy membership; never upgrade one member outside its coordinated
-rolling-upgrade procedure. ITSI 5.0.x is supported on Enterprise 10.6, but
-requires postponing this KV Store migration. For this documented Enterprise
-10.4-to-10.6 branch, before upgrade render and review `server.conf` with
+rolling-upgrade procedure. ITSI 5.0.x is supported on Enterprise 10.6 and 10.9,
+but requires postponing this KV Store migration. For this documented deferred
+branch, before upgrade render and review `server.conf` with
 `bash skills/splunk-kvstore-admin-setup/scripts/setup.sh --defer-postgres-migration true`;
 distribute `[kvstore] postgresMigrateOnStartup = false` through the host's
 normal configuration-management path and confirm its effective value with
@@ -280,14 +302,14 @@ re-enabling migration. For the normal migration branch, wait for
 `status : ready`, and cohosted store `status : ready`. Authentication failures
 mean the gate is unverified, not passed.
 
-10.6 also introduces four-part version strings such as `10.6.0.5`; scripts and
+10.6+ uses four-part version strings such as `10.9.0.3`; scripts and
 CMDB integrations must parse all four numeric segments. Federated Search remote
 providers must be 10.4 or higher before upgrading. Clustered deployments must
 allow the documented PostgreSQL network ports between all members. Review
-public TLS certificates for Client Authentication EKU removal, and keep
-inter-Splunk TLS at 1.2 or higher. A custom Debian-derived OS can be used for
-functional validation only when Splunk does not list that exact distribution as
-supported.
+public TLS certificates for Client Authentication EKU removal before March 1,
+2027, and keep inter-Splunk TLS at 1.2 or higher. A custom Debian-derived OS
+can be used for functional validation only when Splunk does not list that exact
+distribution as supported.
 
 For a side-by-side fresh-install test, use an isolated `SPLUNK_HOME`,
 `--no-boot-start`, and distinct ports for all services. The management, Web,

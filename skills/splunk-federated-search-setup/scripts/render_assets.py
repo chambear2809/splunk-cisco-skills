@@ -287,6 +287,7 @@ class S2SProvider:
     password_file: str
     mode: str = "standard"
     app_context: str = "search"
+    allow_loopback_provider: bool | None = None
     disabled: bool = False
 
     @property
@@ -550,8 +551,10 @@ def parse_kv_pairs(text: str, *, label: str) -> dict[str, Any]:
 def _normalize_s2s(raw: dict[str, Any], known_provider_names: set[str]) -> S2SProvider:
     name = str(raw.get("name") or "").strip()
     validate_provider_name(name, label="S2S provider name")
-    if name in known_provider_names:
-        raise SpecError(f"Duplicate provider name: {name}")
+    if name.lower() in {known.lower() for known in known_provider_names}:
+        raise SpecError(
+            f"Duplicate provider name (federated provider names are case-insensitive in Splunk 10.7+/10.9): {name}"
+        )
     mode = str(raw.get("mode") or "standard").strip().lower()
     if mode not in {"standard", "transparent"}:
         raise SpecError(f"S2S provider {name} mode must be standard or transparent.")
@@ -565,6 +568,16 @@ def _normalize_s2s(raw: dict[str, Any], known_provider_names: set[str]) -> S2SPr
     app_context = str(raw.get("app_context") or raw.get("appContext") or "search").strip()
     if not re.fullmatch(r"[A-Za-z0-9_.:-]+", app_context):
         raise SpecError(f"S2S provider {name} app_context contains unsupported characters.")
+    raw_loopback = raw.get("allow_loopback_provider")
+    if raw_loopback is None:
+        raw_loopback = raw.get("allowLoopbackProvider")
+    allow_loopback = (
+        boolish(raw_loopback, default=False) if raw_loopback is not None else None
+    )
+    if allow_loopback is not None and mode != "standard":
+        raise SpecError(
+            f"S2S provider {name} allow_loopback_provider is only supported in standard mode."
+        )
     return S2SProvider(
         name=name,
         host_port=host_port,
@@ -572,6 +585,7 @@ def _normalize_s2s(raw: dict[str, Any], known_provider_names: set[str]) -> S2SPr
         password_file=password_file,
         mode=mode,
         app_context=app_context,
+        allow_loopback_provider=allow_loopback,
         disabled=boolish(raw.get("disabled"), default=False),
     )
 
@@ -579,8 +593,10 @@ def _normalize_s2s(raw: dict[str, Any], known_provider_names: set[str]) -> S2SPr
 def _normalize_fss3(raw: dict[str, Any], known_provider_names: set[str]) -> FSS3Provider:
     name = str(raw.get("name") or "").strip()
     validate_provider_name(name, label="FSS3 provider name")
-    if name in known_provider_names:
-        raise SpecError(f"Duplicate provider name: {name}")
+    if name.lower() in {known.lower() for known in known_provider_names}:
+        raise SpecError(
+            f"Duplicate provider name (federated provider names are case-insensitive in Splunk 10.7+/10.9): {name}"
+        )
     aws_account_id = str(raw.get("aws_account_id") or raw.get("awsAccountId") or "").strip()
     validate_aws_account_id(aws_account_id, label=f"FSS3 provider {name} aws_account_id")
     aws_region = str(raw.get("aws_region") or raw.get("awsRegion") or "").strip()
@@ -637,8 +653,10 @@ def _normalize_specialized_handoff(
 ) -> SpecializedProviderHandoff:
     name = str(raw.get("name") or "").strip()
     validate_provider_name(name, label="specialized federation handoff name")
-    if name in known_provider_names:
-        raise SpecError(f"Duplicate provider name: {name}")
+    if name.lower() in {known.lower() for known in known_provider_names}:
+        raise SpecError(
+            f"Duplicate provider name (federated provider names are case-insensitive in Splunk 10.7+/10.9): {name}"
+        )
     provider_type = str(raw.get("type") or "").strip().lower()
     if provider_type not in SPECIALIZED_HANDOFF_BY_TYPE:
         raise SpecError(
@@ -900,6 +918,10 @@ def render_federated_template(spec: Spec) -> str:
         if provider.mode == "standard":
             lines.append(f"appContext = {provider.app_context}")
             lines.append("useFSHKnowledgeObjects = 0")
+            if provider.allow_loopback_provider is not None:
+                lines.append(
+                    f"allowLoopbackProvider = {'true' if provider.allow_loopback_provider else 'false'}"
+                )
         else:
             lines.append("useFSHKnowledgeObjects = 1")
         if provider.disabled:
@@ -1395,6 +1417,11 @@ def _rest_provider_payload_block(spec: Spec) -> str:
     """
     s2s_payloads_lines: list[str] = []
     for provider in spec.s2s_providers:
+        extra_loopback = (
+            f"'allowLoopbackProvider': {json.dumps('true' if provider.allow_loopback_provider else 'false')}, "
+            if provider.mode == "standard" and provider.allow_loopback_provider is not None
+            else ""
+        )
         s2s_payloads_lines.append(
             "  {"
             + (
@@ -1404,6 +1431,7 @@ def _rest_provider_payload_block(spec: Spec) -> str:
                 f"'mode': {json.dumps(provider.mode)}, "
                 f"'appContext': {json.dumps(provider.app_context if provider.mode == 'standard' else '')}, "
                 f"'useFSHKnowledgeObjects': {json.dumps(provider.use_fsh_knowledge_objects)}, "
+                f"{extra_loopback}"
                 f"'_disabled': {provider.disabled!r}, "
                 f"'_password_file': {json.dumps(provider.password_file)}"
             )
@@ -1795,7 +1823,7 @@ def render_status(spec: Spec) -> str:
         "for entry in data.get(\"entry\", []):\n"
         "    name = entry.get(\"name\", \"<unknown>\")\n"
         "    content = entry.get(\"content\", {}) or {}\n"
-        "    summary = {k: content.get(k) for k in (\"type\", \"mode\", \"hostPort\", \"serviceAccount\", \"appContext\", \"useFSHKnowledgeObjects\", \"connectivityStatus\", \"disabled\")}\n"
+        "    summary = {k: content.get(k) for k in (\"type\", \"mode\", \"hostPort\", \"serviceAccount\", \"appContext\", \"useFSHKnowledgeObjects\", \"allowLoopbackProvider\", \"connectivityStatus\", \"disabled\")}\n"
         "    summary = {k: v for k, v in summary.items() if v not in (None, \"\")}\n"
         "    print(f\"{name}: {json.dumps(summary, sort_keys=True)}\")\n"
         "'\n"

@@ -30,7 +30,7 @@ def run(action, *args):
         return True
     if action == "ready":
         try:
-            return get("services/server/info")[0]["content"]["version"] == "10.6.2.5"
+            return get("services/server/info")[0]["content"]["version"] == "10.9.0.3"
         except OSError:
             return False
     if action == "ingest":

@@ -5012,6 +5012,7 @@
     {
       "cleanup": "Remove only run-owned objects/resources after readback; retain primary/reusable lab and required recovery artifacts.",
       "documented_skill_handoffs": [
+        "splunk-enterprise-kubernetes-setup",
         "splunk-search-head-cluster-setup"
       ],
       "enterprise_compatibility": "supported",
@@ -7485,6 +7486,7 @@
         "splunk-enterprise-host-setup",
         "splunk-enterprise-security-install",
         "splunk-indexer-cluster-setup",
+        "splunk-kvstore-admin-setup",
         "splunk-license-manager-setup",
         "splunk-monitoring-console-setup",
         "splunk-platform-pki-setup",

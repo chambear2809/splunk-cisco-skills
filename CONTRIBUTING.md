@@ -162,12 +162,12 @@ SPLUNK_LOCAL_ARCHIVE_TEST=1 python -m pytest -q tests/test_local_addon_archive_c
 
 To exercise the gateway completion validator with real indexing and search,
 use a local Docker Unix socket with 4 CPUs and 6 GiB available. The pinned
-Linux amd64 image is Splunk Enterprise 10.6.2.5. Pull it once before testing.
+Linux amd64 image is Splunk Enterprise 10.9.0.3. Pull it once before testing.
 Set `SPLUNK_LOCAL_ACCEPT_TERMS=1` only if authorized to accept the Splunk
 license and General Terms for the test instance.
 
 ```bash
-docker pull --platform linux/amd64 splunk/splunk@sha256:e26840dfe69ec9ff305c10681664900168849c3ff346a9cf49322b5351841f3f
+docker pull --platform linux/amd64 splunk/splunk@sha256:7a74b769f3c2c740bc2ab9a712612770cf96df3288598cae514e9497420d498c
 SPLUNK_LOCAL_DOCKER_TEST=1 SPLUNK_LOCAL_ACCEPT_TERMS=1 \
   python -m pytest -q tests/test_local_splunk_gateways.py
 ```
@@ -295,6 +295,8 @@ python3 skills/shared/scripts/generate_skill_ux_catalog.py --write
 python3 skills/shared/scripts/generate_skill_validation_matrix.py --write
 python3 skills/shared/scripts/generate_splunk_10_5_compatibility.py --write
 python3 skills/shared/scripts/audit_splunk_enterprise_10_6_compatibility.py --write
+python3 skills/shared/scripts/audit_splunk_enterprise_10_9_compatibility.py --write
+python3 skills/shared/scripts/generate_enterprise_10_9_validation_ledger.py --write
 python3 skills/shared/scripts/generate_deployment_docs.py --write
 ```
 
@@ -306,6 +308,8 @@ python3 skills/shared/scripts/generate_skill_ux_catalog.py --check
 python3 skills/shared/scripts/generate_skill_validation_matrix.py --check
 python3 skills/shared/scripts/generate_splunk_10_5_compatibility.py --check
 python3 skills/shared/scripts/audit_splunk_enterprise_10_6_compatibility.py --check
+python3 skills/shared/scripts/audit_splunk_enterprise_10_9_compatibility.py --check
+python3 skills/shared/scripts/generate_enterprise_10_9_validation_ledger.py --check
 python3 skills/shared/scripts/generate_deployment_docs.py --check
 ```
 

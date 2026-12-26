@@ -8,8 +8,10 @@ description: "Use when the user asks to expose Splunk Enterprise on the public i
   Enterprise deployment for public-internet exposure across all four edge surfaces (Splunk Web on 8000,
   HEC on 8088, Splunk-to-Splunk on 9997, splunkd REST on 8089) plus reference reverse-proxy / WAF /
   firewall templates and a structured operator handoff."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"

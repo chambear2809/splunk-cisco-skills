@@ -4,8 +4,10 @@ description: "Use when the user asks to install, configure, prepare, or validate
   validate InfoSec App for Splunk readiness, including package delivery, prerequisite security data-source
   checklist, dashboard and macro checks, CIM/data-model prerequisites, Cloud IDM support-request notes,
   Lookup Editor dependency, and validation SPL."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"

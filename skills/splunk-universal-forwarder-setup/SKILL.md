@@ -5,8 +5,10 @@ description: "Use when the user asks to install, upgrade, enroll, or check Unive
   Forwarder runtimes on Linux, macOS, and Windows, resolve official UF downloads, render first-class
   enrollment assets for deployment servers, static Enterprise indexers, or Splunk Cloud credentials
   packages, and validate installed forwarders."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -15,11 +17,17 @@ metadata:
 
 # Splunk Universal Forwarder Setup
 
-Splunk's Enterprise 10.6 release notes certify Universal Forwarder 10.6 on
-Enterprise and Cloud 10.6 and document direct UF upgrades from 10.0.x and later.
-Use the shared four-segment parser for version strings such as `10.6.0.5`.
-Package release compatibility remains conditional until the selected UF package
-has explicit 10.6 evidence in the package registry.
+Splunk's Enterprise 10.9 release notes certify Universal Forwarder 10.9
+(`10.9.0.3`, build `ea9017c935fa`) on Enterprise and Cloud 10.9 and document
+direct UF upgrades from 10.0.x and later. Do not upgrade Universal Forwarders to
+`10.6.0` (a known `useACK=true` tcpout issue causes pipeline blockage); upgrade
+to `10.6.1+` or `10.9.0.3`. Use the shared four-segment parser for version
+strings such as `10.9.0.3`. Enterprise 10.9 also introduces S2S
+application-layer authentication (`s2sAuthMode` in `outputs.conf`, default
+`audit`; configurable via `--s2s-auth-mode audit|auto|disabled|strict` on
+supported Linux x86_64/ARM64, 64-bit Windows, and Apple silicon macOS
+forwarders). Package release compatibility remains conditional until the
+selected UF package has explicit target-release evidence.
 
 ## Prerequisites
 

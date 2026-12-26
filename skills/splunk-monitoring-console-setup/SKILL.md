@@ -4,8 +4,10 @@ description: "Use when the user asks to configure distributed or standalone Moni
   splunk_monitoring_console_assets.conf auto-config, distsearch.conf search peer groups, forwarder
   monitoring, platform alerts, search peer onboarding checks, or Monitoring Console status validation.
   Render, preflight, apply, and validate Splunk Enterprise Monitoring Console configuration."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"
@@ -14,8 +16,11 @@ metadata:
 
 # Splunk Monitoring Console Setup
 
-After an Enterprise 10.6 upgrade, validate the updated Monitoring Console KV
-Store dashboards alongside the usual deployment health and peer status checks.
+After an Enterprise 10.6 or 10.9 upgrade, validate the updated Monitoring
+Console KV Store dashboards alongside deployment health and peer status checks.
+Enterprise 10.9 also introduces the Monitoring Console UI Redesign and the
+**Value Insights Dashboard: Usage and Use Case (Beta)** for adoption and
+use-case reporting.
 
 ## Prerequisites
 

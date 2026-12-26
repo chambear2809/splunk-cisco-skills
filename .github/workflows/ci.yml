@@ -291,6 +291,8 @@ jobs:
           python3 skills/shared/scripts/audit_skill_compatibility.py
           python3 skills/shared/scripts/generate_splunk_10_5_compatibility.py --check
           python3 skills/shared/scripts/audit_splunk_enterprise_10_6_compatibility.py --check
+          python3 skills/shared/scripts/audit_splunk_enterprise_10_9_compatibility.py --check
+          python3 skills/shared/scripts/generate_enterprise_10_9_validation_ledger.py --check
 
       - name: Check catalog freshness
         run: python3 skills/cisco-product-setup/scripts/build_catalog.py --check

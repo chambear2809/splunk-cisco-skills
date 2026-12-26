@@ -5,6 +5,8 @@ compatibility: "Splunk Cloud Platform 10.5.2605: delegated. Compatibility is det
 metadata:
   deprecated: "true"
   replaced_by: "splunk-agent-observability-on-prem-agent-control-setup"
+  splunk_enterprise_10_9: "delegated"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "delegated"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "delegated"

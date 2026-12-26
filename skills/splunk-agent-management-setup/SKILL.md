@@ -4,8 +4,10 @@ description: "Use when the user asks to manage universal forwarder or heavy forw
   configure deploymentclient.conf, or prepare Splunk 10.x Agent Management / legacy Deployment Server
   workflows. Render, preflight, apply, and validate Splunk Enterprise agent management assets for
   deployment-server style server classes, deployment apps, and deployment clients."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -132,6 +134,11 @@ bash skills/splunk-agent-management-setup/scripts/setup.sh \
   orchestrator (image bake, configuration management) is responsible for the
   restart; the rendered script will then install the file and exit without
   restarting.
+
+- In Splunk Enterprise 10.9, the **Splunk Topology REST API**
+  (`services/stack-explainer/v1/topology`) supports
+  `include_universal_forwarders` and fleet snapshots from the Agent Management
+  sidecar to the Splunk Topology sidecar.
 
 ## Validation
 

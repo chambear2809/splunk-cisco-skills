@@ -4,8 +4,10 @@ description: "Use when the user asks to install, upgrade, review, or validate ES
   install, and validate Splunk Enterprise Security Content Update readiness for DA-ESS-ContentUpdate, ES
   search-head placement, package delivery, Analytic Story Detail navigation, content inventory checks,
   correlation-search activation review, and ES configuration handoff."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "supported"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "supported"
   enterprise_compatibility_verified: "2026-12-19"
   splunk_cloud_10_5: "conditional"

@@ -1,17 +1,19 @@
 {
-  "_comment": "Shared Splunk Platform compatibility baseline verified 2026-08-20. Enterprise entries are recognized release trains and remain listed when an end date is needed for lifecycle classification. Cloud documentation trains and runtime minor trains are tracked separately, with per-train provenance and verification dates below.",
+  "_comment": "Shared Splunk Platform compatibility baseline. Enterprise entries are recognized release trains and remain listed when an end date is needed for lifecycle classification. Cloud documentation trains and runtime minor trains are tracked separately, with per-train provenance and verification dates below.",
   "compatibility_verified_date": "2026-08-20",
   "enterprise_compatibility_verified_date": "2026-10-05",
+  "enterprise_10_9_compatibility_verified_date": "2026-12-25",
   "defaults": {
-    "enterprise_version": "10.6.0.5",
-    "enterprise_image": "splunk/splunk:10.6.0.5",
+    "enterprise_version": "10.9.0.3",
+    "enterprise_image": "splunk/splunk:10.9.0.3",
     "enterprise_kubernetes_version": "10.6.0.5",
-    "enterprise_doc_train": "10.6",
+    "enterprise_doc_train": "10.9",
     "cloud_doc_train": "10.5.2605",
     "cloud_doc_train_previous": "10.4.2604",
     "splunkbase_compatibility_target": "10.5"
   },
   "enterprise_platform_versions": [
+    "10.9",
     "10.6",
     "10.4",
     "10.2",
@@ -58,7 +60,8 @@
     "10.0",
     "10.2",
     "10.4",
-    "10.6"
+    "10.6",
+    "10.9"
   ],
   "enterprise_upgrade_paths_10_6": {
     "9.4": [
@@ -79,22 +82,51 @@
     ],
     "source": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise"
   },
+  "enterprise_upgrade_paths_10_9": {
+    "10.0": [
+      "10.2",
+      "10.4",
+      "10.6"
+    ],
+    "10.2": [
+      "10.4",
+      "10.6",
+      "10.9"
+    ],
+    "10.4": [
+      "10.6",
+      "10.9"
+    ],
+    "10.6": [
+      "10.9"
+    ],
+    "source": "https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.9/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise"
+  },
   "enterprise_cloud_only_trains": [
     "10.1",
-    "10.3"
+    "10.3",
+    "10.7",
+    "10.8"
   ],
   "enterprise_not_publicly_released_trains": [
     "10.5"
   ],
   "enterprise_support_end_dates": {
-    "9.3": "2026-07-24"
+    "9.3": "2026-07-24",
+    "9.4": "2026-12-16",
+    "10.0": "2027-07-28",
+    "10.2": "2028-01-15",
+    "10.4": "2028-05-18",
+    "10.6": "2028-09-30",
+    "10.9": "2028-12-18"
   },
   "enterprise_version_format": {
     "segments": 4,
-    "example": "10.6.0.5",
-    "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.6/whats-new/welcome-to-splunk-enterprise-10.6"
+    "example": "10.9.0.3",
+    "source": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.9/whats-new/welcome-to-splunk-enterprise-10.9"
   },
   "svd_enterprise_floors": {
+    "10.9": "10.9.0",
     "10.6": "10.6.0",
     "10.4": "10.4.0",
     "10.2": "10.2.2",
@@ -154,5 +186,18 @@
     "public_certificate_eku": "Public TLS certificates used for inter-Splunk connections should no longer include Client Authentication EKU; obtain updated certificates before March 1, 2027.",
     "source_upgrade": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first",
     "source_kvstore": "https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
+  },
+  "upgrade_notes_10_9": {
+    "non_root_linux": "Enterprise 10.9 removes running as root on Linux and ignores --run-as-root with a warning. Migrate root-running instances to a dedicated non-root user and remove --run-as-root from scripts and service definitions before upgrading.",
+    "python_runtime": "Enterprise 10.9 removes Python 3.9 for apps and add-ons. Python 3.13 is the default interpreter; Python 3.14 is opt-in per component via python.required = 3.14.",
+    "federated_provider_case": "Federated provider names are case-insensitive across Splunk Web, REST, and federated.conf. Audit and rename case-only duplicate provider names before upgrading.",
+    "s2s_app_layer_auth": "Enterprise 10.9 adds S2S application-layer authentication (s2sAuthMode in inputs.conf and outputs.conf), defaulting to audit mode. Confirm s2s_auth metrics across all forwarders before enabling strict mode; the handshake does not replace TLS peer identity verification.",
+    "kvstore_migration": "Upgrade to Enterprise 10.6+ automatically migrates supported KV Store deployments to cohosted KV Store 1.0 backed by a PostgreSQL Storage sidecar. ITSI 5.0.x and lower must still postpone migration with postgresMigrateOnStartup = false.",
+    "kubernetes_kvservice": "PostgreSQL-backed KVService on Kubernetes (Beta) requires Splunk Operator for Kubernetes 3.3+ and Enterprise 10.9+.",
+    "public_certificate_eku": "Public CAs such as DigiCert remove Client Authentication EKU from public TLS certificates by March 1, 2027.",
+    "source_release_notes": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.9/whats-new/welcome-to-splunk-enterprise-10.9",
+    "source_upgrade": "https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.9/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.9-read-this-first",
+    "source_deprecated": "https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/release-notes/10.9/deprecated-features/deprecated-and-removed-in-version-10.9",
+    "source_kvstore": "https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.9/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store"
   }
 }

@@ -54,7 +54,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--storage-engine", choices=("wiredTiger", "mmapv1"), default="wiredTiger")
     parser.add_argument("--migrate-dry-run", choices=("true", "false"), default="true")
     parser.add_argument("--target-kvstore-version", default="")
-    parser.add_argument("--enterprise-version", default="", help="Expected installed Enterprise version for live checks (default: shared 10.6.0.5 for offline render metadata).")
+    parser.add_argument("--enterprise-version", default="", help="Expected installed Enterprise version for live checks (default: shared 10.9.0.3 for offline render metadata).")
     parser.add_argument("--disable-startup-upgrade", choices=("true", "false"), default="false")
     parser.add_argument("--defer-postgres-migration", choices=("true", "false"), default="false")
     parser.add_argument("--collection-name", default="")
@@ -177,7 +177,7 @@ def validate(args: argparse.Namespace) -> list[tuple[str, str]]:
     if args.target_kvstore_version and not re.fullmatch(r"(?:7|8)\.0(?:\.[0-9]+)?", args.target_kvstore_version):
         die("--target-kvstore-version must be a supported 7.0 or 8.0.x KV Store server version.")
     if args.enterprise_version and not re.fullmatch(r"\d+\.\d+(?:\.\d+){0,2}", args.enterprise_version):
-        die("--enterprise-version must be a numeric Enterprise version (for example 10.6.0.5).")
+        die("--enterprise-version must be a numeric Enterprise version (for example 10.9.0.3).")
     if args.disable_startup_upgrade == "true":
         version_for_policy = args.enterprise_version or shared_enterprise_version()
         major, minor = (int(part) for part in version_for_policy.split(".", 2)[:2])
@@ -205,7 +205,7 @@ def render_server(args: argparse.Namespace) -> str:
     if defer_postgres:
         lines.extend(
             [
-                "# Enterprise 10.4 pre-upgrade control: defer Enterprise 10.6's",
+                "# Enterprise pre-upgrade control: defer Enterprise 10.6+/10.9",
                 "# cohosted PostgreSQL migration. Review and distribute before upgrade.",
                 "postgresMigrateOnStartup = false",
             ]
@@ -391,7 +391,7 @@ require_legacy_upgrade_state() {
   local mode member_status cohosted_status backup_status storage_engine kv_version
   IFS=$'\t' read -r mode member_status cohosted_status backup_status storage_engine kv_version <<<"$(status_summary)"
   [[ "${member_status}" == "ready" ]] || { echo "ERROR: KV Store member status is ${member_status}; refusing server-version upgrade." >&2; return 1; }
-  [[ "${mode}" == "legacy" && "${cohosted_status}" == "unknown" ]] || { echo "ERROR: server-version upgrade requires a positively identified legacy KV Store; cohosted Pdl is upgraded automatically by Enterprise 10.6." >&2; return 1; }
+  [[ "${mode}" == "legacy" && "${cohosted_status}" == "unknown" ]] || { echo "ERROR: server-version upgrade requires a positively identified legacy KV Store; cohosted Pdl is upgraded automatically by Enterprise 10.6+." >&2; return 1; }
   [[ "${storage_engine}" == "wiredtiger" ]] || { echo "ERROR: server-version upgrade requires a verified WiredTiger KV Store engine; storage engine is ${storage_engine}." >&2; return 1; }
   local current_major
   if [[ "${kv_version}" =~ ^4\.2([.][0-9]+)?$ ]]; then

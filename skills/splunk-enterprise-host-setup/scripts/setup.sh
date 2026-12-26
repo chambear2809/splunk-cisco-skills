@@ -114,7 +114,7 @@ Core options:
 Port options accept non-standard values. Omit them to use Splunk's standard
 ports. Fresh installs verify that the selected ports are free and configure
 them before the first start, including the PostgreSQL and Nascent sidecar ports
-used by Splunk Enterprise 10.6.
+used by Splunk Enterprise 10.6+.
 
 If --url is omitted or set to latest for a remote/authenticated download, the
 script resolves the latest official Splunk Enterprise Linux package from
@@ -452,7 +452,11 @@ resolve_requested_package_version() {
 }
 
 enterprise_106_sidecars_enabled() {
-    [[ "${PACKAGE_VERSION:-}" =~ ^10\.6(\.|$) ]]
+    local version="${PACKAGE_VERSION:-}" major="" minor=""
+    [[ "${version}" =~ ^([0-9]+)\.([0-9]+)(\.|$) ]] || return 1
+    major="${BASH_REMATCH[1]}"
+    minor="${BASH_REMATCH[2]}"
+    (( major > 10 || (major == 10 && minor >= 6) ))
 }
 
 validate_sidecar_port_values() {
@@ -531,6 +535,26 @@ host_bootstrap_role_is_clustered() {
     esac
 }
 
+enterprise_109_or_newer() {
+    local version="${PACKAGE_VERSION:-}" major="" minor=""
+    [[ "${version}" =~ ^([0-9]+)\.([0-9]+)(\.|$) ]] || return 1
+    major="${BASH_REMATCH[1]}"
+    minor="${BASH_REMATCH[2]}"
+    (( major > 10 || (major == 10 && minor >= 9) ))
+}
+
+check_non_root_upgrade_readiness() {
+    [[ "${INSTALL_ACTION}" == "upgrade" ]] || return 0
+    enterprise_109_or_newer || return 0
+
+    local owner_uid
+    owner_uid="$(hbs_capture_target_cmd "${EXECUTION_MODE}" "$(hbs_shell_join python3 -c 'import os, sys; print(os.stat(sys.argv[1]).st_uid)' "${SPLUNK_HOME}")" 2>/dev/null || true)"
+    if [[ "${owner_uid}" == "0" ]]; then
+        log "ERROR: ${SPLUNK_HOME} is currently owned by root (uid 0). Splunk Enterprise 10.9 removed root execution and --run-as-root on Linux; migrate ownership and service units to a non-root account (such as '${SERVICE_USER}') before upgrading."
+        return 1
+    fi
+}
+
 warn_clustered_upgrade_scope() {
     [[ "${INSTALL_ACTION}" == "upgrade" ]] || return 0
 
@@ -572,6 +596,13 @@ validate_inputs() {
     validate_choice "${EXECUTION_MODE}" local ssh
     validate_choice "${DEPLOYMENT_MODE}" standalone clustered
     validate_choice "${CLUSTER_SITE}" single
+
+    if [[ -z "${SERVICE_USER}" || ! "${SERVICE_USER}" =~ ^[A-Za-z0-9._-]+$ ]] \
+        || [[ "${SERVICE_USER,,}" == "root" ]] \
+        || [[ "${SERVICE_USER}" =~ ^0+$ ]]; then
+        log "ERROR: --service-user must be a dedicated non-root user such as 'splunk' (Splunk Enterprise 10.9 removed root execution and --run-as-root on Linux)."
+        exit 1
+    fi
 
     local -a configured_ports=(
         "${MGMT_PORT}" "${WEB_PORT}" "${APPSERVER_PORT}" "${KVSTORE_PORT}" "${IPC_BROKER_PORT}"
@@ -1417,6 +1448,7 @@ if phase_includes_install; then
     fi
     determine_install_action
     validate_install_constraints
+    check_non_root_upgrade_readiness || exit 1
     validate_sidecar_port_values || exit 1
     assert_fresh_install_ports_free || exit 1
 fi

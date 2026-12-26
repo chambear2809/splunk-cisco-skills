@@ -4,8 +4,10 @@ description: "Use when planning, installing, upgrading, or validating either run
   validate Splunk Enterprise on Kubernetes with Splunk Operator for Kubernetes 3.2.0 or Splunk POD
   10.4.0_1.6.0 on Cisco UCS. Covers SOK S1/C3/M4, guarded C3 indexing and ingestion separation, reviewed
   Helm overlays, and POD Small through X-Large with ES, ITSI, and TLS variants."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "blocked"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "blocked"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"
@@ -14,7 +16,7 @@ metadata:
 
 # Splunk Enterprise Kubernetes Setup
 
-Enterprise 10.6 compatibility is supported for SOK 3.2.0 within the official 9.4.15-10.6.0 and Kubernetes 1.32-1.36 matrix; POD remains separately gated.
+Enterprise 10.6 uses SOK 3.2.0 (`9.4.15-10.6.0`, K8s `1.32-1.36`). Enterprise 10.9 requires SOK 3.3.0 (`10.6-10.9`, K8s `1.35-1.37`, KVService beta) and stays blocked until the official `splunk/splunk-operator:3.3.0` image and CRDs publish; POD 2.0 targets `10.4.2`/`10.2.7`.
 
 ## Prerequisites
 
@@ -462,37 +464,13 @@ immutable names, and local references. Strict POD validation also runs the
 archive, ES/ITSI provenance, and ingress cryptographic gates described above.
 
 ```bash
-bash skills/splunk-enterprise-kubernetes-setup/scripts/validate.sh \
-  --target pod \
-  --strict
-
-bash skills/splunk-enterprise-kubernetes-setup/scripts/validate.sh \
-  --target sok \
-  --live \
-  --json
+bash skills/splunk-enterprise-kubernetes-setup/scripts/validate.sh --target pod --strict
+bash skills/splunk-enterprise-kubernetes-setup/scripts/validate.sh --target sok --live --json
 ```
 
-Live SOK validation runs compatibility/RBAC/reference preflight and waits on
-Splunk custom-resource phases. It also exactly compares the Operator's
-Helm-owned Deployment, RBAC, ServiceAccount, staging PVC, and Services with a
-fresh server dry-run; validates the expected Splunk child Service inventory and
-ready EndpointSlices; and checks StatefulSet/pod placement. Production requires
-replicas of each replicated StatefulSet on distinct nodes, while M4 additionally
-checks every reviewed pod against its node's expected zone. The preset expects
-the SHC/deployer in one zone, so this does not prove search continuity after a
-zone failure. Live POD validation
-reruns native preflight and then uses the generated bounded readiness loop over
-both worker and pod status.
-Validation does not prove application-level search, ingest, premium-app setup,
-backup quality, DNS propagation, client trust, or external cloud/Cisco
-configuration; record those as separate evidence.
+Live SOK validation runs compatibility/RBAC/reference preflight, waits on Splunk CR phases, diffs Helm-owned Operator objects against a fresh server dry-run, validates child Services/EndpointSlices, and checks StatefulSet/pod placement (distinct nodes in production; zone alignment for M4, with SHC/deployer in one zone). Live POD validation reruns native preflight and waits on worker/pod status. Validation does not prove application search, ingest, premium-app setup, backup quality, DNS, client trust, or external cloud/Cisco config.
 
-Do not confuse operational telemetry with the upstream SOK support-data
-collectors. `k8s-splunk-collector.sh` and node-local
-`k8s-systeminfo-collector.sh` can capture sensitive cluster, log, system,
-diagnostic, and Secret-metadata evidence. They are manual support handoffs:
-review privileges, disk space, redaction, retention, archive contents, and the
-approved recipient before use. This skill never runs them automatically.
+Upstream support collectors (`k8s-splunk-collector.sh`, `k8s-systeminfo-collector.sh`) can capture sensitive logs and Secret metadata; treat them as manual handoffs and never run them automatically.
 
 ## References
 

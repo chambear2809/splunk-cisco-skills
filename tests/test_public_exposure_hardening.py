@@ -318,12 +318,19 @@ def test_render_produces_full_topology(tmp_path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_svd_floor_refusal_below_94_floor(tmp_path: Path) -> None:
+def test_svd_floor_refusal_below_supported_floor(tmp_path: Path) -> None:
     out = tmp_path / "out"
-    result = run_render(*base_render_args(out, **{"--splunk-version": "9.4.5"}))
+    result = run_render(*base_render_args(out, **{"--splunk-version": "10.2.1"}))
     assert result.returncode != 0
     assert "SVD floor" in (result.stderr + result.stdout)
-    assert "9.4.10" in (result.stderr + result.stdout)
+    assert "10.2.2" in (result.stderr + result.stdout)
+
+    # 9.4 reached End of Support on 2026-12-16 and must now be refused as EOS.
+    out_94 = tmp_path / "out-94"
+    result_94 = run_render(*base_render_args(out_94, **{"--splunk-version": "9.4.10"}))
+    assert result_94.returncode != 0
+    assert "2026-12-16" in (result_94.stderr + result_94.stdout)
+    assert "end-of-support" in (result_94.stderr + result_94.stdout).lower()
 
 
 def test_svd_floor_accepts_at_or_above_floor(tmp_path: Path) -> None:
@@ -333,6 +340,9 @@ def test_svd_floor_accepts_at_or_above_floor(tmp_path: Path) -> None:
 
     result_104 = run_render(*base_render_args(out, **{"--splunk-version": "10.4.0"}))
     assert result_104.returncode == 0, result_104.stderr
+
+    result_109 = run_render(*base_render_args(out, **{"--splunk-version": "10.9.0.3"}))
+    assert result_109.returncode == 0, result_109.stderr
 
 
 def test_svd_floor_unknown_or_unsupported_series_refuses(tmp_path: Path) -> None:

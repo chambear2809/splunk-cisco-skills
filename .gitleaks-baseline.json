@@ -95,7 +95,7 @@
     },
     {
       "path": "skills/splunk-cloud-data-manager-setup/SKILL.md",
-      "line": 94,
+      "line": 96,
       "rule_id": "generic-api-key",
       "line_sha256": "37a44e8fa33e97155b7fa42cdc32aa0beb860b6db3355519f910fb6c45d5993c",
       "category": "documentation-placeholder"

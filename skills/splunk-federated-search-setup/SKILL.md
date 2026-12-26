@@ -7,8 +7,10 @@ description: "Use when configuring Cisco Data Fabric federated search or standal
   Snowflake, and DDSS; distinguish Glue, Iceberg REST, and Splunk-native catalogs; preserve handoff-only
   Amazon Security Lake (`aws_lake`) and Cisco SAL (`aws_s3_sal`) identities; and manage supported global-
   switch, status, file, SHC, and REST workflows."
-compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.6 compatibility contract."
+compatibility: "Splunk Cloud Platform 10.5.2605: conditional. Follow documented package, entitlement, topology, and customer-managed runtime guardrails; self-managed paths use the separate Enterprise 10.9 compatibility contract."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "conditional"
@@ -17,13 +19,20 @@ metadata:
 
 # Splunk Federated Search Setup
 
-## Enterprise 10.6 provider requirement
+## Enterprise 10.6 / 10.9 provider requirements
 
-Before upgrading a deployment to Enterprise 10.6, upgrade every remote search
-head and federated provider deployment to Enterprise 10.4 or higher. Enterprise
-10.6 rejects federated searches when any remote provider is below 10.4. Keep
-this runtime prerequisite separate from the Cloud 10.5 provider compatibility
-notes below.
+Before upgrading a deployment to Enterprise 10.6 or 10.9, upgrade every remote
+search head and federated provider deployment to Enterprise 10.4 or higher.
+Enterprise 10.6+ rejects federated searches when any remote provider is below
+10.4. In Enterprise 10.9 (and Cloud 10.7+), federated provider names are
+strictly **case-insensitive** across Splunk Web, REST, and `federated.conf`;
+audit and rename any case-only duplicates (for example `MyProvider` vs
+`myprovider`) before upgrading. Enterprise 10.9 also adds standard-mode
+`allowLoopbackProvider` support, dynamic index-based search filtering for
+transparent mode, Workload Management controls and SVC attribution for remote
+federated workloads, cross-cloud FSS2S validation, and Public Preview of the
+`federate` search-scoping command. Keep these runtime capabilities separate
+from the Cloud 10.5 provider compatibility notes below.
 
 ## Prerequisites
 

@@ -71,26 +71,27 @@ Existing target-side config files that this skill rewrites are backed up as
   still owns sequencing, health checks, and rollback planning outside this
   skill.
 
-### Enterprise 10.4 to 10.6 with ITSI 5.0.x
+### Enterprise 10.4/10.6 to 10.9 with ITSI 5.0.x
 
-Splunk lists ITSI 5.0.2 as compatible with Enterprise 10.6, but documents that
-ITSI 5.0.x requires postponing the Enterprise 10.6 cohosted PostgreSQL KV Store
-migration. On Enterprise 10.4, set `[kvstore]
-postgresMigrateOnStartup = false` before the Enterprise upgrade. The KV Store
-admin skill can render this override with
-`--defer-postgres-migration true`; it does not install the file, so distribute
-it through the deployment's normal configuration-management mechanism and
-verify effective precedence with `splunk btool server list kvstore --debug`.
+Splunk lists ITSI 5.0.x (including verified 5.0.3) as compatible with Enterprise
+10.6 and 10.9, but documents that ITSI 5.0.x requires postponing the cohosted
+PostgreSQL KV Store migration. Before upgrading to Enterprise 10.6 or 10.9, set
+`[kvstore] postgresMigrateOnStartup = false`. The KV Store admin skill can
+render this override with `--defer-postgres-migration true`; it does not install
+the file, so distribute it through the deployment's normal
+configuration-management mechanism and verify effective precedence with
+`splunk btool server list kvstore --debug`.
 
 Keep the standard gates: verified backup and restore, KV Store health, supported
-topology and upgrade sequence, app compatibility, and documented storage
-readiness. After upgrading Enterprise, confirm the setting remains false,
-`migrationStatus` is `NotStarted`, and KV Store data and service are available.
-This completes the Enterprise upgrade while deliberately deferring the KV
-Store engine migration. Complete the migration later, after ITSI and all other
-installed apps support it, in a separate maintenance window.
+topology and upgrade sequence, non-root Linux service user (root execution and
+`--run-as-root` are removed in 10.9), Python 3.13/3.14 app compatibility, and
+documented storage readiness. After upgrading Enterprise, confirm the setting
+remains false, `migrationStatus` is `NotStarted`, and KV Store data and service
+are available. This completes the Enterprise upgrade while deliberately
+deferring the KV Store engine migration. Complete the migration later, after
+ITSI and all other installed apps support it, in a separate maintenance window.
 
-Sources: [Enterprise 10.6 upgrade guidance](https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.6/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.6-read-this-first), [cohosted KV Store migration and postponement setting](https://help.splunk.com/en/data-management/splunk-enterprise-admin-manual/10.6/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store), [Splunk product compatibility matrix](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix).
+Sources: [Enterprise 10.9 upgrade guidance](https://help.splunk.com/en/splunk-enterprise/get-started/install-and-upgrade/10.9/upgrade-or-migrate-splunk-enterprise/about-upgrading-to-10.9-read-this-first), [Enterprise 10.9 upgrade paths](https://help.splunk.com/en/splunk-enterprise/administer/install-and-upgrade/10.9/upgrade-or-migrate-splunk-enterprise/how-to-upgrade-splunk-enterprise), [cohosted KV Store migration and postponement setting](https://help.splunk.com/en/splunk-enterprise/administer/admin-manual/10.9/administer-the-app-key-value-store/upgrade-to-a-cohosted-kv-store), [Splunk product compatibility matrix](https://help.splunk.com/en/splunk-enterprise/release-notes-and-updates/compatibility-matrix/splunk-products-version-compatibility/splunk-products-version-compatibility-matrix).
 
 ## Secrets
 

@@ -12,8 +12,8 @@ import uuid
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-IMAGE = "splunk/splunk@sha256:e26840dfe69ec9ff305c10681664900168849c3ff346a9cf49322b5351841f3f"
-VERSION = "10.6.2.5"
+IMAGE = "splunk/splunk@sha256:7a74b769f3c2c740bc2ab9a712612770cf96df3288598cae514e9497420d498c"
+VERSION = "10.9.0.3"
 LAB = "/tmp/ta-lab"
 
 

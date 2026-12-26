@@ -10,8 +10,10 @@ description: "Use when the user asks to bootstrap an SHC, push a deployer bundle
   reset, captain re-election), standalone-to-SHC migration, deployer replacement, ES-on-SHC deployer
   placement, and failure-mode runbooks (split-brain, quorum loss, deployer mismatch, captain crash loop).
   SHC pass4SymmKey is templated as `$SHC_SECRET` for operator-managed rotation (see Out of Scope)."
-compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.6 matrix for self-managed compatibility."
+compatibility: "Splunk Cloud Platform 10.5.2605: not applicable. This self-managed runtime workflow is not a Cloud runtime; see the separate Enterprise 10.9 matrix for self-managed compatibility."
 metadata:
+  splunk_enterprise_10_9: "conditional"
+  enterprise_10_9_compatibility_verified: "2026-12-25"
   splunk_enterprise_10_6: "conditional"
   enterprise_compatibility_verified: "2026-10-05"
   splunk_cloud_10_5: "self-managed-10.4"
@@ -381,6 +383,17 @@ See `runbook-failure-modes.md` in the rendered tree. Summary:
   use `--accept-skip-validation` only if the bundle validator is the blocker.
 - **Captain crash loop**: promote a stable member via `transfer-captain` before
   investigating and restarting the problematic member.
+
+## Enterprise 10.9 SHC notes
+
+- **Non-root Linux**: Enterprise 10.9 removes root execution on Linux and
+  ignores `--run-as-root`; ensure all SHC members and the deployer run under a
+  non-root service user before upgrading.
+- **PostgreSQL ports & KV Store**: Keep PostgreSQL network ports open between
+  cluster members for SPL2 availability, and follow the cohosted KV Store
+  migration/postponement gates in `splunk-kvstore-admin-setup`.
+- **Python 3.9 removed**: Verify every SHC app runs on Python 3.13 (default) or
+  Python 3.14 (`python.required = 3.14`) before upgrading.
 
 ## Hand-off Contracts
 
